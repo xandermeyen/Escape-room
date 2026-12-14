@@ -281,6 +281,53 @@ describe.skipIf(!EMULATOR)('database.rules.json', () => {
       await assertFails(speler('speler-2').ref(`sessions/${CODE}/rapport/ingediend`).set(true));
       await assertFails(speler('speler-2').ref(`sessions/${CODE}/rapport/inhoud/wie`).set('Noor'));
     });
+
+    // Welke vragen fout waren, per poging: enkel veldnamen, nooit wat er ingevuld werd.
+    const foutVelden = `sessions/${CODE}/rapport/foutVelden`;
+
+    it('foutVelden: enkel bekende veldnamen, per poging één keer', async () => {
+      await assertSucceeds(speler().ref(`${foutVelden}/1`).set('tijdstip,wie'));
+      await assertFails(speler('speler-2').ref(`${foutVelden}/1`).set('wie'));
+      await assertSucceeds(speler('speler-2').ref(`${foutVelden}/2`).set('bestemming'));
+      await assertFails(speler().ref(`${foutVelden}/3`).set('wie'));
+      await assertFails(speler().ref(`${foutVelden}/2`).remove());
+    });
+
+    it('foutVelden: geen vrije tekst of antwoorden', async () => {
+      await assertFails(speler().ref(`${foutVelden}/1`).set('Brussel'));
+      await assertFails(speler().ref(`${foutVelden}/1`).set('wie,Brussel'));
+      await assertFails(speler().ref(`${foutVelden}/1`).set(''));
+      await assertFails(speler().ref(`${foutVelden}/1`).set(3));
+      await assertFails(anoniemLoos().ref(`${foutVelden}/1`).set('wie'));
+    });
+
+    // Het gezamenlijke rapport terwijl de spelers het invullen.
+    const concept = `sessions/${CODE}/rapport/concept`;
+
+    it('concept: beide spelers schrijven bekende velden, korte tekst', async () => {
+      await assertSucceeds(speler('speler-1').ref(`${concept}/wie`).set('iemand'));
+      await assertSucceeds(speler('speler-2').ref(`${concept}/wie`).set('iemand anders'));
+      await assertSucceeds(speler().ref(`${concept}/conclusie`).set('alles'));
+      await assertFails(speler().ref(`${concept}/iets`).set('x'));
+      await assertFails(speler().ref(`${concept}/wie`).set('x'.repeat(61)));
+      await assertFails(speler().ref(`${concept}/wie`).set(3));
+      await assertFails(anoniemLoos().ref(`${concept}/wie`).set('x'));
+    });
+
+    it('concept: vast na indienen of na Vermist', async () => {
+      await seed(fouten, 2);
+      await assertFails(speler().ref(`${concept}/wie`).set('x'));
+    });
+
+    it('concept: vast na een ingediend rapport', async () => {
+      await assertSucceeds(speler().ref(`sessions/${CODE}/rapport`).update(rapport));
+      await assertFails(speler().ref(`${concept}/wie`).set('x'));
+    });
+
+    it('foutVelden: niet meer na een ingediend rapport', async () => {
+      await assertSucceeds(speler().ref(`sessions/${CODE}/rapport`).update(rapport));
+      await assertFails(speler().ref(`${foutVelden}/1`).set('wie'));
+    });
   });
 
   // ── Speldata ────────────────────────────────────────────

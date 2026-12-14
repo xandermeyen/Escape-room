@@ -3,6 +3,8 @@ import {
   luisterNaarRapport,
   diendRapportIn,
   registreerFoutRapport,
+  bewaarFoutVelden,
+  zetConcept,
   sluitSessie,
   haalTijden,
   type RapportInhoud,
@@ -22,6 +24,7 @@ import {
 } from './einde-verloop.ts';
 import { EINDES, isKeuze, type EindeId } from './eindes.ts';
 import { meetSpel } from '../../../shared/js/meet.ts';
+import { foutVeldenBijPoging } from './rapport-velden.ts';
 
 // ── Sessie ophalen (redirect + stop als die ontbreekt) ────
 const sessie = sessieUitUrl();
@@ -84,6 +87,9 @@ let bezigMetIndienen = false;
  * samen twee kansen hebben en hetzelfde einde zien. De lokale teller blijft
  * als vangnet: lukt de server niet, dan telt dit toestel zelf verder.
  */
+/** Pogingen (1, 2) die op dit toestel ingediend werden. */
+const eigenPogingen = new Set<number>();
+
 async function telFoutRapport(): Promise<number> {
   const lokaal = leesFoutePogingen(sessie) + 1;
   bewaarFoutePogingen(sessie, lokaal);
@@ -116,15 +122,20 @@ async function beoordeelEnDienIn(): Promise<void> {
   markeer('keuze', !keuze);
   if (!keuze) return;
 
-  let geldig = true;
+  const foutVelden: string[] = [];
   for (const veld of VELDEN) {
     const ok = await veldKlopt(veld, waarde(veld));
     markeer(veld, !ok);
-    if (!ok) geldig = false;
+    if (!ok) foutVelden.push(veld);
   }
 
-  if (!geldig) {
+  if (foutVelden.length > 0) {
     const fouten = await telFoutRapport();
+    eigenPogingen.add(fouten);
+    // Enkel welke vragen fout waren, voor de andere speler en het host-paneel.
+    bewaarFoutVelden(sessie, fouten, foutVelden).catch((err: unknown) =>
+      console.error('Foute vragen bewaren mislukt:', err),
+    );
     if (volgendeStap(fouten - 1, false) === 'politie') {
       toonVermist();
       return;
@@ -279,16 +290,89 @@ koppelDeelKnop('btn-deel-resultaat', () =>
     : 'Wij losten Kamer 14 op 🕵️ Gratis online escape room over de Geelse gezinsverpleging: https://bureau-x.be/kamer-14/',
 );
 
+// ── Fout rapport van de andere speler ─────────────────────
+// Diende de andere speler het rapport in en klopte het niet, dan duiden we
+// hier dezelfde vragen aan, zodat beide schermen tonen wat An aanstreepte.
+function toonFoutVanTeamgenoot(velden: string[], poging: number): void {
+  if (eigenPogingen.has(poging) || velden.length === 0) return;
+  VELDEN.forEach(veld => markeer(veld, velden.includes(veld)));
+  document.getElementById('rapport-validatie-bericht')?.classList.add('zichtbaar');
+}
+
+// ── Eén gezamenlijk rapport ───────────────────────────────
+// Wat een speler typt of kiest, staat meteen ook op het scherm van de ander
+// (rapport/concept). Zo vullen ze samen één rapport in in plaats van elk een
+// eigen versie, die samen de twee kansen opgebruiken. Een veld waarin je zelf
+// aan het typen bent, overschrijven we niet; per veld wint wie het laatst typte.
+const VERZEND_NA_MS = 300;
+const wachtend = new Map<string, ReturnType<typeof setTimeout>>();
+
+function deelVeld(veld: keyof RapportInhoud, waarde: string): void {
+  clearTimeout(wachtend.get(veld));
+  wachtend.delete(veld);
+  zetConcept(sessie, veld, waarde).catch((err: unknown) =>
+    console.error('Rapport delen mislukt:', err),
+  );
+}
+
+VELDEN.forEach(veld => {
+  const input = document.getElementById(`r-${veld}`) as HTMLInputElement | null;
+  if (!input) return;
+  const naam = veld as keyof RapportInhoud;
+  input.addEventListener('input', () => {
+    clearTimeout(wachtend.get(veld));
+    wachtend.set(
+      veld,
+      setTimeout(() => deelVeld(naam, input.value), VERZEND_NA_MS),
+    );
+  });
+  // Bij het verlaten van het veld meteen versturen, ook als er nog een timer liep.
+  input.addEventListener('blur', () => {
+    if (wachtend.has(veld)) deelVeld(naam, input.value);
+  });
+});
+
+document.querySelectorAll<HTMLInputElement>('input[name="keuze"]').forEach(radio => {
+  radio.addEventListener('change', () => {
+    if (radio.checked) deelVeld('conclusie', radio.value);
+  });
+});
+
+function toonConcept(concept: Partial<Record<string, unknown>> | undefined): void {
+  if (!concept) return;
+  for (const veld of VELDEN) {
+    const input = document.getElementById(`r-${veld}`) as HTMLInputElement | null;
+    const waarde = concept[veld];
+    if (!input || typeof waarde !== 'string') continue;
+    if (input === document.activeElement || wachtend.has(veld)) continue;
+    if (input.value !== waarde) input.value = waarde;
+  }
+  const keuze = concept.conclusie;
+  if (typeof keuze === 'string' && !wachtend.has('conclusie')) {
+    const radio = document.querySelector<HTMLInputElement>(
+      `input[name="keuze"][value="${CSS.escape(keuze)}"]`,
+    );
+    if (radio && !radio.checked) {
+      radio.checked = true;
+      markeer('keuze', false);
+    }
+  }
+}
+
 // ── Firebase: luisteren naar rapport-status ───────────────
 // Ook de foute rapporten komen hier binnen: dient de andere speler een fout
 // rapport in, dan ziet iedereen de waarschuwing van An, en na twee keer fout
 // krijgt iedereen het einde "Vermist".
 luisterNaarRapport(sessie, rapport => {
   if (eindeGetoond) return;
+  toonConcept(rapport?.concept);
   if (!rapport?.ingediend) {
     const fouten = typeof rapport?.fouten === 'number' ? rapport.fouten : 0;
     if (fouten >= MAX_FOUTE_POGINGEN) toonVermist();
-    else if (fouten > 0) document.getElementById('an-waarschuwing')?.classList.add('zichtbaar');
+    else if (fouten > 0) {
+      document.getElementById('an-waarschuwing')?.classList.add('zichtbaar');
+      toonFoutVanTeamgenoot(foutVeldenBijPoging(rapport, fouten), fouten);
+    }
     return;
   }
   const keuze = rapport.inhoud?.conclusie;

@@ -30,7 +30,15 @@ export function versieUitleg(versies: Versie[], keuze: VersieKeuze): string {
   return v ? `Sinds ${datumKort(v.vanaf)}: ${v.wat}` : '';
 }
 
-export function koppelSpeldata(versies: Versie[], puzzels: string[]) {
+export interface SpeldataOpties {
+  /**
+   * Extra blok onder de tegels, eigen aan één experience (Kamer 14: eindes
+   * en fouten in het rapport). Moet veilige markup teruggeven.
+   */
+  extraSamenvatting?: (sessies: Record<string, unknown>[]) => string;
+}
+
+export function koppelSpeldata(versies: Versie[], puzzels: string[], opties: SpeldataOpties = {}) {
   const keuzeEl = requireEl<HTMLSelectElement>('versie-keuze');
   const huidige = huidigeVersie(versies);
   let keuze: VersieKeuze = huidige?.id ?? ALLE_VERSIES;
@@ -60,9 +68,11 @@ export function koppelSpeldata(versies: Versie[], puzzels: string[]) {
     const stats = gekozen
       .map(({ data }) => data.stats as SessieStats | undefined)
       .filter((st): st is SessieStats => !!st);
-    // Veilig: enkel getallen en vaste markup.
+    const data = gekozen.map(r => r.data);
+    // Veilig: enkel getallen en vaste markup (extra blok: escHtml in de experience).
     // eslint-disable-next-line no-unsanitized/property
-    requireEl('stats-samenvatting').innerHTML = speeltijdOverzichtHtml(gekozen.map(r => r.data));
+    requireEl('stats-samenvatting').innerHTML =
+      speeltijdOverzichtHtml(data) + (opties.extraSamenvatting?.(data) ?? '');
     // eslint-disable-next-line no-unsanitized/property
     requireEl('stats-overzicht').innerHTML = gemiddeldenHtml(stats, puzzels);
   }
