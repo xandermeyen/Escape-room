@@ -37,10 +37,13 @@ import { koppelActies } from '../../../shared/js/acties.ts';
 import { statsDetailHtml, sessieDuurHtml } from '../../../shared/js/host-stats.ts';
 import { koppelSpeldata } from '../../../shared/js/host-speldata.ts';
 import type { SessieStats } from '../../../shared/js/speldata.ts';
+import { foutVeldenKortHtml, rapportOverzichtHtml } from './rapport-velden.ts';
 
 const ROLLEN = { a: 'A', b: 'B' };
 
-const speldata = koppelSpeldata(KAMER14_VERSIES, KAMER14_PUZZELS);
+const speldata = koppelSpeldata(KAMER14_VERSIES, KAMER14_PUZZELS, {
+  extraSamenvatting: rapportOverzichtHtml,
+});
 
 koppelHostAuth(() => {
   void laadLijst();
@@ -160,7 +163,7 @@ async function laadLijst(): Promise<void> {
             <div class="puzzel-bollen">${puzzelBollenHtml(data, PUZZELS)}</div>
             <span style="color:#666; font-size:0.75rem;">${aantalKlaar}/${PUZZELS.length}</span>
           </td>
-          <td>${rapportBadge}</td>
+          <td>${rapportBadge}${foutVeldenKortHtml(data)}</td>
           <td>${statusBadgeHtml(data, aantalKlaar, PUZZELS.length, { toonVerlopen: true })}</td>
           <td>${lobbyLinkHtml(LOBBY_PAD, code)}</td>
           <td>

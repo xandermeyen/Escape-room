@@ -59,6 +59,18 @@
               ".validate": "$veld.matches(/^(bestemming|wie|vervoer|tijdstip|conclusie)$/) && newData.isString() && newData.val().length <= 4000"
             }
           },
+          "concept": {
+            "$veld": {
+              ".write": "auth != null && data.parent().parent().child('ingediend').val() !== true && (!data.parent().parent().child('fouten').exists() || data.parent().parent().child('fouten').val() < 2) && root.child('sessions').child($sessie).child('aangemaakt').exists()",
+              ".validate": "$veld.matches(/^(bestemming|wie|vervoer|tijdstip|conclusie)$/) && newData.isString() && newData.val().length <= 60"
+            }
+          },
+          "foutVelden": {
+            "$poging": {
+              ".write": "auth != null && !data.exists() && newData.exists() && data.parent().parent().child('ingediend').val() !== true && root.child('sessions').child($sessie).child('aangemaakt').exists()",
+              ".validate": "$poging.matches(/^[12]$/) && newData.isString() && newData.val().matches(/^(bestemming|wie|vervoer|tijdstip)(,(bestemming|wie|vervoer|tijdstip)){0,3}$/)"
+            }
+          },
           "fouten": {
             ".write": "auth != null && newData.exists() && data.parent().child('ingediend').val() !== true && root.child('sessions').child($sessie).child('aangemaakt').exists()",
             ".validate": "newData.isNumber() && newData.val() <= 2 && ((!data.exists() && newData.val() === 1) || (data.exists() && newData.val() === data.val() + 1))"

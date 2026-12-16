@@ -17,6 +17,8 @@ vi.mock('../shared/js/session.ts', () => ({
   sluitSessie: (...args: unknown[]) => sluitSessie(...(args as [])),
   // Geen server in deze tests: einde.ts valt terug op de lokale teller.
   registreerFoutRapport: () => Promise.reject(new Error('offline')),
+  bewaarFoutVelden: () => Promise.resolve(),
+  zetConcept: () => Promise.resolve(),
   haalTijden: () => Promise.resolve({}),
 }));
 vi.mock('../shared/js/review-form.ts', () => ({ koppelReviewFormulier: () => {} }));

@@ -28,6 +28,10 @@ interface RapportData {
   tijdstip?: number;
   /** Kamer 14: aantal foute rapporten in deze sessie (alle spelers samen). */
   fouten?: number;
+  /** Kamer 14: per poging (1, 2) welke vragen fout waren, bv. "tijdstip,wie". */
+  foutVelden?: Record<string, string>;
+  /** Kamer 14: het gezamenlijke rapport terwijl de spelers het invullen. */
+  concept?: Partial<Record<keyof RapportInhoud, string>>;
 }
 
 type PuzzelStatus = Record<string, boolean>;
@@ -226,6 +230,42 @@ export async function registreerFoutRapport(sessieCode: string): Promise<number>
   const snap = await get(foutenRef);
   const waarde: unknown = snap.val();
   return typeof waarde === 'number' ? waarde : 0;
+}
+
+/**
+ * bewaarFoutVelden (Kamer 14): welke vragen fout waren bij poging `poging`
+ * (1 of 2). Enkel veldnamen, nooit wat er ingevuld werd. Zo ziet de andere
+ * speler welke vragen An aanduidde, en het host-paneel waar groepen
+ * vastlopen. Mislukt dit, dan loopt het spel gewoon verder.
+ */
+export async function bewaarFoutVelden(
+  sessieCode: string,
+  poging: number,
+  velden: string[],
+): Promise<void> {
+  if (poging < 1 || poging > 2 || velden.length === 0) return;
+  await authReady;
+  const veldRef = ref(db, `sessions/${sessieCode}/rapport/foutVelden/${poging}`);
+  await set(veldRef, velden.join(',')).catch((err: unknown) => {
+    if (!isPermissionDenied(err)) throw err;
+  });
+}
+
+/**
+ * zetConcept (Kamer 14): één veld van het gezamenlijke rapport, live gedeeld
+ * met de andere speler. Na indienen of na "Vermist" weigeren de rules dat;
+ * dat negeren we, want dan is het rapport toch voorbij.
+ */
+export async function zetConcept(
+  sessieCode: string,
+  veld: keyof RapportInhoud,
+  waarde: string,
+): Promise<void> {
+  await authReady;
+  const veldRef = ref(db, `sessions/${sessieCode}/rapport/concept/${veld}`);
+  await set(veldRef, waarde.slice(0, 60)).catch((err: unknown) => {
+    if (!isPermissionDenied(err)) throw err;
+  });
 }
 
 /** Aantal foute rapporten van deze sessie, 0 als er nog geen zijn. */
