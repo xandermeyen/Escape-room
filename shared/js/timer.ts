@@ -12,7 +12,7 @@
 import { db } from './firebase-config.ts';
 import { ref, get, set, onValue, serverTimestamp } from 'firebase/database';
 import { authReady } from './auth.ts';
-import { schrijf } from './verbinding.ts';
+import { meldSchrijffout } from './verbinding.ts';
 
 // Gedeelde tijdslimiet voor het hele spel — ook gebruikt door de eindschermen.
 export const TIJDSLIMIET_MS = 60 * 60 * 1000; // 60 minuten
@@ -90,7 +90,8 @@ export function serverNu(): number {
 /**
  * Zorgt dat sessions/{code}/timerGestart bestaat (idempotent) en geeft de
  * starttijd terug. Wacht op de anonieme login en maakt een geweigerde
- * schrijfactie zichtbaar via verbinding.ts, in plaats van stil te falen.
+ * schrijfactie zichtbaar via verbinding.ts, behalve als een andere speler
+ * net eerder de starttijd zette.
  */
 export async function zorgStartTijd(sessieCode: string): Promise<number | null> {
   await authReady;
@@ -99,9 +100,16 @@ export async function zorgStartTijd(sessieCode: string): Promise<number | null> 
   const timerRef = ref(db, `sessions/${sessieCode}/timerGestart`);
   const snapshot = await get(timerRef);
   if (!snapshot.exists() || snapshot.val() === null) {
-    // schrijf() toont de balk + meldt aan Sentry; we slikken het opnieuw
-    // gooien zodat de pagina verder laadt.
-    await schrijf('timerGestart', set(timerRef, serverTimestamp())).catch(() => {});
+    try {
+      await set(timerRef, serverTimestamp());
+    } catch (err) {
+      // Laden twee spelers tegelijk, dan schrijven ze allebei. De rules laten
+      // enkel de eerste toe (!data.exists()), dus de tweede krijgt
+      // permission_denied. Staat de starttijd er nu wel, dan is er niets mis.
+      // Enkel als hij er nog steeds niet is: balk tonen + melden aan Sentry.
+      const opnieuw = await get(timerRef).catch(() => null);
+      if (typeof opnieuw?.val() !== 'number') meldSchrijffout('timerGestart', err);
+    }
   }
 
   // Lees de (eventueel net aangemaakte) starttijd
