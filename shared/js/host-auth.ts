@@ -98,4 +98,12 @@ export function koppelHostAuth(onIngelogd?: () => void): void {
     login: () => void login(),
     uitloggen: () => void signOut(auth),
   });
+
+  // Enter in een van de velden logt ook in. Niet via een inline onkeydown:
+  // login() zit in deze module en bestaat niet als globale functie.
+  for (const id of ['email-invoer', 'ww-invoer']) {
+    requireEl<HTMLInputElement>(id).addEventListener('keydown', e => {
+      if (e.key === 'Enter') void login();
+    });
+  }
 }
