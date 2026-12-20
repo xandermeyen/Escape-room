@@ -11,7 +11,12 @@ import {
   standaardOpen,
   zoekOpCode,
 } from '../shared/js/host-sessielijst.ts';
-import { isNooitGeopend, isLangOngeopend, statusBadgeHtml } from '../shared/js/host-sessies.ts';
+import {
+  isNooitGeopend,
+  isLangOngeopend,
+  statusBadgeHtml,
+  tijdKortHtml,
+} from '../shared/js/host-sessies.ts';
 
 const DAG = 24 * 60 * 60 * 1000;
 const nu = new Date(2026, 11, 20, 21, 0).getTime();
@@ -87,5 +92,15 @@ describe('sessielijst: nooit geopend', () => {
     expect(isLangOngeopend({ actief: true, aangemaakt: nu - 8 * DAG, geopendOp: nu }, 0, nu)).toBe(
       false,
     );
+  });
+});
+
+describe('sessielijst: compacte tijden', () => {
+  it('enkel het uur, met de dag erbij als het een andere dag is dan het aanmaken', () => {
+    const aangemaakt = new Date(2026, 11, 20, 21, 10).getTime();
+    expect(tijdKortHtml(aangemaakt)).toContain('>21:10<');
+    expect(tijdKortHtml(aangemaakt + 2 * 60_000, aangemaakt)).toContain('>21:12<');
+    expect(tijdKortHtml(aangemaakt + DAG, aangemaakt)).toContain('>21/12 21:10<');
+    expect(tijdKortHtml(undefined)).toBe('-');
   });
 });

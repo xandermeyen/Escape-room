@@ -17,7 +17,7 @@ import {
   aantalOpgelost,
   puzzelBollenHtml,
   statusBadgeHtml,
-  datumHtml,
+  tijdKortHtml,
   lobbyLinkHtml,
   nieuweSessieCode,
   isNooitGeopend,
@@ -157,12 +157,12 @@ function sessieRijHtml({ code, data }: SessieRij): string {
 
   return `<tr${isLangOngeopend(data, aantalKlaar) ? ' class="rij-oud-ongeopend"' : ''}>
     <td class="code-cel">
-      ${veiligeCode}${isDemoCode(code) ? ' <span class="badge-bezig">demo</span>' : ''}
+      <span class="code-tekst">${veiligeCode}</span>${isDemoCode(code) ? ' <span class="badge-bezig">demo</span>' : ''}
       <button class="kopieer-knop" title="Kopieer code" data-actie="kopieer" data-tekst="${veiligeCode}">
         <i class="bi bi-copy"></i>
       </button>
     </td>
-    <td style="color:#666; font-size:0.8rem;">${datumHtml(data)}</td>
+    <td class="tijd-cel">${tijdKortHtml(data.aangemaakt)}</td>
     <td style="font-size:0.82rem; color:#888;">${bezet} / ${escHtml(String(max))}</td>
     <td>
       <div class="puzzel-bollen">${puzzelBollenHtml(data, PUZZELS)}</div>
@@ -170,7 +170,7 @@ function sessieRijHtml({ code, data }: SessieRij): string {
     </td>
     <td>${statusBadgeHtml(data, aantalKlaar, PUZZELS.length, { toonVerlopen: true })}</td>
     <td>${lobbyLinkHtml(LOBBY_PAD, code)}</td>
-    <td>
+    <td class="acties-cel">
       ${
         data.actief && data.spelers
           ? `<button class="kopieer-knop" title="Rollen vrijgeven (speler zit vast op 'rol al bezet')" data-actie="rollen-vrij" data-code="${veiligeCode}" style="color:#555;">

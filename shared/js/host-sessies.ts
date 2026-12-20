@@ -165,6 +165,27 @@ export function geopendHtml(data: Record<string, unknown>): string {
   return tijdstipHtml(data.geopendOp);
 }
 
+const uurMinuut = (ms: number): string =>
+  new Date(ms).toLocaleTimeString('nl-BE', { hour: '2-digit', minute: '2-digit' });
+
+const dagMaand = (ms: number): string =>
+  new Date(ms).toLocaleDateString('nl-BE', { day: '2-digit', month: '2-digit' });
+
+const zelfdeDag = (a: number, b: number): boolean =>
+  new Date(a).toDateString() === new Date(b).toDateString();
+
+/**
+ * Compacte tijdcel voor de sessielijst. De dag staat al in de dagkop, dus
+ * enkel het uur; de volledige datum staat in de tooltip. `t.o.v.` is het
+ * moment van aanmaken: valt het op een andere dag, dan komt de dag erbij.
+ */
+export function tijdKortHtml(waarde: unknown, tov?: unknown): string {
+  if (typeof waarde !== 'number' || !waarde) return '-';
+  const andereDag = typeof tov === 'number' && tov > 0 && !zelfdeDag(waarde, tov);
+  const tekst = andereDag ? `${dagMaand(waarde)} ${uurMinuut(waarde)}` : uurMinuut(waarde);
+  return `<span title="${tijdstipHtml(waarde)}">${escHtml(tekst)}</span>`;
+}
+
 /** Firebase-tijdstip (ms) leesbaar (nl-BE), ge-escaped voor innerHTML. */
 export function tijdstipHtml(waarde: unknown): string {
   if (typeof waarde !== 'number' || !waarde) return '-';
@@ -178,16 +199,18 @@ export function tijdstipHtml(waarde: unknown): string {
   return escHtml(datum);
 }
 
-/** Lobby-link-cel met kopieerknop en open-knop (code/URL ge-escaped). */
+/**
+ * Link-cel: kopiëren en openen. Zonder tekstveld met de volledige URL, zodat
+ * de tabel op een gewoon scherm past zonder horizontaal te scrollen.
+ */
 export function lobbyLinkHtml(lobbyPad: string, code: string): string {
   const url = `${window.location.origin}${lobbyPad}?sessie=${encodeURIComponent(code)}`;
   const veiligeUrl = escHtml(url);
-  return `
-    <input class="link-input" readonly value="${veiligeUrl}" />
-    <button class="kopieer-knop" title="Kopieer lobby-link" data-actie="kopieer" data-tekst="${veiligeUrl}">
-      <i class="bi bi-clipboard"></i>
+  return `<span class="link-knoppen">
+    <button class="kopieer-knop" title="Kopieer lobby-link" aria-label="Kopieer lobby-link" data-actie="kopieer" data-tekst="${veiligeUrl}">
+      <i class="bi bi-link-45deg"></i>
     </button>
-    <a href="${veiligeUrl}" target="_blank" rel="noopener noreferrer" class="kopieer-knop" title="Open lobby">
+    <a href="${veiligeUrl}" target="_blank" rel="noopener noreferrer" class="kopieer-knop" title="Open lobby" aria-label="Open lobby">
       <i class="bi bi-box-arrow-up-right"></i>
-    </a>`;
+    </a></span>`;
 }

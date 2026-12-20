@@ -371,6 +371,22 @@ tr.stats-weinig td {
 }
 
 /* ── Sessielijst: filters, zoeken en groepen per dag (host-sessielijst.ts) ── */
+.tijd-cel {
+  color: #999;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.link-knoppen,
+.code-tekst,
+.sessie-tabel [class^='badge-'] {
+  white-space: nowrap;
+}
+
+.sessie-tabel .code-cel {
+  letter-spacing: 1px;
+}
+
 .visueel-verborgen {
   position: absolute;
   width: 1px;

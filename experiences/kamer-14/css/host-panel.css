@@ -56,18 +56,6 @@
   border-radius: 3px;
 }
 
-.link-input {
-  background: #1a1a1a;
-  border: 1px solid #333;
-  color: #888;
-  border-radius: 3px;
-  padding: 2px 6px;
-  font-family: monospace;
-  font-size: 0.75rem;
-  width: 200px;
-  vertical-align: middle;
-}
-
 .code-invoer-admin {
   background: #1a1a1a;
   border: 1px solid #444;
