@@ -97,6 +97,38 @@ export async function sluitSessies(codes: string[]): Promise<number> {
   return codes.length;
 }
 
+/**
+ * Nooit geopend: de code staat nog op actief, maar niemand opende ooit de
+ * lobby en er is geen voortgang. Zulke sessies stonden eerder als "Actief"
+ * in de lijst, ook als ze maanden oud waren.
+ */
+export function isNooitGeopend(data: Record<string, unknown>, aantalKlaar = 0): boolean {
+  return (
+    data.actief === true &&
+    typeof data.geopendOp !== 'number' &&
+    !data.timerGestart &&
+    aantalKlaar === 0
+  );
+}
+
+/** Na zoveel dagen zonder openen wordt een sessie grijs in de lijst. */
+export const ONGEOPEND_GRIJS_NA_DAGEN = 7;
+
+/** Nooit geopend en langer dan `dagen` geleden aangemaakt. */
+export function isLangOngeopend(
+  data: Record<string, unknown>,
+  aantalKlaar = 0,
+  nu: number = Date.now(),
+  dagen: number = ONGEOPEND_GRIJS_NA_DAGEN,
+): boolean {
+  const aangemaakt = data.aangemaakt;
+  return (
+    isNooitGeopend(data, aantalKlaar) &&
+    typeof aangemaakt === 'number' &&
+    nu - aangemaakt > dagen * 24 * 60 * 60 * 1000
+  );
+}
+
 export interface StatusOpties {
   /** Toon 'Verlopen' voor actieve sessies die meer dan 24 uur geleden geopend werden. */
   toonVerlopen?: boolean;
@@ -115,6 +147,9 @@ export function statusBadgeHtml(
   if (aantalKlaar === totaal) return '<span class="badge-klaar">Voltooid</span>';
   if (opties.toonVerlopen && isVerlopen(data, opties.nu)) {
     return '<span class="badge-verlopen" title="Meer dan 24 uur geleden geopend en nog actief">Verlopen</span>';
+  }
+  if (isNooitGeopend(data, aantalKlaar)) {
+    return '<span class="badge-ongeopend" title="Niemand opende de lobby met deze code">Nooit geopend</span>';
   }
   if (data.timerGestart) return '<span class="badge-bezig">Bezig</span>';
   return '<span class="badge-actief">Actief</span>';

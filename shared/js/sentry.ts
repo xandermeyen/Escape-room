@@ -19,6 +19,16 @@ if (dsn && import.meta.env.PROD) {
     environment: import.meta.env.MODE, // 'production' of 'development'
     tracesSampleRate: 0, // geen performance monitoring
     replaysSessionSampleRate: 0, // geen session replay
+    integrations: [
+      // Fouten die geen enkele regel uit onze eigen bundles bevatten, komen
+      // van iets anders: de automatische vertaling van Chrome, een extensie...
+      // De sleutel zet vite.config.ts (sentryVitePlugin) in elk bestand.
+      // "exclusively": zit er ook maar één frame van ons in, dan blijft de fout.
+      Sentry.thirdPartyErrorFilterIntegration({
+        filterKeys: ['bureau-x'],
+        behaviour: 'drop-error-if-exclusively-contains-third-party-frames',
+      }),
+    ],
     ignoreErrors: [
       // Bekende Firebase Auth-eigenaardigheid op Safari/iOS: de interne
       // IndexedDB-polling voor multi-tab auth-sync loopt soms nog net op

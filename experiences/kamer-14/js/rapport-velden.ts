@@ -69,12 +69,21 @@ export function eindeVanSessie(data: Record<string, unknown>): EindeId | null {
   return fouten >= 2 ? 'vermist' : null;
 }
 
-/** Kleine tekst onder de rapportbadge: "fout: terug om, bij wie · terug om". */
-export function foutVeldenKortHtml(data: Record<string, unknown>): string {
+/**
+ * Compact onder de rapportbadge: "4 fouten", uitklapbaar naar de foute
+ * vragen per poging. Met <details>, zodat het ook met het toetsenbord werkt.
+ */
+export function foutVeldenDetailsHtml(data: Record<string, unknown>): string {
   const pogingen = foutVeldenVanSessie(data);
   if (pogingen.length === 0) return '';
-  const tekst = pogingen.map(v => v.map(veld => VELD_LABELS[veld]).join(', ')).join(' · ');
-  return `<div style="color:#888; font-size:0.72rem; margin-top:2px;">fout: ${escHtml(tekst)}</div>`;
+  const totaal = pogingen.reduce((som, v) => som + v.length, 0);
+  const regels = pogingen
+    .map(
+      (v, i) =>
+        `<div>Poging ${i + 1}: ${escHtml(v.map(veld => VELD_LABELS[veld]).join(', '))}</div>`,
+    )
+    .join('');
+  return `<details class="fout-details"><summary>${totaal} ${totaal === 1 ? 'fout' : 'fouten'}</summary>${regels}</details>`;
 }
 
 const EINDE_VOLGORDE: EindeId[] = ['alles', 'morgen', 'niets', 'vermist'];
