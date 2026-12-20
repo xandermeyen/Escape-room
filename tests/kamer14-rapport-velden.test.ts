@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   eindeVanSessie,
   foutVeldenBijPoging,
-  foutVeldenKortHtml,
+  foutVeldenDetailsHtml,
   foutVeldenVanSessie,
   leesVelden,
   rapportOverzichtHtml,
@@ -27,10 +27,16 @@ describe('Kamer 14: foute vragen in het rapport', () => {
   });
 
   it('korte tekst voor het host-paneel', () => {
-    expect(foutVeldenKortHtml({ rapport: { foutVelden: { 1: 'tijdstip,wie' } } })).toContain(
-      'fout: terug om, bij wie',
+    const html = foutVeldenDetailsHtml({
+      rapport: { foutVelden: { 1: 'tijdstip,wie', 2: 'wie' } },
+    });
+    expect(html).toContain('<summary>3 fouten</summary>');
+    expect(html).toContain('Poging 1: terug om, bij wie');
+    expect(html).toContain('Poging 2: bij wie');
+    expect(foutVeldenDetailsHtml({ rapport: { foutVelden: { 1: 'wie' } } })).toContain(
+      '<summary>1 fout</summary>',
     );
-    expect(foutVeldenKortHtml({ rapport: {} })).toBe('');
+    expect(foutVeldenDetailsHtml({ rapport: {} })).toBe('');
   });
 });
 

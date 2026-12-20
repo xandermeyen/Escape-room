@@ -21,6 +21,9 @@ import {
   geopendHtml,
   lobbyLinkHtml,
   nieuweSessieCode,
+  isNooitGeopend,
+  isLangOngeopend,
+  type SessieRij,
 } from '../../../shared/js/host-sessies.ts';
 import { maakVerlopenKnop } from '../../../shared/js/host-verlopen.ts';
 import {
@@ -37,12 +40,15 @@ import { koppelActies } from '../../../shared/js/acties.ts';
 import { statsDetailHtml, sessieDuurHtml } from '../../../shared/js/host-stats.ts';
 import { koppelSpeldata } from '../../../shared/js/host-speldata.ts';
 import type { SessieStats } from '../../../shared/js/speldata.ts';
-import { foutVeldenKortHtml, rapportOverzichtHtml } from './rapport-velden.ts';
+import { foutVeldenDetailsHtml, rapportOverzichtHtml } from './rapport-velden.ts';
+import { koppelSessieLijst } from '../../../shared/js/host-sessielijst.ts';
 
 const ROLLEN = { a: 'A', b: 'B' };
 
 const speldata = koppelSpeldata(KAMER14_VERSIES, KAMER14_PUZZELS, {
   extraSamenvatting: rapportOverzichtHtml,
+  // De sessielijst volgt dezelfde versiekeuze als de speldata.
+  bijVersieWissel: () => toonLijst(),
 });
 
 koppelHostAuth(() => {
@@ -101,11 +107,108 @@ async function maakSessieAan() {
   }
 }
 
+function heeftRapport(data: Record<string, unknown>): boolean {
+  const rapport = data.rapport as { ingediend?: boolean; fouten?: unknown } | undefined;
+  return (
+    rapport?.ingediend === true || (typeof rapport?.fouten === 'number' && rapport.fouten >= 1)
+  );
+}
+
+function isUitgespeeld({ data }: SessieRij): boolean {
+  return aantalOpgelost(data, PUZZELS) === PUZZELS.length;
+}
+
+const sessieLijst = koppelSessieLijst({
+  balk: requireEl('lijst-balk'),
+  tabel: requireEl<HTMLTableElement>('sessie-tabel'),
+  teller: requireEl('lijst-teller'),
+  kolommen: 8,
+  filters: [
+    { id: 'alles', label: 'Alles', past: () => true },
+    {
+      id: 'bezig',
+      label: 'Bezig',
+      past: ({ data }) => data.actief === true && typeof data.geopendOp === 'number',
+    },
+    { id: 'rapport', label: 'Met rapport', past: ({ data }) => heeftRapport(data) },
+    {
+      id: 'ongeopend',
+      label: 'Nooit geopend',
+      past: ({ data }) => isNooitGeopend(data, aantalOpgelost(data, PUZZELS)),
+    },
+  ],
+  rijHtml: sessieRijHtml,
+  uitgespeeld: isUitgespeeld,
+});
+
+let alleRijen: SessieRij[] = [];
+
+function toonLijst(): void {
+  sessieLijst.toon(speldata.vanGekozenVersie(alleRijen));
+}
+
+// Veilig: code, datum en lobby-link gaan door escHtml; de rest is
+// cijfers of vaste markup.
+function sessieRijHtml({ code, data }: SessieRij): string {
+  const veiligeCode = escHtml(code);
+  const aantalKlaar = aantalOpgelost(data, PUZZELS);
+
+  const rapport = data.rapport as { ingediend?: boolean; fouten?: unknown } | undefined;
+  const fouteRapporten = typeof rapport?.fouten === 'number' ? rapport.fouten : 0;
+  const rapportBadge = rapport?.ingediend
+    ? '<span class="badge-klaar"><i class="bi bi-check2 me-1"></i>Ingediend</span>'
+    : fouteRapporten >= 2
+      ? '<span class="badge-verlopen"><i class="bi bi-x-lg me-1"></i>Vermist</span>'
+      : fouteRapporten === 1
+        ? '<span style="color:#888; font-size:0.8rem;">1 keer fout</span>'
+        : '<span style="color:#555; font-size:0.8rem;"> - </span>';
+
+  return `<tr${isLangOngeopend(data, aantalKlaar) ? ' class="rij-oud-ongeopend"' : ''}>
+    <td class="code-cel">
+      ${veiligeCode}${isDemoCode(code) ? ' <span class="badge-bezig">demo</span>' : ''}
+      <button class="kopieer-knop" title="Kopieer" data-actie="kopieer" data-tekst="${veiligeCode}">
+        <i class="bi bi-copy"></i>
+      </button>
+    </td>
+    <td style="color:#666; font-size:0.8rem;">${datumHtml(data)}</td>
+    <td style="color:#666; font-size:0.8rem;">${geopendHtml(data)}</td>
+    <td>
+      <div class="puzzel-bollen">${puzzelBollenHtml(data, PUZZELS)}</div>
+      <span style="color:#666; font-size:0.75rem;">${aantalKlaar}/${PUZZELS.length}</span>
+    </td>
+    <td>${rapportBadge}${foutVeldenDetailsHtml(data)}</td>
+    <td>${statusBadgeHtml(data, aantalKlaar, PUZZELS.length, { toonVerlopen: true })}</td>
+    <td>${lobbyLinkHtml(LOBBY_PAD, code)}</td>
+    <td>
+      ${
+        data.actief && data.spelers
+          ? `<button class="kopieer-knop" title="Rollen vrijgeven (speler zit vast op 'rol al bezet')" data-actie="rollen-vrij" data-code="${veiligeCode}" style="color:#555;">
+              <i class="bi bi-people"></i>
+            </button>`
+          : ''
+      }
+      ${
+        data.actief
+          ? `<button class="kopieer-knop" title="Deactiveer sessie" data-actie="deactiveer" data-code="${veiligeCode}" style="color:#555;">
+              <i class="bi bi-x-circle"></i>
+            </button>`
+          : ''
+      }
+      <button class="kopieer-knop" title="Speldata van deze sessie" aria-expanded="false"
+        aria-controls="detail-${veiligeCode}" data-actie="toon-details" data-code="${veiligeCode}">
+        <i class="bi bi-bar-chart"></i>
+      </button>
+    </td>
+  </tr>
+  <tr class="detail-rij" id="detail-${veiligeCode}" hidden>
+    <td colspan="8">${sessieDuurHtml(data, speldata.label(data))}${statsDetailHtml(data.stats as SessieStats | undefined, PUZZELS, ROLLEN)}</td>
+  </tr>`;
+}
+
 async function laadLijst(): Promise<void> {
   const laden = requireEl('laden-label');
   const tabel = requireEl('sessie-tabel');
   const geenMsg = requireEl('geen-sessies');
-  const tbody = requireEl('sessie-tbody');
 
   laden.style.display = 'block';
   tabel.style.display = 'none';
@@ -127,72 +230,12 @@ async function laadLijst(): Promise<void> {
       speldata.vanHuidigeVersie(echteRijen).map(r => r.data),
     );
 
+    alleRijen = rijen;
     if (rijen.length === 0) {
       geenMsg.style.display = 'block';
       return;
     }
-
-    // Veilig: code, datum en lobby-link gaan door escHtml; de rest is
-    // cijfers of vaste markup.
-    // eslint-disable-next-line no-unsanitized/property
-    tbody.innerHTML = rijen
-      .map(({ code, data }) => {
-        const veiligeCode = escHtml(code);
-        const aantalKlaar = aantalOpgelost(data, PUZZELS);
-
-        const rapport = data.rapport as { ingediend?: boolean; fouten?: unknown } | undefined;
-        const fouteRapporten = typeof rapport?.fouten === 'number' ? rapport.fouten : 0;
-        const rapportBadge = rapport?.ingediend
-          ? '<span class="badge-klaar"><i class="bi bi-check2 me-1"></i>Ingediend</span>'
-          : fouteRapporten >= 2
-            ? '<span class="badge-verlopen"><i class="bi bi-x-lg me-1"></i>Vermist</span>'
-            : fouteRapporten === 1
-              ? '<span style="color:#888; font-size:0.8rem;">1 keer fout</span>'
-              : '<span style="color:#555; font-size:0.8rem;"> - </span>';
-
-        return `<tr>
-          <td class="code-cel">
-            ${veiligeCode}${isDemoCode(code) ? ' <span class="badge-bezig">demo</span>' : ''}
-            <button class="kopieer-knop" title="Kopieer" data-actie="kopieer" data-tekst="${veiligeCode}">
-              <i class="bi bi-copy"></i>
-            </button>
-          </td>
-          <td style="color:#666; font-size:0.8rem;">${datumHtml(data)}</td>
-          <td style="color:#666; font-size:0.8rem;">${geopendHtml(data)}</td>
-          <td>
-            <div class="puzzel-bollen">${puzzelBollenHtml(data, PUZZELS)}</div>
-            <span style="color:#666; font-size:0.75rem;">${aantalKlaar}/${PUZZELS.length}</span>
-          </td>
-          <td>${rapportBadge}${foutVeldenKortHtml(data)}</td>
-          <td>${statusBadgeHtml(data, aantalKlaar, PUZZELS.length, { toonVerlopen: true })}</td>
-          <td>${lobbyLinkHtml(LOBBY_PAD, code)}</td>
-          <td>
-            ${
-              data.actief && data.spelers
-                ? `<button class="kopieer-knop" title="Rollen vrijgeven (speler zit vast op 'rol al bezet')" data-actie="rollen-vrij" data-code="${veiligeCode}" style="color:#555;">
-                    <i class="bi bi-people"></i>
-                  </button>`
-                : ''
-            }
-            ${
-              data.actief
-                ? `<button class="kopieer-knop" title="Deactiveer sessie" data-actie="deactiveer" data-code="${veiligeCode}" style="color:#555;">
-                    <i class="bi bi-x-circle"></i>
-                  </button>`
-                : ''
-            }
-            <button class="kopieer-knop" title="Speldata van deze sessie" aria-expanded="false"
-              aria-controls="detail-${veiligeCode}" data-actie="toon-details" data-code="${veiligeCode}">
-              <i class="bi bi-bar-chart"></i>
-            </button>
-          </td>
-        </tr>
-        <tr class="detail-rij" id="detail-${veiligeCode}" hidden>
-          <td colspan="8">${sessieDuurHtml(data, speldata.label(data))}${statsDetailHtml(data.stats as SessieStats | undefined, PUZZELS, ROLLEN)}</td>
-        </tr>`;
-      })
-      .join('');
-
+    toonLijst();
     tabel.style.display = 'table';
   } catch (err) {
     console.error(err);

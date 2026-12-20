@@ -3,11 +3,25 @@ import { resolve } from 'path';
 import { faqSchemaPlugin } from './scripts/vite-faq-schema.ts';
 import { gegenereerdeIngangen } from './scripts/i18n-ingangen.ts';
 import { i18nPlugin } from './scripts/vite-i18n.ts';
+import { sentryVitePlugin } from '@sentry/bundler-plugins/vite';
 
 export default defineConfig({
   // FAQPage-schema wordt gegenereerd uit de zichtbare FAQ (zie scripts/vite-faq-schema.ts).
   // Hreflang en de taalknop komen uit scripts/vite-i18n.ts (zie docs/adr/001-meertaligheid.md).
-  plugins: [faqSchemaPlugin(), i18nPlugin()],
+  plugins: [
+    faqSchemaPlugin(),
+    i18nPlugin(),
+    // Stempelt onze eigen bundles met een sleutel. Zo laat Sentry fouten vallen
+    // die volledig uit code van anderen komen, zoals de automatische vertaling
+    // van Chrome (zie thirdPartyErrorFilterIntegration in shared/js/sentry.ts).
+    // Geen source maps en geen upload: daar is een auth token voor nodig.
+    sentryVitePlugin({
+      applicationKey: 'bureau-x',
+      telemetry: false,
+      sourcemaps: { upload: false, injectDebugIds: false },
+      release: { create: false, inject: false },
+    }),
+  ],
   build: {
     rolldownOptions: {
       input: {

@@ -6,6 +6,7 @@
  * cijfers niet vertroebelen. "Alle versies" blijft één klik weg.
  */
 import { requireEl, escHtml } from './utils.ts';
+import { isDemoCode } from './demo.ts';
 import { gemiddeldenHtml, speeltijdOverzichtHtml } from './host-stats.ts';
 import type { SessieStats } from './speldata.ts';
 import {
@@ -36,6 +37,8 @@ export interface SpeldataOpties {
    * en fouten in het rapport). Moet veilige markup teruggeven.
    */
   extraSamenvatting?: (sessies: Record<string, unknown>[]) => string;
+  /** Na een andere versiekeuze, zodat de sessielijst dezelfde keuze volgt. */
+  bijVersieWissel?: () => void;
 }
 
 export function koppelSpeldata(versies: Versie[], puzzels: string[], opties: SpeldataOpties = {}) {
@@ -60,6 +63,7 @@ export function koppelSpeldata(versies: Versie[], puzzels: string[], opties: Spe
   keuzeEl.addEventListener('change', () => {
     keuze = keuzeEl.value;
     toon();
+    opties.bijVersieWissel?.();
   });
 
   function toon(): void {
@@ -86,6 +90,11 @@ export function koppelSpeldata(versies: Versie[], puzzels: string[], opties: Spe
     /** Versielabel voor één sessie, voor in de details. */
     label(data: Record<string, unknown>): string | undefined {
       return versieVan(data, versies)?.id;
+    },
+    /** Sessies van de versie die nu gekozen is (demo's blijven altijd staan). */
+    vanGekozenVersie<T extends Rij>(alle: T[]): T[] {
+      const gekozen = new Set(filterOpVersie(alle, versies, keuze));
+      return alle.filter(r => isDemoCode(r.code) || gekozen.has(r));
     },
     /** Sessies van de huidige versie, voor "sneller dan X%" op het eindscherm. */
     vanHuidigeVersie(alle: Rij[]): Rij[] {
