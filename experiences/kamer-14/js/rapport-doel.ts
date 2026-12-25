@@ -6,8 +6,8 @@
 
 /** Welke puzzel elke rapportvraag beantwoordt. */
 export const RAPPORT_VRAGEN: { puzzel: string; tekst: string }[] = [
-  { puzzel: 'p2', tekst: 'Waar is Lena?' },
-  { puzzel: 'p4', tekst: 'Bij wie is ze?' },
+  { puzzel: 'p3', tekst: 'In welke stad is Lena?' },
+  { puzzel: 'p4', tekst: 'Voor wie ging ze naar daar?' },
   { puzzel: 'p5', tekst: 'Hoe geraakte ze er?' },
   { puzzel: 'p6', tekst: 'Wanneer komt ze terug?' },
 ];

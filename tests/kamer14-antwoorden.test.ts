@@ -55,7 +55,7 @@ const GEVALLEN: Record<string, { juist: string[]; bijna: string[]; fout: string[
     fout: ['7349', '2154', '0000'],
   },
   p3: {
-    juist: ['10', '10u', '10 uur', '10:00', 'om 10u', '10h'],
+    juist: ['10', '10u', '10 uur', 'tien uur', 'om tien uur', '10:00', 'om 10u', '10h'],
     bijna: [],
     fout: ['9', '11', '8u', '10:30'],
   },
@@ -65,29 +65,52 @@ const GEVALLEN: Record<string, { juist: string[]; bijna: string[]; fout: string[
     fout: ['245', '280', '325'],
   },
   p5: {
-    juist: ['07:50', '7u50', '7:50', '0750', 'om 7u50', '7.50 uur'],
+    juist: ['07:50', '7u50', '7:50', '0750', 'om 7u50', '7.50 uur', 'tien voor acht'],
     bijna: ['07:35', '07:45', '7u30', '7'],
     fout: ['08:30', '06:50'],
   },
   bestemming: {
     juist: ['Diest', 'diest', 'Grote Markt Diest', 'op de Grote Markt in Diest', 'Diëst', 'dist'],
-    bijna: [],
-    fout: ['Geel', 'Turnhout', 'Grote Markt', 'Hasselt'],
+    bijna: ['Grote Markt', 'op de Grote Markt', 'de markt', 'een plein'],
+    fout: ['Geel', 'Turnhout', 'Grote Markt Turnhout', 'Hasselt'],
   },
   wie: {
-    juist: ['haar dochter', 'Noor', 'bij Noor en Marie', 'dochter Noor', 'haar kind', 'dochtertje'],
-    bijna: [],
-    fout: ['Marie Stas', 'Katrijn', 'haar ouders'],
+    juist: [
+      'haar dochter',
+      'Noor',
+      'bij Noor en Marie',
+      'dochter Noor',
+      'haar kind',
+      'dochtertje',
+      'N.',
+      'voor N',
+      'een meisje',
+      'haar kindje',
+    ],
+    bijna: ['Marie', 'bij Marie', 'Marie Stas', 'M.', 'haar pleegmoeder'],
+    fout: ['Katrijn', 'haar ouders'],
   },
   vervoer: {
-    juist: ['bus', 'met de bus', 'lijn 19', 'De Lijn', 'autobus'],
+    juist: ['bus', 'met de bus', 'lijn 19', 'De Lijn', 'autobus', 'te voet en dan de bus'],
     bijna: [],
     fout: ['trein', 'met de auto van Luc', 'bus of trein'],
   },
   terug: {
-    juist: ['17:51', '17u51', '17:05', 'om 17u05', '1705'],
+    juist: [
+      '17:51',
+      '17u51',
+      '17:05',
+      'om 17u05',
+      '1705',
+      'vijf over vijf',
+      'om 5 over 5',
+      '5:05',
+      '05u05',
+      'tien voor zes',
+      'negen voor zes',
+    ],
     bijna: [],
-    fout: ['16:26', '18:32', '17u00', '5 uur'],
+    fout: ['16:26', '18:32', '17u00', '5 uur', 'half zes', 'vijf voor vijf'],
   },
 };
 
@@ -157,6 +180,9 @@ describe('normalizers per puzzel', () => {
     }
     expect(normaliseerTijd('10')).toBe('10:00');
     expect(normaliseerTijd('25 99')).toBe('25 99');
+    expect(normaliseerTijd('kwart over zes')).toBe('06:15');
+    expect(normaliseerTijd('half acht')).toBe('07:30');
+    expect(normaliseerTijd('kwart voor 12')).toBe('11:45');
   });
 });
 
@@ -199,7 +225,7 @@ describe('broncode', () => {
   });
 
   it('heeft één hash per puzzel; enkel de rapportvelden aanvaarden meerdere woorden', () => {
-    const verwacht: Record<string, number> = { terug: 2, wie: 4 };
+    const verwacht: Record<string, number> = { terug: 3, wie: 7 };
     for (const [sleutel, hashes] of Object.entries(KAMER14_ANTWOORD_HASHES)) {
       expect(hashes, sleutel).toHaveLength(verwacht[sleutel] ?? 1);
     }

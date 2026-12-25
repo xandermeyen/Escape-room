@@ -185,6 +185,16 @@
 .rapport-validatie-bericht.zichtbaar {
   display: block;
 }
+.rapport-terug {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: auto;
+  color: var(--inkt);
+}
+.rapport-terug[hidden] {
+  display: none;
+}
 .rapport-btn {
   padding: 13px 22px;
   border: none;

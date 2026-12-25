@@ -29,17 +29,21 @@ export const KAMER14_ANTWOORD_HASHES: Record<string, string[]> = {
   p5: ['7c4b96e4587b038445c10d2b4722827d2ba8a4baf9343db5ffcede2f713f0c61'],
   // Eindrapport (geen puzzels, enkel in einde.html gecontroleerd)
   bestemming: ['0ba7ea9cf252f255e39e41ea00307fe7995436e190d08bc4adf70da603d609e9'],
-  // "dochter", "noor", "kind", "dochtertje": één woord uit de zin volstaat
+  // Voor wie ze ging: één woord uit de zin volstaat, ook de letter op de spaardoos
   wie: [
     'a795fc6be3ad1463ff4bfcb77cd459bd60189957d3d92a0eb5ec32ce89ca71c9',
     '92a70799e19d8734fecfb8e59aa930e9f386f7645059a1f2f04eb8483c9b5f1d',
     '0b27c158feb36ab18a10ff687909ec730ece6280581dd407e2672359be7725dd',
     'fbc3ea80776e9064e4c10c0bd8973aab9309d564c5a2043c1aafd8a34c79849b',
+    '1b16b1df538ba12dc3f97edbb85caa7050d46c148134290feba80f8236c83db9',
+    'fe279c117804c580e769b60ecda13059ba35ea0a725054268e062f787ee27c3d',
+    'cba8ac3e281ba2281551496a99d5e0419c27a3a6e390a8a3be296ede1eb7094f',
   ],
   vervoer: ['04e027e4990a203f4899f7e87c2d5ff6b9019e9565795619a59ce06c099560d4'],
   terug: [
     'b2398757b918b4169156035d58932102d5d72c26251693b3fd89bb7a03395e83',
     'c01c4a36f5a17093d632590b7fcfcc36bbb9b64f44ff518a900030b3f3fb2f7b',
+    'ab43c53960d4cc3cbceff388715e79ec93ebedfec29d94ab8ce5d94eb0b62e9d',
   ],
 };
 
@@ -152,6 +156,47 @@ export function woordVarianten(basis: string): string[] {
   return uit;
 }
 
+/** Getal in cijfers of letters, of null. */
+function leesGetal(woord: string | undefined): number | null {
+  if (!woord) return null;
+  if (/^\d{1,2}$/.test(woord)) return parseInt(woord, 10);
+  return GETALWOORDEN[woord] ?? null;
+}
+
+/**
+ * Een tijd zoals je ze uitspreekt: "tien over drie", "5 voor 12",
+ * "kwart over zes", "half acht", "tien uur". Null als het geen gesproken tijd is.
+ */
+function leesGesprokenTijd(basis: string): { uur: number; min: number } | null {
+  const w = basis.split(' ').filter(x => x !== 'minuten' && x !== 'minuut');
+  for (let i = 0; i < w.length; i++) {
+    const uur = leesGetal(w[i + 1]);
+    if (w[i] === 'half' && uur !== null && uur >= 1 && uur <= 23) return { uur: uur - 1, min: 30 };
+    const richting = w[i];
+    if ((richting === 'over' || richting === 'na' || richting === 'voor') && uur !== null) {
+      const min = w[i - 1] === 'kwart' ? 15 : leesGetal(w[i - 1]);
+      if (min === null || min < 1 || min > 59 || uur > 23) continue;
+      if (richting !== 'voor') return { uur, min };
+      return { uur: (uur + 23) % 24, min: 60 - min };
+    }
+  }
+  // Enkel een uur in letters: "tien", "om tien uur".
+  const rest = w.filter(x => x !== 'om' && x !== 'uur');
+  const enige = rest.length === 1 && rest[0] ? GETALWOORDEN[rest[0]] : undefined;
+  return enige !== undefined ? { uur: enige, min: 0 } : null;
+}
+
+/**
+ * Terugkomst (eindrapport): het spel speelt om vier uur in de namiddag, dus
+ * een uur zonder dagdeel ("2:20", "tien over drie") is een uur in de namiddag.
+ */
+export function normaliseerNamiddag(basis: string): string {
+  const tijd = normaliseerTijd(basis);
+  const delen = /^(\d{2}):(\d{2})$/.exec(tijd);
+  const uur = parseInt(delen?.[1] ?? '', 10);
+  return delen && uur >= 1 && uur <= 7 ? `${uur + 12}:${delen[2]}` : tijd;
+}
+
 /**
  * P5: elke tijdnotatie → "uu:mm". Leestekens zijn al spaties geworden, dus
  * "8:15" en "8.15" komen hier binnen als "8 15".
@@ -159,6 +204,8 @@ export function woordVarianten(basis: string): string[] {
  */
 export function normaliseerTijd(basis: string): string {
   const pad = (n: number) => String(n).padStart(2, '0');
+  const gesproken = leesGesprokenTijd(basis);
+  if (gesproken) return `${pad(gesproken.uur)}:${pad(gesproken.min)}`;
   const metMinuten = /(?<!\d)(\d{1,2}) ?(?:u|h|uur)? ?(\d{2})(?!\d)/.exec(basis);
   if (metMinuten) {
     const uur = parseInt(metMinuten[1] ?? '', 10);
@@ -196,6 +243,17 @@ function eenLetterVerschil(a: string, b: string): boolean {
   return eenTypfoutVarianten(a).includes(b);
 }
 
+/**
+ * Bestemming (eindrapport): lidwoorden en voorzetsels weg, zodat "op de ..."
+ * en de naam alleen dezelfde deelvorm geven. Enkel voor "bijna".
+ */
+const PLAATS_VULWOORDEN = new Set(['op', 'de', 'het', 'een', 'aan', 'in', 'naar']);
+const zonderVulwoorden = (vorm: string): string =>
+  vorm
+    .split(' ')
+    .filter(w => w && !PLAATS_VULWOORDEN.has(w))
+    .join(' ');
+
 export function normaliseerVervoer(basis: string): string {
   const gevonden = new Set<string>();
   for (const woord of basis.split(' ')) {
@@ -207,6 +265,8 @@ export function normaliseerVervoer(basis: string): string {
       if (past) gevonden.add(soort);
     }
   }
+  // Te voet naar de halte telt niet als tweede vervoermiddel.
+  if (gevonden.size > 1) gevonden.delete('voet');
   return gevonden.size === 1 ? ([...gevonden][0] ?? basis) : basis;
 }
 
@@ -221,6 +281,19 @@ const BIJNA_HASHES = {
   ],
   // het juiste uur (bv. de bus van 07:35 ingevuld in plaats van thuiskomst)
   p5: ['19b100ab7725c612f3d80ff203ca53cea5cadaafae3bf0f88f0fb4089fe08815'],
+  // rapport: de plek klopt, maar de stad ontbreekt
+  bestemming: [
+    '9c344f52d82319dee9a7febffbb828acb897a114c108b9660985cf450039e66b',
+    '88a890eb1a07fa107295176f50251eedcf3f247e0e2c141be0b167291bd96818',
+    'bc24715b4651963026b109ef5da19654fc753c5db5e16a0414f9c4d45ffdbd09',
+  ],
+  // rapport: wie haar opwacht, niet voor wie ze ging
+  wie: [
+    'c6d17a3613b9914e68707fcfac8410f097643bc5840681bb533030d73cbb18f8',
+    '62c66a7a5dd70c3146618063c344e531e6d4b59e379808443ce962b3abd63c5a',
+    'df6a7b138d16d530a8ba446ec00037651893781d7f381701cbb80e702d20e52a',
+    '6dc7f8eda88454aa740364256f73ee30f02f2c983c169f1569fec8038697a9f7',
+  ],
 };
 
 const woorden = (vorm: string) => vorm.split(' ').filter(Boolean);
@@ -240,10 +313,14 @@ export const KAMER14_ANTWOORD_REGELS: Record<string, AntwoordRegel> = {
     bijnaHashes: BIJNA_HASHES.p5,
     deelvormen: vorm => (/^\d{2}:\d{2}$/.test(vorm) ? [vorm.slice(0, 2)] : []),
   },
-  bestemming: { varianten: woordVarianten },
-  wie: { varianten: woordVarianten },
+  bestemming: {
+    varianten: woordVarianten,
+    bijnaHashes: BIJNA_HASHES.bestemming,
+    deelvormen: vorm => [zonderVulwoorden(vorm)],
+  },
+  wie: { varianten: woordVarianten, bijnaHashes: BIJNA_HASHES.wie, deelvormen: woorden },
   vervoer: { normaliseer: normaliseerVervoer },
-  terug: { normaliseer: normaliseerTijd },
+  terug: { normaliseer: normaliseerNamiddag },
 };
 
 // ── Puzzels en vrijgave (voor de speldata) ────────────────

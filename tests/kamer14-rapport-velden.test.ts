@@ -31,8 +31,8 @@ describe('Kamer 14: foute vragen in het rapport', () => {
       rapport: { foutVelden: { 1: 'tijdstip,wie', 2: 'wie' } },
     });
     expect(html).toContain('<summary>3 fouten</summary>');
-    expect(html).toContain('Poging 1: terug om, bij wie');
-    expect(html).toContain('Poging 2: bij wie');
+    expect(html).toContain('Poging 1: terug om, voor wie');
+    expect(html).toContain('Poging 2: voor wie');
     expect(foutVeldenDetailsHtml({ rapport: { foutVelden: { 1: 'wie' } } })).toContain(
       '<summary>1 fout</summary>',
     );

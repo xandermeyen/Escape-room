@@ -119,10 +119,12 @@ describe('Kamer 14: rapportvragen op de spelerpagina', () => {
 
     it('vinkt een vraag aan zodra de puzzel opgelost is, zonder antwoord', () => {
       updateRapportDoel({ p0: true, p1: true, p2: true });
-      expect(gevonden()).toEqual(['Waar is Lena?']);
+      expect(gevonden()).toEqual([]);
+      updateRapportDoel({ p0: true, p1: true, p2: true, p3: true });
+      expect(gevonden()).toEqual(['In welke stad is Lena?']);
       expect(el().querySelector('.doel-teller')?.textContent).toBe('1/4');
 
-      updateRapportDoel({ p2: true, p4: true, p5: true, p6: true });
+      updateRapportDoel({ p3: true, p4: true, p5: true, p6: true });
       expect(gevonden()).toHaveLength(4);
       expect(el().textContent).not.toMatch(/Diest|Marie|Noor|17:05/);
       expect(el().querySelector('li .doel-status')?.textContent).toBe(' (gevonden)');
