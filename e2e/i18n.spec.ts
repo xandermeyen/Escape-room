@@ -74,9 +74,7 @@ test('boekingsformulier op de Engelse pagina toont Engelse meldingen', async ({ 
     route.fulfill({ status: 500, headers: { 'Access-Control-Allow-Origin': '*' }, body: '' }),
   );
   await page.goto('/en/kamer-14/');
-  await page.fill('#boek-naam', 'Jane Smith');
   await page.fill('#boek-email_speler_1', 'a@example.com');
-  await page.fill('#boek-email_speler_2', 'b@example.com');
   await page.locator('#boekForm button[type="submit"]').click();
   await expect(page.locator('#boek-fout')).toHaveText(
     'Your booking couldn’t be sent. Please try again or email info@bureau-x.be.',

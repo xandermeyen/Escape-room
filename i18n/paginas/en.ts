@@ -90,10 +90,10 @@ const en: PaginaWoordenboek = {
   'home.hoe.heading': 'Get started in three steps',
   'home.hoe.stap1-titel': 'Choose a case',
   'home.hoe.stap1':
-    'Enter the email addresses of your fellow players. That way every player gets their own link, because each of you sees a different part of the case.',
+    'Enter your email address. You immediately get one game link for the whole team.',
   'home.hoe.stap2-titel': 'Open your link',
   'home.hoe.stap2':
-    'Agree on a time. Everyone opens their link on their own screen, wherever they are. No download, no account.',
+    'Send the link to your fellow players and agree on a time. Everyone opens it on their own screen and picks a role. No download, no account.',
   'home.hoe.stap3-titel': 'Call and solve it',
   'home.hoe.stap3':
     'Call or video call and tell each other what you see. Stuck? The hints help you step by step.',
@@ -115,13 +115,13 @@ const en: PaginaWoordenboek = {
     'Yes. No subscription, no account, no in-game purchases. Bureau X is a hobby project, not a business, so there is no business model behind it.',
   'home.faq.duur-v': 'How long does a session take? <span class="faq-arrow">▾</span>',
   'home.faq.duur-a':
-    'Most groups finish Kamer 14 in 25 to 45 minutes and D.U.A. in 30 to 60 minutes. In both games you have one hour at most.',
+    'Allow 25 to 45 minutes for Kamer 14 and 30 to 60 minutes for D.U.A. In both games you have one hour at most.',
   'home.faq.spelers-v': 'How many players do I need? <span class="faq-arrow">▾</span>',
   'home.faq.spelers-a':
     'Kamer 14 is made for exactly 2 players. D.U.A. is played with 2 to 4: part of the team plays in 1934, the rest in 2034.',
   'home.faq.vast-v': 'What if we get stuck? <span class="faq-arrow">▾</span>',
   'home.faq.vast-a':
-    'You can ask for hints at every puzzle. They go one step further each time, from a nudge in the right direction to almost the answer. That way every group reaches the end.',
+    'You can ask for hints at every puzzle. They go one step further each time, from a nudge in the right direction to almost the answer.',
   'home.faq.niveau-v': 'How hard is it, and from what age? <span class="faq-arrow">▾</span>',
   'home.faq.niveau-a':
     'D.U.A. is a good first escape room: it starts with a practice round and suits ages 12 and up. Kamer 14 is a bit harder. You compare documents and work with times and amounts. Because of the theme, a missing woman in psychiatric family foster care, we recommend it from age 14.',
@@ -132,10 +132,9 @@ const en: PaginaWoordenboek = {
   'home.faq.plek-v': 'Do we need to be in the same place? <span class="faq-arrow">▾</span>',
   'home.faq.plek-a':
     'No. Everyone plays on their own screen, wherever they are. So you can easily play together with friends or family who live further away.',
-  'home.faq.mail-v':
-    'Why do you ask for every player’s email address? <span class="faq-arrow">▾</span>',
+  'home.faq.mail-v': 'Why do you ask for an email address? <span class="faq-arrow">▾</span>',
   'home.faq.mail-a':
-    'Every player gets their own link, because each of you sees a different part of the case. We send that link to that address. You can read more in our <a href="/privacy.html">privacy policy</a>.',
+    'So we can also email you the game link and you do not lose it. One address is enough: you send the link to your fellow players yourself. You can read more in our <a href="/privacy.html">privacy policy</a>.',
   'home.faq.echt-v': 'Are the stories real? <span class="faq-arrow">▾</span>',
   'home.faq.echt-a':
     'The settings are. Kamer 14 takes place within Geel’s real family foster care system, run by the psychiatric centre OPZ Geel, but Lena Bogaert and her disappearance are fictional. D.U.A. revolves around the real 1934 theft of The Just Judges from St Bavo’s Cathedral, still unsolved today. The 2034 side is made up.',
@@ -238,7 +237,7 @@ const en: PaginaWoordenboek = {
   'kamer14.section.heading': 'From booking to solution',
   'kamer14.section.step-title': 'Book a session',
   'kamer14.section.step-desc':
-    'Fill in the form. Free. You get a personal game link straight away by email.',
+    'Enter your email address. Free. You immediately get a game link for the two of you.',
   'kamer14.section.step-title-2': 'Split the roles',
   'kamer14.section.step-desc-2':
     'Send the link to your fellow player. Each of you picks a role and plays in your own browser. No download.',
@@ -260,7 +259,7 @@ const en: PaginaWoordenboek = {
     'Completely free. No account, no subscription, no in-app purchases. You book, you play.',
   'kamer14.faq.faq-q-2': 'How do we play together online? <span class="faq-arrow">▾</span>',
   'kamer14.faq.p-2':
-    'Each of you opens your own game link in the browser, each in your own place. Call or video call your fellow player while you play. No download or screen sharing needed.',
+    'You both open the same game link, each in your own browser and your own place, and each pick a role. Call or video call your fellow player while you play. No download or screen sharing needed.',
   'kamer14.faq.faq-q-3': 'Can I play with more than 2 players? <span class="faq-arrow">▾</span>',
   'kamer14.faq.p-3':
     'Kamer 14 is designed for exactly 2 players, each in their own place. More players is possible, but then some watch along on the same screen. With 3 or 4 players, D.U.A. is a better choice.',
@@ -276,22 +275,16 @@ const en: PaginaWoordenboek = {
   'kamer14.boek.label': 'Free · for two · from home',
   'kamer14.boek.heading': 'Start the investigation',
   'kamer14.boek.sub':
-    'Enter your two email addresses. You each get your own link to your own case file. No account, no download. Kamer 14 has no fixed time slot, you play whenever it suits you. The game itself is in Dutch; your confirmation email is in English.',
-  'kamer14.boekForm.form-label': 'Contact name <span class="form-req">*</span>',
-  'kamer14.boekForm.form-input@placeholder': 'Jane Smith',
-  'kamer14.boekForm.form-label-2': 'When will you play? <span class="form-opt">(optional)</span>',
-  'kamer14.boekForm.form-label-3': 'Email player 1 <span class="form-req">*</span>',
-  'kamer14.boekForm.form-input@placeholder-2': 'player1@email.com',
-  'kamer14.boekForm.form-label-4': 'Email player 2 <span class="form-req">*</span>',
-  'kamer14.boekForm.form-input@placeholder-3': 'player2@email.com',
+    'Enter your email address and you immediately get a game link to pass on to your fellow player. No account, no download and no fixed time slot: you play whenever it suits you. The game itself is in Dutch; your confirmation email is in English.',
+  'kamer14.boekForm.form-label-3': 'Your email address <span class="form-req">*</span>',
+  'kamer14.boekForm.form-input@placeholder-2': 'you@email.com',
   'kamer14.boekForm.boek-btn': 'Start the session',
-  'kamer14.boekForm.form-note':
-    'Your link appears here right away and is also emailed to both players.',
+  'kamer14.boekForm.form-note': 'The link appears here right away and also lands in your inbox.',
   'kamer14.boek-ok.boek-ok-titel': '✓ Your session is ready',
   'kamer14.boek-ok.boek-ok-code': 'Session code: <strong data-boek="code"></strong>',
   'kamer14.boek-ok.boek-btn': 'Open the case file',
   'kamer14.boek-ok.boek-ok-kopieer': 'Copy link',
-  'kamer14.boek-ok.form-note': 'Send the link to your fellow player. It is also in your inbox.',
+  'kamer14.boek-ok.form-note': 'Send the link to your fellow player now. It is also in your inbox.',
   'kamer14.footer.footer-tag':
     'Online escape rooms based on real Belgian stories and unsolved mysteries.',
   'kamer14.footer.footer-head': 'Experiences',
@@ -381,7 +374,7 @@ const en: PaginaWoordenboek = {
   'dua.brieven.label': 'Thirteen letters',
   'dua.brieven.heading': 'The ransom letters',
   'dua.brieven.sub':
-    'Between April and November 1934, the thief sent thirteen letters to the cathedral and the Belgian state. They have all been kept. None of them revealed who wrote them.',
+    'Between April and November 1934, the thief sent letters to the diocese, signed D.U.A. The letters are real. The fragments below convey their tone, not the literal text.',
   'dua.brieven.brief-num': 'Letter 1',
   'dua.brieven.brief-datum': 'April 1934',
   'dua.brieven.brief-txt':
@@ -401,10 +394,10 @@ const en: PaginaWoordenboek = {
     'Ghent, 10 April 1934. It is one of the greatest unsolved art mysteries in history.',
   'dua.verhaal.dossier-stamp': 'Unsolved',
   'dua.dossierToggle.label-text': 'Read the full case file',
-  'dua.dossierBody.tl-jaar': 'April 1432',
-  'dua.dossierBody.tl-kop': 'The Ghent Altarpiece is completed',
+  'dua.dossierBody.tl-jaar': '6 May 1432',
+  'dua.dossierBody.tl-kop': 'The Ghent Altarpiece is inaugurated',
   'dua.dossierBody.tl-txt':
-    'The brothers Hubert and Jan van Eyck complete the polyptych <em>The Adoration of the Mystic Lamb</em> for St Bavo’s Cathedral in Ghent. The lower left panel shows The Just Judges at life size.',
+    'The polyptych <em>The Adoration of the Mystic Lamb</em> by the brothers Hubert and Jan van Eyck is inaugurated in St John’s Church in Ghent, today St Bavo’s Cathedral. The Just Judges is the lower left panel.',
   'dua.dossierBody.tl-jaar-2': 'Night of 10 to 11 April 1934',
   'dua.dossierBody.tl-kop-2': 'The panel disappears',
   'dua.dossierBody.tl-txt-2':
@@ -416,7 +409,7 @@ const en: PaginaWoordenboek = {
   'dua.dossierBody.tl-jaar-4': 'November 1934',
   'dua.dossierBody.tl-kop-4': 'A deathbed confession',
   'dua.dossierBody.tl-txt-4':
-    'A Ghent stockbroker, Arsène Goedertier, dies of a heart attack. On his deathbed he confesses that he alone knows where the panel is. He dies before he can say.',
+    'Arsène Goedertier, a stockbroker from Wetteren, has a heart attack in Dendermonde. On his deathbed he confesses that he alone knows where the panel is. He dies before he can say.',
   'dua.dossierBody.tl-jaar-5': '1945 to today',
   'dua.dossierBody.tl-kop-5': 'A copy in its place',
   'dua.dossierBody.tl-txt-5':
@@ -440,35 +433,26 @@ const en: PaginaWoordenboek = {
     'From 2 to 4 players. There is always at least one player in 1934 and one in 2034. With four, each era has two players.',
   'dua.faq.faq-q-3': 'How do we play together online? <span class="faq-arrow">▾</span>',
   'dua.faq.p-3':
-    'Each of you opens your own game link in the browser and picks a role. Call or video call each other while you play. No download or installation needed.',
+    'You all open the same game link, each in your own browser, and each pick a role. Call or video call each other while you play. No download or installation needed.',
   'dua.faq.faq-q-4': 'How long does it take? <span class="faq-arrow">▾</span>',
-  'dua.faq.p-4': 'Most groups solve the case in 30 to 60 minutes. You have one hour at most.',
+  'dua.faq.p-4': 'Allow 30 to 60 minutes. You have one hour at most.',
   'dua.faq.faq-q-5': 'Did this really happen? <span class="faq-arrow">▾</span>',
   'dua.faq.p-5':
     'Yes. On the night of 10 to 11 April 1934, The Just Judges panel of the Ghent Altarpiece was stolen from St Bavo’s Cathedral in Ghent. It has never been found. The 2034 side of the game is fiction.',
   'dua.boek.label': 'Free · 2 to 4 players · from home',
   'dua.boek.heading': 'Take the case',
   'dua.boek.sub':
-    'Arsène Goedertier died on 25 November 1934 as the only one who knew where the panel was. It is probably still there. Enter the email addresses of everyone who plays. Everyone gets their own game link and picks a role once you log in. D.U.A. is free. Booking here gets you the English version of the game and an English confirmation email.',
-  'dua.boekForm.form-label': 'Contact name <span class="form-req">*</span>',
-  'dua.boekForm.form-input@placeholder': 'Jane Smith',
-  'dua.boekForm.form-label-2': 'When will you play? <span class="form-opt">(optional)</span>',
+    'Arsène Goedertier died on 25 November 1934 as the only one who knew where the panel was. Enter your email address and you immediately get a game link to pass on to your team. Everyone picks a role once you log in. D.U.A. is free. Booking here gets you the English version of the game and an English confirmation email.',
   'dua.boekForm.form-label-3': 'Number of players <span class="form-req">*</span>',
-  'dua.emailVelden.form-label': 'Email player 1 <span class="form-req">*</span>',
-  'dua.emailVelden.form-input@placeholder': 'player1@email.com',
-  'dua.emailVelden.form-label-2': 'Email player 2 <span class="form-req">*</span>',
-  'dua.emailVelden.form-input@placeholder-2': 'player2@email.com',
-  'dua.emailVelden.form-label-3': 'Email player 3 <span class="form-req">*</span>',
-  'dua.emailVelden.form-input@placeholder-3': 'player3@email.com',
-  'dua.emailVelden.form-label-4': 'Email player 4 <span class="form-req">*</span>',
-  'dua.emailVelden.form-input@placeholder-4': 'player4@email.com',
+  'dua.emailVelden.form-label': 'Your email address <span class="form-req">*</span>',
+  'dua.emailVelden.form-input@placeholder': 'you@email.com',
   'dua.boekForm.boek-btn': 'Start the session',
-  'dua.boekForm.form-note': 'Your link appears here right away and is also emailed to all players.',
+  'dua.boekForm.form-note': 'The link appears here right away and also lands in your inbox.',
   'dua.boek-ok.boek-ok-titel': '✓ Your session is ready',
   'dua.boek-ok.boek-ok-code': 'Session code: <strong data-boek="code"></strong>',
   'dua.boek-ok.boek-btn': 'Open the case file',
   'dua.boek-ok.boek-ok-kopieer': 'Copy link',
-  'dua.boek-ok.form-note': 'Send the link to your fellow players. It is also in your inbox.',
+  'dua.boek-ok.form-note': 'Send the link to your fellow players now. It is also in your inbox.',
   'dua.footer.footer-tag':
     'Online escape rooms based on real Belgian stories and unsolved mysteries.',
   'dua.footer.footer-head': 'Experiences',
@@ -495,7 +479,7 @@ const en: PaginaWoordenboek = {
   'privacy.sectie-donker.meta-value': 'Xander Meyen - Bureau X',
   'privacy.sectie-donker.meta-label-2': 'Contact',
   'privacy.sectie-donker.meta-label-3': 'Last updated',
-  'privacy.sectie-donker.meta-value-2': '18 November 2026',
+  'privacy.sectie-donker.meta-value-2': '26 December 2026',
   'privacy.sectie-donker.meta-label-4': 'Legal basis',
   'privacy.sectie-donker.meta-value-3': 'GDPR - art. 6.1.a, 6.1.b and 6.1.f',
   'privacy.sectie-donker.artikel-nummer': 'Introduction',
@@ -513,12 +497,8 @@ const en: PaginaWoordenboek = {
   'privacy.sectie-donker.p-4': 'When booking a session, you fill in this data yourself:',
   'privacy.sectie-donker.th': 'Data',
   'privacy.sectie-donker.th-2': 'Purpose',
-  'privacy.sectie-donker.td': 'Name',
-  'privacy.sectie-donker.td-2': 'Personal confirmation of the booking',
   'privacy.sectie-donker.td-3': 'Email address',
-  'privacy.sectie-donker.td-4': 'Sending the confirmation and game links',
-  'privacy.sectie-donker.td-5': 'Preferred playing date',
-  'privacy.sectie-donker.td-6': 'Scheduling the session',
+  'privacy.sectie-donker.td-4': 'Sending the confirmation and the game link',
   'privacy.sectie-donker.td-7': 'Number of players',
   'privacy.sectie-donker.td-8': 'Technical preparation of the session',
   'privacy.sectie-donker.mt-3': 'While you play and on the site, we also process:',
@@ -535,7 +515,7 @@ const en: PaginaWoordenboek = {
   'privacy.sectie-donker.artikel-titel-4': 'Purposes of processing',
   'privacy.sectie-donker.p-6': 'We only use your data to:',
   'privacy.sectie-donker.li-5': 'Confirm your booking by email',
-  'privacy.sectie-donker.li-6': 'Send the personal game links to you and your fellow players',
+  'privacy.sectie-donker.li-6': 'Send you the game link',
   'privacy.sectie-donker.li-7': 'Answer questions about your session',
   'privacy.sectie-donker.li-8': 'Make the game work and synchronise your progress between players',
   'privacy.sectie-donker.li-9': 'See which puzzles are too hard or too easy, and improve the game',

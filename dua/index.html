@@ -261,8 +261,9 @@
         <p class="label reveal" data-i18n="dua.brieven.label">Dertien brieven</p>
         <h2 class="heading reveal" data-i18n="dua.brieven.heading">De afpersbrieven</h2>
         <p class="sub reveal" data-i18n="dua.brieven.sub">
-          Tussen april en november 1934 stuurde de dader dertien brieven naar de kathedraal en de
-          Belgische staat. Ze zijn allemaal bewaard. Geen van hen gaf zijn identiteit prijs.
+          Tussen april en november 1934 stuurde de dader brieven naar het bisdom, ondertekend met
+          D.U.A. De brieven zijn echt. De fragmenten hieronder geven de toon weer, niet de
+          letterlijke tekst.
         </p>
         <div class="brieven-grid reveal">
           <div class="brief-kaart">
@@ -352,12 +353,12 @@
             <div class="tijdlijn">
               <div class="tl-item">
                 <div class="tl-dot"></div>
-                <p class="tl-jaar" data-i18n="dua.dossierBody.tl-jaar">April 1432</p>
-                <h3 class="tl-kop" data-i18n="dua.dossierBody.tl-kop">Het Lam Gods voltooid</h3>
+                <p class="tl-jaar" data-i18n="dua.dossierBody.tl-jaar">6 mei 1432</p>
+                <h3 class="tl-kop" data-i18n="dua.dossierBody.tl-kop">Het Lam Gods ingewijd</h3>
                 <p class="tl-txt" data-i18n="dua.dossierBody.tl-txt">
-                  De gebroeders Hubert en Jan van Eyck voltooien het veelluik
-                  <em>Aanbidding van het Lam Gods</em> voor de Sint-Baafskathedraal in Gent. Het
-                  onderste linker paneel toont De Rechtvaardige Rechters op ware grootte.
+                  Het veelluik <em>Aanbidding van het Lam Gods</em> van de gebroeders Hubert en Jan
+                  van Eyck wordt ingewijd in de Gentse Sint-Janskerk, vandaag de
+                  Sint-Baafskathedraal. De Rechtvaardige Rechters is het paneel linksonder.
                 </p>
               </div>
               <div class="tl-item">
@@ -387,9 +388,9 @@
                 <p class="tl-jaar" data-i18n="dua.dossierBody.tl-jaar-4">November 1934</p>
                 <h3 class="tl-kop" data-i18n="dua.dossierBody.tl-kop-4">Sterfbedbekentenis</h3>
                 <p class="tl-txt" data-i18n="dua.dossierBody.tl-txt-4">
-                  Een Gentse stockhandelaar, Arsène Goedertier, sterft aan een hartaanval. Op zijn
-                  sterfbed bekent hij als enige te weten waar het paneel ligt. Hij sterft voor hij
-                  het kan zeggen.
+                  Arsène Goedertier, een wisselagent uit Wetteren, krijgt een hartaanval in
+                  Dendermonde. Op zijn sterfbed bekent hij als enige te weten waar het paneel ligt.
+                  Hij sterft voor hij het kan zeggen.
                 </p>
               </div>
               <div class="tl-item">
@@ -537,8 +538,8 @@
             </button>
             <div class="faq-a">
               <p data-i18n="dua.faq.p-3">
-                Ieder opent zijn eigen spellink in de browser en kiest een rol. Bel of videobel met
-                elkaar terwijl je speelt. Geen download of installatie nodig.
+                Jullie openen dezelfde spellink, elk in je eigen browser, en kiezen elk een rol. Bel
+                of videobel met elkaar terwijl je speelt. Geen download of installatie nodig.
               </p>
             </div>
           </div>
@@ -548,8 +549,7 @@
             </button>
             <div class="faq-a">
               <p data-i18n="dua.faq.p-4">
-                De meeste groepen lossen de zaak op in 30 à 60 minuten. Jullie hebben maximaal een
-                uur.
+                Reken op 30 à 60 minuten. Jullie hebben maximaal een uur.
               </p>
             </div>
           </div>
@@ -583,9 +583,9 @@
           Neem de zaak aan
         </h2>
         <p class="sub reveal" style="text-align: center" data-i18n="dua.boek.sub">
-          Arsène Goedertier stierf op 25 november 1934 als enige die wist waar het paneel ligt. Het
-          ligt er waarschijnlijk nog. Vul de e-mailadressen in van iedereen die meespeelt. Ieder
-          krijgt zijn eigen spellink en kiest zijn rol zodra jullie inloggen. D.U.A. is gratis.
+          Arsène Goedertier stierf op 25 november 1934 als enige die wist waar het paneel ligt. Vul
+          je e-mailadres in en je krijgt meteen een spellink, die je doorstuurt naar je team. Ieder
+          kiest zijn rol zodra jullie inloggen. D.U.A. is gratis.
         </p>
 
         <form
@@ -603,109 +603,37 @@
             autocomplete="off"
           />
 
-          <div class="form-row">
-            <div class="form-field">
-              <label class="form-label" for="boek-naam" data-i18n="dua.boekForm.form-label"
-                >Naam contactpersoon <span class="form-req">*</span></label
-              >
-              <input
-                id="boek-naam"
-                class="form-input"
-                type="text"
-                name="naam"
-                placeholder="Jan Janssen"
-                required
-                data-i18n-placeholder="dua.boekForm.form-input@placeholder"
-              />
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="boek-datum" data-i18n="dua.boekForm.form-label-2"
-                >Wanneer spelen jullie? <span class="form-opt">(optioneel)</span></label
-              >
-              <input id="boek-datum" class="form-input" type="date" name="datum" />
-            </div>
-          </div>
-
           <div class="form-field" style="margin-bottom: 1rem">
-            <label
-              class="form-label"
-              for="boek-email_speler_1"
-              data-i18n="dua.boekForm.form-label-3"
-              >Aantal spelers <span class="form-req">*</span></label
-            >
-            <div class="speler-keuze" id="spelerKeuze">
-              <button type="button" class="speler-btn active" data-n="2">2</button>
-              <button type="button" class="speler-btn" data-n="3">3</button>
-              <button type="button" class="speler-btn" data-n="4">4</button>
+            <p class="form-label" id="speler-label" data-i18n="dua.boekForm.form-label-3">
+              Aantal spelers <span class="form-req">*</span>
+            </p>
+            <div class="speler-keuze" id="spelerKeuze" role="group" aria-labelledby="speler-label">
+              <button type="button" class="speler-btn active" data-n="2" aria-pressed="true">
+                2
+              </button>
+              <button type="button" class="speler-btn" data-n="3" aria-pressed="false">3</button>
+              <button type="button" class="speler-btn" data-n="4" aria-pressed="false">4</button>
             </div>
             <input type="hidden" name="aantal_spelers" id="aantalSpelers" value="2" />
           </div>
 
           <div id="emailVelden">
             <div class="form-field" style="margin-bottom: 0.75rem">
-              <label class="form-label" data-i18n="dua.emailVelden.form-label"
-                >E-mail speler 1 <span class="form-req">*</span></label
+              <label
+                class="form-label"
+                for="boek-email_speler_1"
+                data-i18n="dua.emailVelden.form-label"
+                >Jouw e-mailadres <span class="form-req">*</span></label
               >
               <input
                 id="boek-email_speler_1"
                 class="form-input"
                 type="email"
                 name="email_speler_1"
-                placeholder="speler1@email.be"
+                autocomplete="email"
+                placeholder="jij@email.be"
                 required
                 data-i18n-placeholder="dua.emailVelden.form-input@placeholder"
-              />
-            </div>
-            <div class="form-field" style="margin-bottom: 0.75rem">
-              <label
-                class="form-label"
-                for="boek-email_speler_2"
-                data-i18n="dua.emailVelden.form-label-2"
-                >E-mail speler 2 <span class="form-req">*</span></label
-              >
-              <input
-                id="boek-email_speler_2"
-                class="form-input"
-                type="email"
-                name="email_speler_2"
-                placeholder="speler2@email.be"
-                required
-                data-i18n-placeholder="dua.emailVelden.form-input@placeholder-2"
-              />
-            </div>
-            <div class="form-field email-extra" style="margin-bottom: 0.75rem; display: none">
-              <label
-                class="form-label"
-                for="boek-email_speler_3"
-                data-i18n="dua.emailVelden.form-label-3"
-                >E-mail speler 3 <span class="form-req">*</span></label
-              >
-              <input
-                id="boek-email_speler_3"
-                class="form-input"
-                type="email"
-                name="email_speler_3"
-                placeholder="speler3@email.be"
-                data-i18n-placeholder="dua.emailVelden.form-input@placeholder-3"
-              />
-            </div>
-            <div
-              class="form-field email-extra email-extra-4"
-              style="margin-bottom: 0.75rem; display: none"
-            >
-              <label
-                class="form-label"
-                for="boek-email_speler_4"
-                data-i18n="dua.emailVelden.form-label-4"
-                >E-mail speler 4 <span class="form-req">*</span></label
-              >
-              <input
-                id="boek-email_speler_4"
-                class="form-input"
-                type="email"
-                name="email_speler_4"
-                placeholder="speler4@email.be"
-                data-i18n-placeholder="dua.emailVelden.form-input@placeholder-4"
               />
             </div>
           </div>
@@ -714,7 +642,7 @@
             Start de sessie
           </button>
           <p class="form-note" data-i18n="dua.boekForm.form-note">
-            Jullie link verschijnt meteen hier en komt ook per mail bij alle spelers.
+            De link verschijnt meteen hier en komt ook in je mailbox.
           </p>
         </form>
         <div class="boek-ok" id="boek-ok" role="status">
@@ -742,7 +670,7 @@
             </button>
           </div>
           <p class="form-note" data-i18n="dua.boek-ok.form-note">
-            Stuur de link door naar je medespelers. Hij staat ook in jullie mailbox.
+            Stuur de link nu door naar je medespelers. Hij staat ook in je mailbox.
           </p>
         </div>
         <p class="boek-fout" id="boek-fout" role="alert" hidden></p>

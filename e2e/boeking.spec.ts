@@ -58,9 +58,7 @@ test('Kamer 14: boeken toont meteen de code en de link', async ({ page }) => {
   });
 
   await page.goto('/kamer-14/');
-  await page.fill('#boek-naam', 'Jan Janssen');
   await page.fill('#boek-email_speler_1', 'jan@voorbeeld.be');
-  await page.fill('#boek-email_speler_2', 'an@voorbeeld.be');
   await page.getByRole('button', { name: 'Start de sessie' }).click();
 
   const ok = page.locator('#boek-ok');
@@ -76,30 +74,13 @@ test('Kamer 14: boeken toont meteen de code en de link', async ({ page }) => {
   const v = velden(req);
   expect(v.get('experience')).toBe('kamer-14');
   expect(v.get('email_speler_1')).toBe('jan@voorbeeld.be');
-  expect(v.get('email_speler_2')).toBe('an@voorbeeld.be');
+  expect(v.get('email_speler_2')).toBe('jan@voorbeeld.be'); // één adres, per speler herhaald
   expect(v.get('_gotcha')).toBe('');
   expect(v.get('datumTekst')).toBe('');
   expect(fouten).toEqual([]);
 });
 
-test('Kamer 14: een gekozen datum gaat leesbaar mee', async ({ page }) => {
-  const requests = await mockWebhook(page, {
-    body: JSON.stringify({
-      sessieCode: 'K14TEST2',
-      link: 'https://bureau-x.be/experiences/kamer-14/?sessie=K14TEST2',
-    }),
-  });
-  await page.goto('/kamer-14/');
-  await page.fill('#boek-naam', 'Jan');
-  await page.fill('#boek-datum', '2099-11-20');
-  await page.fill('#boek-email_speler_1', 'jan@voorbeeld.be');
-  await page.fill('#boek-email_speler_2', 'an@voorbeeld.be');
-  await page.getByRole('button', { name: 'Start de sessie' }).click();
-  await expect(page.locator('#boek-ok')).toBeVisible();
-  expect(velden(enig(requests)).get('datumTekst')).toMatch(/20 november/);
-});
-
-test('D.U.A. met 3 spelers: veld 3 verplicht, veld 4 verborgen en leeg', async ({ page }) => {
+test('D.U.A. met 3 spelers: één adres, en Make telt er drie', async ({ page }) => {
   const requests = await mockWebhook(page, {
     body: JSON.stringify({
       sessieCode: 'DUATEST3',
@@ -107,35 +88,21 @@ test('D.U.A. met 3 spelers: veld 3 verplicht, veld 4 verborgen en leeg', async (
     }),
   });
   await page.goto('/dua/');
-
-  const veld3 = page.locator('#boek-email_speler_3');
-  const veld4 = page.locator('#boek-email_speler_4');
-  await expect(veld3).toBeHidden();
-
+  await expect(page.locator('#boekForm input[type="email"]')).toHaveCount(1);
   await page.locator('.speler-btn[data-n="4"]').click();
-  await expect(veld4).toBeVisible();
-  await veld4.fill('vier@voorbeeld.be');
   await page.locator('.speler-btn[data-n="3"]').click();
-  await expect(veld3).toBeVisible();
-  await expect(veld3).toHaveAttribute('required', '');
-  await expect(veld4).toBeHidden();
-  await expect(veld4).toHaveValue(''); // terug naar 3 wist speler 4
 
-  await page.fill('#boek-naam', 'Jan');
-  await page.fill('#boek-email_speler_1', 'een@voorbeeld.be');
-  await page.fill('#boek-email_speler_2', 'twee@voorbeeld.be');
-
-  // Veld 3 leeg: de browser houdt het formulier tegen, er gaat niets naar Make.
+  // Zonder adres houdt de browser het formulier tegen: er gaat niets naar Make.
   await page.getByRole('button', { name: 'Start de sessie' }).click();
   expect(requests).toHaveLength(0);
 
-  await veld3.fill('drie@voorbeeld.be');
+  await page.fill('#boek-email_speler_1', 'een@voorbeeld.be');
   await page.getByRole('button', { name: 'Start de sessie' }).click();
   await expect(page.locator('#boek-ok [data-boek="code"]')).toHaveText('DUATEST3');
 
   const v = velden(enig(requests));
   expect(v.get('experience')).toBe('dua');
-  expect(v.get('email_speler_3')).toBe('drie@voorbeeld.be');
+  expect(v.get('email_speler_3')).toBe('een@voorbeeld.be');
   expect(v.get('email_speler_4')).toBe('');
   expect(v.get('aantal_spelers')).toBe('3');
 });
@@ -151,9 +118,7 @@ for (const geval of [
   test(`mislukt (${geval.naam}): foutmelding, formulier blijft bruikbaar`, async ({ page }) => {
     await mockWebhook(page, geval);
     await page.goto('/kamer-14/');
-    await page.fill('#boek-naam', 'Jan');
     await page.fill('#boek-email_speler_1', 'jan@voorbeeld.be');
-    await page.fill('#boek-email_speler_2', 'an@voorbeeld.be');
     const knop = page.getByRole('button', { name: 'Start de sessie' });
     await knop.click();
 

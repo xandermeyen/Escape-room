@@ -75,19 +75,18 @@ Het formulier op `/kamer-14/` en `/dua/` post naar de webhook-URL (staat in het
   CORS "simple request" en is er geen preflight nodig.
 - Velden:
 
-| Veld                      | Voorbeeld             | Opmerking                                      |
-| ------------------------- | --------------------- | ---------------------------------------------- |
-| `experience`              | `kamer-14` of `dua`   | verborgen veld                                 |
-| `naam`                    | `Jan Janssen`         | contactpersoon (niet gebruikt in de mail)      |
-| `datum`                   | `2026-11-20`          | optioneel                                      |
-| `datumTekst`              | `vrijdag 20 november` | door de browser opgemaakt, leeg als geen datum |
-| `email_speler_1` t/m `_4` | `a@b.be`              | 3 en 4 enkel bij D.U.A., anders leeg           |
-| `_gotcha`                 | (leeg)                | honeypot: ingevuld = spam                      |
-| `aantal_spelers`          | `2`                   | enkel D.U.A., informatief (zie module 8)       |
-| `taal`                    | `nl` of `en`          | taal van de pagina, dus van de mail (browser)  |
-| `speltaal`                | `nl` of `en`          | taal van het spel, komt in de sessie (browser) |
+| Veld                      | Voorbeeld           | Opmerking                                      |
+| ------------------------- | ------------------- | ---------------------------------------------- |
+| `experience`              | `kamer-14` of `dua` | verborgen veld                                 |
+| `datumTekst`              | (leeg)              | het formulier vraagt geen datum meer           |
+| `email_speler_1`          | `a@b.be`            | het enige adres dat het formulier vraagt       |
+| `email_speler_2` t/m `_4` | `a@b.be`            | zelfde adres, één per speler, anders leeg      |
+| `_gotcha`                 | (leeg)              | honeypot: ingevuld = spam                      |
+| `aantal_spelers`          | `2`                 | enkel D.U.A., informatief (zie module 8)       |
+| `taal`                    | `nl` of `en`        | taal van de pagina, dus van de mail (browser)  |
+| `speltaal`                | `nl` of `en`        | taal van het spel, komt in de sessie (browser) |
 
-`datumTekst`, `taal` en `speltaal` voegt de browser toe (`vulBoekingAan` in
+`email_speler_2` t/m `_4`, `datumTekst`, `taal` en `speltaal` voegt de browser toe (`vulBoekingAan` in
 `js/landing.ts`). De speltaal is die van de pagina als de experience in die taal
 bestaat (`SPELTALEN_PER_EXPERIENCE` in `shared/js/speltaal.ts`), anders `nl`.
 
