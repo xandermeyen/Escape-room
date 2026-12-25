@@ -3,7 +3,7 @@
  * D.U.A.): navigatiebalk, gsm-menu, scroll-reveal, FAQ en het
  * boekingsformulier. Stond vroeger drie keer als los <script> in de HTML.
  */
-import { huidigeTaal, locale, teksten, type Taal } from '../shared/js/i18n.ts';
+import { huidigeTaal, teksten, type Taal } from '../shared/js/i18n.ts';
 import { speltaalVoorBoeking } from '../shared/js/speltaal.ts';
 import { experienceUitPad, meetEvent } from '../shared/js/meet.ts';
 
@@ -78,11 +78,6 @@ export function koppelFaq(): void {
   });
 }
 
-/** Vandaag als yyyy-mm-dd, voor het min-attribuut van een datumveld. */
-export function vandaagIso(nu = new Date()): string {
-  return nu.toISOString().split('T')[0] ?? '';
-}
-
 /** Nederlandse foutmelding (de pagina toont die in haar eigen taal, zie i18n/teksten). */
 export const BOEK_FOUT_TEKST = teksten('nl').boekFout;
 
@@ -107,30 +102,20 @@ export function leesBoekAntwoord(data: unknown): BoekAntwoord {
 }
 
 /**
- * yyyy-mm-dd als leesbare datum ("vrijdag 20 november", "Friday 20 November"),
- * of leeg. In de taal van de mail: Make kiest de mail op het veld `taal`.
- */
-export function datumAlsTekst(iso: string, taal: Taal = 'nl'): string {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
-  if (!m) return '';
-  const datum = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-  return datum.toLocaleDateString(locale(taal), {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-  });
-}
-
-/**
  * Velden die de browser zelf toevoegt aan een boeking (zie docs/make-scenario.md):
  * - taal: taal van de pagina, dus van de mail;
  * - speltaal: taal van het spel, die Make in de sessie zet;
- * - datumTekst: de datum, opgemaakt in de taal van de mail.
+ * - datumTekst: leeg, want het formulier vraagt geen datum (Make zet er een standaardtekst);
+ * - email_speler_2 tot 4: Make verwacht een adres per speler en telt er bij D.U.A. de
+ *   spelers mee. Het formulier vraagt één adres, dus herhalen we dat per speler.
  */
 export function vulBoekingAan(velden: URLSearchParams, paginaTaal: Taal = huidigeTaal()): void {
   velden.set('taal', paginaTaal);
   velden.set('speltaal', speltaalVoorBoeking(velden.get('experience') ?? '', paginaTaal));
-  velden.set('datumTekst', datumAlsTekst(velden.get('datum') ?? '', paginaTaal));
+  velden.set('datumTekst', '');
+  const adres = velden.get('email_speler_1') ?? '';
+  const aantal = Number(velden.get('aantal_spelers') ?? 2);
+  for (const nr of [2, 3, 4]) velden.set(`email_speler_${nr}`, nr <= aantal ? adres : '');
 }
 
 /** Vult het bevestigingsblok met de code, de link en een kopieerknop. */
@@ -156,7 +141,7 @@ function toonBevestiging(ok: HTMLElement, antwoord: BoekAntwoord): void {
 /**
  * Boekingsformulier: stuurt de gegevens naar de Make-webhook (form.action).
  * Make maakt de sessie aan, antwoordt meteen met de code en de link, en mailt
- * daarna alle spelers. De pagina toont de link dus direct. Lukt het niet, dan
+ * daarna de link. De pagina toont de link dus direct. Lukt het niet, dan
  * blijft het formulier staan en verschijnt #boek-fout, zodat niemand denkt dat
  * de boeking binnen is. Zie docs/make-scenario.md.
  *
@@ -166,8 +151,6 @@ function toonBevestiging(ok: HTMLElement, antwoord: BoekAntwoord): void {
 export function koppelBoekformulier(fetcher: typeof fetch = (...a) => fetch(...a)): void {
   const form = document.getElementById('boekForm') as HTMLFormElement | null;
   if (!form) return;
-  const datum = form.querySelector<HTMLInputElement>('input[name="datum"]');
-  if (datum) datum.min = vandaagIso();
 
   const ok = document.getElementById('boek-ok');
   const fout = document.getElementById('boek-fout');

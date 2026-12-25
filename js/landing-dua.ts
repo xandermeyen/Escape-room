@@ -16,24 +16,15 @@ if (dossierKnop && dossier) {
   });
 }
 
-// ── Aantal spelers: extra e-mailvelden tonen of verbergen ──
-/** Toont een veld (en maakt het verplicht) of verbergt en leegt het. */
-function zetExtraVeld(el: HTMLElement, zichtbaar: boolean): void {
-  const input = el.querySelector('input');
-  el.style.display = zichtbaar ? 'flex' : 'none';
-  if (!input) return;
-  input.required = zichtbaar;
-  if (!zichtbaar) input.value = '';
-}
-
+// ── Aantal spelers ──
 export function kiesAantalSpelers(n: number): void {
   document.querySelectorAll<HTMLElement>('.speler-btn').forEach(b => {
-    b.classList.toggle('active', Number(b.dataset['n']) === n);
+    const gekozen = Number(b.dataset['n']) === n;
+    b.classList.toggle('active', gekozen);
+    b.setAttribute('aria-pressed', String(gekozen));
   });
   const veld = document.getElementById('aantalSpelers') as HTMLInputElement | null;
   if (veld) veld.value = String(n);
-  document.querySelectorAll<HTMLElement>('.email-extra').forEach(el => zetExtraVeld(el, n >= 3));
-  document.querySelectorAll<HTMLElement>('.email-extra-4').forEach(el => zetExtraVeld(el, n >= 4));
 }
 
 document.querySelectorAll<HTMLElement>('.speler-btn').forEach(knop => {

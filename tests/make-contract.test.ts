@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { leesBoekAntwoord } from '../js/landing.ts';
+import { leesBoekAntwoord, vulBoekingAan } from '../js/landing.ts';
 import { KAMER14_PUZZELS } from '../experiences/kamer-14/js/kamer14-config.ts';
 import { DUA_PUZZELS } from '../experiences/dua/js/dua-config.ts';
 
@@ -78,8 +78,14 @@ describe('Make-blueprint: velden die Make leest, bestaan in de formulieren', () 
   const kamer14 = formulierVelden('kamer-14/index.html');
   const dua = formulierVelden('dua/index.html');
   // Deze velden voegt de browser zelf toe (zie vulBoekingAan in js/landing.ts).
-  const doorJs = new Set(['datumTekst', 'taal', 'speltaal']);
-  const enkelDua = new Set(['email_speler_3', 'email_speler_4']);
+  const doorJs = new Set([
+    'datumTekst',
+    'taal',
+    'speltaal',
+    'email_speler_2',
+    'email_speler_3',
+    'email_speler_4',
+  ]);
 
   it('Make leest de verwachte velden', () => {
     expect(gelezen).toEqual(
@@ -101,15 +107,14 @@ describe('Make-blueprint: velden die Make leest, bestaan in de formulieren', () 
     expect(dua.has(veld)).toBe(true);
   });
 
-  it.each([...gelezen].filter(v => !doorJs.has(v) && !enkelDua.has(v)))(
-    'Kamer 14-formulier heeft %s',
-    veld => {
-      expect(kamer14.has(veld)).toBe(true);
-    },
-  );
+  it.each([...gelezen].filter(v => !doorJs.has(v)))('Kamer 14-formulier heeft %s', veld => {
+    expect(kamer14.has(veld)).toBe(true);
+  });
 
-  it.each(['datumTekst', 'taal', 'speltaal'])('de browser voegt %s toe', veld => {
-    expect(lees('js/landing.ts')).toContain(`velden.set('${veld}'`);
+  it.each([...doorJs])('de browser voegt %s toe', veld => {
+    const velden = new URLSearchParams({ experience: 'dua', email_speler_1: 'a@b.be' });
+    vulBoekingAan(velden, 'nl');
+    expect(velden.has(veld)).toBe(true);
   });
 
   it('de experience-waarden in de filters zijn die van de pagina’s', () => {

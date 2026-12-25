@@ -264,8 +264,7 @@
             <div class="step-num">1</div>
             <h3 class="step-title" data-i18n="kamer14.section.step-title">Boek een sessie</h3>
             <p class="step-desc" data-i18n="kamer14.section.step-desc">
-              Vul het formulier in. Gratis. Jullie krijgen meteen een persoonlijke spellink per
-              mail.
+              Vul je e-mailadres in. Gratis. Je krijgt meteen een spellink voor jullie twee.
             </p>
           </div>
           <div class="step reveal">
@@ -340,8 +339,9 @@
             </button>
             <div class="faq-a">
               <p data-i18n="kamer14.faq.p-2">
-                Ieder opent zijn eigen spellink in de browser, elk op een eigen plek. Bel of
-                videobel met je medespeler terwijl je speelt. Geen download of gedeeld scherm nodig.
+                Jullie openen dezelfde spellink, elk in je eigen browser en op je eigen plek, en
+                kiezen elk een rol. Bel of videobel met je medespeler terwijl je speelt. Geen
+                download of gedeeld scherm nodig.
               </p>
             </div>
           </div>
@@ -408,9 +408,9 @@
           Start het onderzoek
         </h2>
         <p class="sub reveal" style="text-align: center" data-i18n="kamer14.boek.sub">
-          Vul jullie twee e-mailadressen in. Jullie ontvangen elk een eigen link naar jullie eigen
-          dossier. Geen account, geen download. Kamer 14 heeft geen vast tijdslot, jullie spelen
-          wanneer het uitkomt.
+          Vul je e-mailadres in en je krijgt meteen een spellink. Die stuur je door naar je
+          medespeler. Geen account, geen download en geen vast tijdslot: jullie spelen wanneer het
+          uitkomt.
         </p>
 
         <form
@@ -428,61 +428,22 @@
             autocomplete="off"
           />
 
-          <div class="form-row">
-            <div class="form-field">
-              <label class="form-label" for="boek-naam" data-i18n="kamer14.boekForm.form-label"
-                >Naam contactpersoon <span class="form-req">*</span></label
-              >
-              <input
-                id="boek-naam"
-                class="form-input"
-                type="text"
-                name="naam"
-                placeholder="Jan Janssen"
-                required
-                data-i18n-placeholder="kamer14.boekForm.form-input@placeholder"
-              />
-            </div>
-            <div class="form-field">
-              <label class="form-label" for="boek-datum" data-i18n="kamer14.boekForm.form-label-2"
-                >Wanneer spelen jullie? <span class="form-opt">(optioneel)</span></label
-              >
-              <input id="boek-datum" class="form-input" type="date" name="datum" />
-            </div>
-          </div>
-
           <div class="form-field" style="margin-bottom: 0.75rem">
             <label
               class="form-label"
               for="boek-email_speler_1"
               data-i18n="kamer14.boekForm.form-label-3"
-              >E-mail speler 1 <span class="form-req">*</span></label
+              >Jouw e-mailadres <span class="form-req">*</span></label
             >
             <input
               id="boek-email_speler_1"
               class="form-input"
               type="email"
               name="email_speler_1"
-              placeholder="speler1@email.be"
+              autocomplete="email"
+              placeholder="jij@email.be"
               required
               data-i18n-placeholder="kamer14.boekForm.form-input@placeholder-2"
-            />
-          </div>
-          <div class="form-field" style="margin-bottom: 0.75rem">
-            <label
-              class="form-label"
-              for="boek-email_speler_2"
-              data-i18n="kamer14.boekForm.form-label-4"
-              >E-mail speler 2 <span class="form-req">*</span></label
-            >
-            <input
-              id="boek-email_speler_2"
-              class="form-input"
-              type="email"
-              name="email_speler_2"
-              placeholder="speler2@email.be"
-              required
-              data-i18n-placeholder="kamer14.boekForm.form-input@placeholder-3"
             />
           </div>
 
@@ -490,7 +451,7 @@
             Start de sessie
           </button>
           <p class="form-note" data-i18n="kamer14.boekForm.form-note">
-            Jullie link verschijnt meteen hier en komt ook per mail bij beide spelers.
+            De link verschijnt meteen hier en komt ook in je mailbox.
           </p>
         </form>
         <div class="boek-ok" id="boek-ok" role="status">
@@ -518,7 +479,7 @@
             </button>
           </div>
           <p class="form-note" data-i18n="kamer14.boek-ok.form-note">
-            Stuur de link door naar je medespeler. Hij staat ook in jullie mailbox.
+            Stuur de link nu door naar je medespeler. Hij staat ook in je mailbox.
           </p>
         </div>
         <p class="boek-fout" id="boek-fout" role="alert" hidden></p>

@@ -5,9 +5,7 @@ import {
   koppelBoekformulier,
   koppelFaq,
   koppelGsmMenu,
-  vandaagIso,
   BOEK_FOUT_TEKST,
-  datumAlsTekst,
   vulBoekingAan,
   leesBoekAntwoord,
 } from '../js/landing.ts';
@@ -19,7 +17,6 @@ const FORM = `
   <form id="boekForm" action="${HOOK}">
     <input type="hidden" name="experience" value="kamer-14" />
     <input name="email_speler_1" value=" a@b.be " />
-    <input name="datum" type="date" />
     <button type="submit">Start de sessie</button>
   </form>
   <div id="boek-ok" style="display:none">
@@ -59,12 +56,6 @@ describe("landingspagina's: geen inline JavaScript meer", () => {
 describe('boekingsformulier', () => {
   beforeEach(() => {
     document.body.innerHTML = FORM;
-  });
-
-  it('datum kan niet in het verleden', () => {
-    koppelBoekformulier(vi.fn());
-    const datum = document.querySelector<HTMLInputElement>('input[name="datum"]')!;
-    expect(datum.min).toBe(vandaagIso());
   });
 
   it('gelukt: formulier weg, code en link meteen zichtbaar', async () => {
@@ -124,13 +115,6 @@ describe('boekingshulpjes', () => {
     expect(() => leesBoekAntwoord({ ...GOED, link: 'javascript:alert(1)' })).toThrow();
   });
 
-  it('datumAlsTekst geeft een leesbare datum of leeg', () => {
-    expect(datumAlsTekst('2026-11-20')).toMatch(/vrijdag 20 november/);
-    expect(datumAlsTekst('2026-11-20', 'en')).toMatch(/Friday,? 20 November/);
-    expect(datumAlsTekst('')).toBe('');
-    expect(datumAlsTekst('onzin')).toBe('');
-  });
-
   it.each(['kamer-14/index.html', 'dua/index.html'])('%s post naar de Make-webhook', pad => {
     const html = lees(pad);
     expect(html).toContain('action="https://hook.eu1.make.com/');
@@ -171,11 +155,23 @@ describe('menu en FAQ', () => {
 describe('vulBoekingAan', () => {
   const velden = (extra: Record<string, string>) => new URLSearchParams(extra);
 
-  it('een Engelse pagina krijgt een Engelse mail en datum', () => {
-    const v = velden({ experience: 'kamer-14', datum: '2026-11-20' });
+  it('een Engelse pagina krijgt een Engelse mail', () => {
+    const v = velden({ experience: 'kamer-14' });
     vulBoekingAan(v, 'en');
     expect(v.get('taal')).toBe('en');
-    expect(v.get('datumTekst')).toMatch(/November/);
+  });
+
+  it.each([
+    [{ experience: 'kamer-14' }, 2],
+    [{ experience: 'dua', aantal_spelers: '2' }, 2],
+    [{ experience: 'dua', aantal_spelers: '3' }, 3],
+    [{ experience: 'dua', aantal_spelers: '4' }, 4],
+  ])('één adres telt voor elke speler (%o)', (extra, aantal) => {
+    const v = velden({ ...extra, email_speler_1: 'jan@voorbeeld.be' });
+    vulBoekingAan(v, 'nl');
+    // Zo telt Make de spelers: ingevulde adressen (zie docs/make-scenario.md).
+    const adressen = [1, 2, 3, 4].map(nr => v.get(`email_speler_${nr}`)).filter(Boolean);
+    expect(adressen).toEqual(Array(aantal).fill('jan@voorbeeld.be'));
   });
 
   it('een Engelse pagina boekt D.U.A. in het Engels, Kamer 14 blijft Nederlands', () => {
@@ -188,7 +184,7 @@ describe('vulBoekingAan', () => {
   });
 
   it('een Nederlandse pagina boekt alles in het Nederlands', () => {
-    const v = velden({ experience: 'dua', datum: '' });
+    const v = velden({ experience: 'dua' });
     vulBoekingAan(v, 'nl');
     expect([v.get('taal'), v.get('speltaal'), v.get('datumTekst')]).toEqual(['nl', 'nl', '']);
   });

@@ -28,8 +28,8 @@ const en: PaginaWoordenboek = {
   'dua-lobby.scherm-intro.d-knop': 'Open the line',
   'dua-lobby.scherm-code.se': 'Session code',
   'dua-lobby.scherm-code.lobby-verhaal':
-    'You will find the code in your confirmation email (format: DUA-2026-001).',
-  'dua-lobby.scherm-code.d-input@placeholder': 'DUA-2026-001',
+    'You will find the code in your confirmation email (eight characters, for example 7F3A92C1).',
+  'dua-lobby.scherm-code.d-input@placeholder': '7F3A92C1',
   'dua-lobby.scherm-code.d-knop': 'Continue',
   'dua-lobby.scherm-code.recaptcha-melding':
     'This site is protected by reCAPTCHA. The Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a> apply.',
