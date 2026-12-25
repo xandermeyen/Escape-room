@@ -288,7 +288,7 @@ export function startSpelerPagina(config: SpelerConfig): void {
     document.querySelectorAll('[data-rapport-knop]').forEach(plek => {
       if (plek.childElementCount > 0) return;
       const link = document.createElement('a');
-      link.href = `einde.html?sessie=${encodeURIComponent(sessie)}`;
+      link.href = `einde.html?sessie=${encodeURIComponent(sessie)}&rol=${rol}`;
       link.className = 'rapport-knop';
       link.textContent = 'Schrijf het rapport voor An';
       link.addEventListener('click', () => schakelGuardUit());

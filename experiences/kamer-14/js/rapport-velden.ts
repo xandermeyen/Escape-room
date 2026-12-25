@@ -14,8 +14,8 @@ export type RapportVeld = (typeof RAPPORT_VELDEN)[number];
 
 /** Korte naam per vraag, voor het host-paneel. */
 export const VELD_LABELS: Record<RapportVeld, string> = {
-  bestemming: 'waar',
-  wie: 'bij wie',
+  bestemming: 'welke stad',
+  wie: 'voor wie',
   vervoer: 'vervoer',
   tijdstip: 'terug om',
 };

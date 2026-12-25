@@ -9,7 +9,7 @@ import {
   haalTijden,
   type RapportInhoud,
 } from '../../../shared/js/session.ts';
-import { beoordeelAntwoord, sessieUitUrl } from '../../../shared/js/utils.ts';
+import { beoordeelAntwoord, sessieUitUrl, type Beoordeling } from '../../../shared/js/utils.ts';
 import { KAMER14_ANTWOORD_HASHES, KAMER14_ANTWOORD_REGELS } from './kamer14-config.ts';
 import { formateerTijd, TIJDSLIMIET_MS } from '../../../shared/js/timer.ts';
 import { koppelReviewFormulier } from '../../../shared/js/review-form.ts';
@@ -56,21 +56,50 @@ const VELD_REGEL: Record<string, string> = {
 };
 const VELDEN = Object.keys(VELD_REGEL);
 
-function veldKlopt(veld: string, waarde: string): Promise<boolean> {
+function beoordeelVeld(veld: string, waarde: string): Promise<Beoordeling> {
   const regel = VELD_REGEL[veld] ?? '';
   return beoordeelAntwoord(
     waarde,
     KAMER14_ANTWOORD_HASHES[regel] ?? [],
     KAMER14_ANTWOORD_REGELS[regel],
-  ).then(oordeel => oordeel === 'juist');
+  );
 }
 
 const waarde = (veld: string) =>
   (document.getElementById(`r-${veld}`) as HTMLInputElement | null)?.value.trim() ?? '';
 
-function markeer(veld: string, fout: boolean): void {
+/** Gewone hulptekst per vraag, zoals ze in de HTML staat. */
+const HULPTEKST = new Map(
+  VELDEN.map(v => [v, document.getElementById(`fout-${v}`)?.textContent.trim() ?? '']),
+);
+
+/** Duidt een vraag aan. Zonder `tekst` verschijnt de gewone hulptekst. */
+function markeer(veld: string, fout: boolean, tekst?: string): void {
   document.getElementById(`r-${veld}`)?.classList.toggle('fout', fout);
-  document.getElementById(`fout-${veld}`)?.classList.toggle('zichtbaar', fout);
+  const hulp = document.getElementById(`fout-${veld}`);
+  hulp?.classList.toggle('zichtbaar', fout);
+  const gewoon = tekst ?? HULPTEKST.get(veld);
+  if (hulp && gewoon !== undefined) hulp.textContent = gewoon;
+}
+
+const bijnaTekst = (veld: string) =>
+  document.getElementById(`fout-${veld}`)?.dataset['bijna'] ?? '';
+
+function toonValidatie(tekst: string): void {
+  const el = document.getElementById('rapport-validatie-bericht');
+  if (!el) return;
+  el.textContent = tekst;
+  el.classList.add('zichtbaar');
+}
+
+// ── Terug naar de eigen kamer ─────────────────────────────
+// De hulpteksten sturen spelers terug naar hun documenten. Wat al ingevuld is,
+// staat in rapport/concept en komt dus terug als ze het rapport weer openen.
+const rol = new URLSearchParams(window.location.search).get('rol');
+const terugLink = document.getElementById('rapport-terug') as HTMLAnchorElement | null;
+if (terugLink && (rol === 'a' || rol === 'b')) {
+  terugLink.href = `speler-${rol}.html?sessie=${encodeURIComponent(sessie)}`;
+  terugLink.hidden = false;
 }
 
 function gekozen(): string | null {
@@ -87,8 +116,8 @@ let bezigMetIndienen = false;
  * samen twee kansen hebben en hetzelfde einde zien. De lokale teller blijft
  * als vangnet: lukt de server niet, dan telt dit toestel zelf verder.
  */
-/** Pogingen (1, 2) die op dit toestel ingediend werden. */
-const eigenPogingen = new Set<number>();
+/** Pogingen (1, 2) waarvan de foute vragen op dit toestel al aangeduid zijn. */
+const getoondePogingen = new Set<number>();
 
 async function telFoutRapport(): Promise<number> {
   const lokaal = leesFoutePogingen(sessie) + 1;
@@ -122,16 +151,33 @@ async function beoordeelEnDienIn(): Promise<void> {
   markeer('keuze', !keuze);
   if (!keuze) return;
 
+  // Een lege vraag is vergeten, niet fout: dat kost geen kans.
+  const leeg = VELDEN.filter(veld => !waarde(veld));
+  if (leeg.length > 0) {
+    VELDEN.forEach(veld => markeer(veld, leeg.includes(veld), 'Deze vraag is nog leeg.'));
+    toonValidatie('Vul eerst alle vragen in. Dit kost geen kans.');
+    return;
+  }
+
   const foutVelden: string[] = [];
+  let echtFout = false;
   for (const veld of VELDEN) {
-    const ok = await veldKlopt(veld, waarde(veld));
-    markeer(veld, !ok);
-    if (!ok) foutVelden.push(veld);
+    const oordeel = await beoordeelVeld(veld, waarde(veld));
+    const bijna = oordeel === 'bijna';
+    markeer(veld, oordeel !== 'juist', bijna ? bijnaTekst(veld) : undefined);
+    if (oordeel !== 'juist') foutVelden.push(veld);
+    if (oordeel === 'fout') echtFout = true;
+  }
+
+  // Alles klopt of zit er vlakbij: een tip, zonder dat het een kans kost.
+  if (foutVelden.length > 0 && !echtFout) {
+    toonValidatie('Bijna juist. Vul de aangeduide vragen aan. Dit kost geen kans.');
+    return;
   }
 
   if (foutVelden.length > 0) {
     const fouten = await telFoutRapport();
-    eigenPogingen.add(fouten);
+    getoondePogingen.add(fouten);
     // Enkel welke vragen fout waren, voor de andere speler en het host-paneel.
     bewaarFoutVelden(sessie, fouten, foutVelden).catch((err: unknown) =>
       console.error('Foute vragen bewaren mislukt:', err),
@@ -141,7 +187,7 @@ async function beoordeelEnDienIn(): Promise<void> {
       return;
     }
     waarschuwing?.classList.add('zichtbaar');
-    validatieBericht?.classList.add('zichtbaar');
+    toonValidatie('Kijk de aangeduide vragen na.');
     waarschuwing?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
@@ -167,10 +213,7 @@ async function beoordeelEnDienIn(): Promise<void> {
     console.error('Firebase fout bij indienen rapport:', err);
     btn.disabled = false;
     btn.textContent = 'Geef het rapport aan An';
-    if (validatieBericht) {
-      validatieBericht.textContent = 'Verbindingsfout. Probeer opnieuw.';
-      validatieBericht.classList.add('zichtbaar');
-    }
+    toonValidatie('Verbindingsfout. Probeer opnieuw.');
   }
 }
 
@@ -294,9 +337,11 @@ koppelDeelKnop('btn-deel-resultaat', () =>
 // Diende de andere speler het rapport in en klopte het niet, dan duiden we
 // hier dezelfde vragen aan, zodat beide schermen tonen wat An aanstreepte.
 function toonFoutVanTeamgenoot(velden: string[], poging: number): void {
-  if (eigenPogingen.has(poging) || velden.length === 0) return;
+  if (getoondePogingen.has(poging) || velden.length === 0) return;
+  // Eén keer per poging: elke toetsaanslag van de ander komt hier ook langs.
+  getoondePogingen.add(poging);
   VELDEN.forEach(veld => markeer(veld, velden.includes(veld)));
-  document.getElementById('rapport-validatie-bericht')?.classList.add('zichtbaar');
+  toonValidatie('Kijk de aangeduide vragen na.');
 }
 
 // ── Eén gezamenlijk rapport ───────────────────────────────

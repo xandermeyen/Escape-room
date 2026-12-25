@@ -179,6 +179,17 @@ test('Kamer 14 van lobby tot einde, met twee spelers', async ({ context }) => {
   await expect(a.locator('#an-waarschuwing')).toHaveClass(/zichtbaar/);
   await expect(a.locator('#r-bestemming')).toHaveClass(/fout/);
 
+  // De plek zonder de stad: een tip, geen tweede fout. En terug naar de kamer kan.
+  await a.fill('#r-bestemming', 'Grote Markt');
+  await a.click('#btn-indienen');
+  await expect(a.locator('#rapport-validatie-bericht')).toContainText('kost geen kans');
+  await a.click('#rapport-terug');
+  await a.waitForURL(/speler-a\.html/);
+  await a.locator('#rapport-knop-plek .rapport-knop').click();
+  await a.waitForURL(/einde\.html/);
+  await expect(a.locator('#r-wie')).toHaveValue('haar dochter');
+  await expect(a.locator('input[name="keuze"][value="morgen"]')).toBeChecked();
+
   await a.fill('#r-bestemming', 'Diest');
   await a.click('#btn-indienen');
 

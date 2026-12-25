@@ -180,6 +180,69 @@ describe('Kamer 14 einde: foute rapporten tellen per sessie', () => {
   });
 });
 
+describe('Kamer 14 einde: wat geen kans kost', () => {
+  const JUIST = { ...FOUT, bestemming: 'Diest' };
+  const dienIn = async (velden: Record<string, string>): Promise<void> => {
+    for (const [id, waarde] of Object.entries(velden)) {
+      (document.getElementById(`r-${id}`) as HTMLInputElement).value = waarde;
+    }
+    (document.querySelector('input[name="keuze"][value="morgen"]') as HTMLInputElement).click();
+    document.getElementById('btn-indienen')!.click();
+    await new Promise(r => setTimeout(r, 60));
+  };
+  const hulp = (veld: string) => document.getElementById(`fout-${veld}`)!;
+
+  beforeEach(async () => {
+    sessionStorage.clear();
+    registreerFoutRapport.mockReset();
+    registreerFoutRapport.mockResolvedValue(1);
+    diendRapportIn.mockClear();
+    await laadPagina();
+  });
+
+  it('een lege vraag', async () => {
+    await dienIn({ ...JUIST, vervoer: '' });
+    expect(registreerFoutRapport).not.toHaveBeenCalled();
+    expect(diendRapportIn).not.toHaveBeenCalled();
+    expect(hulp('vervoer').textContent).toContain('nog leeg');
+    expect(waarschuwingZichtbaar()).toBe(false);
+  });
+
+  it.each([
+    ['bestemming', 'Grote Markt', 'welke stad'],
+    ['wie', 'Marie', 'jarig'],
+  ])('bijna juist bij %s: een gerichte tip', async (veld, invoer, tip) => {
+    await dienIn({ ...JUIST, [veld]: invoer });
+    expect(registreerFoutRapport).not.toHaveBeenCalled();
+    expect(diendRapportIn).not.toHaveBeenCalled();
+    expect(hulp(veld).classList).toContain('zichtbaar');
+    expect(hulp(veld).textContent).toContain(tip);
+
+    // Daarna gewoon juist: het rapport gaat door.
+    await dienIn(JUIST);
+    expect(diendRapportIn).toHaveBeenCalledTimes(1);
+  });
+
+  it('bijna juist naast een echte fout kost wel een kans', async () => {
+    await dienIn({ ...JUIST, wie: 'Marie', vervoer: 'trein' });
+    expect(registreerFoutRapport).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('Kamer 14 einde: terug naar de kamer', () => {
+  it('met een rol in de URL is er een link terug, zonder rol niet', async () => {
+    await laadPagina();
+    const link = () => document.getElementById('rapport-terug') as HTMLAnchorElement;
+    expect(link().hidden).toBe(true);
+    window.history.replaceState({}, '', '/experiences/kamer-14/einde.html?sessie=GED-R&rol=b');
+    document.body.innerHTML = body;
+    vi.resetModules();
+    await import('../experiences/kamer-14/js/einde.ts');
+    expect(link().hidden).toBe(false);
+    expect(link().getAttribute('href')).toBe('speler-b.html?sessie=GED-R');
+  });
+});
+
 describe('Kamer 14 einde: één gezamenlijk rapport', () => {
   const veld = (id: string) => document.getElementById(`r-${id}`) as HTMLInputElement;
   const keuze = (w: string) =>

@@ -35,17 +35,26 @@
 
           <ol class="rapport-vragen">
             <li>
-              <label class="rapport-veld-label" for="r-bestemming">Waar is Lena?</label>
+              <label class="rapport-veld-label" for="r-bestemming">In welke stad is Lena?</label>
               <input class="rapport-input" id="r-bestemming" maxlength="60" autocomplete="off" />
-              <div class="rapport-veld-fout" id="fout-bestemming">
-                Welk plein tekende Lena? De tekening en de prentkaart weten het.
+              <div
+                class="rapport-veld-fout"
+                id="fout-bestemming"
+                data-bijna="Dat is de plek. Maar in welke stad ligt dat plein? Speler A heeft een folder over de beiaard."
+              >
+                In welke stad speelt de beiaard van de voicemail? Speler A heeft een folder in de
+                ateliermap.
               </div>
             </li>
             <li>
-              <label class="rapport-veld-label" for="r-wie">Bij wie is ze?</label>
+              <label class="rapport-veld-label" for="r-wie">Voor wie ging ze naar daar?</label>
               <input class="rapport-input" id="r-wie" maxlength="60" autocomplete="off" />
-              <div class="rapport-veld-fout" id="fout-wie">
-                Voor wie was de spaardoos? Lees de foto en de dagboekbladzijde nog eens.
+              <div
+                class="rapport-veld-fout"
+                id="fout-wie"
+                data-bijna="Die persoon wacht haar op. Maar voor wie spaarde Lena, en wie is er vandaag jarig?"
+              >
+                Voor wie was de spaardoos? Kijk op de achterkant van de foto en in het dagboek.
               </div>
             </li>
             <li>
@@ -113,6 +122,7 @@
             <div class="rapport-validatie-bericht" id="rapport-validatie-bericht">
               Kijk de aangeduide vragen na.
             </div>
+            <a class="rapport-terug" id="rapport-terug" hidden>Terug naar mijn kamer</a>
             <button class="rapport-btn" id="btn-indienen">Geef het rapport aan An</button>
           </div>
         </div>
