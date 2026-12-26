@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 // ── Firebase mocks (dua-ui.ts en zijn imports gebruiken deze) ─────────────────
 
@@ -14,7 +14,12 @@ vi.mock('firebase/database', () => ({
 
 vi.mock('../shared/js/firebase-config.ts', () => ({ db: {}, app: {} }));
 vi.mock('../shared/js/auth.ts', () => ({ authReady: Promise.resolve() }));
-vi.mock('../shared/js/session.ts', () => ({ valideerSessie: vi.fn() }));
+vi.mock('../shared/js/session.ts', () => ({ valideerSessie: vi.fn(), luisterNaarRollen: vi.fn() }));
+vi.mock('../shared/js/timer.ts', async echt => ({
+  ...(await echt<typeof import('../shared/js/timer.ts')>()),
+  zorgStartTijd: vi.fn(),
+  serverNu: () => Date.now(),
+}));
 vi.mock('../experiences/dua/js/dua-audio.ts', () => ({
   fx: new Proxy({}, { get: () => vi.fn() }),
   isGedempt: vi.fn(),
@@ -148,5 +153,55 @@ describe('hints bewaren', () => {
     document.body.innerHTML = blokHtml;
     herstelHints('ANDER');
     expect(open()).toBe(0);
+  });
+});
+
+// ── De klok start pas na de handdruk (P0) ─────────────────────────────────────
+import { volgDuaKlok } from '../experiences/dua/js/dua-ui.ts';
+import { zorgStartTijd } from '../shared/js/timer.ts';
+
+describe('volgDuaKlok', () => {
+  const klok = () => document.getElementById('dua-timer')!.textContent;
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.mocked(zorgStartTijd).mockReset();
+    document.body.innerHTML = '<span id="dua-timer">60:00</span>';
+  });
+  afterEach(async () => {
+    await volgDuaKlok('SES', false); // zet de module terug voor de volgende test
+    vi.useRealTimers();
+  });
+
+  it('zet geen starttijd zolang de handdruk niet klaar is', async () => {
+    await volgDuaKlok('SES', false);
+    vi.advanceTimersByTime(5000);
+    expect(zorgStartTijd).not.toHaveBeenCalled();
+    expect(klok()).toBe('60:00');
+  });
+
+  it('start één keer na de handdruk, ook bij latere statusupdates', async () => {
+    vi.mocked(zorgStartTijd).mockResolvedValue(Date.now());
+    await volgDuaKlok('SES', true);
+    await volgDuaKlok('SES', true);
+    vi.advanceTimersByTime(3000);
+    expect(zorgStartTijd).toHaveBeenCalledOnce();
+    expect(klok()).toBe('59:57');
+  });
+
+  it('probeert opnieuw als het schrijven mislukte', async () => {
+    vi.mocked(zorgStartTijd).mockResolvedValueOnce(null).mockResolvedValueOnce(Date.now());
+    await volgDuaKlok('SES', true);
+    await volgDuaKlok('SES', true);
+    expect(zorgStartTijd).toHaveBeenCalledTimes(2);
+  });
+
+  it('een gereset spel toont weer de volle tijd', async () => {
+    vi.mocked(zorgStartTijd).mockResolvedValue(Date.now());
+    await volgDuaKlok('SES', true);
+    vi.advanceTimersByTime(3000);
+    await volgDuaKlok('SES', false);
+    vi.advanceTimersByTime(3000);
+    expect(klok()).toBe('60:00');
   });
 });

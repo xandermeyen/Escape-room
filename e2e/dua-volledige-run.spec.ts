@@ -144,7 +144,12 @@ test('D.U.A. van begin tot einde met vier spelers', async ({ context }) => {
   await schrijver.click('#zegelknop');
   await expect(archivaris.locator('#btn-zegel-bevestig')).toBeVisible();
   await expect(restaurateur.locator('#btn-zegel-bevestig')).toBeVisible();
+  // Tot de handdruk staat de klok stil, ook als iedereen al binnen is.
+  await expect(schrijver.locator('#dua-timer')).toHaveText('60:00');
+  expect(await dbWaarde(schrijver, 'timerGestart')).toBeNull();
   await archivaris.click('#btn-zegel-bevestig');
+  await expect(schrijver.locator('#dua-timer')).not.toHaveText('60:00');
+  await expect(archivaris.locator('#dua-timer')).not.toHaveText('60:00');
   // Bevestigd: de knop verdwijnt bij beide 2034-spelers, ook na een herlaad.
   await expect(restaurateur.locator('#zegel-actie')).toBeHidden();
   await restaurateur.reload();
@@ -222,17 +227,16 @@ test('D.U.A. van begin tot einde met vier spelers', async ({ context }) => {
   const [wa, wb] = [await wachterLinks(schrijver), await wachterLinks(loper)];
   expect(Math.abs(wa - wb)).toBeLessThan(15);
 
-  await schrijver.fill('#kluis-keuze', '13');
+  await schrijver.fill('#kluis-keuze', '11');
   await expect
     .poll(() => wachterLinks(schrijver), { timeout: 20_000, intervals: [60] })
     .toBeGreaterThan(78);
   await schrijver.click('#btn-deponeer');
-  await expect.poll(() => dbWaarde(schrijver, 'dua/kluisNummer')).toBe('13');
+  await expect.poll(() => dbWaarde(schrijver, 'dua/kluisNummer')).toBe('11');
 
   await archivaris.click('#btn-draai'); // eerste cijfer: 1
   await archivaris.click('#btn-cijfer-ok');
-  await archivaris.click('#btn-draai');
-  await archivaris.click('#btn-draai'); // tweede cijfer: 3
+  // tweede cijfer: ook 1
   await archivaris.click('#btn-cijfer-ok');
   await expect.poll(() => dbWaarde(archivaris, 'puzzels/p2')).toBe(true);
 
@@ -315,7 +319,9 @@ test('een tijd-voorbijpagina van een lopende sessie toont de oplossing niet', as
 }) => {
   await nieuweContext(context);
   const speler1 = await context.newPage();
-  await speler1.goto(`${DUA}/speler-1934.html?sessie=${CODE}&rol=schrijver`); // start de klok
+  await speler1.goto(`${DUA}/speler-1934.html?sessie=${CODE}&rol=schrijver`);
+  await dbZet(speler1, 'puzzels/p0', true); // na de handdruk start de klok
+  await speler1.reload();
   await expect(speler1.locator('#dua-timer')).not.toHaveText('60:00');
 
   const nieuw = await context.newPage();

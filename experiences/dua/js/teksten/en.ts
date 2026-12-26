@@ -20,7 +20,7 @@ export const en: DuaTeksten = {
     tienMinuten: '10 minutes left. The line between 1934 and 2034 is getting weaker.',
     straf: 'The police nearly stepped in. You went into hiding: 5 MINUTES lost.',
     andereAfwezig:
-      'Nobody has arrived in {era} yet. Send your teammate the session code {sessie} and call each other.',
+      'Nobody has arrived in {era} yet. Send your teammate the session code {sessie} and call each other. The clock only starts after the handshake.',
     stukOpen: 'Look again',
     stukDicht: 'Fold away',
     geluidAan: '♪ on',
@@ -77,7 +77,7 @@ export const en: DuaTeksten = {
     alInKluis: 'The panel is already in locker {nummer}.',
     tweeCijfers: 'Two digits.',
     kluisFout:
-      'That number does not match the promise in the letter. Read it again: one more than the number of letters the bishop has received.',
+      'That number does not match the promise in the letter. How many letters did the bishop really get in his hands?',
     betrapt: '⚠ The platform guard saw you fiddling with the lockers. Suspicion +15%',
     betraptStatus: 'Caught. Wait until he is really out of sight (at the far right of his round).',
     gedeponeerd: 'Panel deposited in locker {nummer}. The ticket travels to 2034, half illegible.',
@@ -118,12 +118,13 @@ export const en: DuaTeksten = {
     geenTicket: 'Exhibit 7 (locker ticket) has not been found yet.',
     ticket: 'BRUSSELS NORTH STATION · LUGGAGE LOCKER No.',
     ticketUitleg:
-      'The second digit has faded. The letter says: one more than the number of letters the bishop has received. How many did 1934 actually send?',
+      'The second digit has faded. 1934 chose this number, and you worked it out together.',
     p2Opgelost: 'P2 solved: the locker swings open. John the Baptist, unharmed.',
     slotWeigert: 'The lock refuses. Wrong locker.',
     eerstP1: 'P1 first: without the letter, nobody knows what to look for.',
     p3Opgelost: 'P3 solved: sacristy, ambulatory, Vijd Chapel, side door. The neighbour lied.',
-    routeFout: 'That route is wrong. Who is lying, and what did 1934 really see?',
+    routeFout:
+      'That route is not right. Put every line from 1934 next to the floor plan. And which witness cannot possibly have seen that?',
     nietsVerstopt: '1934 has not hidden anything yet. Literally nothing to find.',
     nietsOnderStof: 'Nothing under the dust. Ask 1934 where they left it.',
     inBeslag:
@@ -133,7 +134,7 @@ export const en: DuaTeksten = {
     nogNietVerstopt: '1934 has not hidden the panel yet. There is nothing to find.',
     nietHier: 'Not here. Ask 1934 better questions, without letting them give the place away.',
     verloren:
-      'You found the place… but nothing was preserved there: over the century it was all restored, cleared or rebuilt. The panel is lost. 1934 has to choose a better place. Suspicion +15%',
+      'You found the place, but nothing survived there. Put the conditions from 1934 next to the record cards again. 1934 has to choose a better place. Suspicion +15%',
     gevonden: 'Found. A hundred years later, exactly where it was meant to be. In plain sight.',
     meerZinnen: 'A conclusion from Bureau X takes at least a few sentences.',
     verbinding: 'Connection error. Please try again.',
@@ -147,7 +148,7 @@ export const en: DuaTeksten = {
   bijna: {
     route: 'The right places, but not in the right order. Ask 1934 in which order they saw it.',
     kluis:
-      'You are very close. How many letters did the bishop really receive? Letter XIII never arrives.',
+      'You are one off. Go through the letters together, one by one: which arrived, which did not?',
   },
 
   hints: {
@@ -157,9 +158,9 @@ export const en: DuaTeksten = {
       '» The type bars, from slot 1 to 6: T, K, S, U, N, R. The word is LOCKER: click L, O, C, K, E and R in reading order and send.',
     ],
     'hint-p2a': [
-      '» Choose the number first. Only deposit when the guard is at the far right of his round, out of sight.',
-      '» The letter promises: one more than the number of letters the bishop has received. Letter XII is the last one to arrive.',
-      '» Twelve letters reached the bishop. Add one, and wait until the guard is all the way to the right.',
+      '» Your post book says what was sent, not what arrived. 2034 has the inventory of the diocese.',
+      '» Put the post book and the inventory side by side and go through them line by line. What the diocese never received does not count. Neither does letter XIII.',
+      '» Two of the twelve letters never arrived: VIII and X. So the diocese counts ten, and the locker is one more. Wait to deposit until the guard is all the way to the right.',
     ],
     'hint-p4a': [
       '» "Where the light falls." Where does light come into a room?',
@@ -167,9 +168,9 @@ export const en: DuaTeksten = {
       '» The key lies where the sunlight comes in. Hide the folder in a place that is not in the search report of 2034.',
     ],
     'hint-p5a': [
-      '» The sentence says: a place the public always visits, so nobody can remove anything unnoticed.',
-      '» Ask 2034 what happened to the Belfry, the Gravensteen and the station in the twentieth century.',
-      '» One building stayed open to the public for a hundred years and was never emptied. That is also where it all began, in April 1934.',
+      '» You have conditions, 2034 has the history of each building. Read them to each other.',
+      '» Go through the buildings one by one. Where was the floor opened? Where does it shake? Three of the four drop out.',
+      '» The floor was opened in the Gravensteen and in the station. The Belfry holds the carillon. One building is left: that is where it all began, in April 1934.',
     ],
     'hint-p1': [
       '» 1934 is stuck with a broken typewriter and a note in code. You have the restoration report, and the archive has the code card. Tell them what you see.',
@@ -177,14 +178,14 @@ export const en: DuaTeksten = {
       '» The word is LOCKER. As soon as 1934 strikes those six letters harder and sends, you will read it here on the carbon copy. If it says something else, 1934 takes a new sheet.',
     ],
     'hint-p2': [
-      '» The first digit is still on the ticket. The second is in the letter itself.',
-      '» "One more than the count of our letters in your hands." The bishop counted what arrived, and letter XIII never arrived.',
-      '» The bishop received letters I to XII. Add one. Turn each digit and confirm it separately.',
+      '» Two lines in the inventory cannot be read. 1934 knows what happened to those letters.',
+      '» Read out to 1934 which letters certainly arrived, and ask about V and VIII. Watch out for X: 1934 thinks it simply arrived.',
+      '» V was handed in at the gate and counts. VIII and X never arrived. So the diocese counts ten, and the locker is one more. Turn to each digit and confirm it separately.',
     ],
     'hint-p3': [
-      '» Compare what the neighbour says with the weather report in the newspaper.',
-      '» A full moon on a heavily overcast, pitch-dark night? The neighbour is lying; cross out the west portal. Ask 1934 for the real order.',
-      '» Cross out the neighbour. Take the other three witnesses in order of time and look up the number of each place on the floor plan. The last witness mentions two places.',
+      '» 1934 wrote down four things, each with a time. For each line, find the place on the floor plan that fits. Look at the windows and doors in the key.',
+      '» Two places have a barred window, but the sexton rules one of them out. And the neighbour saw everything clearly by a full moon: ask 1934 how dark it was.',
+      '» The neighbour is lying, so the west portal drops out. The route: the barred window of the sacristy, the curve of the ambulatory, the altarpiece in the Vijd Chapel, and the small side door. Enter the numbers in that order.',
     ],
     'hint-p4b': [
       '» As soon as 1934 is inside, you get the search report. Wherever the police searched, the folder is not (or no longer) there.',
@@ -192,9 +193,9 @@ export const en: DuaTeksten = {
       '» Click the same place 1934 chose. If 1934 chose a place from the search report, the folder is gone and 1934 has to go back inside.',
     ],
     'hint-p5': [
-      '» Reread the famous sentence. Where do people come every day without noticing a thing?',
-      '» The city archive tells you which buildings were restored or rebuilt. One place always stayed open and was never cleared.',
-      '» The place where it all began. Hidden in plain sight.',
+      '» The record cards do not say which place is right. Ask 1934 what a hiding place has to meet.',
+      '» Put every condition next to every card. Digging or breaking up is bad for a floor, bells make a tower shake.',
+      '» The Gravensteen, the station and the Belfry drop out. Click the building that is left: the place where it all began.',
     ],
   },
 
@@ -205,18 +206,18 @@ export const en: DuaTeksten = {
       '1934': {
         p0: 'Press the seal. Nothing more needs to happen. Then ask 2034 what they see.',
         p1: "The slots only have a number and the Runner's note is in code. What you are missing is in 2034: their restoration report and the code card in their archive.",
-        p2: 'Choose the number the letter promises and wait until the platform guard is all the way to the right.',
-        p3: '2034 has the floor plan, you were there. Tell them in which order the carriers walked.',
+        p2: 'Your post book says what was sent. What reached the diocese, 2034 knows.',
+        p3: 'Your notebook has no names of rooms, but the floor plan in 2034 does. Read out what you saw and heard, line by line.',
         p4: 'Go inside and keep talking. Once you are in the room, 2034 will find out where the police searched in December.',
-        p5: 'One place survives the century. 2034 knows which buildings were rebuilt or cleared. Ask before you click.',
+        p5: 'Read the three conditions to 2034 and ask what happened to each building. Do not name the place itself.',
       },
       '2034': {
         p0: 'The sheet stays blank as long as 1934 does nothing. Ask them to press the seal.',
         p1: '1934 is stuck with a broken typewriter and a note in code. You have the restoration report, and the code card is in the archive with letter XII.',
-        p2: 'The ticket is half illegible. The second digit is in the letter: one more than the number of letters the bishop has received.',
-        p3: 'One witness describes something that was impossible that night. Compare his story with the newspaper report in De Gentenaar, and ask 1934 what they saw.',
+        p2: 'Two lines in the inventory cannot be read. Ask 1934 what happened to those letters, and tell them which one never arrived.',
+        p3: '1934 only saw windows and only heard doors. Find where that fits on the floor plan, and ask how dark it was that night.',
         p4: 'Where did 1934 leave the folder? Just ask. If it is in a place from the search report, tell them.',
-        p5: '1934 may not name the place. Ask yes-or-no questions and tell them what the century did to each building.',
+        p5: 'Ask 1934 for the three conditions and put them next to the record cards. Three buildings drop out.',
       },
     },
     nieuw: 'The line crackles',
@@ -233,13 +234,14 @@ export const en: DuaTeksten = {
     nogRoute: 'Just the route (③) to go, then the study opens (④).',
     nogKluis: 'Just the locker (②) to go, then the study opens (④).',
     p1_1934:
-      '2034 read the letter. Now two things at once: deposit the panel in the locker (②) and tell 2034 the route of the carriers (③).',
+      '2034 read the letter. Two things are open now: the locker at North Station (②) and the route of the carriers (③).',
     p1_2034:
-      'Now open: the luggage locker (②) and the witnesses (③). 1934 deposits the panel and knows the route.',
+      'Now open: the letters and the luggage locker (②) and the witnesses (③). 1934 has the other half of both.',
     handdrukTitel: 'The handshake worked',
-    p0_1934: 'Now repair the typewriter and type letter XII (①). What you do not know, 2034 knows.',
+    p0_1934:
+      'Now repair the typewriter and type letter XII (①). What you do not know, 2034 knows. The clock is running: you have 60 minutes.',
     p0_2034:
-      '1934 now has to repair the typewriter and type letter XII (①). What they need for that is with you: the restoration report and the code card in the archive.',
+      '1934 now has to repair the typewriter and type letter XII (①). What they need for that is with you: the restoration report and the code card in the archive. The clock is running: you have 60 minutes.',
     html: `
   <h2 id="hulp-titel">Need help?</h2>
   <h3>How D.U.A. works</h3>

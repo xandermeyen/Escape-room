@@ -24,7 +24,7 @@ const en: PaginaWoordenboek = {
   'dua-lobby.scherm-intro.lobby-verhaal-2':
     'This story has two sides. Some of you play in <b>1934</b>, as the people behind D.U.A., with the police on your heels and a trail to leave behind. The rest play in <b>2034</b> and know how the century turned out. What 1934 hides, 2034 finds. What 1934 ruins is still ruined a hundred years later.',
   'dua-lobby.scherm-intro.lobby-verhaal-3':
-    '2 to 4 players · 60 minutes · call or video call your team and turn your sound on.',
+    'Best with 2, up to 4 players · 60 minutes · call or video call your team and turn your sound on.',
   'dua-lobby.scherm-intro.d-knop': 'Open the line',
   'dua-lobby.scherm-code.se': 'Session code',
   'dua-lobby.scherm-code.lobby-verhaal':
@@ -92,7 +92,23 @@ const en: PaginaWoordenboek = {
   'dua-1934.hint-p1a.hint-verder': NOG_HINT,
   'dua-1934.s-kluis.h3': '② Brussels North Station: the return',
   'dua-1934.s-kluis.p':
-    'The Runner stands by the luggage lockers, <em>John the Baptist</em> under one arm. The platform guard is doing his rounds. Only deposit when he is <b>out of sight</b>. Choose the locker number first; think of what the letter promises: <em>"one more than the count of our letters in your hands"</em>, and you never send letter XIII.',
+    'The Runner stands by the luggage lockers, <em>John the Baptist</em> under one arm. Letter XII promises the locker with the number <em>"one more than the count of our letters in your hands"</em>. This is what you noted down yourselves:',
+  'dua-1934.s-kluis.p-2':
+    'The platform guard is doing his rounds. Only deposit when he is <b>out of sight</b>.',
+  'dua-1934.postboekje.boekje-kop': 'Post book',
+  'dua-1934.postboekje.span': 'posted, Ghent',
+  'dua-1934.postboekje.span-2': 'posted, Ghent',
+  'dua-1934.postboekje.span-3': 'posted, Antwerp',
+  'dua-1934.postboekje.span-4': 'posted, Ghent',
+  'dua-1934.postboekje.span-5': 'handed in at the gate of the diocese',
+  'dua-1934.postboekje.span-6': 'posted, Aalst',
+  'dua-1934.postboekje.span-7': 'posted, Ghent',
+  'dua-1934.postboekje.span-8': 'came back, no stamp on it. Burned.',
+  'dua-1934.postboekje.span-9': 'posted, Brussels',
+  'dua-1934.postboekje.span-10': 'posted, Dendermonde',
+  'dua-1934.postboekje.span-11': 'posted, Ghent',
+  'dua-1934.postboekje.span-12': 'posted, Ghent',
+  'dua-1934.postboekje.span-13': 'still in the drawer. That one is never sent.',
   'dua-1934.s-kluis.span': '◉ guard nearby: danger',
   'dua-1934.s-kluis.span-2': 'platform',
   'dua-1934.s-kluis.span-3': 'out of sight: safe',
@@ -103,7 +119,7 @@ const en: PaginaWoordenboek = {
   'dua-1934.hint-p2a.hint-verder': NOG_HINT,
   'dua-1934.s-route.h3': '③ What you saw that night',
   'dua-1934.s-route.p':
-    "You kept watch at the cathedral. The route of the carriers, in order: <b>sacristy → ambulatory → Vijd Chapel → side door</b>. Only 2034 has the police floor plan with zone numbers. Tell them what you saw. Leave out what you don't know.",
+    'You kept watch outside while the carriers were inside. All you could see of the church was its windows. This is in your notebook, without names, in case anyone finds it:',
   'dua-1934.s-kamer.h3': '④ Wetteren, 25 November 1934: the study',
   'dua-1934.s-kamer.p':
     'Goedertier is dying and the police are on their way: you have <b>90 seconds</b> inside. Find the key (<em>"where the light falls"</em>) and hide the carbon copies and the last clue. The folder must still be there in a hundred years.',
@@ -113,7 +129,7 @@ const en: PaginaWoordenboek = {
   'dua-1934.hint-p4a.hint-verder': NOG_HINT,
   'dua-1934.s-pin.h3': '⑤ The hiding place',
   'dua-1934.s-pin.p':
-    'The moment of truth. One line may go down in history: <em>"in a place where neither I nor anyone else can remove it without attracting public attention."</em> But think beyond the riddle: the place must also <b>survive a hundred years</b>. What does 2034 know about what happened to these buildings? Only click when you are sure. After that: silence about the place. Code of honour.',
+    'Now the panel has to disappear for good, <em>"in a place where neither I nor anyone else can remove it without attracting public attention."</em> In the folder from Goedertier there is a note with three conditions:',
   'dua-1934.hint-p5a.hint-knop': HINT,
   'dua-1934.hint-p5a.hint-verder': NOG_HINT,
   'dua-1934.s-brief14.h3': 'The fourteenth letter',
@@ -170,6 +186,21 @@ const en: PaginaWoordenboek = {
   'dua-2034.hint-p1.hint-knop': HINT,
   'dua-2034.hint-p1.hint-verder': NOG_HINT,
   'dua-2034.s-kluis.h3': '② Luggage lockers, North Station <span class="hintje">(P2)</span>',
+  'dua-2034.s-kluis.p':
+    'The diocese kept track of which D.U.A. letters came in. The folder spent years in a damp cellar.',
+  'dua-2034.inventaris.boekje-kop': 'Diocese of Ghent, inventory of the D.U.A. letters',
+  'dua-2034.inventaris.span': 'received',
+  'dua-2034.inventaris.span-2': 'received',
+  'dua-2034.inventaris.span-3': 'received',
+  'dua-2034.inventaris.span-4': 'received',
+  'dua-2034.inventaris.span-5': 'illegible, water damage',
+  'dua-2034.inventaris.span-6': 'received',
+  'dua-2034.inventaris.span-7': 'received',
+  'dua-2034.inventaris.span-8': 'illegible, water damage',
+  'dua-2034.inventaris.span-9': 'received',
+  'dua-2034.inventaris.span-10': 'never arrived. Mailbag lost on the way.',
+  'dua-2034.inventaris.span-11': 'received',
+  'dua-2034.inventaris.span-12': 'received',
   'dua-2034.ticket-inhoud.hintje': 'Exhibit 7 (locker ticket) has not been found yet.',
   'dua-2034.kluis-spel.d-knop@aria-label': 'Previous digit',
   'dua-2034.kluis-spel.d-knop@aria-label-2': 'Next digit',
@@ -180,17 +211,53 @@ const en: PaginaWoordenboek = {
   'dua-2034.hint-p2.hint-verder': NOG_HINT,
   'dua-2034.s-getuigen.h3':
     '③ Police file: floor plan and witnesses <span class="hintje">(P3)</span>',
-  'dua-2034.s-getuigen.b': 'Witnesses, 11 April 1934:',
-  'dua-2034.s-getuigen.p': '⏱ 00:15, Sexton: "noises by the <b>sacristy</b>."',
+  'dua-1934.zakboekje.span': 'light behind a small barred window',
+  'dua-1934.zakboekje.span-2': 'the light moves along tall windows, always round a curve',
+  'dua-1934.zakboekje.span-3': 'the light stands still. Half an hour of old wood creaking',
+  'dua-1934.zakboekje.span-4': 'a door falls shut. A small one, not the great gate',
+  'dua-1934.zakboekje.p':
+    'No moon. The street lamp was out. We could not see our hands in front of our faces.',
+  'dua-1934.voorwaarden.li': 'People must always come and look, also a hundred years from now.',
+  'dua-1934.voorwaarden.li-2': 'The floor must never be opened.',
+  'dua-1934.voorwaarden.li-3':
+    'Nothing may shake there. Oak that is five centuries old will split.',
+  'dua-1934.s-pin.p-2':
+    'Only choose once you know what becomes of these buildings. You may read out the conditions. You never name the place itself: that is the code of honour.',
+  'dua-2034.plan.crypte': 'Crypt',
+  'dua-2034.s-getuigen.span': 'barred window',
+  'dua-2034.s-getuigen.span-2': 'tall window',
+  'dua-2034.s-getuigen.span-3': 'altarpiece',
+  'dua-2034.s-getuigen.span-4': 'great gate',
+  'dua-2034.s-getuigen.span-5': 'small door',
+  'dua-2034.getuigen.b': 'The sexton',
+  'dua-2034.getuigen.span':
+    '"The crypt has a barred window too, but it was locked. The only key was at my house."',
+  'dua-2034.getuigen.b-2': 'The night watchman',
+  'dua-2034.getuigen.span-2':
+    '"I saw a glimmer in the ambulatory. What time it was, I no longer know."',
+  'dua-2034.getuigen.b-3': 'The neighbour',
+  'dua-2034.getuigen.span-3':
+    '"There was a full moon, I saw them clear as day. Two men came out through the great gate of the west portal."',
+  'dua-2034.getuigen.b-4': 'The milkman',
+  'dua-2034.getuigen.span-4': '"I heard an engine start. Which side it came from, I cannot say."',
+  'dua-2034.s-stadsarchief.p':
+    'Four cards from the card index, one for each building on the city map.',
+  'dua-2034.fiches.b': 'Belfry',
+  'dua-2034.fiches.span':
+    'After years of restoration the spire gets a new dragon on 8 November. The carillon still hangs in the tower.',
+  'dua-2034.fiches.b-2': 'Gravensteen',
+  'dua-2034.fiches.span-2':
+    'Archaeologists dig up the ground inside the keep. They find the remains of a wooden building.',
+  'dua-2034.fiches.b-3': "St Bavo's Cathedral",
+  'dua-2034.fiches.span-3':
+    'The Ghent Altarpiece moves to another chapel in the same church. A visitor centre opens on 25 March.',
+  'dua-2034.fiches.b-4': "St Peter's Station",
+  'dua-2034.fiches.span-4':
+    'Track by track and platform by platform, everything is broken up and renewed, including the tunnels underneath.',
+  'dua-2034.s-getuigen.p':
+    'On 11 April 1934 the police took four statements. Not everyone is telling the truth.',
   'dua-2034.s-getuigen.p-2':
-    '⏱ 00:40, Night watchman: "a glimmer of light in the <b>ambulatory</b>."',
-  'dua-2034.s-getuigen.p-3':
-    '⏱ 01:05, Neighbour: "by the light of the <b>full moon</b> I saw two men at the <b>west portal</b>, clear as day."',
-  'dua-2034.s-getuigen.p-4':
-    '⏱ 01:20, Milkman: "movement by the <b>Vijd Chapel</b>, then the <b>side door</b> slammed."',
-  'dua-2034.s-getuigen.hintje':
-    'De Gentenaar (newspaper), 11 April: "that night was heavily overcast and pitch dark; the street lights were out." So one witness is lying. And 1934 was there: ask them.',
-  'dua-2034.s-getuigen.p-5': 'Zone numbers of the route, in order:',
+    'Which zones did the carriers pass through? Enter the numbers, in order:',
   'dua-2034.s-getuigen.d-input@aria-label': 'Zone numbers of the route',
   'dua-2034.s-getuigen.d-knop': 'Check',
   'dua-2034.hint-p3.hint-knop': HINT,
@@ -207,13 +274,9 @@ const en: PaginaWoordenboek = {
   'dua-2034.hint-p4b.hint-knop': HINT,
   'dua-2034.hint-p4b.hint-verder': NOG_HINT,
   'dua-2034.body.h3-3': 'City archive: a century of Ghent',
-  'dua-2034.body.p-3':
-    '"The <b>Belfry</b> and the <b>Gravensteen</b> were fully restored during the twentieth century; every room was inventoried in the process. The <b>station</b> was rebuilt several times, and the old cellars were not preserved. Only the <b>cathedral</b> stayed open to the public all those years, day after day, and was never completely cleared."',
-  'dua-2034.body.hintje-2':
-    'A hiding place has to survive a hundred years. Tell 1934 what survives the century, before they choose.',
   'dua-2034.s-pin.h3': '⑤ The city map <span class="hintje">(P5)</span>',
   'dua-2034.pin-spel.p':
-    '"In a place where neither I nor anyone else can remove it without attracting public attention." 1934 knows where, but may not say it. Ask the right questions and click the same place.',
+    '1934 hides the panel in one of these four places. They may not name the place, but they may tell you their conditions. Click the building that is left.',
   'dua-2034.hint-p5.hint-knop': HINT,
   'dua-2034.hint-p5.hint-verder': NOG_HINT,
   'dua-2034.brief13.h3': 'Letter XIII, RR-13 - never sent',
@@ -304,12 +367,12 @@ const en: PaginaWoordenboek = {
   'dua-1934.kaart.belfort': 'Belfry',
   'dua-1934.kaart.station': "St Peter's Station",
   'dua-1934.kaart.gravensteen': 'Gravensteen',
-  'dua-2034.plan.westportaal': '5 · West portal',
-  'dua-2034.plan.middenschip': '2 · Nave',
-  'dua-2034.plan.kooromgang': '1 · Ambulatory',
-  'dua-2034.plan.vijdkapel': '9 · Vijd Chapel',
-  'dua-2034.plan.sacristie': '3 · Sacristy',
-  'dua-2034.plan.zijdeur': '4 · Side door',
+  'dua-2034.plan.westportaal': 'West portal',
+  'dua-2034.plan.middenschip': 'Nave',
+  'dua-2034.plan.kooromgang': 'Ambulatory',
+  'dua-2034.plan.vijdkapel': 'Vijd Chapel',
+  'dua-2034.plan.sacristie': 'Sacristy',
+  'dua-2034.plan.zijdeur': 'Side door',
   'dua-2034.museum.kast': 'CUPBOARD',
   'dua-2034.museum.bureau': 'DESK',
   'dua-2034.museum.vensterbank': 'WINDOWSILL',

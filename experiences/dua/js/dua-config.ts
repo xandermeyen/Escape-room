@@ -16,7 +16,7 @@ export const DUA_HASHES: Record<string, string[]> = {
   // P1: het woord in de doorslag
   woord: ['821713fad1075e18471e008705ef3f8a0a3e2bca4948efd750947808a012935c'],
   // P2: het kluisnummer dat 1934 kiest
-  kluis: ['3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278'],
+  kluis: ['4fc82b26aecb47d2868c4efbe3581732a3e7cbcc6c2efb32062c08170a05eeb8'],
   // P3: zonenummers van de route
   route: ['2eab8676deafcd2510a31613085a1242fb15f413789aa73787d541aae745818d'],
   // P5: de plek die de eeuw overleeft
@@ -69,10 +69,10 @@ export function alleenCijfers(basis: string): string {
 export const DUA_REGELS: Record<string, AntwoordRegel> = {
   kluis: {
     normaliseer: alleenCijfers,
-    // één ernaast (12 of 14)
+    // één ernaast: een brief te veel of te weinig geteld
     bijnaHashes: [
+      '4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5',
       '6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918',
-      '8527a891e224136950ff32ca212b45bc93f69fbb801c3b1ebedac52775f99e61',
     ],
   },
   route: {
@@ -131,9 +131,9 @@ export const DUA_VERSIES: Versie[] = [
     wat: 'P1: typemachine en woord alleen samen oplosbaar',
   },
   {
-    // Zet dit bij het mergen op het moment dat de branch live gaat.
+    // Live op 26 december 2026, in de vooravond.
     id: 'v4',
-    vanaf: Date.parse('2026-12-27T00:00:00+01:00'),
-    wat: 'Stukken verschijnen pas als ze nodig zijn; huiszoekingsverslag tijdens P4',
+    vanaf: Date.parse('2026-12-26T18:00:00+01:00'),
+    wat: 'Stukken verschijnen pas als ze nodig zijn; huiszoekingsverslag tijdens P4; klok start na P0; P2, P3 en P5 herwerkt',
   },
 ];

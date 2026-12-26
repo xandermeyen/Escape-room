@@ -28,19 +28,16 @@
   box-sizing: border-box;
 }
 
-body {
+/* html body: wint van Bootstrap, die later laadt. */
+html body {
   margin: 0;
   background: var(--d-groen);
   color: var(--d-inkt);
-  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-family: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
   min-height: 100vh;
 }
-body.era-1934 {
+html body.era-1934 {
   background: var(--d-sepia-bg);
-}
-/* Met klasse: Bootstrap laadt later en zet body anders op wit. */
-body.era-2034 {
-  background: var(--d-groen);
 }
 
 h1,

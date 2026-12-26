@@ -52,7 +52,7 @@ import {
 } from './dua-session.ts';
 import {
   melding,
-  startDuaTimer,
+  volgDuaKlok,
   koppelMeta,
   tekenVoortgang,
   ontgrendeld,
@@ -256,8 +256,8 @@ function tekenTicket(): void {
   // Veilig: kluisNummer wordt door escHtml gehaald, de rest is statische opmaak.
   // eslint-disable-next-line no-unsanitized/property
   inhoud.innerHTML =
-    `<p style="font-family:var(--font);font-size:18px;border:1px dashed #999;padding:10px;display:inline-block">` +
-    `${escHtml(T.ticket)} ${escHtml(dua.kluisNummer[0])}<span style="color:#bbb">▓</span> · 1934</p>` +
+    `<p class="kluisticket">` +
+    `${escHtml(T.ticket)} ${escHtml(dua.kluisNummer[0])}<span class="vervaagd">▓</span> · 1934</p>` +
     `<p class="hintje">${escHtml(T.ticketUitleg)}</p>`;
   spel.style.display = puzzels['p2'] ? 'none' : 'block';
   document.getElementById('s-kluis')?.classList.toggle('klaar', !!puzzels['p2']);
@@ -353,7 +353,7 @@ document.querySelectorAll<SVGElement>('#museum-spel [data-plek]').forEach(el => 
       await wisVerstopPlekAls(sessie, plek);
       return;
     }
-    el.style.fill = '#2a523f';
+    el.classList.add('gevonden');
     fx.kerkklok(4, true);
     await voltooi(4);
     melding(T.p4Opgelost);
@@ -363,7 +363,7 @@ document.querySelectorAll<SVGElement>('#museum-spel [data-plek]').forEach(el => 
 // ═══════════════════ P5: HET STADSPLAN ═══════════════════
 document.getElementById('kaart-2034')?.addEventListener('click', async (e: Event) => {
   if (puzzels['p5'] || !ontgrendeld(puzzels, 5)) return;
-  const doel = (e.target as Element).getAttribute?.('data-plek');
+  const doel = (e.target as Element).closest('[data-plek]')?.getAttribute('data-plek');
   if (!doel) {
     fx.fout();
     return;
@@ -502,6 +502,7 @@ luisterNaarStatus(sessie, p => {
   tekenDoorslag();
   tekenTicket();
 
+  void volgDuaKlok(sessie, !!p['p0']);
   statusGeladen = true;
   tekenScherm();
 });
@@ -517,7 +518,6 @@ startSfeer('2034');
 speelStem('intro-2034', { eenmalig: `${sessie}:intro-2034` });
 koppelEasterEggs(sessie);
 koppelMeta(sessie);
-startDuaTimer(sessie);
 
 // Host kan de sessie deactiveren → naar het tijd-voorbij-scherm
 bewaakSessieGesloten(sessie, () => {

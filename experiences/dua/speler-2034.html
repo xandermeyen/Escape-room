@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="/assets/fonts/fonts.css" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="css/dua.css" />
+    <link rel="stylesheet" href="css/dua-tafel.css" />
   </head>
   <body class="era-2034">
     <div id="dua-schaduw"><span translate="no">D.U.A.</span></div>
@@ -42,7 +43,54 @@
       <div class="pz" id="pz5" translate="no">P5</div>
     </div>
 
-    <div class="papier">
+    <div class="scene">
+      <svg
+        class="scene-tekening"
+        viewBox="0 0 1200 250"
+        preserveAspectRatio="xMidYMax slice"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <rect class="s-muur" width="1200" height="250" />
+        <path class="s-streep" d="M0 70H424M776 70H1200M0 140H424M776 140H1200" />
+        <rect class="s-lijst" x="424" y="14" width="352" height="190" />
+        <rect class="s-lucht" x="436" y="26" width="328" height="170" />
+        <path class="s-wolk" d="M436 60q60-20 120-4t110-10 98 8v26q-70 12-130 2t-120 8-78-6z" />
+        <svg x="436" y="26" width="328" height="170" viewBox="436 26 328 170">
+          <path
+            class="s-stad"
+            d="M440 196V170h26v-8h20v-46l3-10 3 10h22l3-10 3 10v46h22v-10h16v-6V104l4-6 14-40 14 40 4 6v52h14v-8h26v8h12v-58l4-9 4 9h5l4-9 4 9h5l4-9 4 9v58h22v-12h18v12h30v24z"
+          />
+          <path
+            class="s-raampjes"
+            d="M452 180h4v6h-4zM498 150h4v6h-4zM590 130h4v7h-4zM630 176h4v6h-4zM660 150h4v7h-4zM700 178h4v6h-4zM740 182h4v6h-4z"
+          />
+        </svg>
+        <path class="s-kozijn" d="M600 26V196M436 108H764" />
+        <rect class="s-lijst" x="410" y="196" width="380" height="12" />
+        <path class="s-tafel" d="M0 214H1200V250H0z" />
+        <path class="s-tafelrand" d="M0 214H1200" />
+        <path
+          class="s-doos"
+          d="M14 70v-50h46v50zM63 70v-54h46v54zM112 70v-44h40v44zM155 70v-44h34v44zM192 70v-44h40v44zM248 70v-44h46v44zM297 70v-54h34v54zM334 70v-50h40v50zM790 70v-44h40v44zM833 70v-54h34v54zM883 70v-44h34v44zM920 70v-44h34v44zM957 70v-44h34v44zM994 70v-44h40v44zM1037 70v-54h34v54zM1074 70v-50h40v50zM1117 70v-50h40v50zM14 140v-50h34v50zM51 140v-50h40v50zM94 140v-54h46v54zM143 140v-50h34v50zM180 140v-50h40v50zM223 140v-50h34v50zM273 140v-44h46v44zM322 140v-44h40v44zM365 140v-44h40v44zM790 140v-50h40v50zM833 140v-44h40v44zM876 140v-44h46v44zM925 140v-50h34v50zM962 140v-50h46v50zM1011 140v-44h40v44zM1054 140v-44h40v44zM1110 140v-44h34v44zM1147 140v-54h46v54zM14 210v-50h34v50zM51 210v-54h46v54zM100 210v-54h40v54zM365 210v-50h40v50zM790 210v-44h34v44zM827 210v-50h40v50z"
+        />
+        <path
+          class="s-etiket"
+          d="M22 32h30v12h-30zM71 28h30v12h-30zM120 38h24v12h-24zM163 38h18v12h-18zM200 38h24v12h-24zM256 38h30v12h-30zM305 28h18v12h-18zM342 32h24v12h-24zM798 38h24v12h-24zM841 28h18v12h-18zM891 38h18v12h-18zM928 38h18v12h-18zM965 38h18v12h-18zM1002 38h24v12h-24zM1045 28h18v12h-18zM1082 32h24v12h-24zM1125 32h24v12h-24zM22 102h18v12h-18zM59 102h24v12h-24zM102 98h30v12h-30zM151 102h18v12h-18zM188 102h24v12h-24zM231 102h18v12h-18zM281 108h30v12h-30zM330 108h24v12h-24zM373 108h24v12h-24zM798 102h24v12h-24zM841 108h24v12h-24zM884 108h30v12h-30zM933 102h18v12h-18zM970 102h30v12h-30zM1019 108h24v12h-24zM1062 108h24v12h-24zM1118 108h18v12h-18zM1155 98h30v12h-30zM22 172h18v12h-18zM59 168h30v12h-30zM108 168h24v12h-24zM373 172h24v12h-24zM798 178h18v12h-18zM835 172h24v12h-24z"
+        />
+        <path class="s-lampgloed" d="M236 150L130 40H350z" />
+        <path class="s-doos open" d="M160 214v-52h150v52z" />
+        <path class="s-doosklep" d="M160 162l-26-20h52l12 20zM310 162l26-20h-52l-12 20z" />
+        <path class="s-etiket" d="M206 178h58v20h-58z" />
+        <path class="s-papier" d="M204 162l8-40 56 6-6 34z" />
+        <circle class="s-zegel" cx="238" cy="148" r="7" />
+        <path class="s-ijzer" d="M900 126h150v72H900zM966 198h18v10h22v6h-62v-6h22z" />
+        <path class="s-schermgloed" d="M906 132h138v60H906z" />
+        <path class="s-inkt" d="M916 146h54M916 158h74M916 170h40M1006 144h28v36h-28z" />
+      </svg>
+    </div>
+
+    <div class="tafel">
       <h2 class="era-kop se" data-i18n="dua-2034.body.era-kop">Bureau X, 2034. Het koude spoor.</h2>
       <p class="era-sub" data-i18n="dua-2034.body.era-sub">
         De Archivaris leest. De Restaurateur onderzoekt. En vergeet niet: jullie kennen de afloop
@@ -273,6 +321,62 @@
         <h3 data-i18n="dua-2034.s-kluis.h3">
           ② Bagagekluizen, Noordstation <span class="hintje">(P2)</span>
         </h3>
+        <p data-i18n="dua-2034.s-kluis.p">
+          Het bisdom hield bij welke brieven van D.U.A. er binnenkwamen. De map lag jaren in een
+          natte kelder.
+        </p>
+        <div class="inventaris" id="inventaris">
+          <p class="boekje-kop" data-i18n="dua-2034.inventaris.boekje-kop">
+            Bisdom Gent, inventaris briefwisseling D.U.A.
+          </p>
+          <ol class="brievenlijst">
+            <li>
+              <b translate="no">I</b> <span data-i18n="dua-2034.inventaris.span">ontvangen</span>
+            </li>
+            <li>
+              <b translate="no">II</b> <span data-i18n="dua-2034.inventaris.span-2">ontvangen</span>
+            </li>
+            <li>
+              <b translate="no">III</b>
+              <span data-i18n="dua-2034.inventaris.span-3">ontvangen</span>
+            </li>
+            <li>
+              <b translate="no">IV</b> <span data-i18n="dua-2034.inventaris.span-4">ontvangen</span>
+            </li>
+            <li class="vlek">
+              <b translate="no">V</b>
+              <span data-i18n="dua-2034.inventaris.span-5">onleesbaar, waterschade</span>
+            </li>
+            <li>
+              <b translate="no">VI</b> <span data-i18n="dua-2034.inventaris.span-6">ontvangen</span>
+            </li>
+            <li>
+              <b translate="no">VII</b>
+              <span data-i18n="dua-2034.inventaris.span-7">ontvangen</span>
+            </li>
+            <li class="vlek">
+              <b translate="no">VIII</b>
+              <span data-i18n="dua-2034.inventaris.span-8">onleesbaar, waterschade</span>
+            </li>
+            <li>
+              <b translate="no">IX</b> <span data-i18n="dua-2034.inventaris.span-9">ontvangen</span>
+            </li>
+            <li class="anders">
+              <b translate="no">X</b>
+              <span data-i18n="dua-2034.inventaris.span-10"
+                >niet toegekomen. Postzak verloren onderweg.</span
+              >
+            </li>
+            <li>
+              <b translate="no">XI</b>
+              <span data-i18n="dua-2034.inventaris.span-11">ontvangen</span>
+            </li>
+            <li>
+              <b translate="no">XII</b>
+              <span data-i18n="dua-2034.inventaris.span-12">ontvangen</span>
+            </li>
+          </ol>
+        </div>
         <div id="ticket-inhoud">
           <p class="hintje" data-i18n="dua-2034.ticket-inhoud.hintje">
             Bewijsstuk 7 (kluisticket) is nog niet aangetroffen.
@@ -340,138 +444,188 @@
         <h3 data-i18n="dua-2034.s-getuigen.h3">
           ③ Politiedossier: plattegrond en getuigen <span class="hintje">(P3)</span>
         </h3>
-        <svg viewBox="0 0 460 240" class="svg-kader" style="max-width: 560px">
-          <rect
-            x="10"
-            y="60"
-            width="90"
-            height="120"
-            fill="#efe7d6"
-            stroke="#1d3a2f"
-            stroke-width="1.5"
-          />
+        <svg viewBox="0 0 520 290" class="svg-kader tekening grondplan">
+          <rect class="planblad" width="520" height="290" />
+          <g class="plan-muur">
+            <path d="M66 90H232V58H282V78H350A62 62 0 0 1 350 202H282V228H232V190H66z" />
+            <path d="M20 98H66V182H20z" />
+            <path d="M334 24H390V78H350L334 78z" />
+            <path d="M306 202H378V252H306z" />
+            <path d="M232 22H282V58H232z" />
+            <path d="M238 228H276V252H238z" />
+          </g>
+          <path class="plan-koor" d="M282 104H346A36 36 0 0 1 346 176H282z" />
+          <g class="plan-pilaar">
+            <circle cx="106" cy="114" r="3.5" />
+            <circle cx="106" cy="166" r="3.5" />
+            <circle cx="138" cy="114" r="3.5" />
+            <circle cx="138" cy="166" r="3.5" />
+            <circle cx="170" cy="114" r="3.5" />
+            <circle cx="170" cy="166" r="3.5" />
+            <circle cx="202" cy="114" r="3.5" />
+            <circle cx="202" cy="166" r="3.5" />
+          </g>
+          <g class="hoog-raam">
+            <path d="M296 78L318 78" />
+            <path d="M392 88L408 104" />
+            <path d="M414 116L418 132" />
+            <path d="M418 148L414 164" />
+            <path d="M408 176L392 192" />
+            <path d="M296 202L306 202" />
+          </g>
+          <g class="altaarstuk">
+            <path d="M348 32h28v13h-28zM348 32l-7 4v13l7-4zM376 32l7 4v13l-7-4z" />
+          </g>
+          <g class="tralie">
+            <rect x="329" y="247" width="26" height="9" />
+            <path d="M335.5 247v9M342.0 247v9M348.5 247v9" />
+          </g>
+          <g class="tralie">
+            <rect x="244" y="18" width="26" height="9" />
+            <path d="M250.5 18v9M257.0 18v9M263.5 18v9" />
+          </g>
+          <path class="grote-poort" d="M20 122a18 18 0 0 1 0 36M20 122v36" />
+          <path class="kleine-deur" d="M250 252h14M250 252a14 14 0 0 1 14 14" />
+          <circle class="zone-schijf" cx="43" cy="140" r="12" />
+          <text class="zone-nr" x="43" y="145" text-anchor="middle" translate="no">5</text>
           <text
-            x="55"
-            y="125"
-            font-size="11"
+            class="zone-naam"
+            x="43"
+            y="200"
+            text-anchor="middle"
             data-i18n="dua-2034.plan.westportaal"
-            text-anchor="middle"
           >
-            5 · Westportaal
+            Westportaal
           </text>
-          <rect
-            x="110"
-            y="60"
-            width="120"
-            height="120"
-            fill="#efe7d6"
-            stroke="#1d3a2f"
-            stroke-width="1.5"
-          />
+          <circle class="zone-schijf" cx="152" cy="134" r="12" />
+          <text class="zone-nr" x="152" y="139" text-anchor="middle" translate="no">2</text>
           <text
-            x="170"
-            y="125"
-            font-size="11"
+            class="zone-naam"
+            x="152"
+            y="158"
+            text-anchor="middle"
             data-i18n="dua-2034.plan.middenschip"
-            text-anchor="middle"
           >
-            2 · Middenschip
+            Middenschip
           </text>
-          <rect
-            x="240"
-            y="60"
-            width="80"
-            height="55"
-            fill="#efe7d6"
-            stroke="#1d3a2f"
-            stroke-width="1.5"
-          />
+          <circle class="zone-schijf" cx="397" cy="140" r="12" />
+          <text class="zone-nr" x="397" y="145" text-anchor="middle" translate="no">1</text>
           <text
-            x="280"
-            y="92"
-            font-size="11"
+            class="zone-naam"
+            x="424"
+            y="144"
+            text-anchor="start"
             data-i18n="dua-2034.plan.kooromgang"
-            text-anchor="middle"
           >
-            1 · Kooromgang
+            Kooromgang
           </text>
-          <rect
-            x="240"
-            y="125"
-            width="80"
-            height="55"
-            fill="#efe7d6"
-            stroke="#1d3a2f"
-            stroke-width="1.5"
-          />
+          <circle class="zone-schijf" cx="362" cy="62" r="12" />
+          <text class="zone-nr" x="362" y="67" text-anchor="middle" translate="no">9</text>
           <text
-            x="280"
-            y="157"
-            font-size="11"
+            class="zone-naam"
+            x="398"
+            y="52"
+            text-anchor="start"
             data-i18n="dua-2034.plan.vijdkapel"
-            text-anchor="middle"
           >
-            9 · Vijdkapel
+            Vijdkapel
           </text>
-          <rect
-            x="330"
-            y="60"
-            width="80"
-            height="55"
-            fill="#efe7d6"
-            stroke="#1d3a2f"
-            stroke-width="1.5"
-          />
+          <circle class="zone-schijf" cx="342" cy="222" r="12" />
+          <text class="zone-nr" x="342" y="227" text-anchor="middle" translate="no">3</text>
           <text
-            x="370"
-            y="92"
-            font-size="11"
+            class="zone-naam"
+            x="386"
+            y="232"
+            text-anchor="start"
             data-i18n="dua-2034.plan.sacristie"
-            text-anchor="middle"
           >
-            3 · Sacristie
+            Sacristie
           </text>
-          <rect
-            x="330"
-            y="125"
-            width="80"
-            height="55"
-            fill="#efe7d6"
-            stroke="#1d3a2f"
-            stroke-width="1.5"
-          />
+          <circle class="zone-schijf" cx="257" cy="240" r="12" />
+          <text class="zone-nr" x="257" y="245" text-anchor="middle" translate="no">4</text>
           <text
-            x="370"
-            y="157"
-            font-size="11"
+            class="zone-naam"
+            x="224"
+            y="268"
+            text-anchor="end"
             data-i18n="dua-2034.plan.zijdeur"
-            text-anchor="middle"
           >
-            4 · Zijdeur
+            Zijdeur
+          </text>
+          <circle class="zone-schijf" cx="257" cy="42" r="12" />
+          <text class="zone-nr" x="257" y="47" text-anchor="middle" translate="no">7</text>
+          <text class="zone-naam" x="224" y="40" text-anchor="end" data-i18n="dua-2034.plan.crypte">
+            Crypte
           </text>
         </svg>
-        <p style="margin: 10px 0 4px">
-          <b data-i18n="dua-2034.s-getuigen.b">Getuigen, 11 april 1934:</b>
-        </p>
+        <ul class="plan-legende">
+          <li>
+            <svg viewBox="0 0 34 16" width="34" height="16" aria-hidden="true">
+              <g class="tralie">
+                <rect x="4" y="3" width="26" height="9" />
+                <path d="M10.5 3v9M17.0 3v9M23.5 3v9" />
+              </g>
+            </svg>
+            <span data-i18n="dua-2034.s-getuigen.span">raam met tralies</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 34 16" width="34" height="16" aria-hidden="true">
+              <g class="hoog-raam"><path d="M4 8h26" /></g>
+            </svg>
+            <span data-i18n="dua-2034.s-getuigen.span-2">hoog raam</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 34 16" width="34" height="16" aria-hidden="true">
+              <g class="altaarstuk"><path d="M9 2h16v11H9zM9 2L4 4v11l5-2zM25 2l5 2v11l-5-2z" /></g>
+            </svg>
+            <span data-i18n="dua-2034.s-getuigen.span-3">altaarstuk</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 34 16" width="34" height="16" aria-hidden="true">
+              <path class="grote-poort" d="M4 14a13 13 0 0 1 26 0z" />
+            </svg>
+            <span data-i18n="dua-2034.s-getuigen.span-4">grote poort</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 34 16" width="34" height="16" aria-hidden="true">
+              <path class="kleine-deur" d="M10 14h12M10 14A12 12 0 0 1 22 2v12" />
+            </svg>
+            <span data-i18n="dua-2034.s-getuigen.span-5">kleine deur</span>
+          </li>
+        </ul>
         <p data-i18n="dua-2034.s-getuigen.p">
-          ⏱ 00:15, Koster: "gestommel bij de <b>sacristie</b>."
+          De politie nam op 11 april 1934 vier verklaringen op. Niet iedereen vertelt de waarheid.
         </p>
-        <p data-i18n="dua-2034.s-getuigen.p-2">
-          ⏱ 00:40, Nachtwaker: "lichtschijnsel in de <b>kooromgang</b>."
-        </p>
-        <p data-i18n="dua-2034.s-getuigen.p-3">
-          ⏱ 01:05, Buurman: "bij <b>volle maan</b> zag ik twee mannen aan het <b>westportaal</b>,
-          haarscherp."
-        </p>
-        <p data-i18n="dua-2034.s-getuigen.p-4">
-          ⏱ 01:20, Melkboer: "beweging bij de <b>Vijdkapel</b>, daarna sloeg de <b>zijdeur</b>."
-        </p>
-        <p class="hintje" style="margin-top: 8px" data-i18n="dua-2034.s-getuigen.hintje">
-          De Gentenaar, 11 april: "het was die nacht zwaar bewolkt en aardedonker; de
-          straatverlichting was gedoofd." Eén getuige liegt dus. En 1934 stond erbij: vraag het hen.
-        </p>
-        <p style="margin: 10px 0 6px" data-i18n="dua-2034.s-getuigen.p-5">
-          Zonenummers van de route, in volgorde:
+        <ul class="getuigen" id="getuigen">
+          <li>
+            <b data-i18n="dua-2034.getuigen.b">De koster</b
+            ><span data-i18n="dua-2034.getuigen.span"
+              >"De crypte heeft ook tralies voor het raam, maar die was op slot. De enige sleutel
+              lag bij mij thuis."</span
+            >
+          </li>
+          <li>
+            <b data-i18n="dua-2034.getuigen.b-2">De nachtwaker</b
+            ><span data-i18n="dua-2034.getuigen.span-2"
+              >"Ik zag een schijnsel in de kooromgang. Hoe laat het was, weet ik niet meer."</span
+            >
+          </li>
+          <li>
+            <b data-i18n="dua-2034.getuigen.b-3">De buurman</b
+            ><span data-i18n="dua-2034.getuigen.span-3"
+              >"Het was volle maan, ik zag ze haarscherp. Twee mannen kwamen door de grote poort van
+              het westportaal naar buiten."</span
+            >
+          </li>
+          <li>
+            <b data-i18n="dua-2034.getuigen.b-4">De melkboer</b
+            ><span data-i18n="dua-2034.getuigen.span-4"
+              >"Ik hoorde een motor starten. Van welke kant het kwam, kan ik niet zeggen."</span
+            >
+          </li>
+        </ul>
+        <p style="margin: 10px 0 6px" data-i18n="dua-2034.s-getuigen.p-2">
+          Langs welke zones liepen de dragers? Vul de nummers in, in volgorde:
         </p>
         <div style="display: flex; gap: 8px">
           <input
@@ -530,137 +684,175 @@
             Honderd jaar later staat de kamer er nog, als museum. Ergens ligt het mapje dat de
             huiszoeking overleefde. Waar heeft D.U.A. het gelaten?
           </p>
-          <svg viewBox="0 0 460 230" class="svg-kader">
-            <rect
-              class="klikbaar"
-              data-plek="kast"
-              x="15"
-              y="25"
-              width="75"
-              height="150"
-              fill="#6e5a40"
-              stroke="#3f3324"
-              stroke-width="2"
+          <svg viewBox="0 0 460 230" class="svg-kader tekening">
+            <rect class="muur" width="460" height="172" />
+            <path
+              class="behang"
+              d="M14 0V172M36 0V172M58 0V172M80 0V172M102 0V172M124 0V172M146 0V172M168 0V172M190 0V172M212 0V172M234 0V172M256 0V172M278 0V172M300 0V172M322 0V172M344 0V172M366 0V172M388 0V172M410 0V172M432 0V172M454 0V172"
             />
-            <text
-              x="52.5"
-              y="105"
-              font-size="12"
-              fill="#f5f0e8"
-              style="pointer-events: none"
-              data-i18n="dua-2034.museum.kast"
-              text-anchor="middle"
-            >
-              KAST
-            </text>
-            <rect
-              class="klikbaar"
-              data-plek="bureau"
-              x="110"
-              y="120"
-              width="140"
-              height="60"
-              fill="#8a6f4d"
-              stroke="#3f3324"
-              stroke-width="2"
+            <rect class="vloer" y="172" width="460" height="58" />
+            <rect class="plint" y="168" width="460" height="6" />
+            <path
+              class="naad"
+              d="M0 190H460M0 209H460M40 174L20 230M130 174L118 230M230 174V230M330 174L342 230M420 174L440 230"
             />
-            <text
-              x="180"
-              y="155"
-              font-size="12"
-              fill="#f5f0e8"
-              style="pointer-events: none"
-              data-i18n="dua-2034.museum.bureau"
-              text-anchor="middle"
-            >
-              BUREAU
-            </text>
-            <circle
-              class="klikbaar"
-              data-plek="vensterbank"
-              cx="395"
-              cy="55"
-              r="20"
-              fill="#d8c98e"
-              stroke="#3f3324"
-              stroke-width="2"
-            />
-            <text
-              x="368"
-              y="92"
-              font-size="10"
-              fill="#3f3324"
-              style="pointer-events: none"
-              data-i18n="dua-2034.museum.vensterbank"
-            >
-              VENSTERBANK
-            </text>
-            <rect
-              class="klikbaar"
-              data-plek="schouw"
-              x="270"
-              y="40"
-              width="70"
-              height="140"
-              fill="#9c8468"
-              stroke="#3f3324"
-              stroke-width="2"
-            />
-            <text
-              x="305"
-              y="115"
-              font-size="11"
-              fill="#f5f0e8"
-              style="pointer-events: none"
-              data-i18n="dua-2034.museum.schouw"
-              text-anchor="middle"
-            >
-              SCHOUW
-            </text>
-            <rect
-              class="klikbaar"
-              data-plek="boekenrek"
-              x="110"
-              y="25"
-              width="140"
-              height="55"
-              fill="#7a6248"
-              stroke="#3f3324"
-              stroke-width="2"
-            />
-            <text
-              x="180"
-              y="58"
-              font-size="11"
-              fill="#f5f0e8"
-              style="pointer-events: none"
-              data-i18n="dua-2034.museum.boekenrek"
-              text-anchor="middle"
-            >
-              BOEKENREK
-            </text>
-            <rect
-              class="klikbaar"
-              data-plek="vloerplank"
-              x="355"
-              y="150"
-              width="90"
-              height="30"
-              fill="#b3a07c"
-              stroke="#3f3324"
-              stroke-width="2"
-            />
-            <text
-              x="400"
-              y="170"
-              font-size="10"
-              fill="#2b2620"
-              style="pointer-events: none"
-              data-i18n="dua-2034.museum.vloerplank"
-              text-anchor="middle"
-            >
-              VLOERPLANK
-            </text>
+            <path class="lichtval" d="M362 104L436 104L404 230L250 230Z" />
+            <g class="klikbaar" data-plek="kast">
+              <rect class="raakvlak" x="12" y="26" width="82" height="152" />
+              <path class="hout-d" d="M12 26h82v7H12z" />
+              <rect class="hout" x="16" y="33" width="74" height="138" />
+              <path
+                class="lijn"
+                d="M53 33V171M22 40h25v56H22zM22 104h25v60H22zM59 40h25v56H59zM59 104h25v60H59z"
+              />
+              <circle class="messing" cx="49" cy="102" r="2" />
+              <circle class="messing" cx="57" cy="102" r="2" />
+              <path class="hout-d" d="M18 171h8v8h-8zM80 171h8v8h-8z" />
+              <text
+                class="plek-label"
+                x="53"
+                y="122"
+                text-anchor="middle"
+                data-i18n="dua-2034.museum.kast"
+              >
+                KAST
+              </text>
+            </g>
+            <g class="klikbaar" data-plek="boekenrek">
+              <rect class="raakvlak" x="108" y="22" width="144" height="60" />
+              <rect class="hout-d" x="110" y="22" width="140" height="58" />
+              <rect class="diep" x="115" y="26" width="130" height="50" />
+              <rect class="boek2" x="117" y="31.0" width="6" height="18.0" />
+              <rect class="boek1" x="123" y="30.8" width="8" height="18.2" />
+              <rect class="boek2" x="131" y="33.1" width="8" height="15.9" />
+              <rect class="boek4" x="139" y="31.3" width="8" height="17.7" />
+              <rect class="boek2" x="147" y="33.3" width="6" height="15.7" />
+              <rect class="boek1" x="153" y="30.1" width="8" height="18.9" />
+              <rect class="boek1" x="161" y="32.8" width="5" height="16.2" />
+              <rect class="boek4" x="166" y="31.7" width="7" height="17.3" />
+              <rect class="boek4" x="173" y="32.2" width="8" height="16.8" />
+              <rect class="boek1" x="181" y="29.2" width="6" height="19.8" />
+              <rect class="boek4" x="192" y="33.4" width="8" height="15.6" />
+              <rect class="boek4" x="200" y="32.1" width="7" height="16.9" />
+              <rect class="boek3" x="207" y="31.0" width="8" height="18.0" />
+              <rect class="boek2" x="215" y="29.3" width="5" height="19.7" />
+              <rect class="boek1" x="220" y="28.6" width="7" height="20.4" />
+              <rect class="boek3" x="227" y="30.7" width="6" height="18.3" />
+              <rect class="boek4" x="233" y="31.7" width="5" height="17.3" />
+              <rect class="hout" x="115" y="49" width="130" height="4" />
+              <rect class="boek4" x="117" y="58.4" width="6" height="16.6" />
+              <rect class="boek2" x="123" y="60.2" width="5" height="14.8" />
+              <rect class="boek1" x="128" y="58.2" width="6" height="16.8" />
+              <rect class="boek2" x="134" y="58.3" width="8" height="16.7" />
+              <rect class="boek2" x="142" y="60.2" width="8" height="14.8" />
+              <rect class="boek4" x="150" y="57.4" width="7" height="17.6" />
+              <rect class="boek3" x="157" y="56.1" width="8" height="18.9" />
+              <rect class="boek4" x="170" y="58.3" width="5" height="16.7" />
+              <rect class="boek1" x="180" y="58.6" width="5" height="16.4" />
+              <rect class="boek2" x="185" y="57.1" width="6" height="17.9" />
+              <rect class="boek2" x="191" y="57.6" width="5" height="17.4" />
+              <rect class="boek4" x="196" y="56.1" width="8" height="18.9" />
+              <rect class="boek4" x="204" y="55.3" width="7" height="19.7" />
+              <rect class="boek3" x="211" y="57.4" width="5" height="17.6" />
+              <rect class="boek2" x="216" y="57.5" width="8" height="17.5" />
+              <rect class="boek1" x="224" y="57.4" width="7" height="17.6" />
+              <rect class="boek1" x="231" y="58.6" width="6" height="16.4" />
+              <rect class="boek4" x="237" y="59.0" width="6" height="16.0" />
+              <rect class="hout" x="108" y="76" width="144" height="5" />
+              <text
+                class="plek-label"
+                x="180"
+                y="55"
+                text-anchor="middle"
+                data-i18n="dua-2034.museum.boekenrek"
+              >
+                BOEKENREK
+              </text>
+            </g>
+            <g class="klikbaar" data-plek="bureau">
+              <rect class="raakvlak" x="106" y="92" width="148" height="92" />
+              <path class="hout-d" d="M112 132h8v52h-8zM240 132h8v52h-8z" />
+              <rect class="hout" x="106" y="124" width="148" height="9" />
+              <rect class="hout-m" x="114" y="133" width="132" height="24" />
+              <path class="lijn" d="M158 133v24M202 133v24" />
+              <circle class="messing" cx="136" cy="145" r="2" />
+              <circle class="messing" cx="180" cy="145" r="2" />
+              <circle class="messing" cx="224" cy="145" r="2" />
+              <path class="ijzer" d="M150 124l4-13h28l4 13zM156 111v-6h24v6z" />
+              <path class="blad" d="M160 105V92h16v13z" />
+              <path class="messing" d="M222 124h16v-3h-6V104h-4v17h-6z" />
+              <path class="lampkap" d="M216 104q14-16 28 0z" />
+              <text
+                class="plek-label"
+                x="180"
+                y="171"
+                text-anchor="middle"
+                data-i18n="dua-2034.museum.bureau"
+              >
+                BUREAU
+              </text>
+            </g>
+            <g class="klikbaar" data-plek="schouw">
+              <rect class="raakvlak" x="264" y="34" width="88" height="142" />
+              <path class="steen" d="M272 66h72v110h-72z" />
+              <path class="steen-d" d="M264 58h88v9h-88z" />
+              <path class="diep" d="M286 176v-46q22-26 44 0v46z" />
+              <path class="gloed" d="M296 176q2-16 9-20 0 8 5 6 2-12 8-16-1 12 5 16 3 6 0 14z" />
+              <path class="lijn" d="M272 92h72M272 118h12M332 118h12M290 67v25M326 67v25" />
+              <path class="hout-d" d="M298 58V44q10-12 20 0v14z" />
+              <circle class="blad" cx="308" cy="47" r="6" />
+              <path class="lijn" d="M308 47v-4M308 47h3" />
+              <text
+                class="plek-label"
+                x="308"
+                y="110"
+                text-anchor="middle"
+                data-i18n="dua-2034.museum.schouw"
+              >
+                SCHOUW
+              </text>
+            </g>
+            <g class="klikbaar" data-plek="vensterbank">
+              <rect class="raakvlak" x="352" y="16" width="94" height="104" />
+              <rect class="hout-d" x="358" y="16" width="82" height="80" />
+              <rect class="lucht" x="363" y="21" width="72" height="75" />
+              <path
+                class="skyline"
+                d="M363 96V82h8V70l3-6 3 6v12h8V62l4-12 4 12v20h9V58h3v-5h8v5h3v24h9v14z"
+              />
+              <path class="kozijn" d="M399 21v75M363 56h72" />
+              <rect class="hout" x="352" y="96" width="94" height="8" />
+              <text
+                class="plek-label"
+                x="399"
+                y="117"
+                text-anchor="middle"
+                data-i18n="dua-2034.museum.vensterbank"
+              >
+                VENSTERBANK
+              </text>
+            </g>
+            <g class="klikbaar" data-plek="vloerplank">
+              <rect class="raakvlak" x="346" y="180" width="98" height="46" />
+              <path class="diep" d="M352 192h82l4 15h-88z" />
+              <path class="hout-m" d="M354 187l83 3 3 14-88-1z" />
+              <path class="lijn" d="M362 194l64 2" />
+              <circle class="messing" cx="361" cy="198" r="1.5" />
+              <circle class="messing" cx="430" cy="200" r="1.5" />
+              <text
+                class="plek-label"
+                x="396"
+                y="221"
+                text-anchor="middle"
+                data-i18n="dua-2034.museum.vloerplank"
+              >
+                VLOERPLANK
+              </text>
+            </g>
+            <g class="koord">
+              <path d="M8 196q56 22 104 0t104 0 104 0" />
+              <path class="paal" d="M8 188v36M112 188v36M216 188v36M320 188v36" />
+            </g>
           </svg>
           <p class="hintje" id="museum-status"></p>
         </div>
@@ -684,16 +876,39 @@
       <!-- Stadsarchief -->
       <div class="stuk verborgen" id="s-stadsarchief">
         <h3 data-i18n="dua-2034.body.h3-3">Stadsarchief: een eeuw Gent</h3>
-        <p data-i18n="dua-2034.body.p-3">
-          "Het <b>Belfort</b> en het <b>Gravensteen</b> werden in de loop van de twintigste eeuw
-          volledig gerestaureerd; elke ruimte werd daarbij geïnventariseerd. Het <b>station</b> werd
-          meermaals verbouwd, de oude kelders bleven niet bewaard. Alleen de <b>kathedraal</b> bleef
-          al die jaren open voor het publiek, dag na dag, en werd nooit volledig ontruimd."
+        <p data-i18n="dua-2034.s-stadsarchief.p">
+          Vier fiches uit de kaartenbak, één per gebouw op het stadsplan.
         </p>
-        <p class="hintje" data-i18n="dua-2034.body.hintje-2">
-          Een bergplaats moet honderd jaar overleven. Vertel 1934 wat de eeuw overleeft, voor zij
-          kiezen.
-        </p>
+        <ul class="fiches" id="fiches">
+          <li>
+            <b data-i18n="dua-2034.fiches.b">Belfort</b><i translate="no">1980</i
+            ><span data-i18n="dua-2034.fiches.span"
+              >Na jaren van restauratie krijgt de spits op 8 november een nieuwe draak. In de toren
+              hangt nog altijd de beiaard.</span
+            >
+          </li>
+          <li>
+            <b data-i18n="dua-2034.fiches.b-2">Gravensteen</b><i translate="no">1980</i
+            ><span data-i18n="dua-2034.fiches.span-2"
+              >Archeologen graven de bodem van de donjon open. Ze vinden er resten van een houten
+              gebouw.</span
+            >
+          </li>
+          <li>
+            <b data-i18n="dua-2034.fiches.b-3">Sint-Baafskathedraal</b><i translate="no">2021</i
+            ><span data-i18n="dua-2034.fiches.span-3"
+              >Het Lam Gods verhuist naar een andere kapel in dezelfde kerk. Op 25 maart opent er
+              een bezoekerscentrum.</span
+            >
+          </li>
+          <li>
+            <b data-i18n="dua-2034.fiches.b-4">Sint-Pietersstation</b><i translate="no">2010-2032</i
+            ><span data-i18n="dua-2034.fiches.span-4"
+              >Spoor na spoor en perron na perron wordt opgebroken en vernieuwd, met de
+              reizigerstunnels eronder.</span
+            >
+          </li>
+        </ul>
       </div>
 
       <!-- ⑤ Stadsplan -->
@@ -701,74 +916,89 @@
         <h3 data-i18n="dua-2034.s-pin.h3">⑤ Het stadsplan <span class="hintje">(P5)</span></h3>
         <div id="pin-spel">
           <p data-i18n="dua-2034.pin-spel.p">
-            "Op een plaats waar noch ik, noch iemand anders het kan weghalen zonder de aandacht van
-            het publiek te wekken." 1934 weet waar. Maar mag het niet zeggen. Stel de juiste vragen
-            en klik op dezelfde plek.
+            1934 verstopt het paneel op een van deze vier plekken. De plek mogen ze niet noemen, hun
+            voorwaarden wel. Klik op het gebouw dat overblijft.
           </p>
-          <svg viewBox="0 0 420 260" class="svg-kader kaartplek" id="kaart-2034">
+          <svg viewBox="0 0 420 260" class="svg-kader kaartplek tekening" id="kaart-2034">
+            <rect class="kaartblad" width="420" height="260" />
             <path
-              d="M0,200 C120,180 300,220 420,190"
-              stroke="#7fa0b5"
-              stroke-width="14"
-              fill="none"
+              class="blokken"
+              d="M14 20h48v30h-48zM14 58h38v34h-38zM14 104h46v28h-46zM136 18h40v28h-40zM134 54h26v40h-26zM134 106h30v32h-30zM184 14h60v30h-60zM252 20h34v30h-34zM250 64h28v38h-28zM250 112h40v34h-40zM302 112h44v30h-44zM364 24h42v40h-42zM368 76h38v30h-38zM356 118h50v28h-50zM80 122h40v22h-40zM138 212h50v30h-50zM202 220h44v26h-44zM262 216h52v30h-52zM330 212h60v34h-60zM20 224h46v24h-46zM82 222h40v26h-40z"
             />
-            <text x="12" y="186" font-size="10" fill="#5a7382" data-i18n="dua-2034.kaart.leie">
-              de Leie
-            </text>
-            <rect
-              x="180"
-              y="80"
-              width="56"
-              height="80"
-              fill="#cabfa9"
-              stroke="#3f3324"
-              data-plek="sintbaafs"
-            />
-            <text x="166" y="70" font-size="10" fill="#3f3324" data-i18n="dua-2034.kaart.sintbaafs">
-              Sint-Baafskathedraal
-            </text>
-            <rect
-              x="80"
-              y="60"
-              width="44"
-              height="44"
-              fill="#cabfa9"
-              stroke="#3f3324"
-              data-plek="belfort"
-            />
-            <text x="76" y="52" font-size="10" fill="#3f3324" data-i18n="dua-2034.kaart.belfort">
-              Belfort
-            </text>
-            <rect
-              x="300"
-              y="50"
-              width="50"
-              height="36"
-              fill="#cabfa9"
-              stroke="#3f3324"
-              data-plek="station"
-            />
-            <text x="282" y="42" font-size="10" fill="#3f3324" data-i18n="dua-2034.kaart.station">
-              St-Pietersstation
-            </text>
-            <rect
-              x="60"
-              y="170"
-              width="50"
-              height="30"
-              fill="#cabfa9"
-              stroke="#3f3324"
-              data-plek="gravensteen"
-            />
-            <text
-              x="52"
-              y="162"
-              font-size="10"
-              fill="#3f3324"
-              data-i18n="dua-2034.kaart.gravensteen"
-            >
-              Gravensteen
-            </text>
+            <path class="water" d="M-6 206C110 184 160 176 214 190S340 216 426 184" />
+            <path class="water smal" d="M132 186C124 150 128 90 122-6" />
+            <path class="brug" d="M170 172v26M270 184v26M112 78h22" />
+            <text class="kaart-naam" x="330" y="205" data-i18n="dua-2034.kaart.leie">de Leie</text>
+            <g data-plek="sintbaafs">
+              <rect class="raakvlak" x="184" y="62" width="56" height="100" />
+              <path
+                class="gebouw"
+                d="M188 160v-46l24-14 24 14v46zM194 114V72l3-8 3 8 4-3 3 3 3-8 3 8v28z"
+              />
+              <path
+                class="lijn"
+                d="M200 82v12M208 82v12M212 124v16M200 126v14M224 126v14M206 160v-12q6-8 12 0v12"
+              />
+              <text
+                class="plek-label"
+                x="212"
+                y="174"
+                text-anchor="middle"
+                data-i18n="dua-2034.kaart.sintbaafs"
+              >
+                Sint-Baafskathedraal
+              </text>
+            </g>
+            <g data-plek="belfort">
+              <rect class="raakvlak" x="80" y="8" width="44" height="98" />
+              <path class="gebouw" d="M90 104V58h4V40l8-24 8 24v18h4v46z" />
+              <path class="lijn" d="M102 16V8M99 10h7M96 68h12M102 74v14M94 58h16" />
+              <circle class="lijn" cx="102" cy="50" r="4" />
+              <text
+                class="plek-label"
+                x="102"
+                y="118"
+                text-anchor="middle"
+                data-i18n="dua-2034.kaart.belfort"
+              >
+                Belfort
+              </text>
+            </g>
+            <g data-plek="station">
+              <rect class="raakvlak" x="288" y="30" width="72" height="62" />
+              <path class="gebouw" d="M290 90V66h22V38l6-8 6 8v28h34v24z" />
+              <path
+                class="lijn"
+                d="M296 90V78q4-6 8 0v12M330 90V78q4-6 8 0v12M344 90V78q4-6 8 0v12M318 46v5h4"
+              />
+              <circle class="lijn" cx="318" cy="47" r="5" />
+              <text
+                class="plek-label"
+                x="324"
+                y="104"
+                text-anchor="middle"
+                data-i18n="dua-2034.kaart.station"
+              >
+                St-Pietersstation
+              </text>
+            </g>
+            <g data-plek="gravensteen">
+              <rect class="raakvlak" x="54" y="152" width="74" height="56" />
+              <path
+                class="gebouw"
+                d="M56 206v-34h6v5h6v-5h6v5h4v-23h5v5h5v-5h5v5h5v-5h5v23h4v-5h6v5h6v-5h6v34z"
+              />
+              <path class="lijn" d="M84 206v-12q7-9 14 0v12M88 168h8M66 188v6M116 188v6" />
+              <text
+                class="plek-label"
+                x="90"
+                y="219"
+                text-anchor="middle"
+                data-i18n="dua-2034.kaart.gravensteen"
+              >
+                Gravensteen
+              </text>
+            </g>
           </svg>
         </div>
         <div class="hint-blok" id="hint-p5">

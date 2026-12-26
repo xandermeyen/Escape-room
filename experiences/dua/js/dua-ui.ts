@@ -47,12 +47,38 @@ let strafMs = 0;
 let metaGeladen = false;
 let timerInterval: ReturnType<typeof setInterval> | null = null;
 let w10 = false;
+let klokGevraagd = false;
 
-export async function startDuaTimer(code: string): Promise<void> {
+/**
+ * De klok start pas na de handdruk (P0): wachten op een teamgenoot kost geen
+ * speeltijd, en "gestart" in het host-paneel betekent dat beide kanten er waren.
+ * Roep dit aan bij elke statusupdate.
+ */
+export async function volgDuaKlok(code: string, handdrukKlaar: boolean): Promise<void> {
+  if (!handdrukKlaar) {
+    if (!klokGevraagd) return;
+    // Een gereset spel (demo): terug naar de volle tijd.
+    klokGevraagd = false;
+    w10 = false;
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = null;
+    const el = document.getElementById('dua-timer');
+    el?.classList.remove('alarm');
+    if (el) el.textContent = formateerTijd(TIJDSLIMIET_MS);
+    return;
+  }
+  if (klokGevraagd) return;
+  klokGevraagd = true;
+  // Mislukt het schrijven, dan probeert de volgende statusupdate het opnieuw.
+  if (!(await startDuaTimer(code))) klokGevraagd = false;
+}
+
+async function startDuaTimer(code: string): Promise<boolean> {
   // zorgStartTijd wacht op de anonieme login en maakt een geweigerde
   // schrijfactie zichtbaar (verbinding.ts), in plaats van stil te falen.
   const start = await zorgStartTijd(code);
-  if (!start) return;
+  if (!start) return false;
+  if (!klokGevraagd) return true; // ondertussen gereset
 
   if (timerInterval) clearInterval(timerInterval);
   timerInterval = setInterval(() => {
@@ -74,6 +100,7 @@ export async function startDuaTimer(code: string): Promise<void> {
       window.location.href = `tijd-voorbij.html?sessie=${encodeURIComponent(code)}`;
     }
   }, 1000);
+  return true;
 }
 
 // ── Verdenking & meta (live) ────────────────────────────────

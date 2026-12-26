@@ -46,7 +46,7 @@ import {
 import { STUKKEN_1934, machineHersteld, maakScherm, toonNieuw } from './dua-scherm.ts';
 import {
   melding,
-  startDuaTimer,
+  volgDuaKlok,
   koppelMeta,
   tekenVoortgang,
   duaHint,
@@ -543,7 +543,7 @@ function tekenKamer(): void {
 
 // ═══════════════════ P5: DE BERGPLAATS ═══════════════════
 document.getElementById('kaart-1934')?.addEventListener('click', async (e: Event) => {
-  const doel = (e.target as Element).getAttribute?.('data-plek');
+  const doel = (e.target as Element).closest('[data-plek]')?.getAttribute('data-plek');
   if (!doel) {
     fx.fout();
     return;
@@ -641,6 +641,7 @@ luisterNaarStatus(sessie, p => {
     speelStem('finale-1934', { eenmalig: `${sessie}:finale-1934` });
     melding(T.plekGevonden);
   }
+  void volgDuaKlok(sessie, !!p['p0']);
   statusGeladen = true;
   tekenScherm();
 });
@@ -658,7 +659,6 @@ koppelEasterEggs(sessie);
 koppelMeta(sessie, meta => {
   toezichtVerscherpt = (meta.verdenking || 0) >= 50;
 });
-startDuaTimer(sessie);
 
 // Host kan de sessie deactiveren → naar het tijd-voorbij-scherm
 bewaakSessieGesloten(sessie, () => {
