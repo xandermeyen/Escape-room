@@ -44,10 +44,11 @@ function sessies(): Record<string, unknown> {
         actief: true,
         ervaringsId: 'dua',
         aantalSpelers: 4,
-        puzzels: Object.fromEntries(['p0', 'p1', 'p2', 'p3', 'p4', 'p5'].map(p => [p, false])),
+        // Na de handdruk: dan ligt de typemachine op tafel.
+        puzzels: Object.fromEntries(['p0', 'p1', 'p2', 'p3', 'p4', 'p5'].map(p => [p, p === 'p0'])),
         rapport: { ingediend: false, inhoud: {} },
         dua: {
-          p0zegel: false,
+          p0zegel: true,
           brief: { letters: '', verstuurd: false },
           kluisNummer: null,
           verstopPlek: null,
@@ -121,7 +122,10 @@ async function dua(context: BrowserContext): Promise<{ s1934: Page; s2034: Page 
   await s1934.goto(`${DUA}/speler-1934.html?sessie=${DUA_CODE}&rol=schrijver`);
   const s2034 = await context.newPage();
   await s2034.goto(`${DUA}/speler-2034.html?sessie=${DUA_CODE}&rol=archivaris`);
-  for (const p of [s1934, s2034]) await p.waitForTimeout(1000);
+  for (const p of [s1934, s2034]) {
+    await p.waitForTimeout(1000);
+    await p.locator('.stem-sluit').click(); // de scène zonder ondertitel op de foto
+  }
   return { s1934, s2034 };
 }
 
@@ -275,7 +279,7 @@ test('Promo: Kamer 14 en D.U.A.', async ({ context }) => {
       boven: 'Online escape room · Gent',
       titel: 'D.U.A.',
       slogan: 'Gent, 1934. Het paneel is weg. Los het op, door de tijd heen.',
-      feiten: ['2 tot 4 spelers', '30 à 60 min', '1934 én 2034', 'In je browser'],
+      feiten: ['Best met 2, kan tot 4', '30 à 60 min', '1934 én 2034', 'In je browser'],
       beeldVoor: d1934,
       beeldAchter: d2034,
       bijschriftVoor: 'Team 1934',
@@ -304,7 +308,7 @@ test('Promo: Kamer 14 en D.U.A.', async ({ context }) => {
     boven: 'Online escape room · Belgium',
     titel: 'D.U.A.',
     slogan: 'Ghent, 1934. The panel is gone. Solve it across time.',
-    feiten: ['2 to 4 players', '30 to 60 min', '1934 and 2034', 'Game in Dutch'],
+    feiten: ['Best with 2, up to 4', '30 to 60 min', '1934 and 2034', 'Game in Dutch'],
     beeldVoor: d1934,
     beeldAchter: d2034,
     bijschriftVoor: 'Team 1934',

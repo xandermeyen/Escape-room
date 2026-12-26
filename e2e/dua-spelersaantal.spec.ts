@@ -58,6 +58,17 @@ async function zietBezet(page: Page, ...rollen: string[]): Promise<void> {
     await expect(page.locator(`#rol-kaart-${rol}`)).toHaveClass(/rol-bezet/);
 }
 
+/** Zet de hamers in de volgorde van het restauratieverslag. */
+async function herstelHamers(page: Page): Promise<void> {
+  const knoppen = page.locator('#hamerrij .hamer');
+  for (const [i, letter] of [...'TKSUNR'].entries()) {
+    const huidig = await knoppen.allTextContents();
+    if (huidig[i] === letter) continue;
+    await knoppen.nth(i).click();
+    await knoppen.nth(huidig.indexOf(letter)).click();
+  }
+}
+
 test('D.U.A. met 3 spelers: twee in 1934, één alleen in 2034, en geen vierde', async ({
   context,
 }) => {
@@ -87,11 +98,18 @@ test('D.U.A. met 3 spelers: twee in 1934, één alleen in 2034, en geen vierde',
   );
   await expect(vier).toHaveURL(/experiences\/dua\/\?sessie=/);
 
-  // Wie 2034 alleen speelt, kan ook het werk van de Archivaris doen.
+  // De lobby liet 1934 en 2034 toe: niemand krijgt nog te horen dat de andere kant leeg is.
+  await expect(drie.locator('#wacht-andere')).toBeHidden();
+
+  // Wie 2034 alleen speelt, kan ook het werk van de Archivaris doen (zodra het vrij is).
+  await een.click('#zegelknop');
+  await drie.click('#btn-zegel-bevestig');
+  await expect(drie.locator('#typekoppen .typekop-letter')).toHaveCount(6);
+  await expect(drie.locator('#s-verslag')).toBeVisible();
+  await herstelHamers(een);
   await drie.fill('#archief-zoek', 'rr-12');
   await drie.click('#btn-archief');
   await expect(drie.locator('#codekaart')).toBeVisible();
-  await expect(drie.locator('#typekoppen .typekop-letter')).toHaveCount(6);
 
   expect(fouten).toEqual([]);
 });
@@ -102,6 +120,8 @@ test('D.U.A. met 2 spelers: de tweede moet het andere tijdperk nemen', async ({ 
 
   const een = await naarRolscherm(context, CODE);
   await claim(een, 'schrijver', '1934');
+  // Alleen in 1934: de pagina zegt dat 2034 nog leeg is, met de code om door te sturen.
+  await expect(een.locator('#wacht-andere')).toContainText(CODE);
 
   const twee = await naarRolscherm(context, CODE);
   await zietBezet(twee, 'schrijver');
@@ -110,6 +130,7 @@ test('D.U.A. met 2 spelers: de tweede moet het andere tijdperk nemen', async ({ 
     'Houd deze plek vrij: er moet minstens één speler in 2034 staan.',
   );
   await claim(twee, 'archivaris', '2034');
+  await expect(een.locator('#wacht-andere')).toBeHidden();
 
   const drie = await naarRolscherm(context, CODE);
   await zietBezet(drie, 'schrijver', 'archivaris');

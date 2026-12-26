@@ -52,11 +52,12 @@ import {
 } from './dua-session.ts';
 import {
   melding,
-  startDuaTimer,
+  volgDuaKlok,
   koppelMeta,
   tekenVoortgang,
   ontgrendeld,
   duaHint,
+  koppelAanwezigheid,
   koppelMuteKnop,
   koppelEasterEggs,
   herstelHints,
@@ -66,6 +67,7 @@ import {
   meldInsigne,
   type PuzzelStatus,
 } from './dua-ui.ts';
+import { STUKKEN_2034, maakScherm, toonNieuw } from './dua-scherm.ts';
 import { startSfeer, fx, koppelTypgeluid } from './dua-audio.ts';
 import { speelStem } from './dua-stemmen.ts';
 import { startDua } from './dua-start.ts';
@@ -164,7 +166,6 @@ document.getElementById('btn-zegel-bevestig')?.addEventListener('click', async (
   fx.kerkklok(1, true);
   await voltooi(0);
   requireEl('zegel-actie').style.display = 'none';
-  document.getElementById('s-zegel')?.classList.add('klaar');
   melding(T.handdruk);
 });
 
@@ -255,8 +256,8 @@ function tekenTicket(): void {
   // Veilig: kluisNummer wordt door escHtml gehaald, de rest is statische opmaak.
   // eslint-disable-next-line no-unsanitized/property
   inhoud.innerHTML =
-    `<p style="font-family:var(--font);font-size:18px;border:1px dashed #999;padding:10px;display:inline-block">` +
-    `${escHtml(T.ticket)} ${escHtml(dua.kluisNummer[0])}<span style="color:#bbb">▓</span> · 1934</p>` +
+    `<p class="kluisticket">` +
+    `${escHtml(T.ticket)} ${escHtml(dua.kluisNummer[0])}<span class="vervaagd">▓</span> · 1934</p>` +
     `<p class="hintje">${escHtml(T.ticketUitleg)}</p>`;
   spel.style.display = puzzels['p2'] ? 'none' : 'block';
   document.getElementById('s-kluis')?.classList.toggle('klaar', !!puzzels['p2']);
@@ -315,7 +316,6 @@ document.getElementById('btn-route')?.addEventListener('click', async () => {
   if (oordeel === 'juist') {
     fx.kerkklok(3, true);
     await voltooi(3);
-    document.getElementById('s-getuigen')?.classList.add('klaar');
     melding(T.p3Opgelost);
   } else {
     fx.fout();
@@ -353,7 +353,7 @@ document.querySelectorAll<SVGElement>('#museum-spel [data-plek]').forEach(el => 
       await wisVerstopPlekAls(sessie, plek);
       return;
     }
-    el.style.fill = '#2a523f';
+    el.classList.add('gevonden');
     fx.kerkklok(4, true);
     await voltooi(4);
     melding(T.p4Opgelost);
@@ -363,7 +363,7 @@ document.querySelectorAll<SVGElement>('#museum-spel [data-plek]').forEach(el => 
 // ═══════════════════ P5: HET STADSPLAN ═══════════════════
 document.getElementById('kaart-2034')?.addEventListener('click', async (e: Event) => {
   if (puzzels['p5'] || !ontgrendeld(puzzels, 5)) return;
-  const doel = (e.target as Element).getAttribute?.('data-plek');
+  const doel = (e.target as Element).closest('[data-plek]')?.getAttribute('data-plek');
   if (!doel) {
     fx.fout();
     return;
@@ -466,12 +466,31 @@ document.getElementById('briefkaart')?.addEventListener('click', () => {
   meldInsigne('groeten-uit-geel');
 });
 
+// ═══════════════════ WAT LIGT ER OP TAFEL ═══════════════════
+const schermBijwerken = maakScherm(STUKKEN_2034);
+let duaGeladen = false;
+let statusGeladen = false;
+
+/** Pas tekenen als beide bronnen binnen zijn: anders lijkt bij een herlaad alles nieuw. */
+function tekenScherm(): void {
+  if (!duaGeladen || !statusGeladen) return;
+  const nieuw = schermBijwerken({ puzzels, dua });
+  toonNieuw(nieuw);
+  // 1934 staat in de werkkamer: de klok loopt, dus dit moet opvallen.
+  if (nieuw.includes('s-huiszoeking')) {
+    fx.scanner();
+    melding(T.verslagOpgedoken);
+  }
+}
+
 // ═══════════════════ LIVE SYNC ═══════════════════
 luisterDua(sessie, nieuw => {
   dua = nieuw;
   tekenZegel();
   tekenDoorslag();
   tekenTicket();
+  duaGeladen = true;
+  tekenScherm();
 });
 
 luisterNaarStatus(sessie, p => {
@@ -483,29 +502,22 @@ luisterNaarStatus(sessie, p => {
   tekenDoorslag();
   tekenTicket();
 
-  requireEl('museum-slot').style.display = ontgrendeld(p, 4) || p['p4'] ? 'none' : 'block';
-  requireEl('museum-spel').style.display = ontgrendeld(p, 4) || p['p4'] ? 'block' : 'none';
-  document.getElementById('s-museum')?.classList.toggle('klaar', !!p['p4']);
-
-  requireEl('pin-slot').style.display = ontgrendeld(p, 5) || p['p5'] ? 'none' : 'block';
-  requireEl('pin-spel').style.display = ontgrendeld(p, 5) || p['p5'] ? 'block' : 'none';
-  document.getElementById('s-pin')?.classList.toggle('klaar', !!p['p5']);
-
-  document.getElementById('s-rapport')?.classList.toggle('verborgen', !p['p5']);
-  if (p['p0']) document.getElementById('s-zegel')?.classList.add('klaar');
+  void volgDuaKlok(sessie, !!p['p0']);
+  statusGeladen = true;
+  tekenScherm();
 });
 
 // ═══════════════════ OPSTART ═══════════════════
 maakSvgToegankelijk('#museum-spel [data-plek], #kaart-2034 [data-plek]');
 herstelHints(sessie);
 controleerSessie(sessie);
+koppelAanwezigheid(sessie, '1934');
 koppelMuteKnop();
 koppelTypgeluid();
 startSfeer('2034');
 speelStem('intro-2034', { eenmalig: `${sessie}:intro-2034` });
 koppelEasterEggs(sessie);
 koppelMeta(sessie);
-startDuaTimer(sessie);
 
 // Host kan de sessie deactiveren → naar het tijd-voorbij-scherm
 bewaakSessieGesloten(sessie, () => {

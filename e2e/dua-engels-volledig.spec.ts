@@ -376,6 +376,19 @@ test('D.U.A. in English, start to finish with four players', async ({ context })
       'N',
       'R',
     ]);
+    // Hints in English.
+    await writer.locator('#hint-p1a .hint-knop').click();
+    await expect(writer.locator('#hint-p1a .hint-stap').first()).toBeVisible();
+    await expect(writer.locator('#hint-p1a')).toContainText('restoration report');
+    await expect(writer.getByRole('button', { name: 'Another hint' })).toBeVisible();
+
+    await herstelHamers(writer);
+    await expect(runner.locator('#s-hamers')).toHaveClass(/klaar/);
+    await runner.reload();
+    await expect(runner.locator('#s-hamers')).toHaveClass(/klaar/);
+    await expect(runner.locator('#s-brief')).toBeVisible();
+    await controleer(alle, 'P1 type bars repaired');
+
     await expect(archivist.locator('#codekaart')).toBeHidden();
     // An unknown number first, then the right document.
     await archivist.fill('#archief-zoek', 'rr-99');
@@ -386,23 +399,6 @@ test('D.U.A. in English, start to finish with four players', async ({ context })
     await archivist.click('#btn-archief');
     await expect(archivist.locator('#codekaart')).toBeVisible();
     await controleer({ archivist }, 'P1 code card found');
-
-    // Hints in English.
-    await writer.locator('#hint-p1a .hint-knop').click();
-    await expect(writer.locator('#hint-p1a .hint-stap').first()).toBeVisible();
-    await expect(writer.locator('#hint-p1a')).toContainText('restoration report');
-    await expect(writer.getByRole('button', { name: 'Ask for a hint' }).first()).toBeVisible();
-
-    await writer.locator('#typvel .lt').first().click();
-    await expect(writer.locator('#dua-melding')).toContainText('Repair the type bars first');
-    await controleer({ writer }, 'P1 click letter while locked');
-
-    await herstelHamers(writer);
-    await expect(runner.locator('#s-hamers')).toHaveClass(/klaar/);
-    await runner.reload();
-    await expect(runner.locator('#s-hamers')).toHaveClass(/klaar/);
-    await expect(runner.locator('#s-brief')).not.toHaveClass(/slot/);
-    await controleer(alle, 'P1 type bars repaired');
 
     const indexen = await woordIndexen(writer, 'LOCKER');
     for (const i of indexen.slice(0, 3)) await writer.locator(`#typvel .lt[data-i="${i}"]`).click();
@@ -459,7 +455,7 @@ test('D.U.A. in English, start to finish with four players', async ({ context })
 
     await writer.reload();
     await expect(writer.locator('#s-hamers')).toHaveClass(/klaar/);
-    await expect(writer.locator('#s-brief')).not.toHaveClass(/slot/);
+    await expect(writer.locator('#s-brief')).toHaveClass(/ingeklapt/);
 
     // ── P2: the luggage locker ──
     const wachterLinks = async (p: Page): Promise<number> =>
@@ -467,27 +463,26 @@ test('D.U.A. in English, start to finish with four players', async ({ context })
     const [wa, wb] = [await wachterLinks(writer), await wachterLinks(runner)];
     expect(Math.abs(wa - wb)).toBeLessThan(15);
 
-    // Wrong number first (14 = almost).
-    await writer.fill('#kluis-keuze', '14');
+    // Wrong number first (12 = almost).
+    await writer.fill('#kluis-keuze', '12');
     await expect
       .poll(() => wachterLinks(writer), { timeout: 20_000, intervals: [60] })
       .toBeGreaterThan(78);
     await writer.click('#btn-deponeer');
     await writer.waitForTimeout(300);
-    await controleer({ writer }, 'P2 wrong locker 14');
+    await controleer({ writer }, 'P2 wrong locker 12');
 
-    await writer.fill('#kluis-keuze', '13');
+    await writer.fill('#kluis-keuze', '11');
     await expect
       .poll(() => wachterLinks(writer), { timeout: 20_000, intervals: [60] })
       .toBeGreaterThan(78);
     await writer.click('#btn-deponeer');
-    await expect.poll(() => dbWaarde(writer, 'dua/kluisNummer')).toBe('13');
+    await expect.poll(() => dbWaarde(writer, 'dua/kluisNummer')).toBe('11');
     await controleer(alle, 'P2 deposited');
 
     await archivist.click('#btn-draai'); // first digit: 1
     await archivist.click('#btn-cijfer-ok');
-    await archivist.click('#btn-draai');
-    await archivist.click('#btn-draai'); // second digit: 3
+    // second digit: also 1
     await archivist.click('#btn-cijfer-ok');
     await expect.poll(() => dbWaarde(archivist, 'puzzels/p2')).toBe(true);
     await writer.waitForTimeout(600);
@@ -511,6 +506,8 @@ test('D.U.A. in English, start to finish with four players', async ({ context })
 
     await writer.click('#btn-kamer');
     await expect(runner.locator('#kamer')).toBeVisible();
+    await expect(archivist.locator('#dua-melding')).toContainText('search report');
+    await controleer({ archivist }, 'P4 search report turns up');
     await expect(runner.locator('#btn-kamer')).toBeHidden();
     await expect(writer.locator('#kamer-status')).toContainText('Find the key first.');
     await kamerBinnen(writer, 'kast'); // nothing
@@ -672,7 +669,11 @@ test('D.U.A. in English: easter eggs, help, end screen extras and time-up page',
   await archivist.goto(speler('archivaris', '2034'));
   await expect(archivist.locator('html')).toHaveAttribute('lang', 'en');
 
-  // Easter eggs, 2034.
+  // Easter eggs, 2034. The archive opens once the typewriter is repaired.
+  await writer.click('#zegelknop');
+  await archivist.click('#btn-zegel-bevestig');
+  await expect(writer.locator('#s-hamers')).toBeVisible();
+  await herstelHamers(writer);
   await archivist.fill('#archief-zoek', 'RR-13');
   await archivist.click('#btn-archief');
   await expect(archivist.locator('#dua-melding')).toContainText(

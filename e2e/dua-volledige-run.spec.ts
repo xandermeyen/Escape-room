@@ -136,11 +136,20 @@ test('D.U.A. van begin tot einde met vier spelers', async ({ context }) => {
   await archivaris.goto(speler('archivaris', '2034'));
   await restaurateur.goto(speler('restaurateur', '2034'));
 
+  // Bij de start ligt alleen de handdruk op tafel, in beide tijdperken.
+  await expect(schrijver.locator('.stuk:visible')).toHaveCount(1);
+  await expect(archivaris.locator('.stuk:visible')).toHaveCount(1);
+
   // ── P0: de handdruk ──
   await schrijver.click('#zegelknop');
   await expect(archivaris.locator('#btn-zegel-bevestig')).toBeVisible();
   await expect(restaurateur.locator('#btn-zegel-bevestig')).toBeVisible();
+  // Tot de handdruk staat de klok stil, ook als iedereen al binnen is.
+  await expect(schrijver.locator('#dua-timer')).toHaveText('60:00');
+  expect(await dbWaarde(schrijver, 'timerGestart')).toBeNull();
   await archivaris.click('#btn-zegel-bevestig');
+  await expect(schrijver.locator('#dua-timer')).not.toHaveText('60:00');
+  await expect(archivaris.locator('#dua-timer')).not.toHaveText('60:00');
   // Bevestigd: de knop verdwijnt bij beide 2034-spelers, ook na een herlaad.
   await expect(restaurateur.locator('#zegel-actie')).toBeHidden();
   await restaurateur.reload();
@@ -157,23 +166,23 @@ test('D.U.A. van begin tot einde met vier spelers', async ({ context }) => {
     'N',
     'R',
   ]);
-  await expect(archivaris.locator('#codekaart')).toBeHidden();
-  await archivaris.fill('#archief-zoek', 'rr-12');
-  await archivaris.click('#btn-archief');
-  await expect(archivaris.locator('#codekaart')).toBeVisible();
-  // De hint van 1934 is bereikbaar terwijl de brief nog vergrendeld is.
+  // De hint van 1934 is bereikbaar terwijl de brief er nog niet ligt.
+  await expect(schrijver.locator('#s-brief')).toBeHidden();
+  await expect(archivaris.locator('#s-archief')).toBeHidden();
   await schrijver.locator('#hint-p1a .hint-knop').click();
   await expect(schrijver.locator('#hint-p1a .hint-stap').first()).toBeVisible();
-
-  // Een letter aanklikken in de vergrendelde brief zegt wat er eerst moet gebeuren.
-  await schrijver.locator('#typvel .lt').first().click();
-  await expect(schrijver.locator('#dua-melding')).toContainText('Herstel eerst de letterhamers');
 
   await herstelHamers(schrijver);
   await expect(loper.locator('#s-hamers')).toHaveClass(/klaar/);
   await loper.reload(); // een herlaad raakt de hersteld machine niet kwijt
   await expect(loper.locator('#s-hamers')).toHaveClass(/klaar/);
-  await expect(loper.locator('#s-brief')).not.toHaveClass(/slot/);
+  await expect(loper.locator('#s-brief')).toBeVisible();
+
+  // Nu pas ligt het archief open; 2034 vindt de codekaart via RR-12.
+  await expect(archivaris.locator('#codekaart')).toBeHidden();
+  await archivaris.fill('#archief-zoek', 'rr-12');
+  await archivaris.click('#btn-archief');
+  await expect(archivaris.locator('#codekaart')).toBeVisible();
 
   const indexen = await kluisIndexen(schrijver);
   for (const i of indexen.slice(0, 3))
@@ -201,10 +210,16 @@ test('D.U.A. van begin tot einde met vier spelers', async ({ context }) => {
   await archivaris.click('#btn-woord');
   await expect.poll(() => dbWaarde(archivaris, 'puzzels/p1')).toBe(true);
 
-  // Na het versturen toont een herladen Schrijver geen "slot en klaar" door elkaar.
+  // Klaar klapt dicht, ook na een herlaad, en blijft na te lezen.
   await schrijver.reload();
-  await expect(schrijver.locator('#s-hamers')).toHaveClass(/klaar/);
-  await expect(schrijver.locator('#s-brief')).not.toHaveClass(/slot/);
+  await expect(schrijver.locator('#s-hamers')).toHaveClass(/ingeklapt/);
+  await expect(schrijver.locator('#typvel')).toBeHidden();
+  await schrijver.locator('#s-brief .stuk-klap').click();
+  await expect(schrijver.locator('#typvel')).toBeVisible();
+  // P2 en P3 liggen samen open, de werkkamer nog niet.
+  await expect(schrijver.locator('#s-kluis')).toBeVisible();
+  await expect(schrijver.locator('#s-route')).toBeVisible();
+  await expect(schrijver.locator('#s-kamer')).toBeHidden();
 
   // ── P2: de wachter loopt voor iedereen op dezelfde plek ──
   const wachterLinks = async (p: Page): Promise<number> =>
@@ -212,17 +227,16 @@ test('D.U.A. van begin tot einde met vier spelers', async ({ context }) => {
   const [wa, wb] = [await wachterLinks(schrijver), await wachterLinks(loper)];
   expect(Math.abs(wa - wb)).toBeLessThan(15);
 
-  await schrijver.fill('#kluis-keuze', '13');
+  await schrijver.fill('#kluis-keuze', '11');
   await expect
     .poll(() => wachterLinks(schrijver), { timeout: 20_000, intervals: [60] })
     .toBeGreaterThan(78);
   await schrijver.click('#btn-deponeer');
-  await expect.poll(() => dbWaarde(schrijver, 'dua/kluisNummer')).toBe('13');
+  await expect.poll(() => dbWaarde(schrijver, 'dua/kluisNummer')).toBe('11');
 
   await archivaris.click('#btn-draai'); // eerste cijfer: 1
   await archivaris.click('#btn-cijfer-ok');
-  await archivaris.click('#btn-draai');
-  await archivaris.click('#btn-draai'); // tweede cijfer: 3
+  // tweede cijfer: ook 1
   await archivaris.click('#btn-cijfer-ok');
   await expect.poll(() => dbWaarde(archivaris, 'puzzels/p2')).toBe(true);
 
@@ -236,7 +250,13 @@ test('D.U.A. van begin tot einde met vier spelers', async ({ context }) => {
   const kamerBinnen = async (p: Page, plek: string) =>
     p.locator(`#kamer [data-plek="${plek}"]`).click();
 
+  // Het huiszoekingsverslag duikt pas op als 1934 binnen is.
+  await expect(archivaris.locator('#s-museum')).toBeVisible();
+  await expect(archivaris.locator('#s-huiszoeking')).toBeHidden();
   await schrijver.click('#btn-kamer');
+  await expect(archivaris.locator('#s-huiszoeking')).toBeVisible();
+  await expect(archivaris.locator('#s-huiszoeking')).toBeInViewport();
+  await expect(archivaris.locator('#dua-melding')).toContainText('huiszoekingsverslag');
   await expect(loper.locator('#kamer')).toBeVisible(); // ook de Loper staat in de kamer
   await expect(loper.locator('#btn-kamer')).toBeHidden();
   await kamerBinnen(schrijver, 'vensterbank');
@@ -250,6 +270,7 @@ test('D.U.A. van begin tot einde met vier spelers', async ({ context }) => {
   await expect(schrijver.locator('#kamer')).toBeHidden();
   await expect(schrijver.locator('#kamer-status')).toHaveText('Vind eerst de sleutel.');
   expect(await dbWaarde(schrijver, 'dua/meta/verdenking')).toBe(15);
+  await expect(archivaris.locator('#s-huiszoeking')).toBeVisible(); // blijft liggen
 
   // Tweede poging: de politie komt, en de straf valt maar één keer (twee 1934-tabs).
   await loper.click('#btn-kamer');
@@ -298,7 +319,9 @@ test('een tijd-voorbijpagina van een lopende sessie toont de oplossing niet', as
 }) => {
   await nieuweContext(context);
   const speler1 = await context.newPage();
-  await speler1.goto(`${DUA}/speler-1934.html?sessie=${CODE}&rol=schrijver`); // start de klok
+  await speler1.goto(`${DUA}/speler-1934.html?sessie=${CODE}&rol=schrijver`);
+  await dbZet(speler1, 'puzzels/p0', true); // na de handdruk start de klok
+  await speler1.reload();
   await expect(speler1.locator('#dua-timer')).not.toHaveText('60:00');
 
   const nieuw = await context.newPage();

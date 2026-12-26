@@ -1,0 +1,754 @@
+/* ══════════════════════════════════════════════════════════
+   D.U.A.: de tafel waaraan je speelt (speler-1934 en speler-2034).
+   Dezelfde plek, honderd jaar uit elkaar: hetzelfde raam met de drie
+   torens van Gent. 1934 is nacht en lamplicht, 2034 een koel archief.
+   Elk stuk ligt als los papier op tafel. De tekeningen staan als SVG in
+   de HTML en krijgen hier per tijdperk hun kleuren.
+══════════════════════════════════════════════════════════ */
+body.era-1934 {
+  --tafel: #20160d;
+  --blad: #f5e8cb;
+  --blad-rand: #b89f6f;
+  --op-tafel: #ecdcb8;
+  --op-tafel-zacht: #c9b48a;
+  --muur: #3b2a1b;
+  --muur-lijn: #463322;
+  --hout: #7d5733;
+  --hout-m: #6b4829;
+  --hout-d: #4a301a;
+  --steen: #96836b;
+  --steen-d: #77664f;
+  --vloer: #5a3f26;
+  --diep: #1a110a;
+  --lucht: #26303c;
+  --stad: #0e1218;
+  --messing: #d8a94a;
+  --water: #7e9aa6;
+}
+body.era-2034 {
+  --tafel: #14241e;
+  --blad: #fbfaf4;
+  --blad-rand: #b9c2b8;
+  --op-tafel: #e6ede6;
+  --op-tafel-zacht: #a9bcb0;
+  --muur: #22382f;
+  --muur-lijn: #2f4a3f;
+  --hout: #8a7d6b;
+  --hout-m: #7a6e5d;
+  --hout-d: #5c5447;
+  --steen: #a5a69c;
+  --steen-d: #85877d;
+  --vloer: #6b665b;
+  --diep: #1b2521;
+  --lucht: #b9d0cb;
+  --stad: #48675f;
+  --messing: #c9b370;
+  --water: #86aab0;
+}
+html body.era-1934,
+html body.era-2034 {
+  background: var(--tafel);
+}
+
+/* ── De scène bovenaan ── */
+.voortgangbalk {
+  padding-bottom: 12px;
+}
+.scene {
+  height: clamp(110px, 17vw, 220px);
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+.scene-tekening {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.s-muur {
+  fill: var(--muur);
+}
+.s-streep {
+  fill: none;
+  stroke: var(--muur-lijn);
+  stroke-width: 6;
+}
+.s-lijst {
+  fill: var(--hout-d);
+}
+.s-kozijn {
+  fill: none;
+  stroke: var(--hout-d);
+  stroke-width: 7;
+}
+.s-lucht {
+  fill: var(--lucht);
+}
+.s-wolk {
+  fill: #3a4552;
+  opacity: 0.7;
+}
+.era-2034 .s-wolk {
+  fill: #dbe8e3;
+}
+.s-stad {
+  fill: var(--stad);
+}
+.s-raampjes {
+  fill: #e8b85a;
+}
+.era-2034 .s-raampjes {
+  fill: #7d9a91;
+}
+.s-tafel {
+  fill: var(--tafel);
+}
+.s-tafelrand {
+  stroke: var(--hout);
+  stroke-width: 4;
+}
+.era-2034 .s-tafelrand {
+  stroke: #3f5c50;
+}
+.s-ijzer {
+  fill: #17130f;
+}
+.era-2034 .s-ijzer {
+  fill: #0d1714;
+}
+.s-toets {
+  fill: #cbb98d;
+}
+.s-papier {
+  fill: #ead9b0;
+}
+.s-inkt {
+  fill: none;
+  stroke: #6b553a;
+  stroke-width: 3;
+}
+.era-2034 .s-inkt {
+  stroke: #1b3a30;
+}
+.s-messing {
+  fill: #a9803a;
+}
+.s-kap {
+  fill: #2f6b4d;
+}
+.s-zegel {
+  fill: #9c332c;
+}
+.s-lampgloed {
+  fill: #f3c765;
+  opacity: 0.2;
+}
+.era-2034 .s-lampgloed {
+  fill: #f1e3b4;
+  opacity: 0.16;
+}
+.s-doos {
+  fill: #6f7f72;
+}
+.s-doos.open {
+  fill: #a58e64;
+}
+.s-doosklep {
+  fill: #8b7650;
+}
+.s-etiket {
+  fill: #dfe5dc;
+}
+.s-schermgloed {
+  fill: #9cc9b9;
+}
+
+/* ── Ondertitel van de stemmen: nooit over iets dat je moet aanklikken ── */
+.stem-ondertitel {
+  pointer-events: none;
+}
+.stem-ondertitel .stem-sluit {
+  min-height: 32px;
+  pointer-events: auto;
+}
+@media (min-width: 701px) {
+  /* Over de scène: daar staat niets om op te klikken. */
+  .stem-ondertitel {
+    top: 104px;
+    bottom: auto;
+  }
+}
+
+/* ── De tafel ── */
+.tafel {
+  max-width: 940px;
+  margin: 0 auto 80px;
+  padding: 22px 20px 0;
+}
+.tafel .era-kop,
+body.era-1934 .tafel .era-kop {
+  color: var(--op-tafel);
+}
+.tafel .era-sub {
+  max-width: 66ch;
+  color: var(--op-tafel-zacht);
+  font-size: 15px;
+  font-style: normal;
+}
+.tafel .stuk,
+body.era-1934 .tafel .stuk {
+  margin: 20px 0;
+  padding: 22px 24px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--blad);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.35) inset,
+    0 14px 26px -8px rgba(0, 0, 0, 0.65);
+  font-size: 16px;
+}
+.tafel .stuk > p:last-child {
+  margin-bottom: 0;
+}
+.tafel .stuk h3 {
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+.tafel .stuk .hintje {
+  font-size: 14px;
+}
+.tafel .stuk h3 .hintje {
+  font-size: 13px;
+}
+.era-2034 .tafel .stuk:not(.ingeklapt) {
+  border-top: 5px solid #5d8573;
+}
+.tafel .d-knop {
+  min-height: 44px;
+}
+
+/* Klaar: opgeborgen aan de rand van de tafel, niet meer in het licht. */
+.tafel .stuk.ingeklapt,
+body.era-1934 .tafel .stuk.ingeklapt {
+  margin: 6px 0;
+  padding: 2px 14px;
+  background: transparent;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--op-tafel-zacht) 35%, transparent);
+}
+.tafel .stuk.ingeklapt h3 {
+  margin: 0;
+  color: var(--op-tafel-zacht);
+  font-size: 15px;
+}
+.tafel .stuk.ingeklapt .hintje,
+.tafel .stuk.ingeklapt .stuk-klap {
+  color: var(--op-tafel-zacht);
+}
+.tafel .stuk.nieuw {
+  animation: tafel-neer 0.7s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+@keyframes tafel-neer {
+  from {
+    opacity: 0;
+    transform: translateY(-26px) rotate(-1.4deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tafel .stuk.nieuw {
+    animation-duration: 0.01s;
+  }
+}
+#s-hints-p1 {
+  margin: -8px 0 20px;
+  padding: 2px 24px 14px;
+  background: var(--blad);
+  box-shadow: 0 14px 26px -8px rgba(0, 0, 0, 0.65);
+}
+
+/* ── De typemachine ── */
+.machine {
+  width: fit-content;
+  max-width: 100%;
+  margin: 16px 0;
+  padding: 16px 22px 20px;
+  border-radius: 26px 26px 8px 8px;
+  background: linear-gradient(#3a332c, #1b1713);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.14);
+}
+.machine .hamerrij {
+  margin: 0;
+}
+.machine .hamerslot .label {
+  color: #d9c9a0;
+  font-size: 12px;
+}
+.machine .hamer {
+  width: 48px;
+  height: 60px;
+  border: 1px solid #0f0d0b;
+  border-radius: 6px 6px 16px 16px;
+  background: linear-gradient(#d9d2c2, #9b9382);
+  box-shadow: 0 4px 0 #0f0d0b;
+}
+.machine .hamer.gekozen {
+  background: var(--d-rood);
+  transform: translateY(-5px);
+}
+.machine .hamer.goedzo {
+  background: #2a523f;
+}
+.typvel {
+  position: relative;
+  margin: 26px 0 14px;
+  padding: 26px 24px 18px;
+  background: #fffaf0;
+  box-shadow: 0 3px 12px rgba(60, 40, 15, 0.28);
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-size: 17px;
+}
+.typvel::before {
+  content: '';
+  position: absolute;
+  inset: -12px -12px auto;
+  height: 22px;
+  border-radius: 11px;
+  background: linear-gradient(#5a5148, #17130f 70%);
+}
+
+/* ── Postboekje (1934) en inventaris (2034) ── */
+.postboekje,
+.inventaris {
+  max-width: 520px;
+  margin: 14px 0 18px;
+  padding: 14px 20px 16px;
+}
+.postboekje {
+  border-left: 14px solid #6d2b25;
+  background: repeating-linear-gradient(#fffaf0 0 29px, #c5d2d4 29px 30px);
+  background-position-y: 10px;
+  box-shadow: 0 3px 12px rgba(60, 40, 15, 0.28);
+  font-family: 'Kalam', 'Segoe Print', cursive;
+}
+.inventaris {
+  border: 1px solid var(--blad-rand);
+  background: #f1efe4;
+  font-family: 'Courier Prime', 'Courier New', monospace;
+}
+.boekje-kop {
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+.brievenlijst {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.brievenlijst li {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  line-height: 30px;
+}
+.postboekje .boekje-kop {
+  line-height: 30px;
+}
+.inventaris .vlek span {
+  width: fit-content;
+  padding: 0 14px 0 6px;
+  border-radius: 46% 54% 38% 62% / 60% 48% 52% 40%;
+  background: #cdbd97;
+  color: #4f4733;
+}
+.kluisticket {
+  display: inline-block;
+  margin: 6px 0;
+  padding: 12px 18px;
+  border: 1px dashed #7a6a45;
+  background: #e8d6a6;
+  font-family: var(--font);
+  font-size: 18px;
+}
+.kluisticket .vervaagd {
+  color: #a8976a;
+}
+
+.postboekje > p:last-child {
+  margin: 0;
+  line-height: 30px;
+}
+#zakboekje .brievenlijst li {
+  grid-template-columns: 64px 1fr;
+}
+.voorwaarden-lijst {
+  margin: 0;
+  padding-left: 22px;
+  line-height: 30px;
+}
+
+/* ── Politiedossier (P3): grondplan, legende en verklaringen ── */
+.planblad {
+  fill: #e9efe9;
+}
+.plan-muur {
+  fill: #fbfaf4;
+  stroke: #1d3a2f;
+  stroke-width: 4;
+}
+.plan-koor {
+  fill: #d5e0d7;
+  stroke: #1d3a2f;
+  stroke-width: 1.5;
+}
+.plan-pilaar {
+  fill: #1d3a2f;
+}
+.hoog-raam {
+  fill: none;
+  stroke: #4a8fb0;
+  stroke-width: 6;
+}
+.tralie {
+  fill: #f0c34e;
+  stroke: #14241e;
+  stroke-width: 2;
+}
+.altaarstuk {
+  fill: #b9974e;
+  stroke: #4a3514;
+  stroke-width: 1.5;
+}
+.grote-poort,
+.kleine-deur {
+  fill: #8a2f2b;
+  stroke: #8a2f2b;
+  stroke-width: 3;
+}
+.kleine-deur {
+  fill: none;
+}
+.zone-schijf {
+  fill: #1d3a2f;
+}
+.zone-nr {
+  fill: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+.zone-naam {
+  fill: #1d3a2f;
+  stroke: #f3f6f1;
+  stroke-width: 3px;
+  paint-order: stroke;
+  font-size: 13px;
+  font-weight: 700;
+}
+.plan-legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 10px 0 18px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.plan-legende li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.getuigen,
+.fiches {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.getuigen li,
+.fiches li {
+  padding: 12px 14px;
+  border: 1px solid var(--blad-rand);
+  background: #f1efe4;
+}
+.getuigen b,
+.fiches b {
+  display: block;
+  font-family: var(--font);
+  font-weight: 400;
+  color: #1d3a2f;
+}
+.fiches li {
+  border-top: 3px solid var(--d-rood);
+}
+.fiches i {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--d-rood);
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* ── Het perron ── */
+.tafel .wachterbaan {
+  height: 128px;
+  border: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, #a5463d 0 35%, #c9a54f 35% 65%, #5c8a5a 65%) 0 100% / 100% 7px no-repeat,
+    linear-gradient(#0000 0 74%, #6d6152 74%),
+    linear-gradient(#2c2a2b, #4a4440);
+}
+.perron-kluizen {
+  position: absolute;
+  inset: 16px auto 33px 0;
+  width: 30%;
+  border-right: 5px solid #1d1a17;
+  background:
+    radial-gradient(circle at 75% 50%, #d8a94a 0 2px, transparent 3px) 0 0 / 34px 26px,
+    linear-gradient(90deg, #1d1a17 2px, transparent 2px) 0 0 / 34px 26px,
+    linear-gradient(#1d1a17 2px, transparent 2px) 0 0 / 34px 26px,
+    #75593a;
+}
+.perron-boog {
+  position: absolute;
+  inset: 22px 5% 33px auto;
+  width: 22%;
+  border-radius: 90px 90px 0 0;
+  background: #14110f;
+  box-shadow: 0 0 0 6px #6d6152;
+}
+.tafel .wachterbaan .wachter {
+  top: auto;
+  bottom: 14px;
+  width: 34px;
+  height: 86px;
+  margin-left: -17px;
+  background: none;
+}
+.wachter svg {
+  display: block;
+  fill: #101820;
+}
+.wachter .huid {
+  fill: #d3a77d;
+}
+.wachter .knopen {
+  fill: none;
+  stroke: #d8a94a;
+  stroke-width: 2;
+  stroke-dasharray: 2 5;
+}
+.wachter .lantaarn {
+  fill: #ffd673;
+}
+.tafel .baanlabels {
+  font-size: 13px;
+}
+
+/* ── Tekeningen: werkkamer en stadsplan ── */
+.tekening {
+  display: block;
+  margin-top: 12px;
+}
+.raakvlak {
+  fill: transparent;
+}
+.muur {
+  fill: var(--muur);
+}
+.era-2034 .tekening .muur {
+  fill: #c9cdbf;
+}
+.behang {
+  stroke: var(--muur-lijn);
+  stroke-width: 5;
+}
+.era-2034 .behang {
+  stroke: #bcc2b3;
+}
+.vloer {
+  fill: var(--vloer);
+}
+.naad,
+.tekening .lijn {
+  fill: none;
+  stroke: var(--diep);
+  stroke-width: 1.2;
+  opacity: 0.65;
+}
+.plint,
+.hout-d {
+  fill: var(--hout-d);
+}
+.hout {
+  fill: var(--hout);
+}
+.hout-m {
+  fill: var(--hout-m);
+}
+.diep {
+  fill: var(--diep);
+}
+.messing {
+  fill: var(--messing);
+}
+.ijzer {
+  fill: #14110e;
+}
+.blad {
+  fill: #ecdfbe;
+}
+.lampkap {
+  fill: #2f6b4d;
+}
+.steen {
+  fill: var(--steen);
+}
+.steen-d {
+  fill: var(--steen-d);
+}
+.gloed {
+  fill: #d96f2b;
+}
+.era-2034 .gloed {
+  fill: #4b4a43;
+}
+.lucht {
+  fill: #e9b768;
+}
+.era-2034 .lucht {
+  fill: var(--lucht);
+}
+.skyline {
+  fill: #5b3a24;
+}
+.era-2034 .skyline {
+  fill: var(--stad);
+}
+.kozijn {
+  fill: none;
+  stroke: var(--hout-d);
+  stroke-width: 4;
+}
+.lichtval {
+  fill: #ffd58a;
+  opacity: 0.2;
+  pointer-events: none;
+}
+.boek1 {
+  fill: #7c2f28;
+}
+.boek2 {
+  fill: #3f5a48;
+}
+.boek3 {
+  fill: #a98a4d;
+}
+.boek4 {
+  fill: #3d4557;
+}
+.koord {
+  fill: none;
+  stroke: #8a2f2b;
+  stroke-width: 4;
+  pointer-events: none;
+}
+.koord .paal {
+  stroke: var(--messing);
+}
+.plek-label,
+.kaart-naam {
+  font-size: 12px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.plek-label {
+  fill: #fff6e0;
+  stroke: #1a120b;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.klikbaar:hover .raakvlak,
+.klikbaar:focus-visible .raakvlak,
+.kaartplek [data-plek]:hover .raakvlak {
+  fill: rgba(255, 214, 115, 0.28);
+}
+.klikbaar.gevonden .raakvlak {
+  fill: rgba(80, 160, 110, 0.5);
+}
+.kaartplek [data-plek] {
+  cursor: pointer;
+}
+.kaartblad {
+  fill: #e6d5a8;
+}
+.blokken {
+  fill: #d2bd8a;
+}
+.water {
+  fill: none;
+  stroke: var(--water);
+  stroke-width: 17;
+}
+.water.smal {
+  stroke-width: 9;
+}
+.brug {
+  stroke: #8d7446;
+  stroke-width: 7;
+}
+.era-2034 .kaartblad {
+  fill: #e9ebdf;
+}
+.era-2034 .blokken {
+  fill: #d3d9c9;
+}
+.era-2034 .brug {
+  stroke: #8f988a;
+}
+.gebouw {
+  fill: #8a5a38;
+  stroke: #3a2415;
+  stroke-width: 1.5;
+}
+.era-2034 .gebouw {
+  fill: #5d8573;
+  stroke: #1d3a2f;
+}
+.kaart-naam {
+  fill: #2f4b57;
+  font-style: italic;
+}
+
+@media (max-width: 700px) {
+  .getuigen,
+  .fiches {
+    grid-template-columns: 1fr;
+  }
+  /* Ruimte om alles boven de ondertitel te kunnen scrollen. */
+  .tafel {
+    margin-bottom: 220px;
+    padding: 16px 10px 0;
+  }
+  .tafel .stuk,
+  body.era-1934 .tafel .stuk {
+    padding: 18px 14px;
+  }
+  .machine {
+    padding: 14px 12px 18px;
+  }
+  .machine .hamerrij {
+    gap: 6px;
+  }
+  .machine .hamer {
+    width: 44px;
+  }
+  /* Deze tekeningen passen wel op een gsm: niets valt buiten beeld terwijl de klok loopt. */
+  .svg-kader.tekening {
+    min-width: 0;
+  }
+  .plek-label {
+    font-size: 14px;
+  }
+}

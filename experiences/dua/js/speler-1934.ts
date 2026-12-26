@@ -43,13 +43,14 @@ import {
   HAMERS_GOED,
   type DuaState,
 } from './dua-session.ts';
+import { STUKKEN_1934, machineHersteld, maakScherm, toonNieuw } from './dua-scherm.ts';
 import {
   melding,
-  startDuaTimer,
+  volgDuaKlok,
   koppelMeta,
   tekenVoortgang,
-  ontgrendeld,
   duaHint,
+  koppelAanwezigheid,
   koppelMuteKnop,
   koppelEasterEggs,
   herstelHints,
@@ -138,9 +139,7 @@ let hamerSel = -1;
 let hamersAlHersteld: boolean | null = null;
 
 const hamerVolgorde = (): string[] => [...(dua.hamers ?? HAMERS_START)];
-// Is de brief al verstuurd, dan was de machine per definitie heel.
-const isHersteld = (): boolean =>
-  hamerVolgorde().join('') === HAMERS_GOED || !!dua.brief?.verstuurd;
+const isHersteld = (): boolean => machineHersteld(dua);
 
 function bouwHamers(): void {
   const rij = requireEl('hamerrij');
@@ -171,13 +170,12 @@ function bouwHamers(): void {
   });
 }
 
-/** Tekent de machine en de afhankelijke stukken (brief ontgrendelen). */
+/** Tekent de machine. De brief verschijnt via tekenScherm zodra ze hersteld is. */
 function tekenHamers(): void {
   bouwHamers();
   const hersteld = isHersteld();
   document.getElementById('s-hamers')?.classList.toggle('klaar', hersteld);
   requireEl('hamer-status').textContent = hersteld ? T.hamerHersteld : HAMER_STATUS_STANDAARD;
-  document.getElementById('s-brief')?.classList.toggle('slot', !hersteld);
   // Alleen bij een echte overgang (ook als de ander ze herstelde), niet bij het laden.
   if (hamersAlHersteld === false && hersteld && !dua.brief?.verstuurd) {
     fx.kerkklok(1);
@@ -205,6 +203,7 @@ function hamerKlik(i: number): void {
   fx.typDiep();
   dua.hamers = volgorde.join('');
   tekenHamers();
+  tekenScherm();
   zetHamers(sessie, dua.hamers).catch(() => {
     /* schrijf() toont de verbindingsbalk */
   });
@@ -499,7 +498,7 @@ document.querySelectorAll<SVGElement>('#kamer [data-plek]').forEach(el => {
     fx.lade();
     try {
       await verstopMapje(sessie, plek);
-      melding(puzzels['p2'] && puzzels['p3'] ? T.kamerVerzegeldOpen : T.kamerVerzegeld);
+      melding(T.kamerVerzegeld);
     } catch {
       /* schrijf() toont de verbindingsbalk */
     } finally {
@@ -544,7 +543,7 @@ function tekenKamer(): void {
 
 // ═══════════════════ P5: DE BERGPLAATS ═══════════════════
 document.getElementById('kaart-1934')?.addEventListener('click', async (e: Event) => {
-  const doel = (e.target as Element).getAttribute?.('data-plek');
+  const doel = (e.target as Element).closest('[data-plek]')?.getAttribute('data-plek');
   if (!doel) {
     fx.fout();
     return;
@@ -599,6 +598,17 @@ function gaNaarEinde(): void {
   window.location.href = `einde.html?sessie=${encodeURIComponent(sessie)}&era=1934`;
 }
 
+// ═══════════════════ WAT LIGT ER OP TAFEL ═══════════════════
+const schermBijwerken = maakScherm(STUKKEN_1934);
+let duaGeladen = false;
+let statusGeladen = false;
+
+/** Pas tekenen als beide bronnen binnen zijn: anders lijkt bij een herlaad alles nieuw. */
+function tekenScherm(): void {
+  if (!duaGeladen || !statusGeladen) return;
+  toonNieuw(schermBijwerken({ puzzels, dua }));
+}
+
 // ═══════════════════ LIVE SYNC ═══════════════════
 luisterDua(sessie, nieuw => {
   dua = nieuw;
@@ -608,6 +618,8 @@ luisterDua(sessie, nieuw => {
   tekenKamer();
   tekenPin();
   tekenHamers();
+  duaGeladen = true;
+  tekenScherm();
   // Is de veertiende brief al geschreven (ook door een teamgenoot, of vóór een
   // herlaad), dan is er voor 1934 niets meer te doen.
   if (dua.brief14?.klaar) gaNaarEinde();
@@ -627,17 +639,18 @@ luisterNaarStatus(sessie, p => {
   if (!hadP5 && p['p5']) {
     fx.kerkklok(5);
     speelStem('finale-1934', { eenmalig: `${sessie}:finale-1934` });
-    document.getElementById('s-brief14')?.classList.remove('verborgen');
     melding(T.plekGevonden);
   }
-  // P4 mislukt (mapje in beslag genomen): 2034 zet verstopPlek terug op null
-  document.getElementById('s-pin')?.classList.toggle('slot', !ontgrendeld(p, 5) && !p['p5']);
+  void volgDuaKlok(sessie, !!p['p0']);
+  statusGeladen = true;
+  tekenScherm();
 });
 
 // ═══════════════════ OPSTART ═══════════════════
 maakSvgToegankelijk('#kamer [data-plek], #kaart-1934 [data-plek]');
 herstelHints(sessie);
 controleerSessie(sessie);
+koppelAanwezigheid(sessie, '2034');
 koppelMuteKnop();
 koppelTypgeluid();
 startSfeer('1934');
@@ -646,7 +659,6 @@ koppelEasterEggs(sessie);
 koppelMeta(sessie, meta => {
   toezichtVerscherpt = (meta.verdenking || 0) >= 50;
 });
-startDuaTimer(sessie);
 
 // Host kan de sessie deactiveren → naar het tijd-voorbij-scherm
 bewaakSessieGesloten(sessie, () => {

@@ -50,8 +50,11 @@ describe('D.U.A.: soepele antwoordcontrole', () => {
 
   it('kluisnummer: alleen het beloofde nummer, één ernaast is bijna', async () => {
     const k = (v: string) => beoordeelAntwoord(v, DUA_HASHES.kluis ?? [], DUA_REGELS.kluis);
+    expect(await k('11')).toBe('juist');
+    expect(await k('10')).toBe('bijna');
     expect(await k('12')).toBe('bijna');
-    expect(await k('14')).toBe('bijna');
+    // Wie het verhaal van de dertien brieven kent, raadt het nummer niet meer.
+    expect(await k('13')).toBe('fout');
     expect(await k('31')).toBe('fout');
   });
 

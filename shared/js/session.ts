@@ -74,7 +74,7 @@ export async function maakSessie(sessieCode: string, opties: MaakSessieOpties): 
       ingediend: false,
       inhoud: {},
     },
-    timerGestart: null, // Wordt gezet door timer.ts zodra de eerste speler de game laadt
+    timerGestart: null, // Gezet door timer.ts: Kamer 14 bij het laden, D.U.A. na de handdruk (P0)
   };
   if (aantalSpelers) nieuw.aantalSpelers = aantalSpelers;
   if (demo) nieuw.demo = true;

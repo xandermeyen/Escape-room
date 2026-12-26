@@ -12,7 +12,8 @@ import {
   serverNu,
 } from '../../../shared/js/timer.ts';
 import { volgendHint, sessieUitUrl } from '../../../shared/js/utils.ts';
-import { valideerSessie } from '../../../shared/js/session.ts';
+import { luisterNaarRollen, valideerSessie } from '../../../shared/js/session.ts';
+import { isDemoCode } from '../../../shared/js/demo.ts';
 import { telHint, zetBadge, type DuaMeta } from './dua-session.ts';
 import { fx, isGedempt, wisselGeluid } from './dua-audio.ts';
 import { DUA_VRIJGAVE } from './dua-config.ts';
@@ -46,12 +47,38 @@ let strafMs = 0;
 let metaGeladen = false;
 let timerInterval: ReturnType<typeof setInterval> | null = null;
 let w10 = false;
+let klokGevraagd = false;
 
-export async function startDuaTimer(code: string): Promise<void> {
+/**
+ * De klok start pas na de handdruk (P0): wachten op een teamgenoot kost geen
+ * speeltijd, en "gestart" in het host-paneel betekent dat beide kanten er waren.
+ * Roep dit aan bij elke statusupdate.
+ */
+export async function volgDuaKlok(code: string, handdrukKlaar: boolean): Promise<void> {
+  if (!handdrukKlaar) {
+    if (!klokGevraagd) return;
+    // Een gereset spel (demo): terug naar de volle tijd.
+    klokGevraagd = false;
+    w10 = false;
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = null;
+    const el = document.getElementById('dua-timer');
+    el?.classList.remove('alarm');
+    if (el) el.textContent = formateerTijd(TIJDSLIMIET_MS);
+    return;
+  }
+  if (klokGevraagd) return;
+  klokGevraagd = true;
+  // Mislukt het schrijven, dan probeert de volgende statusupdate het opnieuw.
+  if (!(await startDuaTimer(code))) klokGevraagd = false;
+}
+
+async function startDuaTimer(code: string): Promise<boolean> {
   // zorgStartTijd wacht op de anonieme login en maakt een geweigerde
   // schrijfactie zichtbaar (verbinding.ts), in plaats van stil te falen.
   const start = await zorgStartTijd(code);
-  if (!start) return;
+  if (!start) return false;
+  if (!klokGevraagd) return true; // ondertussen gereset
 
   if (timerInterval) clearInterval(timerInterval);
   timerInterval = setInterval(() => {
@@ -73,6 +100,7 @@ export async function startDuaTimer(code: string): Promise<void> {
       window.location.href = `tijd-voorbij.html?sessie=${encodeURIComponent(code)}`;
     }
   }, 1000);
+  return true;
 }
 
 // ── Verdenking & meta (live) ────────────────────────────────
@@ -114,6 +142,27 @@ export function tekenVoortgang(p: PuzzelStatus): void {
     el.classList.toggle('af', !!p[`p${i}`]);
     el.classList.toggle('open', !p[`p${i}`] && ontgrendeld(p, i));
   }
+}
+
+// ── Is de andere kant er al? ────────────────────────────────
+const ROLLEN_PER_ERA = {
+  '1934': ['schrijver', 'loper'],
+  '2034': ['archivaris', 'restaurateur'],
+} as const;
+
+/**
+ * Zonder de andere kant kan niemand de handdruk (P0) afmaken. Zolang daar geen rol
+ * gekozen is, zegt de pagina dat, met de code om door te sturen. Het blok met de
+ * handdruk klapt dicht na P0, dus daarna is de zin vanzelf weg.
+ */
+export function koppelAanwezigheid(code: string, andereEra: '1934' | '2034'): void {
+  const el = document.getElementById('wacht-andere');
+  if (!el || isDemoCode(code)) return; // in de demo speelt één persoon beide kanten
+  el.textContent = vul(tekst().ui.andereAfwezig, { era: andereEra, sessie: code });
+  luisterNaarRollen(code, spelers => {
+    const aanwezig = ROLLEN_PER_ERA[andereEra].some(rol => spelers[rol] === 'bezet');
+    el.classList.toggle('verborgen', aanwezig);
+  });
 }
 
 // ── Hints: kamer-14-patroon + teller voor de eindstats ──────

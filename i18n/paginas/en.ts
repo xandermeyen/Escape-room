@@ -80,7 +80,7 @@ const en: PaginaWoordenboek = {
   'home.dossiers.dua-stempel': 'Unsolved since 1934',
   'home.dossiers.dua-desc':
     'On the night of 10 to 11 April 1934, the panel <em>The Just Judges</em> by Jan van Eyck disappears from St Bavo’s Cathedral in Ghent. Part of your team plays in 1934, the rest a century later in the Bureau X archive. What one group knows, the other is missing. <strong>Play in English or Dutch.</strong>',
-  'home.dossiers.dua-spelers': '2 to 4 players',
+  'home.dossiers.dua-spelers': 'Best with 2, up to 4',
   'home.dossiers.dua-duur': '30 to 60 minutes',
   'home.dossiers.dua-niveau': 'Difficulty: beginner',
   'home.dossiers.dua-leeftijd': 'Ages 12 and up',
@@ -118,7 +118,7 @@ const en: PaginaWoordenboek = {
     'Allow 25 to 45 minutes for Kamer 14 and 30 to 60 minutes for D.U.A. In both games you have one hour at most.',
   'home.faq.spelers-v': 'How many players do I need? <span class="faq-arrow">▾</span>',
   'home.faq.spelers-a':
-    'Kamer 14 is made for exactly 2 players. D.U.A. is played with 2 to 4: part of the team plays in 1934, the rest in 2034.',
+    'Kamer 14 is made for exactly 2 players. D.U.A. is also best with 2: one in 1934, one in 2034. Up to 4 can play, then you share an era.',
   'home.faq.vast-v': 'What if we get stuck? <span class="faq-arrow">▾</span>',
   'home.faq.vast-a':
     'You can ask for hints at every puzzle. They go one step further each time, from a nudge in the right direction to almost the answer.',
@@ -262,7 +262,7 @@ const en: PaginaWoordenboek = {
     'You both open the same game link, each in your own browser and your own place, and each pick a role. Call or video call your fellow player while you play. No download or screen sharing needed.',
   'kamer14.faq.faq-q-3': 'Can I play with more than 2 players? <span class="faq-arrow">▾</span>',
   'kamer14.faq.p-3':
-    'Kamer 14 is designed for exactly 2 players, each in their own place. More players is possible, but then some watch along on the same screen. With 3 or 4 players, D.U.A. is a better choice.',
+    'Kamer 14 is designed for exactly 2 players, each in their own place. More players is possible, but then some watch along on the same screen. D.U.A. is also best with 2, but there 3 or 4 players can share an era.',
   'kamer14.faq.faq-q-4': 'Do I need sound? <span class="faq-arrow">▾</span>',
   'kamer14.faq.p-4':
     'Kamer 14 has recorded voices (in Dutch) and sound. It’s more intense with headphones, but not required: everything is also written out.',
@@ -343,7 +343,7 @@ const en: PaginaWoordenboek = {
   'dua.hero.img@alt': 'The Just Judges, Jan van Eyck (copy by Jef Van der Veken, 1939)',
   'dua.hero.hero-art-cred': 'The Just Judges · copy by Jef Van der Veken, 1939 · public domain',
   'dua.hero.case-stamp': 'Case 1934/RR<small>Ghent, Belgium · Unsolved</small>',
-  'dua.hero.dua-over': 'Free online escape room for 2 to 4 players · in English',
+  'dua.hero.dua-over': 'Free online escape room, best with 2 players · in English',
   'dua.hero.dua-subtitle': 'Stolen in 1934 · still missing',
   'dua.hero.dua-kop': 'Two teams. Two times. One lost masterpiece. Solve it, from 1934 to 2034.',
   'dua.hero.coming-badge': '<span class="coming-dot"></span>Available now',
@@ -351,7 +351,7 @@ const en: PaginaWoordenboek = {
   'dua.hero.btn-2': 'Book a session',
   'dua.body.feit-label': 'Era A',
   'dua.body.feit-label-2': 'Era B',
-  'dua.body.feit-waarde': '2 to 4',
+  'dua.body.feit-waarde': '2, max. 4',
   'dua.body.feit-label-3': 'Players',
   'dua.body.feit-waarde-2': '30 to 60 min',
   'dua.body.feit-label-4': 'Playing time',
@@ -430,7 +430,7 @@ const en: PaginaWoordenboek = {
     'Completely free. No account, no subscription, no in-app purchases. You book, you play.',
   'dua.faq.faq-q-2': 'How many players do you need for D.U.A.? <span class="faq-arrow">▾</span>',
   'dua.faq.p-2':
-    'From 2 to 4 players. There is always at least one player in 1934 and one in 2034. With four, each era has two players.',
+    'It is best with 2: one player in 1934 and one in 2034. Up to 4 can play. With more than 2 you share an era, and you both see the same things there.',
   'dua.faq.faq-q-3': 'How do we play together online? <span class="faq-arrow">▾</span>',
   'dua.faq.p-3':
     'You all open the same game link, each in your own browser, and each pick a role. Call or video call each other while you play. No download or installation needed.',
@@ -439,7 +439,7 @@ const en: PaginaWoordenboek = {
   'dua.faq.faq-q-5': 'Did this really happen? <span class="faq-arrow">▾</span>',
   'dua.faq.p-5':
     'Yes. On the night of 10 to 11 April 1934, The Just Judges panel of the Ghent Altarpiece was stolen from St Bavo’s Cathedral in Ghent. It has never been found. The 2034 side of the game is fiction.',
-  'dua.boek.label': 'Free · 2 to 4 players · from home',
+  'dua.boek.label': 'Free · best with 2, up to 4 · from home',
   'dua.boek.heading': 'Take the case',
   'dua.boek.sub':
     'Arsène Goedertier died on 25 November 1934 as the only one who knew where the panel was. Enter your email address and you immediately get a game link to pass on to your team. Everyone picks a role once you log in. D.U.A. is free. Booking here gets you the English version of the game and an English confirmation email.',
