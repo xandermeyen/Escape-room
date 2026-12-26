@@ -12,7 +12,8 @@ import {
   serverNu,
 } from '../../../shared/js/timer.ts';
 import { volgendHint, sessieUitUrl } from '../../../shared/js/utils.ts';
-import { valideerSessie } from '../../../shared/js/session.ts';
+import { luisterNaarRollen, valideerSessie } from '../../../shared/js/session.ts';
+import { isDemoCode } from '../../../shared/js/demo.ts';
 import { telHint, zetBadge, type DuaMeta } from './dua-session.ts';
 import { fx, isGedempt, wisselGeluid } from './dua-audio.ts';
 import { DUA_VRIJGAVE } from './dua-config.ts';
@@ -114,6 +115,27 @@ export function tekenVoortgang(p: PuzzelStatus): void {
     el.classList.toggle('af', !!p[`p${i}`]);
     el.classList.toggle('open', !p[`p${i}`] && ontgrendeld(p, i));
   }
+}
+
+// ── Is de andere kant er al? ────────────────────────────────
+const ROLLEN_PER_ERA = {
+  '1934': ['schrijver', 'loper'],
+  '2034': ['archivaris', 'restaurateur'],
+} as const;
+
+/**
+ * Zonder de andere kant kan niemand de handdruk (P0) afmaken. Zolang daar geen rol
+ * gekozen is, zegt de pagina dat, met de code om door te sturen. Het blok met de
+ * handdruk klapt dicht na P0, dus daarna is de zin vanzelf weg.
+ */
+export function koppelAanwezigheid(code: string, andereEra: '1934' | '2034'): void {
+  const el = document.getElementById('wacht-andere');
+  if (!el || isDemoCode(code)) return; // in de demo speelt één persoon beide kanten
+  el.textContent = vul(tekst().ui.andereAfwezig, { era: andereEra, sessie: code });
+  luisterNaarRollen(code, spelers => {
+    const aanwezig = ROLLEN_PER_ERA[andereEra].some(rol => spelers[rol] === 'bezet');
+    el.classList.toggle('verborgen', aanwezig);
+  });
 }
 
 // ── Hints: kamer-14-patroon + teller voor de eindstats ──────

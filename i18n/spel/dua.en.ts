@@ -106,7 +106,7 @@ const en: PaginaWoordenboek = {
     "You kept watch at the cathedral. The route of the carriers, in order: <b>sacristy → ambulatory → Vijd Chapel → side door</b>. Only 2034 has the police floor plan with zone numbers. Tell them what you saw. Leave out what you don't know.",
   'dua-1934.s-kamer.h3': '④ Wetteren, 25 November 1934: the study',
   'dua-1934.s-kamer.p':
-    'Goedertier is dying. The police are on their way: inside in <b>90 seconds</b>. First find the key (<em>"where the light falls"</em>), then hide the carbon copies and the last clue. But do not just pick any hiding place: 2034 has the search report and knows where the police will look. Ask them BEFORE you go in.',
+    'Goedertier is dying and the police are on their way: you have <b>90 seconds</b> inside. Find the key (<em>"where the light falls"</em>) and hide the carbon copies and the last clue. The folder must still be there in a hundred years.',
   'dua-1934.s-kamer.d-knop': 'Go inside',
   'dua-1934.kamer.hintje': 'Find the key first.',
   'dua-1934.hint-p4a.hint-knop': HINT,
@@ -195,26 +195,23 @@ const en: PaginaWoordenboek = {
   'dua-2034.s-getuigen.d-knop': 'Check',
   'dua-2034.hint-p3.hint-knop': HINT,
   'dua-2034.hint-p3.hint-verder': NOG_HINT,
-  'dua-2034.body.h3-2': 'Search report, December 1934 <span class="hintje">(crucial for P4)</span>',
+  'dua-2034.body.h3-2': 'Search report, December 1934',
   'dua-2034.body.p-2':
     '"By order of the public prosecutor, the house in Wetteren was searched. Thoroughly examined were: <b>the desk</b> (every drawer pulled out), <b>the cupboard</b> (completely emptied) and <b>the bookshelf</b> (book by book). Nothing of value found."',
   'dua-2034.body.hintje':
     'Anything hidden <em>there</em> was seized long before 2034. Tell 1934 before it is too late.',
   'dua-2034.s-museum.h3':
     '④ Museum reconstruction: the study in Wetteren <span class="hintje">(P4)</span>',
-  'dua-2034.museum-slot.hintje': 'Locked until the locker (P2) and the route (P3) are solved.',
   'dua-2034.museum-spel.p':
     'A hundred years later the room is still there, as a museum. Somewhere lies the folder that survived the search. Where did D.U.A. leave it?',
   'dua-2034.hint-p4b.hint-knop': HINT,
   'dua-2034.hint-p4b.hint-verder': NOG_HINT,
-  'dua-2034.body.h3-3':
-    'City archive: a century of Ghent <span class="hintje">(crucial for P5)</span>',
+  'dua-2034.body.h3-3': 'City archive: a century of Ghent',
   'dua-2034.body.p-3':
     '"The <b>Belfry</b> and the <b>Gravensteen</b> were fully restored during the twentieth century; every room was inventoried in the process. The <b>station</b> was rebuilt several times, and the old cellars were not preserved. Only the <b>cathedral</b> stayed open to the public all those years, day after day, and was never completely cleared."',
   'dua-2034.body.hintje-2':
     'A hiding place has to survive a hundred years. Tell 1934 what survives the century, before they choose.',
   'dua-2034.s-pin.h3': '⑤ The city map <span class="hintje">(P5)</span>',
-  'dua-2034.pin-slot.hintje': 'Locked until the study (P4) has given up its secret.',
   'dua-2034.pin-spel.p':
     '"In a place where neither I nor anyone else can remove it without attracting public attention." 1934 knows where, but may not say it. Ask the right questions and click the same place.',
   'dua-2034.hint-p5.hint-knop': HINT,

@@ -109,9 +109,8 @@ describe('D.U.A. P1: typemachine', () => {
     expect(hint.replace(/\s+/g, ' ')).toContain(`vak 1 tot 6: ${[...HAMERS_GOED].join(', ')}`);
   });
 
-  it('de hints van P1 blijven bereikbaar terwijl de brief vergrendeld is', () => {
-    const css = readFileSync(resolve(__dirname, '../experiences/dua/css/dua.css'), 'utf8');
-    expect(css).toMatch(/\.stuk\.slot \.hint-blok\s*\{\s*pointer-events: auto;/);
-    expect(p1934.querySelector('#s-brief.slot #hint-p1a')).not.toBeNull();
+  it('de hints van P1 staan los van de brief, want ze gelden ook voor de machine', () => {
+    expect(p1934.querySelector('#s-hints-p1 #hint-p1a')).not.toBeNull();
+    expect(p1934.querySelector('#s-brief #hint-p1a')).toBeNull();
   });
 });

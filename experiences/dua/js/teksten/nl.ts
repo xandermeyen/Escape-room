@@ -21,6 +21,10 @@ export const nl = {
   ui: {
     tienMinuten: 'Nog 10 minuten. De lijn tussen 1934 en 2034 wordt zwakker.',
     straf: 'De politie greep bijna in. Jullie doken onder: 5 MINUTEN verloren.',
+    andereAfwezig:
+      'In {era} zit nog niemand. Geef je teamgenoot de sessiecode {sessie} door en bel elkaar.',
+    stukOpen: 'Bekijk opnieuw',
+    stukDicht: 'Klap dicht',
     geluidAan: '♪ aan',
     geluidUit: '♪ uit',
     insigne: 'Insigne gevonden: {naam}',
@@ -86,9 +90,7 @@ export const nl = {
       'De sleutel, in het late zonlicht. Kies nu de bergplaats voor het mapje. Kies goed: één kans.',
     niets: 'Niets. De seconden tikken. "Waar het licht valt..."',
     geenBergplaats: 'Daar lag de sleutel. Geen bergplaats.',
-    kamerVerzegeld:
-      'De werkkamer is verzegeld in de tijd. 2034 kan zoeken zodra P2 en P3 rond zijn.',
-    kamerVerzegeldOpen: 'De werkkamer is verzegeld in de tijd. 2034 kan nu zoeken.',
+    kamerVerzegeld: 'De werkkamer is verzegeld in de tijd. 2034 kan nu zoeken.',
     pinVerloren:
       '2034 vond de plek, maar daar bleef niets bewaard. Kies een plek die de eeuw overleeft.',
     mapjeVerstopt: 'Mapje verstopt: {plek}. Honderd jaar wachten maar.',
@@ -139,6 +141,8 @@ export const nl = {
     gevonden: 'Gevonden. Honderd jaar later, exact waar het hoorde te zijn. In het volle zicht.',
     meerZinnen: 'Een conclusie van Bureau X telt minstens een paar zinnen.',
     verbinding: 'Verbindingsfout. Probeer opnieuw.',
+    verslagOpgedoken:
+      '1934 staat in de werkkamer. In het politiearchief duikt net het huiszoekingsverslag op.',
     codekaart: 'Stuk RR-12 gevonden: de codekaart van D.U.A.',
     geenCodekaart: 'Geen codekaart bij dit stuk: die hoort bij brief XII.',
     geenStuk: 'Geen stuk gevonden onder dat nummer.',
@@ -153,7 +157,7 @@ export const nl = {
 
   hints: {
     'hint-p1a': [
-      '» Beide antwoorden liggen in 2034. Vraag hun restauratieverslag van de typemachine, en lees hen de getallen van het briefje voor: in hun archief ligt een kopie van de codekaart.',
+      '» Wat jullie missen, ligt in 2034. Voor de hamers: vraag hun restauratieverslag van de typemachine. Voor het briefje dat daarna komt: lees hen de getallen voor, want in hun archief ligt een kopie van de codekaart.',
       '» Elk getal is een rij en een kolom op de codekaart: eerst de rij, dan de kolom. Laat 2034 de letters opzoeken. Het woord past bij jullie volgende opdracht (②).',
       '» De hamers, van vak 1 tot 6: T, K, S, U, N, R. Het woord is KLUIS: klik K, L, U, I en S in leesvolgorde aan en verstuur.',
     ],
@@ -188,7 +192,7 @@ export const nl = {
       '» Schrap de buurman. Neem de andere drie getuigen in volgorde van tijd en zoek bij elke plek het nummer op de plattegrond. Bij de laatste getuige horen twee plekken.',
     ],
     'hint-p4b': [
-      '» Het verslag zegt waar de politie zocht. Daar ligt het dus niet (meer).',
+      '» Zodra 1934 binnen is, krijgen jullie het huiszoekingsverslag. Waar de politie zocht, ligt het mapje dus niet (meer).',
       '» Vraag 1934 letterlijk waar ze het mapje lieten. Praten mag, dit is geen geheim.',
       '» Klik op dezelfde plek die 1934 koos. Koos 1934 een plek uit het huiszoekingsverslag, dan ligt het mapje er niet meer en moet 1934 opnieuw naar binnen.',
     ],
@@ -208,7 +212,7 @@ export const nl = {
         p1: 'De vakken dragen alleen een nummer en het briefje van de Loper staat in code. Wat jullie missen, ligt in 2034: hun restauratieverslag en de codekaart in hun archief.',
         p2: 'Kies het nummer dat de brief belooft en wacht tot de perronwachter helemaal rechts loopt.',
         p3: '2034 heeft de plattegrond, jullie stonden erbij. Vertel hen in welke volgorde de dragers liepen.',
-        p4: 'Ga pas naar binnen als je weet waar de politie in december zal zoeken. 2034 heeft het huiszoekingsverslag.',
+        p4: 'Ga naar binnen en blijf praten. Zodra jullie in de kamer staan, vindt 2034 terug waar de politie in december zocht.',
         p5: 'Eén plek overleeft de eeuw. 2034 weet welke gebouwen verbouwd of ontruimd werden. Vraag het voor je klikt.',
       },
       '2034': {
@@ -227,9 +231,9 @@ export const nl = {
     p4_1934: 'Het mapje overleefde de huiszoeking. Kies nu de bergplaats op het stadsplan (⑤).',
     p4_2034:
       'Het stadsplan is open (⑤). 1934 kiest de plek; jullie vinden ze zonder dat zij ze noemen.',
-    werkkamer1934:
-      '2034 kan nu de werkkamer in het museum doorzoeken (④). Verstop het mapje, als dat nog niet gebeurde.',
-    werkkamer2034: 'De museale werkkamer is open (④). Vraag 1934 waar ze het mapje lieten.',
+    werkkamer1934: 'De werkkamer in Wetteren is open (④). Zeg 2034 dat jullie naar binnen gaan.',
+    werkkamer2034:
+      'De museale werkkamer is open (④). 1934 moet het mapje er nog verstoppen: blijf aan de lijn.',
     goedBezig: 'Goed bezig',
     nogRoute: 'Nog de route (③), dan opent de werkkamer (④).',
     nogKluis: 'Nog de kluis (②), dan opent de werkkamer (④).',

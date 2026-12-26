@@ -33,7 +33,7 @@ test('D.U.A.: een hint opvragen werkt', async ({ context }) => {
   page.on('pageerror', e => fouten.push(e.message));
   await page.goto('/experiences/dua/speler-1934.html?sessie=DUA-001');
 
-  const blok = page.locator('#hint-p2a');
+  const blok = page.locator('#hint-p1a');
   await blok.scrollIntoViewIfNeeded();
   await blok.getByRole('button', { name: 'Hint vragen' }).click();
   await expect(blok.locator('.hint-stap').first()).toBeVisible();

@@ -130,4 +130,10 @@ export const DUA_VERSIES: Versie[] = [
     vanaf: Date.parse('2026-11-10T23:00:00+01:00'),
     wat: 'P1: typemachine en woord alleen samen oplosbaar',
   },
+  {
+    // Zet dit bij het mergen op het moment dat de branch live gaat.
+    id: 'v4',
+    vanaf: Date.parse('2026-12-27T00:00:00+01:00'),
+    wat: 'Stukken verschijnen pas als ze nodig zijn; huiszoekingsverslag tijdens P4',
+  },
 ];

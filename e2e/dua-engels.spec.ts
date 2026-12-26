@@ -44,7 +44,8 @@ for (const [pagina, kop] of [
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('html')).not.toHaveClass(/i18n-wacht/);
     await expect(page.getByText(kop)).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Ask for a hint' }).first()).toBeVisible();
+    // De hints komen pas met hun puzzel in beeld, maar zijn wel al vertaald.
+    await expect(page.locator('.hint-knop').first()).toHaveText('Ask for a hint');
     expect(fouten).toEqual([]);
   });
 }

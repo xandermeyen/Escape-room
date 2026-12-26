@@ -19,6 +19,10 @@ export const en: DuaTeksten = {
   ui: {
     tienMinuten: '10 minutes left. The line between 1934 and 2034 is getting weaker.',
     straf: 'The police nearly stepped in. You went into hiding: 5 MINUTES lost.',
+    andereAfwezig:
+      'Nobody has arrived in {era} yet. Send your teammate the session code {sessie} and call each other.',
+    stukOpen: 'Look again',
+    stukDicht: 'Fold away',
     geluidAan: '♪ on',
     geluidUit: '♪ off',
     insigne: 'Badge found: {naam}',
@@ -84,8 +88,7 @@ export const en: DuaTeksten = {
       'The key, in the late sunlight. Now choose the hiding place for the folder. Choose well: one chance.',
     niets: 'Nothing. The seconds are ticking. "Where the light falls..."',
     geenBergplaats: 'That is where the key was. Not a hiding place.',
-    kamerVerzegeld: 'The study is sealed in time. 2034 can search as soon as P2 and P3 are done.',
-    kamerVerzegeldOpen: 'The study is sealed in time. 2034 can search now.',
+    kamerVerzegeld: 'The study is sealed in time. 2034 can search now.',
     pinVerloren:
       '2034 found the place, but nothing survived there. Choose a place that survives the century.',
     mapjeVerstopt: 'Folder hidden: {plek}. Now we wait a hundred years.',
@@ -134,6 +137,8 @@ export const en: DuaTeksten = {
     gevonden: 'Found. A hundred years later, exactly where it was meant to be. In plain sight.',
     meerZinnen: 'A conclusion from Bureau X takes at least a few sentences.',
     verbinding: 'Connection error. Please try again.',
+    verslagOpgedoken:
+      '1934 is in the study. The search report has just turned up in the police archive.',
     codekaart: 'Document RR-12 found: the code card of D.U.A.',
     geenCodekaart: 'No code card with this document: it belongs with letter XII.',
     geenStuk: 'No document found under that number.',
@@ -147,7 +152,7 @@ export const en: DuaTeksten = {
 
   hints: {
     'hint-p1a': [
-      '» Both answers are in 2034. Ask for their restoration report on the typewriter, and read them the numbers on the note: their archive has a copy of the code card.',
+      '» What you are missing is in 2034. For the type bars: ask for their restoration report on the typewriter. For the note that comes next: read them the numbers, because their archive has a copy of the code card.',
       '» Each number is a row and a column on the code card: first the row, then the column. Let 2034 look up the letters. The word fits your next task (②).',
       '» The type bars, from slot 1 to 6: T, K, S, U, N, R. The word is LOCKER: click L, O, C, K, E and R in reading order and send.',
     ],
@@ -182,7 +187,7 @@ export const en: DuaTeksten = {
       '» Cross out the neighbour. Take the other three witnesses in order of time and look up the number of each place on the floor plan. The last witness mentions two places.',
     ],
     'hint-p4b': [
-      '» The report says where the police searched. So it is not (or no longer) there.',
+      '» As soon as 1934 is inside, you get the search report. Wherever the police searched, the folder is not (or no longer) there.',
       '» Ask 1934 straight out where they left the folder. Talking is allowed, this is no secret.',
       '» Click the same place 1934 chose. If 1934 chose a place from the search report, the folder is gone and 1934 has to go back inside.',
     ],
@@ -202,7 +207,7 @@ export const en: DuaTeksten = {
         p1: "The slots only have a number and the Runner's note is in code. What you are missing is in 2034: their restoration report and the code card in their archive.",
         p2: 'Choose the number the letter promises and wait until the platform guard is all the way to the right.',
         p3: '2034 has the floor plan, you were there. Tell them in which order the carriers walked.',
-        p4: 'Only go inside once you know where the police will search in December. 2034 has the search report.',
+        p4: 'Go inside and keep talking. Once you are in the room, 2034 will find out where the police searched in December.',
         p5: 'One place survives the century. 2034 knows which buildings were rebuilt or cleared. Ask before you click.',
       },
       '2034': {
@@ -221,9 +226,9 @@ export const en: DuaTeksten = {
     p4_1934: 'The folder survived the search. Now choose the hiding place on the city map (⑤).',
     p4_2034:
       'The city map is open (⑤). 1934 chooses the place; you find it without them naming it.',
-    werkkamer1934:
-      '2034 can now search the study in the museum (④). Hide the folder, if that has not happened yet.',
-    werkkamer2034: 'The museum study is open (④). Ask 1934 where they left the folder.',
+    werkkamer1934: 'The study in Wetteren is open (④). Tell 2034 you are going in.',
+    werkkamer2034:
+      'The museum study is open (④). 1934 still has to hide the folder there: stay on the line.',
     goedBezig: 'Well done',
     nogRoute: 'Just the route (③) to go, then the study opens (④).',
     nogKluis: 'Just the locker (②) to go, then the study opens (④).',

@@ -58,6 +58,7 @@
           Bovenop de doos ligt een leeg, vergeeld vel. Vreemd. Alsof er nog iets moet verschijnen…
         </p>
         <span id="zegel-toon"></span>
+        <p class="wacht-andere verborgen" id="wacht-andere" role="status"></p>
         <div id="zegel-actie" style="display: none; margin-top: 10px">
           <button
             class="d-knop klein"
@@ -70,7 +71,7 @@
       </div>
 
       <!-- ① Restauratieverslag typemachine -->
-      <div class="stuk" id="s-verslag">
+      <div class="stuk verborgen" id="s-verslag">
         <h3 data-i18n="dua-2034.s-verslag.h3">
           ① Restauratieverslag: de typemachine van D.U.A. <span class="hintje">(P1)</span>
         </h3>
@@ -130,7 +131,7 @@
       </div>
 
       <!-- Archiefzoeker -->
-      <div class="stuk">
+      <div class="stuk verborgen" id="s-archief">
         <h3 data-i18n="dua-2034.body.h3">Archiefzoeker</h3>
         <p data-i18n="dua-2034.body.p">Zoek een stuk op archiefnummer (formaat RR-__):</p>
         <div style="display: flex; gap: 8px; margin-top: 8px">
@@ -217,7 +218,7 @@
       </div>
 
       <!-- ① Doorslag -->
-      <div class="stuk" id="s-doorslag">
+      <div class="stuk verborgen" id="s-doorslag">
         <h3 data-i18n="dua-2034.s-doorslag.h3">
           ① Doorslag van brief XII <span class="hintje">(P1)</span>
         </h3>
@@ -268,7 +269,7 @@
       </div>
 
       <!-- ② Kluis -->
-      <div class="stuk" id="s-kluis">
+      <div class="stuk verborgen" id="s-kluis">
         <h3 data-i18n="dua-2034.s-kluis.h3">
           ② Bagagekluizen, Noordstation <span class="hintje">(P2)</span>
         </h3>
@@ -335,7 +336,7 @@
       </div>
 
       <!-- ③ Getuigen -->
-      <div class="stuk" id="s-getuigen">
+      <div class="stuk verborgen" id="s-getuigen">
         <h3 data-i18n="dua-2034.s-getuigen.h3">
           ③ Politiedossier: plattegrond en getuigen <span class="hintje">(P3)</span>
         </h3>
@@ -506,10 +507,8 @@
       </div>
 
       <!-- Huiszoekingsverslag -->
-      <div class="stuk">
-        <h3 data-i18n="dua-2034.body.h3-2">
-          Huiszoekingsverslag, december 1934 <span class="hintje">(cruciaal voor P4)</span>
-        </h3>
+      <div class="stuk verborgen" id="s-huiszoeking">
+        <h3 data-i18n="dua-2034.body.h3-2">Huiszoekingsverslag, december 1934</h3>
         <p data-i18n="dua-2034.body.p-2">
           "Op last van het parket werd de woning te Wetteren doorzocht. Grondig onderzocht werden:
           <b>het bureau</b> (alle laden gelicht), <b>de kast</b> (volledig leeggehaald) en
@@ -522,16 +521,11 @@
       </div>
 
       <!-- ④ Museum -->
-      <div class="stuk" id="s-museum">
+      <div class="stuk verborgen" id="s-museum">
         <h3 data-i18n="dua-2034.s-museum.h3">
           ④ Museale reconstructie: de werkkamer in Wetteren <span class="hintje">(P4)</span>
         </h3>
-        <div id="museum-slot">
-          <p class="hintje" data-i18n="dua-2034.museum-slot.hintje">
-            Vergrendeld tot de kluis (P2) en de route (P3) zijn opgehelderd.
-          </p>
-        </div>
-        <div id="museum-spel" style="display: none">
+        <div id="museum-spel">
           <p data-i18n="dua-2034.museum-spel.p">
             Honderd jaar later staat de kamer er nog, als museum. Ergens ligt het mapje dat de
             huiszoeking overleefde. Waar heeft D.U.A. het gelaten?
@@ -688,10 +682,8 @@
       </div>
 
       <!-- Stadsarchief -->
-      <div class="stuk">
-        <h3 data-i18n="dua-2034.body.h3-3">
-          Stadsarchief: een eeuw Gent <span class="hintje">(cruciaal voor P5)</span>
-        </h3>
+      <div class="stuk verborgen" id="s-stadsarchief">
+        <h3 data-i18n="dua-2034.body.h3-3">Stadsarchief: een eeuw Gent</h3>
         <p data-i18n="dua-2034.body.p-3">
           "Het <b>Belfort</b> en het <b>Gravensteen</b> werden in de loop van de twintigste eeuw
           volledig gerestaureerd; elke ruimte werd daarbij geïnventariseerd. Het <b>station</b> werd
@@ -705,14 +697,9 @@
       </div>
 
       <!-- ⑤ Stadsplan -->
-      <div class="stuk" id="s-pin">
+      <div class="stuk verborgen" id="s-pin">
         <h3 data-i18n="dua-2034.s-pin.h3">⑤ Het stadsplan <span class="hintje">(P5)</span></h3>
-        <div id="pin-slot">
-          <p class="hintje" data-i18n="dua-2034.pin-slot.hintje">
-            Vergrendeld tot de werkkamer (P4) zijn geheim heeft prijsgegeven.
-          </p>
-        </div>
-        <div id="pin-spel" style="display: none">
+        <div id="pin-spel">
           <p data-i18n="dua-2034.pin-spel.p">
             "Op een plaats waar noch ik, noch iemand anders het kan weghalen zonder de aandacht van
             het publiek te wekken." 1934 weet waar. Maar mag het niet zeggen. Stel de juiste vragen
@@ -814,7 +801,7 @@
       </div>
 
       <!-- Lam Gods -->
-      <div class="stuk">
+      <div class="stuk verborgen" id="s-lam">
         <h3 data-i18n="dua-2034.body.h3-4">Het Lam Gods (schema)</h3>
         <svg viewBox="0 0 460 130" class="svg-kader" style="max-width: 560px">
           <rect
@@ -889,14 +876,14 @@
       </div>
 
       <!-- Briefkaart & zoekertje -->
-      <div class="stuk">
+      <div class="stuk verborgen" id="s-briefkaart">
         <h3 data-i18n="dua-2034.body.h3-5">Ongecatalogeerd, briefkaart</h3>
         <p id="briefkaart" style="cursor: pointer" data-i18n="dua-2034.body.p-4">
           Een briefkaart uit <b>Geel</b>, geadresseerd aan Bureau X.
           <em>"Kamer 14 is gesloten. Maar archieven vergeten nooit. - L.B."</em>
         </p>
       </div>
-      <div class="stuk">
+      <div class="stuk verborgen" id="s-zoekertje">
         <h3 data-i18n="dua-2034.body.h3-6">Zoekertje, De Gentenaar</h3>
         <p>
           <em data-i18n="dua-2034.body.em"

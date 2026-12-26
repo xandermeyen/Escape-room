@@ -64,10 +64,11 @@
           Druk het zegel
         </button>
         <span id="zegel-toon" style="margin-left: 14px"></span>
+        <p class="wacht-andere verborgen" id="wacht-andere" role="status"></p>
       </div>
 
       <!-- ① Typemachine -->
-      <div class="stuk" id="s-hamers">
+      <div class="stuk verborgen" id="s-hamers">
         <h3 data-i18n="dua-1934.s-hamers.h3">① De typemachine is gesaboteerd</h3>
         <p data-i18n="dua-1934.s-hamers.p">
           Iemand heeft de letterhamers verwisseld en de letters van de vakken gekrast. Elk vak
@@ -84,7 +85,7 @@
         </p>
       </div>
 
-      <div class="stuk slot" id="s-brief">
+      <div class="stuk verborgen" id="s-brief">
         <h3 data-i18n="dua-1934.s-brief.h3">① Brief XII aan bisschop Coppieters</h3>
         <div class="loperbriefje">
           <p data-i18n="dua-1934.s-brief.p">
@@ -121,6 +122,10 @@
         >
           Nog 5 letters te kiezen.
         </p>
+      </div>
+
+      <!-- Hints van P1: voor de machine én de brief -->
+      <div class="verborgen" id="s-hints-p1">
         <div class="hint-blok" id="hint-p1a">
           <button class="hint-knop" data-actie="hint" data-i18n="dua-1934.hint-p1a.hint-knop">
             Hint vragen
@@ -139,7 +144,7 @@
       </div>
 
       <!-- ② Noordstation -->
-      <div class="stuk" id="s-kluis">
+      <div class="stuk verborgen" id="s-kluis">
         <h3 data-i18n="dua-1934.s-kluis.h3">② Noordstation Brussel: de teruggave</h3>
         <p data-i18n="dua-1934.s-kluis.p">
           De Loper staat bij de bagagekluizen, <em>Johannes de Doper</em> onder de arm. De
@@ -196,7 +201,7 @@
       </div>
 
       <!-- ③ Route -->
-      <div class="stuk" id="s-route">
+      <div class="stuk verborgen" id="s-route">
         <h3 data-i18n="dua-1934.s-route.h3">③ Wat jullie die nacht zagen</h3>
         <p data-i18n="dua-1934.s-route.p">
           Jullie stonden op wacht bij de kathedraal. De route van de dragers, in volgorde:
@@ -206,14 +211,12 @@
       </div>
 
       <!-- ④ Werkkamer -->
-      <div class="stuk" id="s-kamer">
+      <div class="stuk verborgen" id="s-kamer">
         <h3 data-i18n="dua-1934.s-kamer.h3">④ Wetteren, 25 november 1934: de werkkamer</h3>
         <p data-i18n="dua-1934.s-kamer.p">
-          Goedertier is stervende. De politie is onderweg: <b>90 seconden</b> binnen. Eerst de
-          sleutel vinden (<em>"waar het licht valt"</em>), dan de doorslagen en de laatste
-          aanwijzing verstoppen. Maar kies de bergplaats niet zomaar: 2034 heeft het
-          huiszoekingsverslag en weet waar de politie straks zal zoeken. Vraag het hen VOOR je naar
-          binnen gaat.
+          Goedertier is stervende en de politie is onderweg: jullie hebben
+          <b>90 seconden</b> binnen. Zoek de sleutel (<em>"waar het licht valt"</em>) en verstop de
+          doorslagen en de laatste aanwijzing. Het mapje moet er over honderd jaar nog liggen.
         </p>
         <button class="d-knop klein" id="btn-kamer" data-i18n="dua-1934.s-kamer.d-knop">
           Ga naar binnen
@@ -374,7 +377,7 @@
       </div>
 
       <!-- ⑤ Bergplaats -->
-      <div class="stuk" id="s-pin">
+      <div class="stuk verborgen" id="s-pin">
         <h3 data-i18n="dua-1934.s-pin.h3">⑤ De bergplaats</h3>
         <p data-i18n="dua-1934.s-pin.p">
           Het moment van de waarheid. Eén regel mag mee de geschiedenis in:

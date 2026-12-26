@@ -38,6 +38,10 @@ body {
 body.era-1934 {
   background: var(--d-sepia-bg);
 }
+/* Met klasse: Bootstrap laadt later en zet body anders op wit. */
+body.era-2034 {
+  background: var(--d-groen);
+}
 
 h1,
 h2,
@@ -234,14 +238,58 @@ body.era-1934 .stuk {
   font-size: 11px;
   font-family: var(--font);
 }
-html[lang='en'] .stuk.klaar::after {
+html[lang='en'] .stuk.klaar:not(.ingeklapt)::after {
   content: '✓ sealed in time';
 }
-.stuk.slot {
-  /* vergrendeld: grijs en gestreept, maar de tekst blijft leesbaar */
-  filter: grayscale(0.7);
-  border-style: dashed;
-  pointer-events: none;
+/* Klaar en dichtgeklapt (dua-scherm.ts): alleen de titel en de knop blijven staan. */
+.stuk.ingeklapt {
+  display: flex;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 4px 16px;
+  margin: 8px 0;
+}
+.stuk.ingeklapt > :not(h3, .stuk-klap) {
+  display: none !important;
+}
+.stuk.ingeklapt h3 {
+  flex: 1;
+  margin: 0;
+}
+.stuk.ingeklapt::after {
+  content: '✓';
+  position: static;
+  margin: 0;
+}
+.stuk-klap {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #655a43;
+  font-family: var(--font);
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.stuk {
+  scroll-margin-top: 16px;
+}
+.stuk.nieuw {
+  animation: d-nieuw 2.4s ease-out;
+}
+@keyframes d-nieuw {
+  from {
+    box-shadow: 0 0 0 4px var(--d-goud);
+  }
+  to {
+    box-shadow: 0 0 0 4px transparent;
+  }
+}
+.wacht-andere {
+  margin: 12px 0 0;
+  padding-left: 10px;
+  border-left: 3px solid var(--d-rood);
 }
 
 .hintje {
@@ -815,7 +863,7 @@ body.era-1934 .svg-kader {
     min-width: 440px;
   }
   /* Het "vastgelegd"-label kwam over de titel te liggen. */
-  .stuk.klaar::after {
+  .stuk.klaar:not(.ingeklapt)::after {
     position: static;
     display: block;
     margin-top: 8px;
@@ -918,15 +966,6 @@ body.era-1934 .svg-kader {
   font-size: 20px;
   letter-spacing: 2px;
   font-weight: 700;
-}
-/* Hints blijven bereikbaar, ook als het stuk zelf nog vergrendeld is. */
-.stuk.slot .hint-blok {
-  pointer-events: auto;
-}
-/* De brief blijft klikbaar als hij vergrendeld is: de code zegt dan
-   "Herstel eerst de letterhamers" in plaats van niets te doen. */
-#s-brief.slot {
-  pointer-events: auto;
 }
 
 /* ── Stemmen: ondertitel (dua-stemmen.ts) ──────────────────── */

@@ -57,6 +57,7 @@ import {
   tekenVoortgang,
   ontgrendeld,
   duaHint,
+  koppelAanwezigheid,
   koppelMuteKnop,
   koppelEasterEggs,
   herstelHints,
@@ -66,6 +67,7 @@ import {
   meldInsigne,
   type PuzzelStatus,
 } from './dua-ui.ts';
+import { STUKKEN_2034, maakScherm, toonNieuw } from './dua-scherm.ts';
 import { startSfeer, fx, koppelTypgeluid } from './dua-audio.ts';
 import { speelStem } from './dua-stemmen.ts';
 import { startDua } from './dua-start.ts';
@@ -164,7 +166,6 @@ document.getElementById('btn-zegel-bevestig')?.addEventListener('click', async (
   fx.kerkklok(1, true);
   await voltooi(0);
   requireEl('zegel-actie').style.display = 'none';
-  document.getElementById('s-zegel')?.classList.add('klaar');
   melding(T.handdruk);
 });
 
@@ -315,7 +316,6 @@ document.getElementById('btn-route')?.addEventListener('click', async () => {
   if (oordeel === 'juist') {
     fx.kerkklok(3, true);
     await voltooi(3);
-    document.getElementById('s-getuigen')?.classList.add('klaar');
     melding(T.p3Opgelost);
   } else {
     fx.fout();
@@ -466,12 +466,31 @@ document.getElementById('briefkaart')?.addEventListener('click', () => {
   meldInsigne('groeten-uit-geel');
 });
 
+// ═══════════════════ WAT LIGT ER OP TAFEL ═══════════════════
+const schermBijwerken = maakScherm(STUKKEN_2034);
+let duaGeladen = false;
+let statusGeladen = false;
+
+/** Pas tekenen als beide bronnen binnen zijn: anders lijkt bij een herlaad alles nieuw. */
+function tekenScherm(): void {
+  if (!duaGeladen || !statusGeladen) return;
+  const nieuw = schermBijwerken({ puzzels, dua });
+  toonNieuw(nieuw);
+  // 1934 staat in de werkkamer: de klok loopt, dus dit moet opvallen.
+  if (nieuw.includes('s-huiszoeking')) {
+    fx.scanner();
+    melding(T.verslagOpgedoken);
+  }
+}
+
 // ═══════════════════ LIVE SYNC ═══════════════════
 luisterDua(sessie, nieuw => {
   dua = nieuw;
   tekenZegel();
   tekenDoorslag();
   tekenTicket();
+  duaGeladen = true;
+  tekenScherm();
 });
 
 luisterNaarStatus(sessie, p => {
@@ -483,22 +502,15 @@ luisterNaarStatus(sessie, p => {
   tekenDoorslag();
   tekenTicket();
 
-  requireEl('museum-slot').style.display = ontgrendeld(p, 4) || p['p4'] ? 'none' : 'block';
-  requireEl('museum-spel').style.display = ontgrendeld(p, 4) || p['p4'] ? 'block' : 'none';
-  document.getElementById('s-museum')?.classList.toggle('klaar', !!p['p4']);
-
-  requireEl('pin-slot').style.display = ontgrendeld(p, 5) || p['p5'] ? 'none' : 'block';
-  requireEl('pin-spel').style.display = ontgrendeld(p, 5) || p['p5'] ? 'block' : 'none';
-  document.getElementById('s-pin')?.classList.toggle('klaar', !!p['p5']);
-
-  document.getElementById('s-rapport')?.classList.toggle('verborgen', !p['p5']);
-  if (p['p0']) document.getElementById('s-zegel')?.classList.add('klaar');
+  statusGeladen = true;
+  tekenScherm();
 });
 
 // ═══════════════════ OPSTART ═══════════════════
 maakSvgToegankelijk('#museum-spel [data-plek], #kaart-2034 [data-plek]');
 herstelHints(sessie);
 controleerSessie(sessie);
+koppelAanwezigheid(sessie, '1934');
 koppelMuteKnop();
 koppelTypgeluid();
 startSfeer('2034');
