@@ -458,8 +458,11 @@ test('D.U.A. in English, start to finish with four players', async ({ context })
     await expect(writer.locator('#s-brief')).toHaveClass(/ingeklapt/);
 
     // ── P2: the luggage locker ──
-    const wachterLinks = async (p: Page): Promise<number> =>
-      p.locator('#wachter').evaluate(el => parseFloat((el as HTMLElement).style.left));
+    const wachterLinks = async (p: Page): Promise<number> => {
+      // Net na een herlaad heeft de wachter nog geen plek: wacht op zijn eerste stap.
+      await expect(p.locator('#wachter')).toHaveAttribute('style', /left/);
+      return p.locator('#wachter').evaluate(el => parseFloat((el as HTMLElement).style.left));
+    };
     const [wa, wb] = [await wachterLinks(writer), await wachterLinks(runner)];
     expect(Math.abs(wa - wb)).toBeLessThan(15);
 
