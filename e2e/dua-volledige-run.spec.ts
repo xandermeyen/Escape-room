@@ -222,8 +222,11 @@ test('D.U.A. van begin tot einde met vier spelers', async ({ context }) => {
   await expect(schrijver.locator('#s-kamer')).toBeHidden();
 
   // ── P2: de wachter loopt voor iedereen op dezelfde plek ──
-  const wachterLinks = async (p: Page): Promise<number> =>
-    p.locator('#wachter').evaluate(el => parseFloat((el as HTMLElement).style.left));
+  const wachterLinks = async (p: Page): Promise<number> => {
+    // Net na een herlaad heeft de wachter nog geen plek: wacht op zijn eerste stap.
+    await expect(p.locator('#wachter')).toHaveAttribute('style', /left/);
+    return p.locator('#wachter').evaluate(el => parseFloat((el as HTMLElement).style.left));
+  };
   const [wa, wb] = [await wachterLinks(schrijver), await wachterLinks(loper)];
   expect(Math.abs(wa - wb)).toBeLessThan(15);
 
