@@ -15,6 +15,8 @@ import { tekst } from './dua-tekst.ts';
 export interface Stand {
   puzzels: PuzzelStatus;
   dua: DuaState;
+  /** 1934 schrijft al lang aan de laatste brief: 2034 mag alvast verder. */
+  briefWachtVoorbij?: boolean;
 }
 
 export interface StukRegel {
@@ -69,13 +71,20 @@ export const STUKKEN_2034: readonly StukRegel[] = [
     klaar: af('p4'),
   },
   { id: 's-museum', zichtbaar: open(4), klaar: af('p4') },
+  { id: 's-notitie', zichtbaar: af('p4') },
   { id: 's-stadsarchief', zichtbaar: open(5), klaar: af('p5') },
   { id: 's-pin', zichtbaar: open(5), klaar: af('p5') },
   // Sfeer en easter eggs: pas als de groep op gang is.
   { id: 's-lam', zichtbaar: af('p1') },
   { id: 's-briefkaart', zichtbaar: af('p1') },
   { id: 's-zoekertje', zichtbaar: af('p1') },
-  { id: 's-rapport', zichtbaar: af('p5') },
+  // Eerst de brief van 1934, dan pas het rapport: anders vraagt het rapport naar
+  // iets dat 2034 nog niet kan weten.
+  { id: 's-brief14', zichtbaar: af('p5') },
+  {
+    id: 's-rapport',
+    zichtbaar: s => af('p5')(s) && (!!s.dua.brief14?.klaar || !!s.briefWachtVoorbij),
+  },
 ];
 
 function zetIngeklapt(stuk: HTMLElement, knop: HTMLButtonElement, dicht: boolean): void {

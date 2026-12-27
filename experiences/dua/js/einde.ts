@@ -6,11 +6,11 @@
 import '../../../shared/js/sentry.ts';
 import { db } from '../../../shared/js/firebase-config.ts';
 import { ref, onValue } from 'firebase/database';
-import { formateerTijd, TIJDSLIMIET_MS } from '../../../shared/js/timer.ts';
+import { formateerTijd } from '../../../shared/js/timer.ts';
 import { escHtml, requireEl, sessieUitUrl } from '../../../shared/js/utils.ts';
 import { koppelReviewFormulier } from '../../../shared/js/review-form.ts';
 import { koppelDeelKnop } from '../../../shared/js/deel.ts';
-import { haalEinde } from './dua-session.ts';
+import { haalEinde, resttijd } from './dua-session.ts';
 import { fx } from './dua-audio.ts';
 import { speelStem } from './dua-stemmen.ts';
 import { haalDuren, percentielSneller, prestatieTekst } from '../../../shared/js/verdeling.ts';
@@ -63,6 +63,16 @@ koppelDeelKnop('btn-deel-resultaat', () =>
 let klokGeluid = false;
 let statsGetoond = false;
 
+/** De onthulling hoort de grootste tekst op dit scherm te zijn. */
+function onthul(): void {
+  requireEl('einde-kop').textContent = T.kop;
+  const uitleg = requireEl('einde-uitleg');
+  uitleg.textContent = T.uitleg;
+  uitleg.hidden = false;
+  document.getElementById('einde-onthulling')?.classList.remove('verborgen');
+  document.getElementById('einde-review')?.classList.remove('verborgen');
+}
+
 async function vernieuw(): Promise<void> {
   const data = await haalEinde(sessie);
 
@@ -84,8 +94,7 @@ async function vernieuw(): Promise<void> {
       // De andere kant haakte af of is nog bezig: niemand blijft eindeloos
       // wachten. De teksten verschijnen alsnog zodra ze binnenkomen.
       wacht.textContent = T.nogBezig;
-      document.getElementById('einde-onthulling')?.classList.remove('verborgen');
-      document.getElementById('einde-review')?.classList.remove('verborgen');
+      onthul();
       return;
     }
     wacht.textContent = !data.brief14Klaar ? T.wacht1934 : T.wacht2034;
@@ -94,23 +103,22 @@ async function vernieuw(): Promise<void> {
 
   // Beide klaar → onthulling + stats + reviewformulier
   wacht.textContent = T.samen;
-  document.getElementById('einde-onthulling')?.classList.remove('verborgen');
-  document.getElementById('einde-review')?.classList.remove('verborgen');
+  onthul();
 
   if (!klokGeluid) {
     klokGeluid = true;
     fx.kerkklok(5, true);
-    // Na de klokslagen: Bureau X legt de twee brieven naast elkaar.
+    // Na de klokslagen, voor 1934: 2034 hoorde dit al toen de brief aankwam.
     setTimeout(() => speelStem('finale-2034', { eenmalig: `${sessie}:finale-2034` }), 7500);
   }
   if (statsGetoond) return;
   statsGetoond = true;
 
   const statsEl = requireEl('einde-stats');
-  let resttijd = '--:--';
-  if (data.timerGestart && data.rapportTijdstip) {
-    const duur = Math.max(0, data.rapportTijdstip - data.timerGestart);
-    resttijd = formateerTijd(Math.max(0, TIJDSLIMIET_MS - (data.meta.strafMs || 0) - duur));
+  let rest = '--:--';
+  if (data.timerGestart && data.spelAfOp) {
+    const duur = Math.max(0, data.spelAfOp - data.timerGestart);
+    rest = formateerTijd(resttijd(data.timerGestart, data.spelAfOp, data.meta.strafMs));
     // "Sneller dan X% van de groepen", als er genoeg afgeronde sessies zijn.
     const tekst = prestatieTekst(percentielSneller(duur, await haalDuren('dua')));
     const prestatie = document.getElementById('einde-prestatie');
@@ -123,13 +131,13 @@ async function vernieuw(): Promise<void> {
   // ge-escapete labels uit ons woordenboek, geen vrije spelertekst.
   // eslint-disable-next-line no-unsanitized/property
   statsEl.innerHTML =
-    `<div class="d-stat"><b>${resttijd}</b><span>${escHtml(T.resttijd)}</span></div>` +
+    `<div class="d-stat"><b>${rest}</b><span>${escHtml(T.resttijd)}</span></div>` +
     `<div class="d-stat"><b>${data.meta.hints || 0}</b><span>${escHtml(T.hints)}</span></div>` +
     `<div class="d-stat"><b>${data.meta.verdenking || 0}%</b><span>${escHtml(T.verdenking)}</span></div>` +
     `<div class="d-stat"><b>${data.badges}/${AANTAL_EGGS}</b><span>${escHtml(T.insignes)}</span></div>`;
   statsEl.style.display = 'flex';
 
-  deelResttijd = resttijd;
+  deelResttijd = rest;
   deelBadges = data.badges;
   document.getElementById('btn-deel-resultaat')?.classList.remove('verborgen');
 }

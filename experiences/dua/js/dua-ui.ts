@@ -14,7 +14,7 @@ import {
 import { volgendHint, sessieUitUrl } from '../../../shared/js/utils.ts';
 import { luisterNaarRollen, valideerSessie } from '../../../shared/js/session.ts';
 import { isDemoCode } from '../../../shared/js/demo.ts';
-import { telHint, zetBadge, type DuaMeta } from './dua-session.ts';
+import { haalEinde, resttijd, telHint, zetBadge, type DuaMeta } from './dua-session.ts';
 import { fx, isGedempt, wisselGeluid } from './dua-audio.ts';
 import { DUA_VRIJGAVE } from './dua-config.ts';
 import { tekst, vul } from './dua-tekst.ts';
@@ -48,13 +48,31 @@ let metaGeladen = false;
 let timerInterval: ReturnType<typeof setInterval> | null = null;
 let w10 = false;
 let klokGevraagd = false;
+let klokStil = false;
 
 /**
  * De klok start pas na de handdruk (P0): wachten op een teamgenoot kost geen
  * speeltijd, en "gestart" in het host-paneel betekent dat beide kanten er waren.
+ * Na P5 (`spelAf`) staat ze stil: de laatste brief en het rapport zijn verhaal, en
+ * wie op de andere kant wacht mag daar geen tijd aan verliezen.
  * Roep dit aan bij elke statusupdate.
  */
-export async function volgDuaKlok(code: string, handdrukKlaar: boolean): Promise<void> {
+export async function volgDuaKlok(
+  code: string,
+  handdrukKlaar: boolean,
+  spelAf = false,
+): Promise<void> {
+  if (spelAf) {
+    if (klokStil) return;
+    klokStil = true;
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = null;
+    document.getElementById('dua-timer')?.classList.remove('alarm');
+    // Liep de klok hier al, dan blijft de laatste stand staan. Na een herlaad niet.
+    if (!klokGevraagd) await toonEindstand(code);
+    return;
+  }
+  klokStil = false;
   if (!handdrukKlaar) {
     if (!klokGevraagd) return;
     // Een gereset spel (demo): terug naar de volle tijd.
@@ -73,12 +91,19 @@ export async function volgDuaKlok(code: string, handdrukKlaar: boolean): Promise
   if (!(await startDuaTimer(code))) klokGevraagd = false;
 }
 
+async function toonEindstand(code: string): Promise<void> {
+  const { timerGestart, spelAfOp, meta } = await haalEinde(code);
+  const el = document.getElementById('dua-timer');
+  if (!el || !timerGestart || !spelAfOp) return;
+  el.textContent = formateerTijd(resttijd(timerGestart, spelAfOp, meta.strafMs));
+}
+
 async function startDuaTimer(code: string): Promise<boolean> {
   // zorgStartTijd wacht op de anonieme login en maakt een geweigerde
   // schrijfactie zichtbaar (verbinding.ts), in plaats van stil te falen.
   const start = await zorgStartTijd(code);
   if (!start) return false;
-  if (!klokGevraagd) return true; // ondertussen gereset
+  if (!klokGevraagd || klokStil) return true; // ondertussen gereset of afgelopen
 
   if (timerInterval) clearInterval(timerInterval);
   timerInterval = setInterval(() => {

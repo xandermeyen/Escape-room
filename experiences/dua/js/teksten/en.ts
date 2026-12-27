@@ -136,6 +136,12 @@ export const en: DuaTeksten = {
     verloren:
       'You found the place, but nothing survived there. Put the conditions from 1934 next to the record cards again. 1934 has to choose a better place. Suspicion +15%',
     gevonden: 'Found. A hundred years later, exactly where it was meant to be. In plain sight.',
+    briefVervaagd:
+      'The ink on the letter from the box has faded so badly that only the name D.U.A. can still be read. 1934 is writing it right now. The clock has stopped.',
+    briefTerug:
+      'The ink is coming back. This is the letter from the box, and 1934 has just written it:',
+    briefTraag: '1934 is still writing. One sentence can already be read:',
+    briefZin: 'You were the voice on the line. Without you there would have been no D.U.A.',
     meerZinnen: 'A conclusion from Bureau X takes at least a few sentences.',
     verbinding: 'Connection error. Please try again.',
     verslagOpgedoken:
@@ -222,8 +228,8 @@ export const en: DuaTeksten = {
     },
     nieuw: 'The line crackles',
     gevondenTitel: 'Found',
-    gevonden1934: 'Now write the fourteenth letter.',
-    gevonden2034: 'Now write your final report.',
+    gevonden1934: 'Now write the fourteenth letter. 2034 is waiting for it.',
+    gevonden2034: '1934 is now writing the last letter. Stay on the line.',
     p4_1934: 'The folder survived the search. Now choose the hiding place on the city map (⑤).',
     p4_2034:
       'The city map is open (⑤). 1934 chooses the place; you find it without them naming it.',
@@ -278,9 +284,11 @@ export const en: DuaTeksten = {
   einde: {
     nogBezig: 'The other side is still busy. You can read on in the meantime and leave a review.',
     wacht1934: 'Waiting for 1934: the fourteenth letter has not been sealed yet…',
-    wacht2034: 'Waiting for 2034: the report has not been submitted yet…',
-    samen:
-      'The letter from 1934 and the report from 2034 lie side by side. You were D.U.A. Both sides. All along.',
+    wacht2034: '2034 is reading the letter and writing the report…',
+    samen: 'The letter from 1934 and the report from 2034 lie side by side.',
+    kop: 'You were D.U.A.',
+    uitleg:
+      '1934 wrote the letters and hid the panel. 2034 knew where the police would search and which place would survive the century. Neither could have done it alone.',
     resttijd: 'Time left',
     hints: 'Hints used',
     verdenking: 'Final suspicion',

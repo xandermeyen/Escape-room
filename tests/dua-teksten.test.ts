@@ -78,7 +78,7 @@ describe('tekst() en de speltaal', () => {
     expect(tekst().s1934.machineWeer).toBe('The typewriter works again.');
     expect(duaInactief('2034')['p0']?.titel).toBe('Bureau X note');
     expect(duaVrijgaveMelding('1934', {}, { p5: true })?.tekst).toBe(
-      'Now write the fourteenth letter.',
+      'Now write the fourteenth letter. 2034 is waiting for it.',
     );
   });
 });

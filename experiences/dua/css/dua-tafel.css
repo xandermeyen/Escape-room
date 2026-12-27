@@ -377,6 +377,23 @@ body.era-1934 .tafel .stuk.ingeklapt {
 #zakboekje .brievenlijst li {
   grid-template-columns: 64px 1fr;
 }
+.d-briefje {
+  max-width: 560px;
+  margin: 14px 0 16px;
+  padding: 16px 20px;
+  border-left: 4px solid #6d2b25;
+  background: #fffaf0;
+  box-shadow: 0 3px 12px rgba(60, 40, 15, 0.28);
+  color: #2b2417;
+  font-family: 'Kalam', 'Segoe Print', cursive;
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+/* Wat 1934 typte: met hun eigen regeleinden. */
+#brief14-tekst {
+  white-space: pre-line;
+}
 .voorwaarden-lijst {
   margin: 0;
   padding-left: 22px;

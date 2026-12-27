@@ -52,8 +52,18 @@ describe('wat 2034 ziet', () => {
     ['machine hersteld', stand(0, { hamers: HAMERS_GOED }), ['s-archief', 's-doorslag']],
     ['na P1', stand(1), ['s-archief', 's-kluis', 's-getuigen', ...sfeer]],
     ['na P2 en P3', stand(3), ['s-archief', 's-museum', ...sfeer]],
-    ['na P4', stand(4), ['s-archief', 's-stadsarchief', 's-pin', ...sfeer]],
-    ['na P5', stand(5), ['s-archief', ...sfeer, 's-rapport']],
+    ['na P4', stand(4), ['s-archief', 's-notitie', 's-stadsarchief', 's-pin', ...sfeer]],
+    ['na P5, 1934 schrijft nog', stand(5), ['s-archief', 's-notitie', ...sfeer, 's-brief14']],
+    [
+      'de brief is er',
+      stand(5, { brief14: { tekst: 'Aan wie dit vindt', klaar: true } }),
+      ['s-archief', 's-notitie', ...sfeer, 's-brief14', 's-rapport'],
+    ],
+    [
+      'te lang gewacht op de brief',
+      { ...stand(5), briefWachtVoorbij: true },
+      ['s-archief', 's-notitie', ...sfeer, 's-brief14', 's-rapport'],
+    ],
   ])('%s', (_naam, s, verwacht) => {
     expect(speelbaar(STUKKEN_2034, s)).toEqual(verwacht);
   });

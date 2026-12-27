@@ -300,12 +300,19 @@ test('D.U.A. van begin tot einde met vier spelers', async ({ context }) => {
 
   // ── Finale: brief 14 en rapport, en iedereen gaat mee naar het eindscherm ──
   await expect(schrijver.locator('#s-brief14')).toBeVisible();
+  // 2034 ziet eerst de brief; het rapport vraagt pas daarna wie D.U.A. was.
+  await expect(archivaris.locator('#brief14-status')).toContainText('vervaagd');
+  await expect(archivaris.locator('#s-rapport')).toBeHidden();
   await schrijver.fill('#brief14', 'Aan wie dit honderd jaar later vindt: wij waren D.U.A.');
   await schrijver.click('#btn-brief14');
   await expect(schrijver).toHaveURL(/einde\.html/);
   await expect(loper).toHaveURL(/einde\.html/); // de Loper wordt niet achtergelaten
 
+  await expect(archivaris.locator('#brief14-tekst')).toHaveText(
+    'Aan wie dit honderd jaar later vindt: wij waren D.U.A.',
+  );
   await expect(archivaris.locator('#s-rapport')).toBeVisible();
+  await archivaris.screenshot({ path: 'test-results/finale-2034.png' });
   await archivaris.fill(
     '#rapport',
     'Bureau X concludeert: wij zijn de brief die we zelf schreven.',
@@ -313,6 +320,11 @@ test('D.U.A. van begin tot einde met vier spelers', async ({ context }) => {
   await archivaris.click('#btn-rapport');
   await expect(archivaris).toHaveURL(/einde\.html/);
   await expect(restaurateur).toHaveURL(/einde\.html/);
+  for (const p of [schrijver, restaurateur]) {
+    await expect(p.locator('#einde-kop')).toHaveText('Jullie waren D.U.A.');
+    await expect(p.locator('#einde-uitleg')).toBeVisible();
+  }
+  await archivaris.screenshot({ path: 'test-results/einde.png' });
 
   expect(fouten).toEqual([]);
 });
@@ -347,4 +359,39 @@ test('een spelerpagina met een onbekende sessie stuurt terug naar de lobby', asy
   const p = await context.newPage();
   await p.goto(`${DUA}/speler-2034.html?sessie=BESTAAT-NIET&rol=archivaris`);
   await expect(p).toHaveURL(/\/experiences\/dua\/(index\.html)?$/);
+});
+
+test('finale: 2034 loopt niet vast als 1934 lang schrijft, ook niet na het uur', async ({
+  context,
+}) => {
+  await nieuweContext(context);
+  const p = await context.newPage();
+  const fouten = bewaakFouten(p, 'archivaris');
+  await p.clock.install();
+  await p.goto(speler('archivaris', '2034'));
+  // P5 opgelost na 20 minuten, en ondertussen is het uur voorbij.
+  const start = Date.now() - 70 * 60 * 1000;
+  await dbZet(p, 'timerGestart', start);
+  await dbZet(p, 'stats', { p5: { opgelost: start + 20 * 60 * 1000 } });
+  await dbZet(p, 'dua/hamers', 'TKSUNR');
+  await dbZet(p, 'puzzels', { p0: true, p1: true, p2: true, p3: true, p4: true, p5: true });
+  await p.reload();
+
+  await expect(p.locator('#dua-timer')).toHaveText('40:00');
+  await expect(p.locator('#s-brief14')).toBeVisible();
+  await expect(p.locator('#s-rapport')).toBeHidden();
+
+  await p.clock.runFor(3 * 60 * 1000 + 1000);
+  await expect(p).toHaveURL(/speler-2034\.html/); // geen tijd-voorbij-scherm
+  await expect(p.locator('#s-rapport')).toBeVisible();
+  await expect(p.locator('#brief14-tekst')).toContainText('de stem aan de lijn');
+
+  // De brief komt toch nog: wat 2034 al typte blijft staan, en HTML blijft tekst.
+  await p.fill('#rapport', 'Wij zijn al begonnen.');
+  const ander = await context.newPage();
+  await ander.goto(`${DUA}/index.html`);
+  await dbZet(ander, 'dua/brief14', { tekst: 'Beste vinder, <b>dag</b>', klaar: true });
+  await expect(p.locator('#brief14-tekst')).toHaveText('Beste vinder, <b>dag</b>');
+  await expect(p.locator('#rapport')).toHaveValue('Wij zijn al begonnen.');
+  expect(fouten).toEqual([]);
 });
