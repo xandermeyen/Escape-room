@@ -358,19 +358,19 @@ const en: PaginaWoordenboek = {
   'dua.spelen.label': 'How D.U.A. works',
   'dua.spelen.heading': 'Two eras. One case.',
   'dua.spelen.mech-city': 'Ghent · at the time of the theft',
-  'dua.spelen.mech-head': 'The thieves are right next to you',
+  'dua.spelen.mech-head': 'You are the thieves',
   'dua.spelen.mech-txt':
-    'Gather evidence, leave traces, identify the extortionist, without getting caught. Whatever you hide, 2034 will find a century later.',
+    'Type the ransom letter, hide the panel and stay out of the hands of the police. Whatever you leave behind, 2034 will find a century later.',
   'dua.spelen.mech-role': 'The Writer',
   'dua.spelen.mech-role-2': 'The Runner',
   'dua.spelen.mech-city-2': 'Ghent · a hundred years later',
   'dua.spelen.mech-head-2': 'All that is left are traces',
   'dua.spelen.mech-txt-2':
-    'Reconstruct who did it and where the panel is. The future doesn’t know how it ended. You do, if 1934 does its job well.',
+    'You have the file, the archive and a century of history. Find out where the panel went, and tell 1934 what they cannot know yet.',
   'dua.spelen.mech-role-3': 'The Archivist',
   'dua.spelen.mech-role-4': 'The Restorer',
   'dua.spelen.span':
-    'Information only travels one way: from 1934 to 2034. The final twist: together, you <em>are</em> D.U.A.',
+    '1934 leaves traces, 2034 knows how it all turned out. Neither side can solve it alone, so keep talking.',
   'dua.brieven.label': 'Thirteen letters',
   'dua.brieven.heading': 'The ransom letters',
   'dua.brieven.sub':

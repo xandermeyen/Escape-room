@@ -71,8 +71,16 @@ const GEVALLEN: Record<string, { juist: string[]; bijna: string[]; fout: string[
   },
   bestemming: {
     juist: ['Diest', 'diest', 'Grote Markt Diest', 'op de Grote Markt in Diest', 'Diëst', 'dist'],
-    bijna: ['Grote Markt', 'op de Grote Markt', 'de markt', 'een plein'],
-    fout: ['Geel', 'Turnhout', 'Grote Markt Turnhout', 'Hasselt'],
+    bijna: [
+      'Grote Markt',
+      'op de Grote Markt',
+      'de markt',
+      'een plein',
+      'Sint Sulpitiuskerk',
+      'de Sint-Sulpitiuskerk',
+      'de Mosterdpot',
+    ],
+    fout: ['Geel', 'Turnhout', 'Grote Markt Turnhout', 'Sint-Sulpitiuskerk Geel', 'Hasselt'],
   },
   wie: {
     juist: [
@@ -88,7 +96,7 @@ const GEVALLEN: Record<string, { juist: string[]; bijna: string[]; fout: string[
       'haar kindje',
     ],
     bijna: ['Marie', 'bij Marie', 'Marie Stas', 'M.', 'haar pleegmoeder'],
-    fout: ['Katrijn', 'haar ouders'],
+    fout: ['Katrijn', 'haar ouders', 'Rita', 'alleen'],
   },
   vervoer: {
     juist: ['bus', 'met de bus', 'lijn 19', 'De Lijn', 'autobus', 'te voet en dan de bus'],
