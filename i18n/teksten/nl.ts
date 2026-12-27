@@ -80,7 +80,15 @@ export const nl = {
     'Wil je hem ook op escapetalk.nl zetten? Je tekst staat al op je klembord, plakken volstaat. ',
   reviewOokEscapetalk:
     'Wil je hem ook op escapetalk.nl zetten? Dat helpt andere spelers ons te vinden. ',
-  reviewBeterLabel: 'Wat kan beter? Optioneel, dit lezen enkel wij.',
+  reviewBeterLabel: 'Wat kan beter? Tik aan wat past. Optioneel, dit lezen enkel wij.',
+  // Zelfde volgorde als REDENEN in shared/js/review-form.ts.
+  reviewRedenen: [
+    'Te moeilijk',
+    'Niet duidelijk wat we moesten doen',
+    'Verhaal niet duidelijk',
+    'Te kort',
+    'Technisch probleem',
+  ],
   reviewBeterPlaceholder: 'Bv. een puzzel die onduidelijk was, of iets dat niet werkte',
   reviewDemo: 'Demomodus: reviews worden niet bewaard.',
   reviewOnvolledig: 'Kies eerst een aantal sterren.',
