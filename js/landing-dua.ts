@@ -4,18 +4,6 @@ import { initLanding } from './landing.ts';
 
 initLanding({ drempel: 0.1 });
 
-// ── Dossier openklappen ──
-const dossierKnop = document.getElementById('dossierToggle');
-const dossier = document.getElementById('dossierBody');
-if (dossierKnop && dossier) {
-  dossierKnop.addEventListener('click', () => {
-    const open = dossier.classList.toggle('open');
-    dossierKnop.classList.toggle('open', open);
-    const label = dossierKnop.querySelector('.label-text');
-    if (label) label.textContent = open ? teksten().dossierDicht : teksten().dossierOpen;
-  });
-}
-
 // ── Aantal spelers ──
 export function kiesAantalSpelers(n: number): void {
   document.querySelectorAll<HTMLElement>('.speler-btn').forEach(b => {

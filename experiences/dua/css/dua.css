@@ -827,6 +827,31 @@ body.era-1934 .svg-kader {
   margin: 4px 0;
 }
 
+.review-redenen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 10px;
+}
+.review-reden {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.review-reden[aria-pressed='true'] {
+  background: var(--d-groen);
+  border-color: var(--d-groen);
+  color: #fff;
+}
+.review-reden:disabled {
+  cursor: default;
+}
+
 /* Toegankelijkheid: grotere klikdoelen en zichtbare focus */
 .review-sterren .ster {
   min-width: 44px;

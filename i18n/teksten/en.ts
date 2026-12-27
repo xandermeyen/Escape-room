@@ -15,9 +15,6 @@ export const en: Teksten = {
   boekStart: 'Start the session',
   linkGekopieerd: 'Copied',
 
-  dossierOpen: 'Read the full case file',
-  dossierDicht: 'Hide the case file',
-
   anoniemeSpeler: 'Anonymous player',
   sterrenLabel: n => `${n} out of 5 stars`,
   reviewsGemiddelde: aantal => `average of ${aantal} reviews`,
@@ -75,7 +72,14 @@ export const en: Teksten = {
     'Would you also like to post it on escapetalk.nl? Your text is already on your clipboard, just paste it. ',
   reviewOokEscapetalk:
     'Would you also like to post it on escapetalk.nl? That helps other players find us. ',
-  reviewBeterLabel: 'What could be better? Optional, only we read this.',
+  reviewBeterLabel: 'What could be better? Tap what fits. Optional, only we read this.',
+  reviewRedenen: [
+    'Too difficult',
+    'Not clear what we had to do',
+    'Story not clear',
+    'Too short',
+    'Technical problem',
+  ],
   reviewBeterPlaceholder: 'E.g. a puzzle that was unclear, or something that did not work',
   reviewDemo: 'Demo mode: reviews are not saved.',
   reviewOnvolledig: 'Choose a number of stars first.',

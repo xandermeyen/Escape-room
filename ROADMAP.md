@@ -42,3 +42,4 @@ Laatst bijgewerkt: november 2026
 - Engelse site live (november 2026)
 - D.U.A.-stemmen en sfeergeluiden (NL en EN)
 - D.U.A. volledig in het Engels: sessietaal, Engelse mails, vertaalde game (november 2026)
+- D.U.A.-pagina vernieuwd, met de foto van het gestolen paneel (publiek domein, december 2026)

@@ -8,7 +8,8 @@
  * enkel sterren telt mee in het gemiddelde, maar komt niet als kaart op de site.
  *
  * Bij een lage score (1 tot 3 sterren) verschijnt een extra, optioneel veld
- * "Wat kan beter?". Dat komt enkel in het host-paneel, nooit op de site. De
+ * "Wat kan beter?", met knoppen voor de meest voorkomende redenen: twee duo's
+ * gaven één ster en lieten het tekstveld leeg, een tik is minder moeite. Dat komt enkel in het host-paneel, nooit op de site. De
  * review zelf wordt gewoon bewaard, ook als ze laag is.
  *
  * Onder het formulier staat een uitnodiging om ook op escapetalk.nl een review
@@ -23,6 +24,24 @@ import { teksten } from './i18n.ts';
 
 /** Tot en met deze score vragen we wat er beter kan. */
 export const LAGE_SCORE = 3;
+
+/**
+ * Redenen zoals ze bewaard worden: altijd in het Nederlands, zodat ze in het
+ * host-paneel te tellen zijn. Het opschrift staat in dezelfde volgorde in
+ * teksten().reviewRedenen.
+ */
+export const REDENEN = [
+  'Te moeilijk',
+  'Niet duidelijk wat we moesten doen',
+  'Verhaal niet duidelijk',
+  'Te kort',
+  'Technisch probleem',
+] as const;
+
+/** De aangetikte redenen en de eigen woorden samen in één verbeterpunt. */
+export function verbeterpunt(redenen: readonly string[], tekst: string): string {
+  return [redenen.join(', '), tekst.trim()].filter(Boolean).join('. ');
+}
 
 /** De pagina van elke experience op escapetalk.nl. */
 export const ESCAPETALK: Record<string, string> = {
@@ -86,13 +105,29 @@ function bouwVerbeterVeld(): HTMLTextAreaElement | null {
   label.htmlFor = 'review-verbeter';
   label.className = 'review-verbeter-label';
   label.textContent = teksten().reviewBeterLabel;
+  const redenen = document.createElement('div');
+  redenen.className = 'review-redenen';
+  redenen.setAttribute('role', 'group');
+  redenen.setAttribute('aria-label', teksten().reviewBeterLabel);
+  REDENEN.forEach((reden, i) => {
+    const knop = document.createElement('button');
+    knop.type = 'button';
+    knop.className = 'review-reden';
+    knop.dataset['reden'] = reden;
+    knop.setAttribute('aria-pressed', 'false');
+    knop.textContent = teksten().reviewRedenen[i] ?? reden;
+    knop.addEventListener('click', () =>
+      knop.setAttribute('aria-pressed', String(knop.getAttribute('aria-pressed') !== 'true')),
+    );
+    redenen.append(knop);
+  });
   const veld = document.createElement('textarea');
   veld.id = 'review-verbeter';
   veld.rows = 3;
   veld.maxLength = 500;
   veld.className = tekstVeld.className;
   veld.placeholder = teksten().reviewBeterPlaceholder;
-  blok.append(label, veld);
+  blok.append(label, redenen, veld);
   tekstVeld.insertAdjacentElement('afterend', blok);
   return veld;
 }
@@ -145,7 +180,12 @@ export function koppelReviewFormulier(ervaring: string, sessie?: string | null):
     const fout = document.getElementById('review-fout');
     const tekst = tekstVeld?.value.trim() ?? '';
     const naam = naamVeld?.value.trim() ?? '';
-    const verbeter = reviewRating <= LAGE_SCORE ? (verbeterVeld?.value.trim() ?? '') : '';
+    const redenen = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('.review-reden[aria-pressed="true"]'),
+      knop => knop.dataset['reden'] ?? '',
+    );
+    const verbeter =
+      reviewRating <= LAGE_SCORE ? verbeterpunt(redenen, verbeterVeld?.value ?? '') : '';
 
     if (reviewRating < 1) {
       if (fout) {
@@ -172,6 +212,9 @@ export function koppelReviewFormulier(ervaring: string, sessie?: string | null):
       if (tekstVeld) tekstVeld.disabled = true;
       if (naamVeld) naamVeld.disabled = true;
       if (verbeterVeld) verbeterVeld.disabled = true;
+      document
+        .querySelectorAll<HTMLButtonElement>('.review-reden')
+        .forEach(k => (k.disabled = true));
       reviewBtn.style.display = 'none';
 
       const dank = document.getElementById('review-dank');

@@ -7,7 +7,14 @@ vi.mock('../shared/js/auth.ts', () => ({ authReady: Promise.resolve() }));
 vi.mock('../shared/js/reviews.ts', () => ({ schrijfReview: vi.fn(() => Promise.resolve()) }));
 
 import { schrijfReview } from '../shared/js/reviews.ts';
-import { koppelReviewFormulier, LAGE_SCORE, ESCAPETALK } from '../shared/js/review-form.ts';
+import { nl } from '../i18n/teksten/nl.ts';
+import { en } from '../i18n/teksten/en.ts';
+import {
+  koppelReviewFormulier,
+  LAGE_SCORE,
+  ESCAPETALK,
+  REDENEN,
+} from '../shared/js/review-form.ts';
 import { reviewSamenvattingHtml, reviewKaartHtml } from '../shared/js/host-reviews.ts';
 import {
   onderzoekstijd,
@@ -63,6 +70,29 @@ describe('reviewformulier', () => {
     expect(schrijfMock).toHaveBeenCalledWith(
       expect.objectContaining({ rating: 2, tekst: 'Te moeilijk', verbeter: 'P3 was onduidelijk' }),
     );
+  });
+
+  it('aangetikte redenen gaan in het Nederlands mee, voor de eigen woorden', async () => {
+    koppelReviewFormulier('dua');
+    ster(1);
+    const knoppen = [...document.querySelectorAll<HTMLButtonElement>('.review-reden')];
+    expect(knoppen).toHaveLength(REDENEN.length);
+    knoppen[0]!.click();
+    knoppen[2]!.click();
+    knoppen[3]!.click();
+    knoppen[3]!.click(); // toch niet
+    expect(knoppen[3]!.getAttribute('aria-pressed')).toBe('false');
+    (document.getElementById('review-verbeter') as HTMLTextAreaElement).value = 'Vooral P3';
+    document.getElementById('btn-review-verstuur')!.click();
+    await vi.waitFor(() => expect(schrijfMock).toHaveBeenCalled());
+    expect(schrijfMock.mock.calls[0]?.[0].verbeter).toBe(
+      'Te moeilijk, Verhaal niet duidelijk. Vooral P3',
+    );
+  });
+
+  it('elke taal heeft een opschrift voor elke reden', () => {
+    expect(nl.reviewRedenen).toEqual([...REDENEN]);
+    expect(en.reviewRedenen).toHaveLength(REDENEN.length);
   });
 
   it('stuurt geen verbeterpunt mee bij een hoge score', async () => {
