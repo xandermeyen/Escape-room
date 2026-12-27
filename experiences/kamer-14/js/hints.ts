@@ -30,7 +30,7 @@ export const KAMER14_HINTS: Record<Kamer14Rol, Record<string, string[]>> = {
     p3: [
       'Op de gsm van Lena staat een voicemail. Vraag Speler B wat er gezegd wordt.',
       'Het uur valt weg achter de beiaard. Welk deuntje speelt er? De folder in de ateliermap weet meer.',
-      'Het deuntje is "Altijd is Kortjakje ziek". In de folder staat hoe laat de beiaard dat speelt.',
+      'Het deuntje is "Altijd is Kortjakje ziek". Dat speelt de beiaard om 10u. Noteer dat uur op het notitieblok van An.',
     ],
     p4: [
       'Volgens het kwitantieboekje betaalde Lena elke week €35. Vraag Speler B wat het kasboek van Katrijn zegt.',
@@ -67,7 +67,7 @@ export const KAMER14_HINTS: Record<Kamer14Rol, Record<string, string[]>> = {
     p3: [
       'Luister de voicemail goed. Het belangrijkste woord valt weg.',
       'Neurie of beschrijf het deuntje van de beiaard aan Speler A.',
-      'Het is "Altijd is Kortjakje ziek" (do do sol sol la la sol). Speler A heeft een folder met het uur.',
+      'Het is "Altijd is Kortjakje ziek" (do do sol sol la la sol). Volgens de folder van Speler A is dat 10u. Speler A noteert het op het notitieblok.',
     ],
     p4: [
       '"Voor N.": Lena spaarde voor iets. Hoeveel had ze bij elkaar?',
