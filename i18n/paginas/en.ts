@@ -340,7 +340,8 @@ const en: PaginaWoordenboek = {
   'dua.navLinks.a-3': 'How it works',
   'dua.navLinks.btn-nav': 'Play for free',
   'dua.navbar.nav-toggle@aria-label': 'Menu',
-  'dua.hero.img@alt': 'The Just Judges, Jan van Eyck (copy by Jef Van der Veken, 1939)',
+  'dua.hero.img@alt':
+    'Old black and white photo of The Just Judges, the stolen panel of the Ghent Altarpiece',
   'dua.hero.case-stamp': 'Case 1934/RR<small>Ghent, Belgium · Unsolved</small>',
   'dua.hero.dua-over': 'Free online escape room, best with 2 players · in English',
   'dua.hero.dua-kop':
@@ -417,11 +418,13 @@ const en: PaginaWoordenboek = {
   'dua.verhaal.tl-jaar-5': '1945 to today',
   'dua.verhaal.tl-kop-5': 'A copy in the empty space',
   'dua.verhaal.tl-txt-5':
-    'Jef Van der Veken painted a copy, which hangs in the altarpiece today. It is the one in the photo at the top of this page. The original is still missing.',
+    'Jef Van der Veken painted a copy, which hangs in the altarpiece today. The original, which you see in the photo at the top of this page, is still missing.',
   'dua.brieven.noot':
     'The letters are real. These fragments convey their tone, not the literal text.',
   'dua.verhaal.meer-weten':
     'Want to know more? <a href="https://visit.gent.be/en/disappearance-just-judges-panel" target="_blank" rel="noopener">Read the story at Visit Gent</a> or go and see it in <a href="https://sintbaafskathedraal.be" target="_blank" rel="noopener">St Bavo’s Cathedral</a>.',
+  'dua.verhaal.foto-bron':
+    'Photo of the panel: Jan and Hubert van Eyck, The Just Judges, collection of St Bavo’s Cathedral Ghent, <a href="https://artinflanders.be/en/artwork/just-judges-bw-image-original-stolen-panel-ghent-altarpiece" target="_blank" rel="noopener">artinflanders.be</a>, public domain.',
   'dua.slot.heading': 'Which of you takes 1934?',
   'dua.slot.btn': 'Play for free',
   'dua.faq.label': 'Questions',

@@ -662,6 +662,13 @@ body::after {
   color: var(--text-dim);
 }
 
+.foto-bron {
+  margin-top: 0.75rem;
+  color: var(--text-faint);
+  font-size: 0.85rem;
+}
+
+.foto-bron a,
 .meer-weten a {
   color: var(--gold);
 }
