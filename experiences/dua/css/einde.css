@@ -11,6 +11,12 @@
   flex: 1;
   min-width: 280px;
 }
+.einde-uitleg {
+  max-width: 620px;
+  margin: 10px 0 18px;
+  font-size: 17px;
+  line-height: 1.6;
+}
 .wacht-tekst {
   text-align: center;
 }

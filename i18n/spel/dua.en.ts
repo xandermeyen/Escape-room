@@ -134,7 +134,7 @@ const en: PaginaWoordenboek = {
   'dua-1934.hint-p5a.hint-verder': NOG_HINT,
   'dua-1934.s-brief14.h3': 'The fourteenth letter',
   'dua-1934.s-brief14.p':
-    '2034 has found the place. Now write the letter with which it all began for them. The circle closes.',
+    '2034 has found the place. Now write the letter with which it all began for them. As soon as you seal it, they can read it.',
   'dua-1934.s-brief14.d-input@placeholder': 'To whoever finds this, a hundred years after us...',
   'dua-1934.s-brief14.d-knop': 'Seal the letter and open the final report',
 
@@ -273,6 +273,10 @@ const en: PaginaWoordenboek = {
     'A hundred years later the room is still there, as a museum. Somewhere lies the folder that survived the search. Where did D.U.A. leave it?',
   'dua-2034.hint-p4b.hint-knop': HINT,
   'dua-2034.hint-p4b.hint-verder': NOG_HINT,
+  'dua-2034.s-notitie.h3': 'From the folder: one last note',
+  'dua-2034.s-notitie.d-briefje':
+    'We could never have done this alone. Someone told us where the police would search, before they knew it themselves. We never saw a face.',
+  'dua-2034.s-notitie.hintje': 'Not needed for the city map. Remember it for the report.',
   'dua-2034.body.h3-3': 'City archive: a century of Ghent',
   'dua-2034.s-pin.h3': '⑤ The city map <span class="hintje">(P5)</span>',
   'dua-2034.pin-spel.p':
@@ -290,8 +294,10 @@ const en: PaginaWoordenboek = {
     'A postcard from <b>Geel</b>, addressed to Bureau X. <em>"Kamer 14 is closed. But archives never forget. - L.B."</em>',
   'dua-2034.body.h3-6': 'Classified ad, De Gentenaar',
   'dua-2034.body.em': '"Lost: patience. Found: nothing. Information: tel. Ghent 1180."',
+  'dua-2034.s-brief14.h3': 'The fourteenth letter',
   'dua-2034.s-rapport.h3': 'Final report, Bureau X',
-  'dua-2034.s-rapport.p': 'The place is right. Write your conclusion: who was D.U.A., and why?',
+  'dua-2034.s-rapport.p':
+    '1934 did the work, and you told them what was safe. You were looking for D.U.A., but you were D.U.A. together. What does Bureau X put in the report, and what do you leave out?',
   'dua-2034.s-rapport.d-input@placeholder': 'We, investigators of Bureau X, conclude that...',
   'dua-2034.s-rapport.d-knop': 'Submit the report and open the final screen',
 
@@ -300,7 +306,7 @@ const en: PaginaWoordenboek = {
   'dua-einde.body.sys-case': 'D.U.A. · final report',
   'dua-einde.body.sys-badge': 'Case reopened',
   'dua-einde.body.d-stempel': 'Case reopened',
-  'dua-einde.body.era-kop': 'The circle is complete.',
+  'dua-einde.body.era-kop': 'The circle is almost complete.',
   'dua-einde.body.d-knop': 'Share your result',
   'dua-einde.body.h3': 'The fourteenth letter (1934)',
   'dua-einde.body.hintje': 'Not sealed yet…',

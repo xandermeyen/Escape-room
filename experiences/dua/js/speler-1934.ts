@@ -641,7 +641,7 @@ luisterNaarStatus(sessie, p => {
     speelStem('finale-1934', { eenmalig: `${sessie}:finale-1934` });
     melding(T.plekGevonden);
   }
-  void volgDuaKlok(sessie, !!p['p0']);
+  void volgDuaKlok(sessie, !!p['p0'], !!p['p5']);
   statusGeladen = true;
   tekenScherm();
 });

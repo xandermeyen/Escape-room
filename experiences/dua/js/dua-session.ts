@@ -22,6 +22,8 @@ import { db } from '../../../shared/js/firebase-config.ts';
 import { ref, get, set, update, onValue, runTransaction, serverTimestamp } from 'firebase/database';
 import { authReady } from '../../../shared/js/auth.ts';
 import { schrijf } from '../../../shared/js/verbinding.ts';
+import { TIJDSLIMIET_MS } from '../../../shared/js/timer.ts';
+import { spelAfOp } from '../../../shared/js/verdeling.ts';
 import { DUA_P1 } from './dua-config.ts';
 
 // De Nederlandse brief die de Schrijver typt. Per taal: DUA_P1 in dua-config.ts.
@@ -275,8 +277,15 @@ export function luisterRapportIngediend(code: string, callback: () => void): () 
   });
 }
 
+/** Resttijd op het moment dat het spel af was, na aftrek van de tijdstraf. */
+export function resttijd(start: number, einde: number, straf = 0): number {
+  return Math.max(0, TIJDSLIMIET_MS - straf - Math.max(0, einde - start));
+}
+
 // ── Alles voor het eindscherm in één keer ──
 export interface DuaEinde extends DuaStats {
+  /** Wanneer P5 opgelost werd (oudere sessies en de demo: het rapport). */
+  spelAfOp: number | null;
   brief14Tekst: string;
   brief14Klaar: boolean;
   rapportTekst: string;
@@ -289,6 +298,7 @@ export async function haalEinde(code: string): Promise<DuaEinde> {
   return {
     timerGestart: data.timerGestart ?? null,
     rapportTijdstip: data.rapport?.tijdstip ?? null,
+    spelAfOp: spelAfOp(data),
     meta: data.dua?.meta ?? { verdenking: 0, strafMs: 0, hints: 0 },
     badges: Object.keys(data.dua?.badges ?? {}).length,
     brief14Tekst: data.dua?.brief14?.tekst ?? '',

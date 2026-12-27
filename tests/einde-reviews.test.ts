@@ -245,6 +245,17 @@ describe('verdeling', () => {
     ).toBeNull();
   });
 
+  it('D.U.A. stopt bij P5, ook voor oude sessies; Kamer 14 bij het rapport', () => {
+    const data = {
+      timerGestart: 0,
+      stats: { p5: { opgelost: 1_200_000 } },
+      rapport: { ingediend: true, tijdstip: 1_800_000 },
+    };
+    expect(onderzoekstijd({ ...data, ervaringsId: 'dua' })).toBe(1_200_000);
+    expect(onderzoekstijd({ ...data, ervaringsId: 'dua', stats: {} })).toBe(1_800_000);
+    expect(onderzoekstijd({ ...data, ervaringsId: 'kamer-14' })).toBe(1_800_000);
+  });
+
   it('percentage van de groepen die trager waren', () => {
     const duren = Array.from({ length: 10 }, (_, i) => (i + 1) * 300_000); // 5..50 min
     expect(percentielSneller(1_000_000, duren)).toBe(70);

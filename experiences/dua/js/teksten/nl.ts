@@ -140,6 +140,11 @@ export const nl = {
     verloren:
       'Jullie vonden de plek, maar daar bleef niets bewaard. Leg de voorwaarden van 1934 nog eens naast de fiches. 1934 moet een betere plek kiezen. Verdenking +15%',
     gevonden: 'Gevonden. Honderd jaar later, exact waar het hoorde te zijn. In het volle zicht.',
+    briefVervaagd:
+      'De inkt op de brief uit de doos is zo vervaagd dat enkel de naam D.U.A. nog leesbaar is. 1934 schrijft hem op dit moment. De klok staat stil.',
+    briefTerug: 'De inkt komt terug. Dit is de brief uit de doos, en 1934 schreef hem zonet:',
+    briefTraag: '1934 schrijft nog. Eén zin is al leesbaar:',
+    briefZin: 'Gij waart de stem aan de lijn. Zonder u was er geen D.U.A. geweest.',
     meerZinnen: 'Een conclusie van Bureau X telt minstens een paar zinnen.',
     verbinding: 'Verbindingsfout. Probeer opnieuw.',
     verslagOpgedoken:
@@ -227,8 +232,8 @@ export const nl = {
     },
     nieuw: 'De lijn kraakt',
     gevondenTitel: 'Gevonden',
-    gevonden1934: 'Schrijf nu de veertiende brief.',
-    gevonden2034: 'Schrijf nu jullie eindrapport.',
+    gevonden1934: 'Schrijf nu de veertiende brief. 2034 wacht erop.',
+    gevonden2034: '1934 schrijft nu de laatste brief. Blijf aan de lijn.',
     p4_1934: 'Het mapje overleefde de huiszoeking. Kies nu de bergplaats op het stadsplan (⑤).',
     p4_2034:
       'Het stadsplan is open (⑤). 1934 kiest de plek; jullie vinden ze zonder dat zij ze noemen.',
@@ -284,9 +289,11 @@ export const nl = {
     nogBezig:
       'De andere kant is nog bezig. Jullie kunnen alvast verder lezen en een review achterlaten.',
     wacht1934: 'Wachten op 1934: de veertiende brief is nog niet verzegeld…',
-    wacht2034: 'Wachten op 2034: het rapport is nog niet ingediend…',
-    samen:
-      'De brief uit 1934 en het rapport uit 2034 liggen naast elkaar. Jullie waren D.U.A. Allebei. Altijd al.',
+    wacht2034: '2034 leest de brief en schrijft het rapport…',
+    samen: 'De brief uit 1934 en het rapport uit 2034 liggen naast elkaar.',
+    kop: 'Jullie waren D.U.A.',
+    uitleg:
+      '1934 schreef de brieven en verstopte het paneel. 2034 wist waar de politie zou zoeken en welke plek de eeuw zou overleven. Geen van beide kon het alleen.',
     resttijd: 'Resttijd',
     hints: 'Hints gebruikt',
     verdenking: 'Eindverdenking',

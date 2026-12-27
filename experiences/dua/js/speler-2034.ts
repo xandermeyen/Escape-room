@@ -394,6 +394,43 @@ document.getElementById('kaart-2034')?.addEventListener('click', async (e: Event
   melding(T.gevonden);
 });
 
+// ═══════════════════ FINALE: DE BRIEF VAN 1934 ═══════════════════
+/** Schrijft 1934 langer dan dit, dan kan 2034 alvast aan het rapport beginnen. */
+const MAX_WACHT_BRIEF_MS = 3 * 60 * 1000;
+let briefWacht: ReturnType<typeof setTimeout> | null = null;
+let briefWachtVoorbij = false;
+
+function bewaakBriefWacht(): void {
+  if (!puzzels['p5']) {
+    // Nog bezig, of een gereset spel (demo).
+    if (briefWacht) clearTimeout(briefWacht);
+    briefWacht = null;
+    briefWachtVoorbij = false;
+    return;
+  }
+  briefWacht ??= setTimeout(() => {
+    briefWachtVoorbij = true;
+    tekenBrief14();
+    tekenScherm();
+  }, MAX_WACHT_BRIEF_MS);
+}
+
+/** De inkt komt terug: de brief van 1934, of na lang wachten alvast één zin. */
+function tekenBrief14(): void {
+  const klaar = !!dua.brief14?.klaar;
+  const zin = klaar ? (dua.brief14?.tekst ?? '') : briefWachtVoorbij ? T.briefZin : '';
+  requireEl('brief14-status').textContent = klaar
+    ? T.briefTerug
+    : briefWachtVoorbij
+      ? T.briefTraag
+      : T.briefVervaagd;
+  const brief = requireEl('brief14-tekst');
+  brief.textContent = zin; // spelerstekst: nooit als HTML
+  brief.classList.toggle('verborgen', !zin);
+  // Bureau X legt de brief naast de notities: dit is de onthulling.
+  if (klaar && puzzels['p5']) speelStem('finale-2034', { eenmalig: `${sessie}:finale-2034` });
+}
+
 // ═══════════════════ FINALE: HET RAPPORT ═══════════════════
 document.getElementById('btn-rapport')?.addEventListener('click', async () => {
   const tekst = requireEl<HTMLTextAreaElement>('rapport').value.trim();
@@ -474,8 +511,10 @@ let statusGeladen = false;
 /** Pas tekenen als beide bronnen binnen zijn: anders lijkt bij een herlaad alles nieuw. */
 function tekenScherm(): void {
   if (!duaGeladen || !statusGeladen) return;
-  const nieuw = schermBijwerken({ puzzels, dua });
-  toonNieuw(nieuw);
+  tekenBrief14();
+  const nieuw = schermBijwerken({ puzzels, dua, briefWachtVoorbij });
+  // Het rapport opent samen met de brief: breng de brief in beeld, die komt eerst.
+  toonNieuw(nieuw.includes('s-rapport') ? ['s-brief14', ...nieuw] : nieuw);
   // 1934 staat in de werkkamer: de klok loopt, dus dit moet opvallen.
   if (nieuw.includes('s-huiszoeking')) {
     fx.scanner();
@@ -502,7 +541,8 @@ luisterNaarStatus(sessie, p => {
   tekenDoorslag();
   tekenTicket();
 
-  void volgDuaKlok(sessie, !!p['p0']);
+  void volgDuaKlok(sessie, !!p['p0'], !!p['p5']);
+  bewaakBriefWacht();
   statusGeladen = true;
   tekenScherm();
 });

@@ -14,14 +14,25 @@ import { teksten } from './i18n.ts';
 /** Pas vanaf zoveel afgeronde sessies tonen we een percentage. */
 export const MIN_SESSIES_VOOR_PERCENTIEL = 10;
 
+/**
+ * Wanneer de speeltijd stopte. In D.U.A. is dat P5: daarna volgen enkel nog de
+ * laatste brief en het rapport. Zonder die tijd (en in Kamer 14) telt het rapport.
+ */
+export function spelAfOp(data: Record<string, unknown>): number | null {
+  const stats = data.stats as { p5?: { opgelost?: unknown } } | undefined;
+  const p5 = stats?.p5?.opgelost;
+  if (data.ervaringsId === 'dua' && typeof p5 === 'number') return p5;
+  const tijdstip = (data.rapport as { tijdstip?: unknown } | undefined)?.tijdstip;
+  return typeof tijdstip === 'number' ? tijdstip : null;
+}
+
 /** Onderzoekstijd van een afgeronde sessie in ms, of null. */
 export function onderzoekstijd(data: Record<string, unknown>): number | null {
   const start = data.timerGestart;
-  const rapport = data.rapport as { ingediend?: boolean; tijdstip?: unknown } | undefined;
-  if (typeof start !== 'number' || !rapport?.ingediend || typeof rapport.tijdstip !== 'number') {
-    return null;
-  }
-  const duur = rapport.tijdstip - start;
+  const rapport = data.rapport as { ingediend?: boolean } | undefined;
+  const einde = spelAfOp(data);
+  if (typeof start !== 'number' || !rapport?.ingediend || einde === null) return null;
+  const duur = einde - start;
   // Onzinnige waarden (klokfouten, testsessies van dagen) weglaten.
   return duur > 0 && duur <= 2 * 60 * 60 * 1000 ? duur : null;
 }

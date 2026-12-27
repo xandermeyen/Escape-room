@@ -204,4 +204,13 @@ describe('volgDuaKlok', () => {
     vi.advanceTimersByTime(3000);
     expect(klok()).toBe('60:00');
   });
+
+  it('staat stil na P5 en stuurt niemand meer naar het tijd-voorbij-scherm', async () => {
+    vi.mocked(zorgStartTijd).mockResolvedValue(Date.now());
+    await volgDuaKlok('SES', true);
+    vi.advanceTimersByTime(3000);
+    await volgDuaKlok('SES', true, true);
+    vi.advanceTimersByTime(2 * 60 * 60 * 1000);
+    expect(klok()).toBe('59:57');
+  });
 });

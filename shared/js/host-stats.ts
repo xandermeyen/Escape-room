@@ -58,7 +58,7 @@ function foutTekst(stat: PuzzelStat | undefined): string {
 }
 
 /**
- * Totale duur van één sessie: speeltijd (timer tot rapport) en, als de
+ * Totale duur van één sessie: speeltijd (timer tot rapport, in D.U.A. tot P5) en, als de
  * lobby-tijd gekend is, de duur vanaf het openen van de lobby.
  */
 export function sessieDuurHtml(data: Record<string, unknown>, versie?: string): string {
