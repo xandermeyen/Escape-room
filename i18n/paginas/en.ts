@@ -338,23 +338,15 @@ const en: PaginaWoordenboek = {
   'dua.navLinks.a': 'Experiences',
   'dua.navLinks.a-2': 'The case',
   'dua.navLinks.a-3': 'How it works',
-  'dua.navLinks.btn-nav': 'Back to Bureau X',
+  'dua.navLinks.btn-nav': 'Play for free',
   'dua.navbar.nav-toggle@aria-label': 'Menu',
   'dua.hero.img@alt': 'The Just Judges, Jan van Eyck (copy by Jef Van der Veken, 1939)',
-  'dua.hero.hero-art-cred': 'The Just Judges · copy by Jef Van der Veken, 1939 · public domain',
   'dua.hero.case-stamp': 'Case 1934/RR<small>Ghent, Belgium · Unsolved</small>',
   'dua.hero.dua-over': 'Free online escape room, best with 2 players · in English',
-  'dua.hero.dua-subtitle': 'Stolen in 1934 · still missing',
-  'dua.hero.dua-kop': 'Two teams. Two times. One lost masterpiece. Solve it, from 1934 to 2034.',
-  'dua.hero.coming-badge': '<span class="coming-dot"></span>Available now',
-  'dua.hero.btn': 'The real case',
-  'dua.hero.btn-2': 'Book a session',
-  'dua.body.feit-label': 'Era A',
-  'dua.body.feit-label-2': 'Era B',
-  'dua.body.feit-waarde': '2, max. 4',
-  'dua.body.feit-label-3': 'Players',
-  'dua.body.feit-waarde-2': '30 to 60 min',
-  'dua.body.feit-label-4': 'Playing time',
+  'dua.hero.dua-kop':
+    'One of you hides a stolen masterpiece in 1934. The other has to find it in 2034.',
+  'dua.hero.btn': 'How it works',
+  'dua.hero.btn-2': 'Play for free',
   'dua.spelen.label': 'How D.U.A. works',
   'dua.spelen.heading': 'Two eras. One case.',
   'dua.spelen.mech-city': 'Ghent · at the time of the theft',
@@ -371,58 +363,67 @@ const en: PaginaWoordenboek = {
   'dua.spelen.mech-role-4': 'The Restorer',
   'dua.spelen.span':
     '1934 leaves traces, 2034 knows how it all turned out. Neither side can solve it alone, so keep talking.',
-  'dua.brieven.label': 'Thirteen letters',
-  'dua.brieven.heading': 'The ransom letters',
-  'dua.brieven.sub':
-    'Between April and November 1934, the thief sent letters to the diocese, signed D.U.A. The letters are real. The fragments below convey their tone, not the literal text.',
   'dua.brieven.brief-num': 'Letter 1',
-  'dua.brieven.brief-datum': 'April 1934',
+  'dua.brieven.brief-datum': '30 April 1934',
   'dua.brieven.brief-txt':
     '"I want to let you know that I am keeping the panels in a safe place..."',
   'dua.brieven.brief-num-2': 'Letter 6',
-  'dua.brieven.brief-datum-2': 'Summer 1934',
-  'dua.brieven.brief-txt-2': '"The panels are in good condition. I will return them when..."',
+  'dua.brieven.brief-datum-2': 'June 1934',
+  'dua.brieven.brief-txt-2': '"The panel is in good condition. You will get it back when..."',
   'dua.brieven.brief-num-3': 'Letter 11',
-  'dua.brieven.brief-datum-3': 'October 1934',
+  'dua.brieven.brief-datum-3': 'September 1934',
   'dua.brieven.brief-txt-3':
     '"I have waited a long time. Time is running out for you, not for me..."',
-  'dua.brieven.sub-2': 'The other letters are waiting for you in the game.',
-  'dua.brieven.btn': 'Book a session →',
   'dua.verhaal.label': 'Based on real events',
   'dua.verhaal.heading': 'The theft of The Just Judges',
   'dua.verhaal.sub':
-    'Ghent, 10 April 1934. It is one of the greatest unsolved art mysteries in history.',
+    'Ghent, April 1934. One of Belgium’s best-known art thefts, and still unsolved.',
   'dua.verhaal.dossier-stamp': 'Unsolved',
-  'dua.dossierToggle.label-text': 'Read the full case file',
-  'dua.dossierBody.tl-jaar': '6 May 1432',
-  'dua.dossierBody.tl-kop': 'The Ghent Altarpiece is inaugurated',
-  'dua.dossierBody.tl-txt':
-    'The polyptych <em>The Adoration of the Mystic Lamb</em> by the brothers Hubert and Jan van Eyck is inaugurated in St John’s Church in Ghent, today St Bavo’s Cathedral. The Just Judges is the lower left panel.',
-  'dua.dossierBody.tl-jaar-2': 'Night of 10 to 11 April 1934',
-  'dua.dossierBody.tl-kop-2': 'The panel disappears',
-  'dua.dossierBody.tl-txt-2':
-    'During the night, the lower left panel, <em>The Just Judges</em>, is stolen from the cathedral. How the thief got in has never been proven.',
-  'dua.dossierBody.tl-jaar-3': 'April to November 1934',
-  'dua.dossierBody.tl-kop-3': 'Thirteen ransom letters',
-  'dua.dossierBody.tl-txt-3':
-    'The cathedral and the Belgian state receive thirteen anonymous ransom letters. The author demands a ransom. The panel is never handed over. The letters are real. They have been kept.',
-  'dua.dossierBody.tl-jaar-4': 'November 1934',
-  'dua.dossierBody.tl-kop-4': 'A deathbed confession',
-  'dua.dossierBody.tl-txt-4':
-    'Arsène Goedertier, a stockbroker from Wetteren, has a heart attack in Dendermonde. On his deathbed he confesses that he alone knows where the panel is. He dies before he can say.',
-  'dua.dossierBody.tl-jaar-5': '1945 to today',
-  'dua.dossierBody.tl-kop-5': 'A copy in its place',
-  'dua.dossierBody.tl-txt-5':
-    'Painter Jef Van der Veken makes a copy based on old photographs, the same image shown at the top of this page. It hangs in the altarpiece today. The original has never been found.',
-  'dua.dossierBody.p': 'Document · Ransom letter no. 1',
-  'dua.dossierBody.p-2':
-    '"I want to let you, who are using every means available to preserve them, know that I am keeping the panels..."',
-  'dua.dossierBody.p-3': 'Ghent, 1934 &nbsp;·&nbsp; Anonymous',
-  'dua.dossierBody.p-4': 'Original kept in the diocesan archive',
-  'dua.dossierBody.p-5':
-    'The panel belongs to St Bavo’s Cathedral. The diocese of Ghent and the Belgian state never carried out a successful investigation. The case is officially unsolved.',
-  'dua.dossierBody.p-6':
-    'Learn more: <a href="https://sintbaafskathedraal.be" target="_blank" rel="noopener">St Bavo’s Cathedral</a> · <a href="https://www.museagent.be" target="_blank" rel="noopener">Musea Gent</a>',
+  'dua.hero.feit-spelers': 'Best with 2, up to 4',
+  'dua.hero.feit-duur': '30 to 60 minutes',
+  'dua.hero.feit-leeftijd': 'Ages 12 and up',
+  'dua.hero.feit-account': 'No account',
+  'dua.hero.foto-paneel': 'Missing',
+  'dua.hero.foto-1934': 'Your screen, 1934',
+  'dua.hero.foto-2034': 'Their screen, 2034',
+  'dua.hero.foto-1934@alt':
+    'The screen of the player in 1934: a desk with a typewriter and a view of Ghent',
+  'dua.hero.foto-2034@alt':
+    'The screen of the player in 2034: the archive of Bureau X, a hundred years later',
+  'dua.spelen.stap1-kop': 'Enter your email',
+  'dua.spelen.stap1': 'You immediately get one game link for the whole team.',
+  'dua.spelen.stap2-kop': 'Choose your time',
+  'dua.spelen.stap2':
+    'Pass the link on. Everyone opens it on their own screen and chooses 1934 or 2034.',
+  'dua.spelen.stap3-kop': 'Call each other',
+  'dua.spelen.stap3':
+    'Say what you see. What you are missing, the other side has. Stuck? There are hints.',
+  'dua.verhaal.tl-jaar': '6 May 1432',
+  'dua.verhaal.tl-kop': 'The Ghent Altarpiece is inaugurated',
+  'dua.verhaal.tl-txt':
+    'The polyptych by the brothers Hubert and Jan van Eyck gets its place in St John’s Church in Ghent, today St Bavo’s Cathedral. <em>The Just Judges</em> is the lower left panel.',
+  'dua.verhaal.tl-jaar-2': 'Night of 10 to 11 April 1934',
+  'dua.verhaal.tl-kop-2': 'Two panels disappear',
+  'dua.verhaal.tl-txt-2':
+    '<em>The Just Judges</em> and <em>John the Baptist</em> are stolen from the cathedral. How the thief got in has never been proven.',
+  'dua.verhaal.tl-jaar-3': '30 April to 1 October 1934',
+  'dua.verhaal.tl-kop-3': 'Thirteen ransom letters',
+  'dua.verhaal.tl-txt-3':
+    'The Bishop of Ghent receives letters in French, signed D.U.A. The sender demands one million francs. At the end of May he returns <em>John the Baptist</em>, through the luggage office at Brussels North. He keeps the Judges.',
+  'dua.verhaal.tl-jaar-4': '25 November 1934',
+  'dua.verhaal.tl-kop-4': 'A deathbed in Dendermonde',
+  'dua.verhaal.tl-txt-4':
+    'Arsène Goedertier, a stockbroker from Wetteren, has a heart attack. He tells his lawyer that he alone knows where the panel is, and dies. Whether he really was D.U.A. has never been proven.',
+  'dua.verhaal.tl-jaar-5': '1945 to today',
+  'dua.verhaal.tl-kop-5': 'A copy in the empty space',
+  'dua.verhaal.tl-txt-5':
+    'Jef Van der Veken painted a copy, which hangs in the altarpiece today. It is the one in the photo at the top of this page. The original is still missing.',
+  'dua.brieven.noot':
+    'The letters are real. These fragments convey their tone, not the literal text.',
+  'dua.verhaal.meer-weten':
+    'Want to know more? <a href="https://visit.gent.be/en/disappearance-just-judges-panel" target="_blank" rel="noopener">Read the story at Visit Gent</a> or go and see it in <a href="https://sintbaafskathedraal.be" target="_blank" rel="noopener">St Bavo’s Cathedral</a>.',
+  'dua.slot.heading': 'Which of you takes 1934?',
+  'dua.slot.btn': 'Play for free',
   'dua.faq.label': 'Questions',
   'dua.faq.heading': 'Frequently asked questions',
   'dua.faq.faq-q': 'Is D.U.A. free? <span class="faq-arrow">▾</span>',
@@ -442,7 +443,7 @@ const en: PaginaWoordenboek = {
   'dua.boek.label': 'Free · best with 2, up to 4 · from home',
   'dua.boek.heading': 'Take the case',
   'dua.boek.sub':
-    'Arsène Goedertier died on 25 November 1934 as the only one who knew where the panel was. Enter your email address and you immediately get a game link to pass on to your team. Everyone picks a role once you log in. D.U.A. is free. Booking here gets you the English version of the game and an English confirmation email.',
+    'Enter your email address and you immediately get a game link to pass on to your team. No download and no fixed time slot: you play whenever it suits you.',
   'dua.boekForm.form-label-3': 'Number of players <span class="form-req">*</span>',
   'dua.emailVelden.form-label': 'Your email address <span class="form-req">*</span>',
   'dua.emailVelden.form-input@placeholder': 'you@email.com',

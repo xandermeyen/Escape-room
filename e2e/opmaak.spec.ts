@@ -111,3 +111,18 @@ for (const pad of ['/', '/kamer-14/', '/dua/', '/en/dua/', '/privacy.html']) {
     );
   });
 }
+
+for (const pad of ['/dua/', '/en/dua/']) {
+  test(`${pad} op gsm: niets valt buiten het scherm`, async ({ page }) => {
+    // body knipt af (overflow-x: hidden), dus kijk naar de elementen zelf: het
+    // dossier stond hier in twee kolommen en was op gsm voor de helft onleesbaar.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, pad);
+    const buiten = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('section *, footer *'))
+        .filter(e => e.getBoundingClientRect().right > window.innerWidth + 1)
+        .map(e => `${e.tagName}.${e.getAttribute('class') ?? ''}`),
+    );
+    expect(buiten).toEqual([]);
+  });
+}

@@ -15,9 +15,6 @@ export const en: Teksten = {
   boekStart: 'Start the session',
   linkGekopieerd: 'Copied',
 
-  dossierOpen: 'Read the full case file',
-  dossierDicht: 'Hide the case file',
-
   anoniemeSpeler: 'Anonymous player',
   sterrenLabel: n => `${n} out of 5 stars`,
   reviewsGemiddelde: aantal => `average of ${aantal} reviews`,
