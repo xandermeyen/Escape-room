@@ -1,6 +1,6 @@
 /**
- * host-verlopen.ts: knop "Verlopen sessies sluiten (n)" in de host-panels.
- * Gedeeld door Kamer 14 en D.U.A. Welke sessies verlopen zijn en hoe ze
+ * host-verlopen.ts: knop "Verlopen sessies sluiten (n)" in het host-paneel.
+ * Welke sessies verlopen zijn en hoe ze
  * gesloten worden, staat in host-sessies.ts (verlopenCodes, sluitSessies).
  */
 import { verlopenCodes, sluitSessies, type SessieRij } from './host-sessies.ts';

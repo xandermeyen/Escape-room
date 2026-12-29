@@ -84,8 +84,8 @@ Make.com  ◄── boekingsformulier (webhook, directe link) ── speler
 | Bewaking    | Rookproef elk uur op productie (anonieme login), Sentry-alerts          |
 
 Elke experience heeft dezelfde opbouw: een lobby (code en rol kiezen), een spelerpagina per
-rol, een eindscherm met rapport en review, een tijd-voorbij-scherm en een host-paneel. De
-gedeelde logica staat in `shared/js/` (sessies, timer, antwoordcontrole, speldata, hulp,
+rol, een eindscherm met rapport en review en een tijd-voorbij-scherm. Het host-paneel staat op
+`/host/` en toont alle spellen samen of per spel (`host/js/host-spellen.ts`). De gedeelde logica staat in `shared/js/` (sessies, timer, antwoordcontrole, speldata, hulp,
 demomodus, host-onderdelen), de verhaalspecifieke teksten en configuratie in
 `experiences/<naam>/js/`.
 

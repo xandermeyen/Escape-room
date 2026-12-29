@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Host - Bureau X</title>
+
+    <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="../shared/css/host.css" />
+    <link rel="stylesheet" href="css/host-paneel.css" />
+  </head>
+  <body>
+    <!-- Loginscherm -->
+    <div id="login-scherm" class="login-scherm">
+      <div class="login-vak">
+        <p class="login-titel">Bureau X · Host-toegang</p>
+        <label class="visueel-verborgen" for="email-invoer">E-mailadres</label>
+        <input id="email-invoer" type="email" placeholder="E-mailadres" autocomplete="username" />
+        <label class="visueel-verborgen" for="ww-invoer">Wachtwoord</label>
+        <input
+          id="ww-invoer"
+          type="password"
+          placeholder="Wachtwoord"
+          autocomplete="current-password"
+        />
+        <button type="button" id="login-knop" class="btn-admin" data-actie="login">Inloggen</button>
+        <p id="login-fout" class="login-fout" role="alert" style="display: none">
+          Ongeldig e-mailadres of wachtwoord.
+        </p>
+        <a href="/" class="terug-link"
+          ><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Terug naar home</a
+        >
+      </div>
+    </div>
+
+    <div id="admin-inhoud" class="paneel" style="display: none">
+      <header class="admin-header">
+        <img src="/assets/img/bureau_x_logo_dark.svg" alt="Bureau X" />
+        <h1>Host</h1>
+        <a href="/" class="btn-sec ms-auto"
+          ><i class="bi bi-house me-1" aria-hidden="true"></i>Home</a
+        >
+        <button type="button" data-actie="uitloggen" class="btn-sec">
+          <i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i>Uitloggen
+        </button>
+      </header>
+
+      <!-- Elk spel is een gewone link, zodat een nieuw tabblad en een bladwijzer ook werken -->
+      <nav class="spel-keuze" aria-label="Welk spel">
+        <a href="/host/" data-actie="kies-spel" data-spel="">Alles</a>
+        <a href="/host/?spel=kamer-14" data-actie="kies-spel" data-spel="kamer-14">Kamer 14</a>
+        <a href="/host/?spel=dua" data-actie="kies-spel" data-spel="dua">D.U.A.</a>
+        <a href="/host/?spel=luisterpost" data-actie="kies-spel" data-spel="luisterpost"
+          >De Luisterpost</a
+        >
+      </nav>
+
+      <div class="stand" aria-live="polite">
+        <strong id="nu-bezig">Laden…</strong>
+        <a href="#kaart-reviews" id="reviews-open"></a>
+      </div>
+
+      <main>
+        <!-- Sessies -->
+        <section class="kaart" aria-labelledby="titel-sessies">
+          <div class="kaart-kop">
+            <h2 class="kaart-titel" id="titel-sessies">
+              <i class="bi bi-list-ul me-2" aria-hidden="true"></i>Sessies
+            </h2>
+            <span class="zacht" id="bijgewerkt"></span>
+            <button type="button" class="btn-sec" data-actie="ververs">
+              <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>Verversen
+            </button>
+            <button
+              type="button"
+              class="btn-admin"
+              id="btn-nieuw"
+              data-actie="wissel-nieuw"
+              aria-expanded="false"
+              aria-controls="kaart-nieuw"
+            >
+              <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Nieuwe sessie
+            </button>
+          </div>
+
+          <div class="nieuw" id="kaart-nieuw" hidden>
+            <div class="nieuw-velden">
+              <div>
+                <label class="veld-label" for="select-spel">Spel</label>
+                <select id="select-spel" class="admin-select"></select>
+              </div>
+              <div id="veld-spelers" hidden>
+                <label class="veld-label" for="select-spelers">Aantal spelers</label>
+                <select id="select-spelers" class="admin-select"></select>
+              </div>
+              <div>
+                <label class="veld-label" for="eigen-code">Eigen code (mag leeg)</label>
+                <input
+                  type="text"
+                  id="eigen-code"
+                  class="code-invoer"
+                  maxlength="20"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </div>
+              <button type="button" class="btn-admin" id="btn-aanmaken" data-actie="maak-sessie">
+                Sessie aanmaken
+              </button>
+            </div>
+            <div class="status-bericht" id="status-aanmaken" role="alert"></div>
+            <p class="nieuw-klaar" id="nieuw-klaar" role="status" hidden>
+              <span id="nieuw-spel"></span> staat klaar met code <strong id="nieuw-code"></strong>.
+              Link kopiëren of openen: <span id="nieuw-link"></span>
+            </p>
+          </div>
+
+          <button
+            type="button"
+            class="btn-sec mb-3"
+            id="btn-sluit-verlopen"
+            data-actie="sluit-verlopen"
+            title="Sessies die meer dan 24 uur geleden geopend werden en geen rapport hebben, op inactief zetten"
+            hidden
+          >
+            Verlopen sessies sluiten (0)
+          </button>
+          <div class="status-bericht" id="status-verlopen"></div>
+
+          <p class="laden" id="laden-label">Laden…</p>
+          <div id="lijst-vak" hidden>
+            <div class="lijst-balk" id="lijst-balk"></div>
+            <p class="lijst-teller" id="lijst-teller" aria-live="polite"></p>
+            <div class="tabel-scroll">
+              <table class="sessie-tabel" id="sessie-tabel"></table>
+            </div>
+          </div>
+          <p class="geen-sessies" id="geen-sessies" hidden>Nog geen sessies.</p>
+        </section>
+
+        <!-- Speldata: versiekeuze, samenvatting en per puzzel (shared/js/host-speldata.ts) -->
+        <section class="kaart" data-enkel-spel aria-labelledby="titel-speldata" hidden>
+          <div class="stats-kop">
+            <h2 class="kaart-titel" id="titel-speldata">
+              <i class="bi bi-bar-chart me-2" aria-hidden="true"></i>Speldata
+            </h2>
+            <label class="stats-keuze" for="versie-keuze">Versie</label>
+            <select id="versie-keuze" class="admin-select"></select>
+          </div>
+          <p id="versie-uitleg" class="stats-sub stats-uitleg"></p>
+          <div id="stats-samenvatting"><p class="laden">Laden…</p></div>
+          <h3 class="stats-tussenkop">Per puzzel</h3>
+          <div id="stats-overzicht" class="tabel-scroll"></div>
+        </section>
+
+        <!-- Eigen kaart van een spel, bv. de stiltes van De Luisterpost -->
+        <section class="kaart" id="kaart-extra" aria-labelledby="extra-titel" hidden>
+          <h2 class="kaart-titel" id="extra-titel">Extra</h2>
+          <p class="stats-sub stats-uitleg" id="extra-uitleg"></p>
+          <div id="extra-inhoud" class="tabel-scroll"><p class="laden">Laden…</p></div>
+        </section>
+
+        <!-- Reviews -->
+        <section class="kaart" id="kaart-reviews" aria-labelledby="reviews-titel">
+          <h2 class="kaart-titel" id="reviews-titel">Reviews</h2>
+          <p class="laden" id="reviews-laden">Laden…</p>
+          <div id="reviews-lijst"></div>
+          <p class="geen-reviews" id="geen-reviews" hidden></p>
+        </section>
+
+        <!-- Demo -->
+        <section class="kaart" data-enkel-spel aria-labelledby="titel-demo" hidden>
+          <h2 class="kaart-titel" id="titel-demo">
+            <i class="bi bi-easel me-2" aria-hidden="true"></i>Demo voor een docent of werkgever
+          </h2>
+          <p class="uitleg">
+            Vaste code <code id="demo-code"></code>. Telt niet mee in de speldata, de statistieken
+            of de reviews. <span id="demo-uitleg"></span>
+          </p>
+          <div class="demo-rij">
+            <button type="button" class="btn-admin" id="btn-demo-reset" data-actie="reset-demo">
+              <i class="bi bi-arrow-counterclockwise me-2" aria-hidden="true"></i>Demo resetten
+            </button>
+            <span class="demo-rij" id="demo-links"></span>
+          </div>
+          <div class="status-bericht" id="status-demo" role="status"></div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./js/host.ts"></script>
+    <script type="module" src="/shared/js/bootstrap.ts"></script>
+  </body>
+</html>

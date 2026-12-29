@@ -1,7 +1,6 @@
 /*
- * host.css: gedeelde opmaak van de host-panelen (Kamer 14 en D.U.A.).
- * Wat per experience verschilt (kleuren, extra velden), staat in
- * experiences/<naam>/css/host-panel.css en laadt daarna.
+ * host.css: kaarten, tabellen en badges van het host-paneel.
+ * De indeling, de kop en de kleur per spel staan in host/css/host-paneel.css.
  */
 
 body {

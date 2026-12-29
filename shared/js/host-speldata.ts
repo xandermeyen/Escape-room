@@ -1,5 +1,5 @@
 /**
- * host-speldata.ts — de speldata-kaart van beide host-panels: versiekeuze,
+ * host-speldata.ts: de speldata-kaart van het host-paneel: versiekeuze,
  * samenvatting (tegels + per aantal spelers) en de tabel per puzzel.
  *
  * Standaard staat de nieuwste versie geselecteerd, zodat oude sessies de
@@ -60,11 +60,13 @@ export function koppelSpeldata(versies: Versie[], puzzels: string[], opties: Spe
       )
       .join('') + `<option value="${ALLE_VERSIES}">Alle versies</option>`;
   keuzeEl.value = keuze;
-  keuzeEl.addEventListener('change', () => {
+  // Bewust onchange: bij een ander spel wordt deze kaart opnieuw gekoppeld, en
+  // dan mag de vorige keuze niet mee blijven luisteren.
+  keuzeEl.onchange = () => {
     keuze = keuzeEl.value;
     toon();
     opties.bijVersieWissel?.();
-  });
+  };
 
   function toon(): void {
     const gekozen = filterOpVersie(rijen, versies, keuze);

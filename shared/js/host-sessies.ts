@@ -1,8 +1,5 @@
 /**
- * host-sessies.ts — gedeelde sessielijst-logica voor de host-panels.
- * Beide panels lezen alle sessies uit Firebase en filteren op ervaringsId;
- * de tabelopbouw (bolletjes, statusbadge, datum) stond eerder dubbel in
- * kamer-14/host-panel.ts en dua/host-panel.ts.
+ * host-sessies.ts: sessies lezen en tonen in het host-paneel (host/js/host.ts).
  *
  * Let op: het lezen van de volledige sessielijst mag alleen een beheerder
  * (`beheerders/<uid>` in firebase/database.rules.json).
@@ -17,7 +14,6 @@ export interface SessieRij {
   data: Record<string, unknown>;
 }
 
-/** Haalt alle sessies op die aan `filter` voldoen, nieuwste eerst. */
 /**
  * Willekeurige sessiecode zoals "KQM-473" (of "DUA-KQM-473" met een voorvoegsel).
  * Zonder I/O/0/1 om verwarring bij overtikken te vermijden. 24³ × 8³ ≈ 7 miljoen
@@ -32,15 +28,14 @@ export function nieuweSessieCode(voorvoegsel = ''): string {
   return `${voorvoegsel}${deel1}-${deel2}`;
 }
 
-export async function haalSessies(
-  filter: (data: Record<string, unknown>) => boolean,
-): Promise<SessieRij[]> {
+/** Haalt alle sessies van alle spellen op, nieuwste eerst. */
+export async function haalSessies(): Promise<SessieRij[]> {
   const snap = await get(ref(db, 'sessions'));
   const rijen: SessieRij[] = [];
   if (snap.exists()) {
     snap.forEach(kind => {
       const d = kind.val();
-      if (d && typeof d === 'object' && filter(d as Record<string, unknown>)) {
+      if (d && typeof d === 'object') {
         rijen.push({ code: kind.key ?? '', data: d as Record<string, unknown> });
       }
     });

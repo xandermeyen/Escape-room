@@ -213,7 +213,7 @@ Na het deployen van de rules, met de live site:
 - [ ] Host-paneel, sessiedetails: na een foute poging en een geopende hint staan
       de foute invoer onder "Fout" en de hinttijden onder "Hints".
 - [ ] Rol vrijgeven en sessie deactiveren vanuit het host-paneel.
-- [ ] Host-paneel (Kamer 14 en D.U.A.): "Verlopen sessies sluiten" zet sessies die meer dan 24 uur
+- [ ] Host-paneel (`/host/`): "Verlopen sessies sluiten" zet sessies die meer dan 24 uur
       geleden geopend werden en geen rapport hebben op `actief: false` (demo's niet).
 - [ ] Review goedkeuren in het host-paneel, verschijnt op de homepage.
 - [ ] Browserconsole zonder login (incognito, op een andere site):

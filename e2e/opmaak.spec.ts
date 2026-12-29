@@ -134,11 +134,9 @@ for (const pad of ['/dua/', '/en/dua/']) {
 for (const pad of [
   '/experiences/kamer-14/',
   '/experiences/kamer-14/tijd-voorbij.html',
-  '/experiences/kamer-14/host-panel.html',
   '/experiences/dua/',
-  '/experiences/dua/host-panel.html',
   '/experiences/luisterpost/',
-  '/experiences/luisterpost/host-panel.html',
+  '/host/',
 ]) {
   test(`${pad}: donkere achtergrond, Bootstrap wint niet`, async ({ page }) => {
     // Enkel de html en css: zonder sessie stuurt het script je anders weg.

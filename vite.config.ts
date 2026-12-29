@@ -40,12 +40,16 @@ export default defineConfig({
         // De Luisterpost - infopagina
         luisterpostInfo: resolve(import.meta.dirname, 'luisterpost/index.html'),
 
+        // Host-paneel voor alle spellen
+        host: resolve(import.meta.dirname, 'host/index.html'),
+
         // Kamer 14 - game pagina's
         lobby: resolve(import.meta.dirname, 'experiences/kamer-14/index.html'),
         spelerA: resolve(import.meta.dirname, 'experiences/kamer-14/speler-a.html'),
         spelerB: resolve(import.meta.dirname, 'experiences/kamer-14/speler-b.html'),
         einde: resolve(import.meta.dirname, 'experiences/kamer-14/einde.html'),
         tijdVoorbij: resolve(import.meta.dirname, 'experiences/kamer-14/tijd-voorbij.html'),
+        // Oud adres van het host-paneel: stuurt door naar /host/
         hostPanel: resolve(import.meta.dirname, 'experiences/kamer-14/host-panel.html'),
 
         // D.U.A. - game pagina's
@@ -56,7 +60,7 @@ export default defineConfig({
         duaTijdVoorbij: resolve(import.meta.dirname, 'experiences/dua/tijd-voorbij.html'),
         duaHostPanel: resolve(import.meta.dirname, 'experiences/dua/host-panel.html'),
 
-        // De Luisterpost - het hele spel op één pagina, plus het host-paneel
+        // De Luisterpost - het hele spel op één pagina
         luisterpost: resolve(import.meta.dirname, 'experiences/luisterpost/index.html'),
         luisterpostHost: resolve(import.meta.dirname, 'experiences/luisterpost/host-panel.html'),
 

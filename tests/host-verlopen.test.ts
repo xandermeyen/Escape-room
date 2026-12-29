@@ -61,11 +61,8 @@ describe('knop "Verlopen sessies sluiten"', () => {
     vi.unstubAllGlobals();
   });
 
-  it.each(['kamer-14', 'dua'])('staat in het host-paneel van %s', ervaring => {
-    const html = readFileSync(
-      resolve(__dirname, `../experiences/${ervaring}/host-panel.html`),
-      'utf8',
-    );
+  it('staat in het host-paneel', () => {
+    const html = readFileSync(resolve(__dirname, '../host/index.html'), 'utf8');
     expect(html).toContain('id="btn-sluit-verlopen"');
     expect(html).toContain('id="status-verlopen"');
     // De opmaak van de badge staat in de gedeelde host-CSS

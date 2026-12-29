@@ -43,6 +43,7 @@ Draai voor je klaar bent minstens: `lint`, `typecheck`, `test`, `format:check`,
 | ------------------------------------------------- | ---------------------------------------------------- |
 | `index.html`, `kamer-14/`, `dua/`, `luisterpost/` | Sitepagina's (Nederlands, de map bepaalt de URL)     |
 | `experiences/<naam>/`                             | Spelpagina's met eigen `css/` en `js/`               |
+| `host/`                                           | Host-paneel voor alle spellen (`/host/`)             |
 | `shared/js/`                                      | Gedeelde spellogica: sessie, timer, hulp, host, demo |
 | `i18n/`, `scripts/`                               | Vertalingen en de scripts die `en/` genereren        |
 | `firebase/database.rules.json`                    | Database-rules, de echte beveiliging                 |
