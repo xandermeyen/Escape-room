@@ -165,7 +165,7 @@ describe.skipIf(!EMULATOR)('database.rules.json', () => {
       await assertSucceeds(speler().ref(`sessions/${CODE}/stats/p6/fout`).set(1));
       await assertSucceeds(speler().ref(`sessions/${CODE}/puzzels/p10`).set(true));
       await assertFails(speler().ref(`sessions/${CODE}/puzzels/p11`).set(true));
-      await assertFails(speler().ref(`sessions/${CODE}/puzzels/p9`).set(true));
+      await assertFails(speler().ref(`sessions/${CODE}/puzzels/p01`).set(true));
       await assertFails(speler().ref(`sessions/${CODE}/puzzels/p2`).set('ja'));
     });
   });
@@ -409,7 +409,7 @@ describe.skipIf(!EMULATOR)('database.rules.json', () => {
 
     it('geen onbekende velden of puzzels', async () => {
       await assertFails(speler().ref(`${pad}/naam`).set('Jan'));
-      await assertFails(speler().ref(`sessions/${CODE}/stats/p9/start`).set(SV_NU));
+      await assertFails(speler().ref(`sessions/${CODE}/stats/p11/start`).set(SV_NU));
     });
 
     it('zonder login geen speldata', async () => {
