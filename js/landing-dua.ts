@@ -1,23 +1,10 @@
 /** Landingspagina D.U.A. (/dua/): dossier, aantal spelers en de easter egg. */
 import { teksten } from '../shared/js/i18n.ts';
-import { initLanding } from './landing.ts';
+import { initLanding, koppelAantalSpelers } from './landing.ts';
 
 initLanding({ drempel: 0.1 });
 
-// ── Aantal spelers ──
-export function kiesAantalSpelers(n: number): void {
-  document.querySelectorAll<HTMLElement>('.speler-btn').forEach(b => {
-    const gekozen = Number(b.dataset['n']) === n;
-    b.classList.toggle('active', gekozen);
-    b.setAttribute('aria-pressed', String(gekozen));
-  });
-  const veld = document.getElementById('aantalSpelers') as HTMLInputElement | null;
-  if (veld) veld.value = String(n);
-}
-
-document.querySelectorAll<HTMLElement>('.speler-btn').forEach(knop => {
-  knop.addEventListener('click', () => kiesAantalSpelers(parseInt(knop.dataset['n'] ?? '2', 10)));
-});
+koppelAantalSpelers();
 
 // ── Easter egg: typ "goedertier" op de pagina ──
 const WOORD = 'goedertier';

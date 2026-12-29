@@ -18,6 +18,8 @@ const SITEPAGINAS = [
   '/en/kamer-14/',
   '/dua/',
   '/en/dua/',
+  '/luisterpost/',
+  '/en/luisterpost/',
   '/privacy.html',
   '/en/privacy.html',
   '/404.html',
@@ -87,7 +89,7 @@ test('gsm-breedte: geen horizontale scroll op de homepage', async ({ page }) => 
   expect(breedte.scroll).toBeLessThanOrEqual(breedte.venster);
 });
 
-for (const pad of ['/', '/kamer-14/', '/dua/', '/en/dua/', '/privacy.html']) {
+for (const pad of ['/', '/kamer-14/', '/dua/', '/en/dua/', '/luisterpost/', '/privacy.html']) {
   test(`${pad}: gsm-menu toont alle links, zonder iets af te knippen`, async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 800 });
     await open(page, pad);

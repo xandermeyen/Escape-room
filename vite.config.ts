@@ -37,6 +37,9 @@ export default defineConfig({
         // D.U.A. - infopagina
         dua: resolve(import.meta.dirname, 'dua/index.html'),
 
+        // De Luisterpost - infopagina
+        luisterpostInfo: resolve(import.meta.dirname, 'luisterpost/index.html'),
+
         // Kamer 14 - game pagina's
         lobby: resolve(import.meta.dirname, 'experiences/kamer-14/index.html'),
         spelerA: resolve(import.meta.dirname, 'experiences/kamer-14/speler-a.html'),
@@ -53,9 +56,9 @@ export default defineConfig({
         duaTijdVoorbij: resolve(import.meta.dirname, 'experiences/dua/tijd-voorbij.html'),
         duaHostPanel: resolve(import.meta.dirname, 'experiences/dua/host-panel.html'),
 
-        // De Luisterpost - prototype, enkel via een verborgen link
+        // De Luisterpost - het hele spel op één pagina, plus het host-paneel
         luisterpost: resolve(import.meta.dirname, 'experiences/luisterpost/index.html'),
-        luisterpostHost: resolve(import.meta.dirname, 'experiences/luisterpost/host.html'),
+        luisterpostHost: resolve(import.meta.dirname, 'experiences/luisterpost/host-panel.html'),
 
         // Andere talen: gegenereerd door scripts/i18n-paginas.ts (pnpm i18n)
         ...gegenereerdeIngangen(import.meta.dirname),

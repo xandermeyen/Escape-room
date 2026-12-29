@@ -11,6 +11,7 @@ import { escHtml } from '../shared/js/utils.ts';
 export const ERVARING_LABELS: Record<string, string> = {
   'kamer-14': 'Kamer 14',
   dua: 'D.U.A.',
+  luisterpost: 'De Luisterpost',
 };
 
 export function sterAantal(rating: number): number {

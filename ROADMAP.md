@@ -3,11 +3,12 @@
 Wat er nog op de planning staat, in volgorde van prioriteit. Grote beslissingen staan in
 `docs/adr/`; hier staat alleen wat er gebeurt en wanneer.
 
-Laatst bijgewerkt: november 2026
+Laatst bijgewerkt: december 2026
 
 ## Nu bezig
 
-- [ ] Prototype van De Luisterpost testen op echte toestellen (docs/luisterpost-prototype.md)
+- [ ] De Luisterpost lanceren (stappen in docs/luisterpost.md)
+- [ ] De Luisterpost bijsturen met de speldata en reviews van de eerste groepen
 
 ## Volgende
 
@@ -19,6 +20,8 @@ Laatst bijgewerkt: november 2026
 - [ ] Engelse D.U.A. met echte spelers testen en feedback verwerken
 - [ ] Fase 4: Franse publieke site, nagelezen door een Franstalige moedertaalspreker
 - [ ] e2e-test per taal (lang, canonical, hreflang, boekingsvelden)
+
+- [ ] Engelse versie van De Luisterpost, als het Nederlandse spel goed zit
 
 ### Bereik
 
@@ -32,7 +35,7 @@ Laatst bijgewerkt: november 2026
 
 ## Ideeën (nog niet gepland)
 
-- _(bijvoorbeeld een derde experience, Franse versie van de games)_
+- _(bijvoorbeeld een Franse versie van de games)_
 
 ## Klaar
 

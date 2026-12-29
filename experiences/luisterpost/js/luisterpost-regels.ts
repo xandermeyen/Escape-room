@@ -1,9 +1,6 @@
 /**
- * luisterpost-regels.ts: de spelregels van het prototype van De Luisterpost,
- * zonder Firebase en zonder DOM, zodat ze los te testen zijn.
- *
- * Het prototype beantwoordt twee vragen: is stil zijn spannend, en komt een
- * lichtsein op elk toestel op tijd aan? Meer zit er bewust niet in.
+ * luisterpost-regels.ts: de spelregels van De Luisterpost, zonder Firebase en
+ * zonder DOM, zodat ze los te testen zijn.
  */
 
 /** Alle posten, in de volgorde van de lichtketen. */
@@ -17,6 +14,8 @@ export const POST_NAMEN = {
 
 export type Post = keyof typeof POST_NAMEN;
 
+export type Aantal = 3 | 4 | 5;
+
 const KETENS: Record<number, Post[]> = {
   // Met drie neemt de laatste speler het seinhuis en de pastorie samen.
   3: ['zolder', 'wolwinkel', 'pastorie'],
@@ -26,6 +25,25 @@ const KETENS: Record<number, Post[]> = {
 
 export function ketenVoor(aantal: number | null): Post[] {
   return KETENS[aantal ?? 4] ?? (KETENS[4] as Post[]);
+}
+
+export function isAantal(n: unknown): n is Aantal {
+  return n === 3 || n === 4 || n === 5;
+}
+
+/** Welke posten één speler bemant. Met drie doet de pastorie ook het seinhuis. */
+export function postenVan(keten: Post[], gekozen: Post): Post[] {
+  return keten.length === 3 && gekozen === 'pastorie' ? ['seinhuis', 'pastorie'] : [gekozen];
+}
+
+/** Wie in de keten staat voor een post: met drie zendt het seinhuis via de pastorie. */
+export function schakelVan(keten: Post[], post: Post): Post {
+  return keten.includes(post) ? post : 'pastorie';
+}
+
+/** Alle posten die meespelen, ook het seinhuis als dat bij de pastorie zit. */
+export function allePosten(keten: Post[]): Post[] {
+  return keten.flatMap(p => postenVan(keten, p));
 }
 
 export function isPost(waarde: string | null): waarde is Post {
@@ -40,13 +58,27 @@ export function burenVan(keten: Post[], post: Post): { links: Post | null; recht
 // ── Fases ─────────────────────────────────────────────────
 export const FASE = {
   LOBBY: 0,
-  LAMP: 1,
-  PRATEN: 2,
-  KLIK: 3,
-  AFSPREKEN: 4,
-  DEUR: 5,
-  KLAAR: 6,
+  LAMP: 1, // P0
+  KLOPPEN: 2, // P1
+  BEZOEK: 3, // praten tot de lijn klikt
+  KLIK: 4, // de eerste stilte
+  TREINEN: 5, // P2
+  AFSPREKEN: 6,
+  DEUR: 7, // P3, stilte
+  CONTROLE: 8, // P4
+  RAPPORTEN: 9, // P5 en P6 tegelijk
+  TEKENS: 10, // afspreken voor P7
+  STEMPELS: 11, // P7, stilte
+  LOKAAS: 12, // P8
+  KLOKKEN: 13, // P9, en de val van P8
+  VERTREK: 14, // wie is het lek, en wie kruipt
+  DRAAD: 15, // P10, stilte
+  WAAROM: 16,
+  STEMMING: 17,
+  EINDE: 18,
 } as const;
+
+export type FaseNr = (typeof FASE)[keyof typeof FASE];
 
 export interface Fase {
   nr: number;
@@ -56,8 +88,17 @@ export interface Fase {
   keten: number;
 }
 
+/** Fases waarin niemand mag praten. */
+export function isStil(nr: number): boolean {
+  return nr === FASE.KLIK || nr === FASE.DEUR || nr === FASE.STEMPELS || nr === FASE.DRAAD;
+}
+
+/** De klok: 75 minuten vanaf het einde van de oefenronde. */
+export const SPEELTIJD_MS = 75 * 60_000;
+
 export const KLIK_MS = 30_000;
-export const AFSPREKEN_MS = 60_000;
+/** Na een fout antwoord even wachten, zodat gokken iets kost. */
+export const WACHT_MS = 15_000;
 /** Tijdens de stilte: 60 seconden zwijgen, dan 15 seconden praten, en opnieuw. */
 export const ZWIJG_MS = 60_000;
 export const PRAAT_MS = 15_000;
@@ -123,12 +164,115 @@ export function nieuweFlitsen(
   return lamp.r.slice(lamp.n === gezien.n ? gezien.aantal : 0);
 }
 
+/**
+ * De vrije deur volgt uit de sessiecode. Zo is ze elke keer anders, hoeft
+ * niemand ze klaar te zetten, en staat er geen antwoord in de code.
+ */
+export function vrijeDeur(code: string): number {
+  let som = 7;
+  for (const teken of code) som = (som * 31 + teken.charCodeAt(0)) % 9973;
+  return 1 + (som % 4);
+}
+
 // ── P3: de vrije deur ─────────────────────────────────────
 export const DEUREN = ['voordeur', 'keuken', 'tuinpoort', 'kelderluik'] as const;
 
 /** Waar soldaten staan: overal, behalve bij de vrije deur van deze sessie. */
 export function soldatenBij(vrij: number): number[] {
   return [1, 2, 3, 4].filter(nr => nr !== vrij);
+}
+
+// ── P7: de vijfde trein ──
+/** Na zoveel foute pogingen valt de afluisteraar een volle minuut weg. */
+export const STEMPEL_POGINGEN = 2;
+export const EXTRA_PRAAT_MS = 60_000;
+
+// ── P8: het lokaas ──
+export const PLAATSEN = {
+  watertoren: 'de watertoren',
+  brug: 'de brug',
+  steenbakkerij: 'de steenbakkerij',
+  hoeve: 'de hoeve',
+} as const;
+export type Plaats = keyof typeof PLAATSEN;
+
+/** Zo lang duurt het voor de soldaten ergens opduiken. */
+export const VAL_MS = 45_000;
+
+/** Bewijst de val iets? Enkel als niemand anders dezelfde plaats kreeg. */
+export function valBewijst(lokaas: Record<string, string | undefined>, wie: string): boolean {
+  const plaats = lokaas[wie];
+  return !!plaats && Object.values(lokaas).filter(p => p === plaats).length === 1;
+}
+
+// ── P10: de draad ──
+export const STAPPEN = 6;
+/** Eén ronde van de patrouilles en het zoeklicht. */
+export const RONDE_MS = 12_000;
+export const STAP_WACHT_MS = 1500;
+export const PLAT_MS = 6000;
+
+/** Per aantal wachters: in welke seconden van de ronde het bij wie gevaarlijk is. */
+const GEVAAR: Record<number, [van: number, tot: number][]> = {
+  2: [
+    [5, 8],
+    [8, 12],
+  ],
+  3: [
+    [5, 7],
+    [7, 10],
+    [9, 12],
+  ],
+  4: [
+    [4, 7],
+    [6, 8],
+    [8, 11],
+    [10, 12],
+  ],
+};
+
+export const GEVAREN = [
+  'de patrouille links',
+  'de patrouille rechts',
+  'het zoeklicht',
+  'de honden',
+] as const;
+
+/** Waar de ronde nu staat, van 0 tot 12. In de rustige stand loopt ze half zo snel. */
+export function rondeStand(verstreken: number, rustig: boolean): number {
+  const duur = RONDE_MS * (rustig ? 2 : 1);
+  return ((Math.max(0, verstreken) % duur) / duur) * 12;
+}
+
+export function isGevaar(wachters: number, i: number, stand: number): boolean {
+  const zone = GEVAAR[wachters]?.[i];
+  return !!zone && stand >= zone[0] && stand < zone[1];
+}
+
+/** Hoe dicht het gevaar is: 0 is ver weg, 1 is bij de draad. */
+export function nabijheid(wachters: number, i: number, stand: number): number {
+  const zone = GEVAAR[wachters]?.[i];
+  if (!zone) return 0;
+  if (isGevaar(wachters, i, stand)) return 1;
+  const tot = (zone[0] - stand + 12) % 12;
+  const sinds = (stand - zone[1] + 12) % 12;
+  return Math.max(0, 1 - Math.min(tot, sinds) / 4);
+}
+
+// ── De stemming ──
+export const KEUZES = ['aangeven', 'zwijgen', 'dubbelspel'] as const;
+export type Stemkeuze = (typeof KEUZES)[number];
+
+/** De meerderheid beslist. Bij gelijke stand telt de stem van wie onder de draad kroop. */
+export function telStemmen(
+  stemmen: Partial<Record<Post, string>>,
+  kruiper: Post | null,
+): Stemkeuze {
+  const aantal = (k: Stemkeuze) => Object.values(stemmen).filter(s => s === k).length;
+  const hoogste = Math.max(...KEUZES.map(aantal));
+  const kop = KEUZES.filter(k => aantal(k) === hoogste);
+  const van = kruiper ? stemmen[kruiper] : undefined;
+  return kop.find(k => k === van) ?? kop[0] ?? 'zwijgen';
 }
 
 // ── Meten ─────────────────────────────────────────────────

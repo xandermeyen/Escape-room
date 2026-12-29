@@ -39,11 +39,12 @@ export function kiesSpeltaal({ gelezen, sessieTaal, hint }: SpeltaalBron): Spelt
 
 /**
  * In welke talen elke experience speelbaar is. De eerste is de standaard.
- * D.U.A. is sinds ADR-001 fase 3 ook Engels; Kamer 14 nog niet.
+ * D.U.A. is sinds ADR-001 fase 3 ook Engels; Kamer 14 en De Luisterpost nog niet.
  */
 export const SPELTALEN_PER_EXPERIENCE: Readonly<Record<string, readonly Speltaal[]>> = {
   'kamer-14': ['nl'],
   dua: ['nl', 'en'],
+  luisterpost: ['nl'],
 };
 
 /**

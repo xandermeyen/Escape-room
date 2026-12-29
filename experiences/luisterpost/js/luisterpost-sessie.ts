@@ -1,12 +1,19 @@
 /**
- * luisterpost-sessie.ts: alles wat het prototype leest en schrijft onder
+ * luisterpost-sessie.ts: alles wat het spel leest en schrijft onder
  * sessions/<code>/luisterpost. De rules staan in firebase/database.rules.json.
+ *
+ *   fase    { nr, start, keten }   waar de groep zit, met de servertijd
+ *   lamp    per post de laatste reeks
+ *   velden  gedeelde keuzes, korte tekst per naam (bv. "p2-1-uur": "...")
+ *   tijd    servertijden: wanneer iets fout ging, wanneer een stap gezet werd
+ *   meting  hoe snel het licht aankwam, per post
  */
 import { db } from '../../../shared/js/firebase-config.ts';
 import {
   ref,
   get,
   set,
+  update,
   onValue,
   runTransaction,
   serverTimestamp,
@@ -14,7 +21,6 @@ import {
 } from 'firebase/database';
 import { authReady } from '../../../shared/js/auth.ts';
 import { meldSchrijffout } from '../../../shared/js/verbinding.ts';
-import { serverNu } from '../../../shared/js/timer.ts';
 import type { Fase, Meting, Post } from './luisterpost-regels.ts';
 
 export interface Lamp {
@@ -30,19 +36,16 @@ export interface Lamp {
   onleesbaar: number;
 }
 
-export interface Keuze {
-  deur: number;
-  poging: number;
-  t: number;
-}
+/** Gedeelde keuzes. Welke namen er zijn, staat bij de puzzel die ze gebruikt. */
+export type Velden = Record<string, string>;
+export type Tijden = Record<string, number>;
 
 export interface Stand {
-  vrij: number;
   fase: Fase;
   lamp?: Partial<Record<Post, Lamp>>;
-  keuze?: Keuze;
+  velden?: Velden;
+  tijd?: Tijden;
   meting?: Partial<Record<Post, Meting>>;
-  mening?: Partial<Record<Post, number>>;
 }
 
 const pad = (code: string, rest = '') => ref(db, `sessions/${code}/luisterpost${rest}`);
@@ -51,17 +54,23 @@ function isGeweigerd(err: unknown): boolean {
   return /permission[_ ]denied/i.test(String((err as Error | null)?.message ?? err));
 }
 
-/** Beginstand, gezet door de host na maakSessie(). De vrije deur is toeval. */
-export async function zetBeginstand(code: string): Promise<void> {
-  await authReady;
-  await set(pad(code), {
-    vrij: 1 + Math.floor(Math.random() * 4),
-    fase: { nr: 0, start: serverTimestamp(), keten: 0 },
-  });
-}
-
+/**
+ * Zorgt dat de beginstand bestaat. Het eerste toestel dat de link opent zet ze,
+ * dus Make en het host-paneel hoeven er niets voor te doen.
+ */
 export async function haalStand(code: string): Promise<Stand | null> {
-  return ((await get(pad(code))).val() as Stand | null) ?? null;
+  await authReady;
+  const fase = await get(pad(code, '/fase'));
+  if (!fase.exists()) {
+    await set(pad(code, '/fase'), { nr: 0, start: serverTimestamp(), keten: 0 }).catch(
+      (err: unknown) => {
+        // Twee toestellen tegelijk: het tweede wordt geweigerd, en dat is goed.
+        if (!isGeweigerd(err)) throw err;
+      },
+    );
+  }
+  const stand = (await get(pad(code))).val() as Stand | null;
+  return stand?.fase ? stand : null;
 }
 
 function luister<T>(code: string, rest: string, cb: (waarde: T | null) => void): () => void {
@@ -72,8 +81,10 @@ export const luisterNaarFase = (code: string, cb: (f: Fase | null) => void) =>
   luister(code, '/fase', cb);
 export const luisterNaarLamp = (code: string, post: Post, cb: (l: Lamp | null) => void) =>
   luister(code, `/lamp/${post}`, cb);
-export const luisterNaarKeuze = (code: string, cb: (k: Keuze | null) => void) =>
-  luister(code, '/keuze', cb);
+export const luisterNaarVelden = (code: string, cb: (v: Velden | null) => void) =>
+  luister(code, '/velden', cb);
+export const luisterNaarTijden = (code: string, cb: (t: Tijden | null) => void) =>
+  luister(code, '/tijd', cb);
 export const luisterNaarStand = (code: string, cb: (s: Stand | null) => void) =>
   luister(code, '', cb);
 
@@ -106,9 +117,21 @@ export async function zendLamp(code: string, post: Post, lamp: Lamp): Promise<vo
   );
 }
 
-export async function kiesDeur(code: string, deur: number, poging: number): Promise<void> {
-  await set(pad(code, '/keuze'), { deur, poging, t: serverNu() }).catch((err: unknown) =>
-    meldSchrijffout('luisterpost-keuze', err),
+/** Een gedeelde keuze zetten, of wissen met null. */
+export async function zetVeld(code: string, naam: string, waarde: string | null): Promise<void> {
+  await set(pad(code, `/velden/${naam}`), waarde).catch((err: unknown) =>
+    meldSchrijffout('luisterpost-veld', err),
+  );
+}
+
+export async function zetVelden(code: string, velden: Velden): Promise<void> {
+  await Promise.all(Object.entries(velden).map(([naam, w]) => zetVeld(code, naam, w)));
+}
+
+/** Een moment vastleggen volgens de server, zodat elk toestel dezelfde klok volgt. */
+export async function zetTijd(code: string, naam: string): Promise<void> {
+  await set(pad(code, `/tijd/${naam}`), serverTimestamp()).catch((err: unknown) =>
+    meldSchrijffout('luisterpost-tijd', err),
   );
 }
 
@@ -117,8 +140,14 @@ export async function bewaarMeting(code: string, post: Post, meting: Meting): Pr
   await set(pad(code, `/meting/${post}`), meting).catch(() => undefined);
 }
 
-export async function bewaarMening(code: string, post: Post, mening: number): Promise<void> {
-  await set(pad(code, `/mening/${post}`), mening).catch((err: unknown) =>
-    meldSchrijffout('luisterpost-mening', err),
-  );
+/** Het spel is uit: het gekozen einde telt als rapport, zoals bij de andere spellen. */
+export async function rondAf(code: string, einde: string): Promise<void> {
+  await update(ref(db, `sessions/${code}/rapport`), {
+    ingediend: true,
+    inhoud: { conclusie: einde },
+    tijdstip: serverTimestamp(),
+  }).catch((err: unknown) => {
+    // Een ander toestel was eerst.
+    if (!isGeweigerd(err)) meldSchrijffout('luisterpost-einde', err);
+  });
 }

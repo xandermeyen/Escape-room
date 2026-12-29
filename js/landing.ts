@@ -192,6 +192,21 @@ export function koppelBoekformulier(fetcher: typeof fetch = (...a) => fetch(...a
   });
 }
 
+/** De knoppen voor het aantal spelers in het boekingsformulier. */
+export function koppelAantalSpelers(): void {
+  const knoppen = document.querySelectorAll<HTMLElement>('.speler-btn');
+  const veld = document.getElementById('aantalSpelers') as HTMLInputElement | null;
+  knoppen.forEach(knop => {
+    knop.addEventListener('click', () => {
+      knoppen.forEach(b => {
+        b.classList.toggle('active', b === knop);
+        b.setAttribute('aria-pressed', String(b === knop));
+      });
+      if (veld) veld.value = knop.dataset['n'] ?? veld.value;
+    });
+  });
+}
+
 /** Alles samen, voor een gewone landingspagina. */
 export function initLanding(reveal: RevealOpties = {}): void {
   koppelNavbar();

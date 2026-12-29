@@ -35,7 +35,7 @@
         "puzzels": {
           "$p": {
             ".write": "auth != null && newData.isBoolean() && (newData.val() === true || !data.exists() || data.val() === false) && root.child('sessions').child($sessie).child('aangemaakt').exists()",
-            ".validate": "$p.matches(/^p[0-6]$/) && newData.isBoolean()"
+            ".validate": "$p.matches(/^p([0-9]|10)$/) && newData.isBoolean()"
           }
         },
         "spelers": {
@@ -162,14 +162,11 @@
           }
         },
         "luisterpost": {
-          "vrij": {
-            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 4"
-          },
           "fase": {
-            ".write": "auth != null && data.exists() && newData.exists() && root.child('sessions').child($sessie).child('aangemaakt').exists()",
-            ".validate": "newData.hasChildren(['nr', 'start', 'keten']) && (root.child('beheerders').child(auth.uid).val() === true || (newData.child('nr').val() === data.child('nr').val() && newData.child('start').val() === data.child('start').val() && newData.child('keten').val() === data.child('keten').val() + 1) || (newData.child('nr').val() === data.child('nr').val() + 1 && newData.child('start').val() === now && newData.child('keten').val() === 0))",
+            ".write": "auth != null && newData.exists() && root.child('sessions').child($sessie).child('aangemaakt').exists() && root.child('sessions').child($sessie).child('ervaringsId').val() === 'luisterpost'",
+            ".validate": "newData.hasChildren(['nr', 'start', 'keten']) && ((!data.exists() && newData.child('nr').val() === 0 && newData.child('start').val() === now && newData.child('keten').val() === 0) || (newData.child('nr').val() === data.child('nr').val() && newData.child('start').val() === data.child('start').val() && newData.child('keten').val() === data.child('keten').val() + 1) || (newData.child('nr').val() === data.child('nr').val() + 1 && newData.child('start').val() === now && newData.child('keten').val() === 0))",
             "nr": {
-              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 6"
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 18"
             },
             "start": {
               ".validate": "newData.isNumber()"
@@ -208,20 +205,16 @@
               }
             }
           },
-          "keuze": {
-            ".write": "auth != null && newData.exists() && data.parent().child('fase').child('nr').val() === 5 && root.child('sessions').child($sessie).child('aangemaakt').exists()",
-            ".validate": "newData.hasChildren(['deur', 'poging', 't'])",
-            "deur": {
-              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 4"
-            },
-            "poging": {
-              ".validate": "newData.isNumber() && newData.val() <= 500 && ((!data.exists() && newData.val() === 1) || newData.val() === data.val() + 1)"
-            },
-            "t": {
-              ".validate": "newData.isNumber() && newData.val() >= now - 60000 && newData.val() <= now + 60000"
-            },
-            "$other": {
-              ".validate": false
+          "velden": {
+            "$veld": {
+              ".write": "auth != null && data.parent().parent().child('fase').exists() && root.child('sessions').child($sessie).child('aangemaakt').exists()",
+              ".validate": "$veld.matches(/^[a-z0-9-]{1,24}$/) && newData.isString() && newData.val().matches(/^[a-z0-9.-]{1,60}$/)"
+            }
+          },
+          "tijd": {
+            "$naam": {
+              ".write": "auth != null && newData.val() === now && data.parent().parent().child('fase').exists() && root.child('sessions').child($sessie).child('aangemaakt').exists()",
+              ".validate": "$naam.matches(/^[a-z0-9-]{1,16}$/) && newData.isNumber()"
             }
           },
           "meting": {
@@ -233,52 +226,46 @@
               }
             }
           },
-          "mening": {
-            "$post": {
-              ".write": "auth != null && newData.exists() && data.parent().parent().child('fase').exists() && root.child('sessions').child($sessie).child('aangemaakt').exists()",
-              ".validate": "$post.matches(/^(molen|zolder|wolwinkel|seinhuis|pastorie)$/) && newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 3"
-            }
-          },
           "$other": {
             ".validate": false
           }
         },
         "stats": {
           "$p": {
-            ".validate": "$p.matches(/^p[0-6]$/)",
+            ".validate": "$p.matches(/^p([0-9]|10)$/)",
             "start": {
-              ".write": "$p.matches(/^p[0-6]$/) && auth != null && !data.exists() && newData.val() === now && root.child('sessions').child($sessie).child('aangemaakt').exists() && root.child('sessions').child($sessie).child('demo').val() !== true",
+              ".write": "$p.matches(/^p([0-9]|10)$/) && auth != null && !data.exists() && newData.val() === now && root.child('sessions').child($sessie).child('aangemaakt').exists() && root.child('sessions').child($sessie).child('demo').val() !== true",
               ".validate": "newData.isNumber()"
             },
             "opgelost": {
-              ".write": "$p.matches(/^p[0-6]$/) && auth != null && !data.exists() && newData.val() === now && root.child('sessions').child($sessie).child('aangemaakt').exists() && root.child('sessions').child($sessie).child('demo').val() !== true",
+              ".write": "$p.matches(/^p([0-9]|10)$/) && auth != null && !data.exists() && newData.val() === now && root.child('sessions').child($sessie).child('aangemaakt').exists() && root.child('sessions').child($sessie).child('demo').val() !== true",
               ".validate": "newData.isNumber()"
             },
             "fout": {
-              ".write": "$p.matches(/^p[0-6]$/) && auth != null && newData.exists() && root.child('sessions').child($sessie).child('aangemaakt').exists() && root.child('sessions').child($sessie).child('demo').val() !== true",
+              ".write": "$p.matches(/^p([0-9]|10)$/) && auth != null && newData.exists() && root.child('sessions').child($sessie).child('aangemaakt').exists() && root.child('sessions').child($sessie).child('demo').val() !== true",
               ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000 && (!data.exists() || newData.val() === data.val() + 1)"
             },
             "bijna": {
-              ".write": "$p.matches(/^p[0-6]$/) && auth != null && newData.exists() && root.child('sessions').child($sessie).child('aangemaakt').exists() && root.child('sessions').child($sessie).child('demo').val() !== true",
+              ".write": "$p.matches(/^p([0-9]|10)$/) && auth != null && newData.exists() && root.child('sessions').child($sessie).child('aangemaakt').exists() && root.child('sessions').child($sessie).child('demo').val() !== true",
               ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000 && (!data.exists() || newData.val() === data.val() + 1)"
             },
             "hints": {
               "$rol": {
-                ".write": "$p.matches(/^p[0-6]$/) && auth != null && newData.exists() && root.child('sessions').child($sessie).child('aangemaakt').exists() && root.child('sessions').child($sessie).child('demo').val() !== true",
+                ".write": "$p.matches(/^p([0-9]|10)$/) && auth != null && newData.exists() && root.child('sessions').child($sessie).child('aangemaakt').exists() && root.child('sessions').child($sessie).child('demo').val() !== true",
                 ".validate": "$rol.matches(/^[a-z0-9]{1,8}$/) && newData.isNumber() && newData.val() >= 1 && newData.val() <= 10 && (!data.exists() || newData.val() >= data.val())"
               }
             },
             "hintTijd": {
               "$rol": {
                 "$stap": {
-                  ".write": "$p.matches(/^p[0-6]$/) && auth != null && !data.exists() && root.child('sessions').child($sessie).child('aangemaakt').exists() && root.child('sessions').child($sessie).child('demo').val() !== true && newData.val() === now",
+                  ".write": "$p.matches(/^p([0-9]|10)$/) && auth != null && !data.exists() && root.child('sessions').child($sessie).child('aangemaakt').exists() && root.child('sessions').child($sessie).child('demo').val() !== true && newData.val() === now",
                   ".validate": "$rol.matches(/^[a-z0-9]{1,8}$/) && $stap.matches(/^([1-9]|10)$/) && newData.isNumber()"
                 }
               }
             },
             "invoer": {
               "$id": {
-                ".write": "$p.matches(/^p[0-6]$/) && auth != null && !data.exists() && root.child('sessions').child($sessie).child('aangemaakt').exists() && root.child('sessions').child($sessie).child('demo').val() !== true && newData.exists()",
+                ".write": "$p.matches(/^p([0-9]|10)$/) && auth != null && !data.exists() && root.child('sessions').child($sessie).child('aangemaakt').exists() && root.child('sessions').child($sessie).child('demo').val() !== true && newData.exists()",
                 ".validate": "$id.matches(/^[A-Za-z0-9_-]{20}$/) && newData.hasChildren(['w', 'o', 't'])",
                 "w": {
                   ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"

@@ -45,6 +45,7 @@ export const PAGINAS: readonly Pagina[] = [
   { id: 'home', bron: 'index.html', pad: '/', sitemap: true },
   { id: 'kamer14', bron: 'kamer-14/index.html', pad: '/kamer-14/', sitemap: true },
   { id: 'dua', bron: 'dua/index.html', pad: '/dua/', sitemap: true },
+  { id: 'luisterpost', bron: 'luisterpost/index.html', pad: '/luisterpost/', sitemap: true },
   { id: 'privacy', bron: 'privacy.html', pad: '/privacy.html', sitemap: false },
 ];
 

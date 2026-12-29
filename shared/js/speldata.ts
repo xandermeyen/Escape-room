@@ -127,7 +127,7 @@ export function registreerVrijgaves(
 
 /** Haalt uit een hint-blok-id de puzzel, bv. 'hint-p3-b' → 'p3', 'hint-p4a' → 'p4'. */
 export function puzzelUitHintBlok(blokId: string): string | null {
-  const m = /^hint-(p\d)/.exec(blokId);
+  const m = /^hint-(p\d+)/.exec(blokId);
   return m ? (m[1] ?? null) : null;
 }
 

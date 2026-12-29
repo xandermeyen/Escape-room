@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="luisterpost.head.title">
+      De Luisterpost: gratis online escape room voor 3 tot 5 spelers
+    </title>
+    <meta
+      name="description"
+      content="België, 1917. Jullie zijn spionnen, en soms mag niemand nog een woord zeggen. Gratis online escape room voor 3 tot 5 spelers, elk op een eigen scherm."
+      data-i18n-content="luisterpost.head.description@content"
+    />
+    <link rel="canonical" href="https://bureau-x.be/luisterpost/" />
+
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="De Luisterpost - De vijand luistert mee | Bureau X"
+      data-i18n-content="luisterpost.head.og-title@content"
+    />
+    <meta
+      property="og:description"
+      content="Spionnen in 1917, elk in een ander huis. Klikt de lijn, dan zwijg je en praat je met je lamp. Gratis, voor 3 tot 5 spelers."
+      data-i18n-content="luisterpost.head.og-description@content"
+    />
+    <meta property="og:url" content="https://bureau-x.be/luisterpost/" />
+    <meta property="og:image" content="https://bureau-x.be/assets/img/luisterpost-preview.jpg" />
+    <meta property="og:locale" content="nl_BE" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" data-i18n-json="luisterpost.jsonld.product-game">
+      {
+        "@context": "https://schema.org",
+        "@type": ["Product", "Game"],
+        "@id": "https://bureau-x.be/luisterpost/#spel",
+        "name": "De Luisterpost",
+        "brand": { "@type": "Brand", "name": "Bureau X" },
+        "description": "Online escape room over een spionagepost in Hombeek in 1917. Elke speler zit in een ander huis. Wordt de lijn afgeluisterd, dan praat de groep met lampen. Voor 3 tot 5 spelers, gratis.",
+        "url": "https://bureau-x.be/luisterpost/",
+        "image": "https://bureau-x.be/assets/img/luisterpost-preview.jpg",
+        "category": "Online escape room",
+        "inLanguage": "nl",
+        "timeRequired": "PT75M",
+        "numberOfPlayers": { "@type": "QuantitativeValue", "minValue": 3, "maxValue": 5 },
+        "publisher": { "@id": "https://bureau-x.be/#organisatie" },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://bureau-x.be/luisterpost/#boek",
+          "areaServed": { "@type": "Country", "name": "België" }
+        }
+      }
+    </script>
+
+    <script type="application/ld+json" data-i18n-json="luisterpost.jsonld.breadcrumblist">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Bureau X",
+            "item": "https://bureau-x.be/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "De Luisterpost",
+            "item": "https://bureau-x.be/luisterpost/"
+          }
+        ]
+      }
+    </script>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192x192.png" />
+
+    <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="/css/landing-luisterpost.css" />
+  </head>
+  <body>
+    <!-- ── NAV ── -->
+    <nav class="nav" id="navbar">
+      <a href="/" class="nav-logo">
+        <img
+          src="/assets/img/bureau_x_logo_dark.svg"
+          alt="Bureau X"
+          onerror="
+            this.style.display = 'none';
+            this.nextElementSibling.style.display = 'block';
+          "
+        />
+        <span style="display: none" translate="no">Bureau X</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/#experiences" data-i18n="luisterpost.navLinks.a">Experiences</a></li>
+        <li><a href="#spelen" data-i18n="luisterpost.navLinks.a-2">Hoe het werkt</a></li>
+        <li><a href="#verhaal" data-i18n="luisterpost.navLinks.a-3">Het verhaal</a></li>
+        <li><a href="#faq" translate="no">FAQ</a></li>
+        <li class="nav-taal" data-taalkeuze></li>
+        <li>
+          <a href="#boek" class="btn-nav" data-i18n="luisterpost.navLinks.btn-nav">Start gratis</a>
+        </li>
+      </ul>
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+        data-i18n-aria-label="luisterpost.navbar.nav-toggle@aria-label"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <section class="hero">
+      <div class="container hero-raster">
+        <div class="hero-content">
+          <h1 class="hero-h1">
+            <span class="dua-over" data-i18n="luisterpost.hero.dua-over"
+              >Gratis online escape room voor 3 tot 5 spelers</span
+            >
+            <span class="lp-titel" translate="no">De Luisterpost</span>
+          </h1>
+          <p class="dua-kop" data-i18n="luisterpost.hero.dua-kop">
+            België, 1917. Jullie zijn spionnen, en de vijand luistert mee. Klikt de lijn, dan zegt
+            niemand nog een woord.
+          </p>
+          <div class="hero-ctas">
+            <a href="#boek" class="btn btn-gold" data-i18n="luisterpost.hero.btn">Start gratis</a>
+            <a href="#spelen" class="btn btn-outline" data-i18n="luisterpost.hero.btn-2"
+              >Zo werkt het</a
+            >
+          </div>
+          <ul class="hero-feiten">
+            <li data-i18n="luisterpost.hero.li">Best met 4, kan met 3 of 5</li>
+            <li data-i18n="luisterpost.hero.li-2">Ongeveer een uur</li>
+            <li data-i18n="luisterpost.hero.li-3">Vanaf 14 jaar</li>
+            <li data-i18n="luisterpost.hero.li-4">Gevorderd</li>
+          </ul>
+        </div>
+
+        <div class="hero-beeld">
+          <figure class="foto foto--kamer">
+            <img
+              src="/assets/img/luisterpost-wolwinkel-720.webp"
+              srcset="
+                /assets/img/luisterpost-wolwinkel-720.webp   720w,
+                /assets/img/luisterpost-wolwinkel-1200.webp 1200w
+              "
+              sizes="(max-width: 900px) 85vw, 540px"
+              width="1200"
+              height="720"
+              fetchpriority="high"
+              alt="Het scherm van de wolwinkel: rekken vol wol, een klok en iemand die op de deur klopt"
+              data-i18n-alt="luisterpost.hero.img@alt"
+            />
+            <figcaption data-i18n="luisterpost.hero.figcaption">Jouw huis</figcaption>
+          </figure>
+          <figure class="foto foto--lamp">
+            <img
+              src="/assets/img/luisterpost-lamp-gsm-320.webp"
+              srcset="
+                /assets/img/luisterpost-lamp-gsm-320.webp 320w,
+                /assets/img/luisterpost-lamp-gsm-640.webp 640w
+              "
+              sizes="(max-width: 900px) 32vw, 200px"
+              width="640"
+              height="1280"
+              alt="De stilte op een gsm: twee ramen van de buren en een grote lamp om op te drukken"
+              data-i18n-alt="luisterpost.hero.img@alt-2"
+            />
+            <figcaption data-i18n="luisterpost.hero.figcaption-2">De stilte</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="torn" style="transform: translateY(1px)">
+      <svg viewBox="0 0 1200 46" preserveAspectRatio="none">
+        <polygon
+          fill="var(--bg-2)"
+          points="0,46 0,17.6 33.3,20.2 66.7,25.4 100,7.9 133.3,20.4 166.7,17 200,6.6 233.3,19.1 266.7,6.5 300,17 333.3,7.4 366.7,7.8 400,16.7 433.3,27.9 466.7,8.7 500,11.5 533.3,22.4 566.7,30.8 600,21.1 633.3,16.4 666.7,31.7 700,6.5 733.3,28.5 766.7,13.1 800,9.3 833.3,8.7 866.7,13.7 900,27.4 933.3,10.6 1200,17 1200,46"
+        />
+      </svg>
+    </div>
+
+    <!-- ── HOE HET WERKT ── -->
+    <section class="section" id="spelen" style="background: var(--bg-2)">
+      <div class="container">
+        <p class="label reveal" style="text-align: center" data-i18n="luisterpost.spelen.label">
+          Hoe De Luisterpost werkt
+        </p>
+        <h2
+          class="heading reveal"
+          style="text-align: center; max-width: 620px; margin: 0 auto"
+          data-i18n="luisterpost.spelen.heading"
+        >
+          Praten, tot het niet meer mag.
+        </h2>
+        <div class="mech-grid reveal">
+          <div class="mech-col a">
+            <h3 class="mech-head" data-i18n="luisterpost.spelen.mech-head">De lijn is open</h3>
+            <p class="mech-txt" data-i18n="luisterpost.spelen.mech-txt">
+              Ieder zit in een ander huis langs het spoor en ziet iets wat de rest niet ziet. Bel
+              elkaar, vertel wat er ligt, en zoek samen uit wat er klopt.
+            </p>
+          </div>
+          <div class="mech-col b">
+            <h3 class="mech-head" data-i18n="luisterpost.spelen.mech-head-2">De lijn klikt</h3>
+            <p class="mech-txt" data-i18n="luisterpost.spelen.mech-txt-2">
+              Er luistert iemand mee. Het scherm wordt donker en je hebt alleen nog een lamp. Je
+              ziet enkel de ramen van je buren, dus elke boodschap gaat van huis naar huis.
+            </p>
+          </div>
+        </div>
+        <ul
+          class="lp-seinkaart reveal"
+          aria-label="De seinkaart"
+          data-i18n-aria-label="luisterpost.spelen.lp-seinkaart@aria-label"
+        >
+          <li>
+            <span class="lp-reeks" aria-hidden="true"
+              ><i class="lang"></i><i></i><i class="lang"></i></span
+            ><span data-i18n="luisterpost.spelen.span">Lang kort lang: ben je daar?</span>
+          </li>
+          <li>
+            <span class="lp-reeks" aria-hidden="true"><i></i><i></i><i></i></span
+            ><span data-i18n="luisterpost.spelen.span-2">Drie keer kort: een 3</span>
+          </li>
+          <li>
+            <span class="lp-reeks" aria-hidden="true"><i class="lang"></i></span
+            ><span data-i18n="luisterpost.spelen.span-3">Lang: begrepen</span>
+          </li>
+          <li>
+            <span class="lp-reeks" aria-hidden="true"><i class="lang"></i><i class="lang"></i></span
+            ><span data-i18n="luisterpost.spelen.span-4">Lang lang: opnieuw, ik ben niet mee</span>
+          </li>
+        </ul>
+        <ol class="stappen reveal">
+          <li>
+            <h3 class="stap-kop" data-i18n="luisterpost.spelen.stap-kop">Verzamel je groep</h3>
+            <p class="stap-txt" data-i18n="luisterpost.spelen.stap-txt">
+              Vul je e-mailadres in. Je krijgt meteen één link voor iedereen.
+            </p>
+          </li>
+          <li>
+            <h3 class="stap-kop" data-i18n="luisterpost.spelen.stap-kop-2">Kies elk een post</h3>
+            <p class="stap-txt" data-i18n="luisterpost.spelen.stap-txt-2">
+              De zolder, de wolwinkel, het seinhuis, de pastorie, en met vijf ook de molen.
+            </p>
+          </li>
+          <li>
+            <h3 class="stap-kop" data-i18n="luisterpost.spelen.stap-kop-3">Bel elkaar</h3>
+            <p class="stap-txt" data-i18n="luisterpost.spelen.stap-txt-3">
+              Een groepsgesprek volstaat. Zitten jullie vast, dan zijn er hints.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ── BOEKING ── -->
+    <section class="section" id="boek" style="background: var(--bg)">
+      <div class="container container--narrow">
+        <p class="label reveal" style="text-align: center" data-i18n="luisterpost.boek.label">
+          Gratis &middot; 3 tot 5 spelers &middot; vanuit huis
+        </p>
+        <h2 class="heading reveal" style="text-align: center" data-i18n="luisterpost.boek.heading">
+          Bemand de post
+        </h2>
+        <p class="sub reveal" style="text-align: center" data-i18n="luisterpost.boek.sub">
+          Vul je e-mailadres in en je krijgt meteen een spellink, die je doorstuurt naar je team.
+          Geen download en geen vast tijdslot: jullie spelen wanneer het uitkomt.
+        </p>
+
+        <form
+          class="boek-form reveal"
+          id="boekForm"
+          action="https://hook.eu1.make.com/i3kal4r1xmikgdfm2cyre7i6acx8j8cx"
+          method="POST"
+        >
+          <input type="hidden" name="experience" value="luisterpost" />
+          <input
+            type="text"
+            name="_gotcha"
+            style="display: none"
+            tabindex="-1"
+            autocomplete="off"
+          />
+
+          <div class="form-field" style="margin-bottom: 1rem">
+            <p class="form-label" id="speler-label" data-i18n="luisterpost.boekForm.form-label">
+              Aantal spelers <span class="form-req">*</span>
+            </p>
+            <div class="speler-keuze" id="spelerKeuze" role="group" aria-labelledby="speler-label">
+              <button type="button" class="speler-btn" data-n="3" aria-pressed="false">3</button>
+              <button type="button" class="speler-btn active" data-n="4" aria-pressed="true">
+                4
+              </button>
+              <button type="button" class="speler-btn" data-n="5" aria-pressed="false">5</button>
+            </div>
+            <p class="form-note" data-i18n="luisterpost.boekForm.form-note">
+              Weet je het nog niet zeker? Je kan het in de lobby nog aanpassen.
+            </p>
+            <input type="hidden" name="aantal_spelers" id="aantalSpelers" value="4" />
+          </div>
+
+          <div id="emailVelden">
+            <div class="form-field" style="margin-bottom: 0.75rem">
+              <label
+                class="form-label"
+                for="boek-email_speler_1"
+                data-i18n="luisterpost.emailVelden.form-label"
+                >Jouw e-mailadres <span class="form-req">*</span></label
+              >
+              <input
+                id="boek-email_speler_1"
+                class="form-input"
+                type="email"
+                name="email_speler_1"
+                autocomplete="email"
+                placeholder="jij@email.be"
+                required
+                data-i18n-placeholder="luisterpost.emailVelden.form-input@placeholder"
+              />
+            </div>
+          </div>
+
+          <button class="boek-btn" type="submit" data-i18n="luisterpost.boekForm.boek-btn">
+            Start de sessie
+          </button>
+          <p class="form-note" data-i18n="luisterpost.boekForm.form-note-2">
+            De link verschijnt meteen hier en komt ook in je mailbox.
+          </p>
+        </form>
+        <div class="boek-ok" id="boek-ok" role="status">
+          <p class="boek-ok-titel" data-i18n="luisterpost.boek-ok.boek-ok-titel">
+            &#10003; Jullie sessie staat klaar
+          </p>
+          <p class="boek-ok-code" data-i18n="luisterpost.boek-ok.boek-ok-code">
+            Sessiecode: <strong data-boek="code"></strong>
+          </p>
+          <div class="boek-ok-acties">
+            <a
+              class="boek-btn boek-ok-open"
+              data-boek="link"
+              href="#"
+              data-i18n="luisterpost.boek-ok.boek-btn"
+              >Open de lijn</a
+            >
+            <button
+              type="button"
+              class="boek-ok-kopieer"
+              data-boek="kopieer"
+              data-i18n="luisterpost.boek-ok.boek-ok-kopieer"
+            >
+              Kopieer link
+            </button>
+          </div>
+          <p class="form-note" data-i18n="luisterpost.boek-ok.form-note">
+            Stuur de link nu door naar je medespelers. Hij staat ook in je mailbox.
+          </p>
+        </div>
+        <p class="boek-fout" id="boek-fout" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <div class="torn">
+      <svg viewBox="0 0 1200 46" preserveAspectRatio="none">
+        <polygon
+          fill="var(--bg-2)"
+          points="0,46 0,22.3 33.3,17.4 66.7,25 100,10.6 133.3,20.5 166.7,26.1 200,10.5 233.3,20.9 266.7,20.2 300,16 333.3,27.1 366.7,17.6 400,15.4 433.3,25.4 466.7,20.4 500,12.5 533.3,25 566.7,19.3 600,7.7 633.3,24 666.7,17.5 700,7.5 733.3,17.9 766.7,21.5 800,15.2 833.3,23.1 866.7,25.7 900,17.8 1200,20 1200,46"
+        />
+      </svg>
+    </div>
+
+    <!-- ── HET VERHAAL ── -->
+    <section class="section" id="verhaal" style="background: var(--bg-2)">
+      <div class="container container--narrow">
+        <div class="dossier-head reveal">
+          <p class="label" data-i18n="luisterpost.verhaal.label">Geïnspireerd op ware feiten</p>
+          <h2 class="heading" data-i18n="luisterpost.verhaal.heading">
+            Gewone mensen die treinen telden
+          </h2>
+          <p class="sub" data-i18n="luisterpost.verhaal.sub">
+            Tijdens de Eerste Wereldoorlog keken Belgen vanuit hun huis naar het spoor. Wat ze
+            zagen, ging in het geheim naar de geallieerden.
+          </p>
+        </div>
+        <ol class="tijdlijn">
+          <li class="tl-item">
+            <p class="tl-jaar" data-i18n="luisterpost.verhaal.tl-jaar">Vanaf 1916</p>
+            <h3 class="tl-kop" data-i18n="luisterpost.verhaal.tl-kop">De Witte Dame</h3>
+            <p class="tl-txt" data-i18n="luisterpost.verhaal.tl-txt">
+              In Luik ontstaat een spionagenetwerk dat vooral Duitse treinen volgt. Op het einde van
+              de oorlog telt het 1.084 leden, onder wie meer dan 300 vrouwen.
+            </p>
+          </li>
+          <li class="tl-item">
+            <p class="tl-jaar" data-i18n="luisterpost.verhaal.tl-jaar-2">1917, Hombeek</p>
+            <h3 class="tl-kop" data-i18n="luisterpost.verhaal.tl-kop-2">
+              Treinen tellen van achter het raam
+            </h3>
+            <p class="tl-txt" data-i18n="luisterpost.verhaal.tl-txt-2">
+              Het gezin De Maeyer noteert thuis welke treinen voorbijrijden: het uur, de richting,
+              het aantal wagons en de lading.
+            </p>
+          </li>
+          <li class="tl-item">
+            <p class="tl-jaar" data-i18n="luisterpost.verhaal.tl-jaar-3">Vanaf november 1914</p>
+            <h3 class="tl-kop" data-i18n="luisterpost.verhaal.tl-kop-3">Drie klokken</h3>
+            <p class="tl-txt" data-i18n="luisterpost.verhaal.tl-txt-3">
+              De bezetter legt de Duitse tijd op. Veel Belgen weigeren die te volgen. In Nederland
+              is het dan nog eens veertig minuten vroeger dan in Duitsland.
+            </p>
+          </li>
+          <li class="tl-item">
+            <p class="tl-jaar" data-i18n="luisterpost.verhaal.tl-jaar-4">1915 tot 1918</p>
+            <h3 class="tl-kop" data-i18n="luisterpost.verhaal.tl-kop-4">De Dodendraad</h3>
+            <p class="tl-txt" data-i18n="luisterpost.verhaal.tl-txt-4">
+              Langs de Nederlandse grens staat een elektrische versperring van ongeveer 357
+              kilometer. Honderden mensen sterven eraan. Toch blijven er berichten over de grens
+              gaan.
+            </p>
+          </li>
+        </ol>
+        <p class="meer-weten" data-i18n="luisterpost.verhaal.meer-weten">
+          Lees meer over
+          <a href="https://encyclopedia.1914-1918-online.net/" target="_blank" rel="noopener"
+            >de Eerste Wereldoorlog op 1914-1918-online</a
+          >.
+        </p>
+      </div>
+    </section>
+
+    <!-- ── FAQ ── -->
+    <section
+      class="section"
+      id="faq"
+      style="background: var(--bg-2); border-top: 1px solid var(--border-gold)"
+    >
+      <div class="container container--narrow">
+        <p class="label reveal" data-i18n="luisterpost.faq.label">Vragen</p>
+        <h2 class="heading reveal" data-i18n="luisterpost.faq.heading">Veelgestelde vragen</h2>
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button class="faq-q" data-i18n="luisterpost.faq.faq-q">
+              Is De Luisterpost gratis? <span class="faq-arrow">&#9662;</span>
+            </button>
+            <div class="faq-a">
+              <p data-i18n="luisterpost.faq.p">
+                Volledig gratis. Geen account, geen abonnement en geen download.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" data-i18n="luisterpost.faq.faq-q-2">
+              Waarom minstens 3 spelers? <span class="faq-arrow">&#9662;</span>
+            </button>
+            <div class="faq-a">
+              <p data-i18n="luisterpost.faq.p-2">
+                Een lichtsein gaat van huis naar huis, dus je hebt een keten nodig. Met 4 werkt het
+                zoals het bedoeld is, met 5 wordt de stilte langer en spannender. Zijn jullie met 2?
+                Speel dan Kamer 14 of D.U.A.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" data-i18n="luisterpost.faq.faq-q-3">
+              Moet ik morse kennen? <span class="faq-arrow">&#9662;</span>
+            </button>
+            <div class="faq-a">
+              <p data-i18n="luisterpost.faq.p-3">
+                Nee. Je krijgt een seinkaart met vier tekens, en die blijft de hele tijd in beeld.
+                In de lobby kan je alvast oefenen.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" data-i18n="luisterpost.faq.faq-q-4">
+              Controleert het spel of we zwijgen? <span class="faq-arrow">&#9662;</span>
+            </button>
+            <div class="faq-a">
+              <p data-i18n="luisterpost.faq.p-4">
+                Nee. Er komt geen microfoon aan te pas. Elke minuut valt de afluisteraar even weg en
+                mag je kort praten, dus vastzitten kan niet.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" data-i18n="luisterpost.faq.faq-q-5">
+              Hoe lang duurt het? <span class="faq-arrow">&#9662;</span>
+            </button>
+            <div class="faq-a">
+              <p data-i18n="luisterpost.faq.p-5">
+                Reken op ongeveer een uur. Jullie krijgen 75 minuten.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" data-i18n="luisterpost.faq.faq-q-6">
+              In welke taal is het spel? <span class="faq-arrow">&#9662;</span>
+            </button>
+            <div class="faq-a">
+              <p data-i18n="luisterpost.faq.p-6">
+                In het Nederlands. Een Engelse versie bestaat nog niet.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" data-i18n="luisterpost.faq.faq-q-7">
+              Is het echt gebeurd? <span class="faq-arrow">&#9662;</span>
+            </button>
+            <div class="faq-a">
+              <p data-i18n="luisterpost.faq.p-7">
+                Het netwerk De Witte Dame, het treinen tellen, de elektrische draad en de
+                verschillende klokken zijn echt. De post in Hombeek, de telefoonlijn, de lampen en
+                de personages zijn verzonnen. Op het eindscherm staat wat wat is.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SLOT ── -->
+    <section class="section slot">
+      <div class="container container--narrow">
+        <h2 class="heading" data-i18n="luisterpost.section.heading">
+          Kan jouw groep een minuut zwijgen?
+        </h2>
+        <a href="#boek" class="btn btn-gold" data-i18n="luisterpost.section.btn">Start gratis</a>
+      </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand" translate="no">Bureau X</div>
+          <p class="footer-tag" data-i18n="luisterpost.footer.footer-tag">
+            Online escape rooms gebaseerd op echte Belgische verhalen en onopgeloste mysteries.
+          </p>
+        </div>
+        <div>
+          <p class="footer-head" data-i18n="luisterpost.footer.footer-head">Experiences</p>
+          <ul class="footer-links">
+            <li><a href="/kamer-14/" translate="no">Kamer 14</a></li>
+            <li><a href="/dua/" translate="no">D.U.A.</a></li>
+            <li><a href="/luisterpost/" translate="no">De Luisterpost</a></li>
+            <li><a href="/" data-i18n="luisterpost.footer.a">Terug naar Bureau X</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-head" data-i18n="luisterpost.footer.footer-head-2">Praktisch</p>
+          <ul class="footer-links">
+            <li><a href="/privacy.html" data-i18n="luisterpost.footer.a-2">Privacybeleid</a></li>
+            <li>
+              <a href="#" data-cookie-instellingen data-i18n="luisterpost.footer.a-3"
+                >Cookie-instellingen</a
+              >
+            </li>
+            <li>
+              <a href="mailto:info@bureau-x.be" data-i18n="luisterpost.footer.a-4">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-copy">
+        <span data-i18n="luisterpost.footer.span">&copy; 2026 Bureau X</span>
+        <a href="mailto:info@bureau-x.be" translate="no">info@bureau-x.be</a>
+      </div>
+    </footer>
+
+    <script type="module" src="/js/landing-luisterpost.ts"></script>
+    <script type="module" src="/shared/js/cookie-banner.ts"></script>
+  </body>
+</html>

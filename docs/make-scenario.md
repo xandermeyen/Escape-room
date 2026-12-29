@@ -1,8 +1,11 @@
 # Make.com: boekingen via webhook
 
-Eén scenario zet een boeking om in een speelbare sessie, voor beide experiences.
-Het scenario leeft in Make.com. Dit document is het referentiepunt als Make
-wegvalt, je de toegang verliest of het opnieuw moet opbouwen.
+Eén scenario zet een boeking om in een speelbare sessie, voor alle experiences.
+
+> **De Luisterpost** staat in deze documentatie en in de blueprint. Controleer of de
+> derde tak ook echt in Make staat voor je de pagina `/luisterpost/` live zet.
+> Het scenario leeft in Make.com. Dit document is het referentiepunt als Make
+> wegvalt, je de toegang verliest of het opnieuw moet opbouwen.
 
 > Make-zone `eu1.make.com`, team "My Team".
 >
@@ -54,6 +57,12 @@ bewust **niet** in.
                 15. Router   "Taal van de mail"
                     ├─ 10. Email : Nederlandse mail  (taal ≠ en)
                     └─ 16. Email : Engelse mail      (taal = en)
+            └─ filter "De Luisterpost" (experience = luisterpost)
+                17. HTTP     : PUT sessie met aantalSpelers (if-match: null_etag)
+                18. Webhooks : Webhook response   {sessieCode, link}
+                19. Router   "Taal van de mail"
+                    ├─ 20. Email : Nederlandse mail  (taal ≠ en)
+                    └─ 21. Email : Engelse mail      (taal = en)
 ```
 
 Scheduling: **Immediately** (instant trigger). Een boeking kost ongeveer 6 credits,
@@ -75,16 +84,16 @@ Het formulier op `/kamer-14/` en `/dua/` post naar de webhook-URL (staat in het
   CORS "simple request" en is er geen preflight nodig.
 - Velden:
 
-| Veld                      | Voorbeeld           | Opmerking                                      |
-| ------------------------- | ------------------- | ---------------------------------------------- |
-| `experience`              | `kamer-14` of `dua` | verborgen veld                                 |
-| `datumTekst`              | (leeg)              | het formulier vraagt geen datum meer           |
-| `email_speler_1`          | `a@b.be`            | het enige adres dat het formulier vraagt       |
-| `email_speler_2` t/m `_4` | `a@b.be`            | zelfde adres, één per speler, anders leeg      |
-| `_gotcha`                 | (leeg)              | honeypot: ingevuld = spam                      |
-| `aantal_spelers`          | `2`                 | enkel D.U.A., informatief (zie module 8)       |
-| `taal`                    | `nl` of `en`        | taal van de pagina, dus van de mail (browser)  |
-| `speltaal`                | `nl` of `en`        | taal van het spel, komt in de sessie (browser) |
+| Veld                      | Voorbeeld                          | Opmerking                                                                             |
+| ------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------- |
+| `experience`              | `kamer-14`, `dua` of `luisterpost` | verborgen veld                                                                        |
+| `datumTekst`              | (leeg)                             | het formulier vraagt geen datum meer                                                  |
+| `email_speler_1`          | `a@b.be`                           | het enige adres dat het formulier vraagt                                              |
+| `email_speler_2` t/m `_4` | `a@b.be`                           | zelfde adres, één per speler, anders leeg                                             |
+| `_gotcha`                 | (leeg)                             | honeypot: ingevuld = spam                                                             |
+| `aantal_spelers`          | `2`                                | D.U.A.: informatief (module 8). De Luisterpost: 3, 4 of 5, wordt gebruikt (module 17) |
+| `taal`                    | `nl` of `en`                       | taal van de pagina, dus van de mail (browser)                                         |
+| `speltaal`                | `nl` of `en`                       | taal van het spel, komt in de sessie (browser)                                        |
 
 `email_speler_2` t/m `_4`, `datumTekst`, `taal` en `speltaal` voegt de browser toe (`vulBoekingAan` in
 `js/landing.ts`). De speltaal is die van de pagina als de experience in die taal
@@ -99,12 +108,15 @@ info@bureau-x.be.
 
 ## Module 2: Set variables (met filter "Geldige boeking")
 
-Filter, twee OF-groepen:
+Filter, drie OF-groepen:
 
 - **Kamer 14**: `_gotcha` is leeg, `experience` = `kamer-14`, e-mail 1 en 2
   voldoen aan `^[^@\s]+@[^@\s]+\.[^@\s]+$`.
 - **D.U.A.**: `_gotcha` is leeg, `experience` = `dua`, e-mail 1 en 2 geldig,
   e-mail 3 en 4 leeg of geldig.
+
+- **De Luisterpost**: `_gotcha` is leeg, `experience` = `luisterpost`, e-mail 1
+  geldig, `aantal_spelers` voldoet aan `^[345]$`.
 
 Faalt het filter, dan stopt de run zonder sessie en zonder response. Make
 antwoordt dan zelf met "Accepted", wat de website als fout behandelt.
@@ -171,7 +183,12 @@ Het antwoord bevat `idToken` (een uur geldig). make@bureau-x.be staat in
   Het spel leest de taal uit de sessie (`bepaalSpeltaal` in `shared/js/session.ts`).
   Het aantal spelers telt dus de ingevulde e-mailadressen, niet het verborgen veld.
 
-## Modules 6 en 9: Webhook response
+- De Luisterpost (module 17): `"ervaringsId": "luisterpost"`, puzzels `p0` t/m `p10`
+  en `"aantalSpelers": {{1.aantal_spelers}}`. Vijf spelers passen niet in de vier
+  adresvelden, dus hier telt het veld uit het formulier. De rest van de beginstand
+  zet het eerste toestel dat de link opent.
+
+## Modules 6, 9 en 18: Webhook response
 
 - Status 200
 - Body: `{"sessieCode":"{{2.sessieCode}}","link":"https://bureau-x.be/experiences/<kamer-14|dua>/?sessie={{2.sessieCode}}"}`
@@ -181,7 +198,7 @@ Het antwoord bevat `idToken` (een uur geldig). make@bureau-x.be staat in
 
 De response komt **vóór** de mail, zodat de speler niet op de SMTP-server wacht.
 
-## Modules 7, 10, 14 en 16: mail
+## Modules 7, 10, 14, 16, 20 en 21: mail
 
 - Connectie: Others (SMTP), info@bureau-x.be (Combell)
 - Per experience kiest een router (13, 15) de mail op `{{2.taal}}`: 7 en 10 zijn
@@ -196,7 +213,9 @@ De response komt **vóór** de mail, zodat de speler niet op de SMTP-server wach
   `{{remove(split(2.ontvangersTekst; ","); emptystring)}}`. De rolverdeling in de
   tekst komt uit één `switch()` op het aantal spelers (2, 3 of 4), in plaats van
   drie aparte routes zoals vroeger.
-- Beide mails eindigen met een regel die na afloop naar de pagina van de game op
+- De Luisterpost: onderwerp `Jullie post staat klaar: De Luisterpost`, één mail naar
+  `{{1.email_speler_1}}`.
+- De mails van Kamer 14 en D.U.A. eindigen met een regel die na afloop naar de pagina van de game op
   escapetalk.nl verwijst. Op het eindscherm staat dezelfde uitnodiging (zie
   `ESCAPETALK` in `shared/js/review-form.ts`).
 

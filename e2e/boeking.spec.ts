@@ -128,3 +128,19 @@ for (const geval of [
     await expect(knop).toBeEnabled();
   });
 }
+
+test('De Luisterpost: het gekozen aantal gaat mee, ook met 5', async ({ page }) => {
+  const link = 'https://bureau-x.be/experiences/luisterpost/?sessie=LUITEST1';
+  const requests = await mockWebhook(page, {
+    body: JSON.stringify({ sessieCode: 'LUITEST1', link }),
+  });
+  await page.goto('/luisterpost/');
+  await page.click('.speler-btn[data-n="5"]');
+  await page.fill('#boek-email_speler_1', 'a@voorbeeld.be');
+  await page.click('#boekForm button[type="submit"]');
+  await expect(page.locator('[data-boek="link"]')).toHaveAttribute('href', link);
+  const v = velden(enig(requests));
+  expect(v.get('experience')).toBe('luisterpost');
+  expect(v.get('aantal_spelers')).toBe('5');
+  expect(v.get('email_speler_1')).toBe('a@voorbeeld.be');
+});
