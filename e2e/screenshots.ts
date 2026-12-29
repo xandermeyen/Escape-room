@@ -25,6 +25,8 @@ const K14 = '/experiences/kamer-14';
 const DUA = '/experiences/dua';
 const K14_CODE = 'ABC-234';
 const DUA_CODE = 'DUA-2026-001';
+const LUI = '/experiences/luisterpost/';
+const LUI_CODE = 'LUI-234';
 
 function sessies(): Record<string, unknown> {
   const nu = Date.now();
@@ -58,6 +60,14 @@ function sessies(): Record<string, unknown> {
           letterKeuze: '',
           meta: { verdenking: 0, strafMs: 0, hints: 0 },
         },
+      },
+      [LUI_CODE]: {
+        aangemaakt: nu,
+        actief: true,
+        ervaringsId: 'luisterpost',
+        aantalSpelers: 4,
+        puzzels: Object.fromEntries(Array.from({ length: 11 }, (_, i) => [`p${i}`, false])),
+        rapport: { ingediend: false },
       },
     },
   };
@@ -159,6 +169,27 @@ test('README: D.U.A., 1934 en 2034', async ({ context }) => {
   // Bovenaan 2034 staat de volgorde van de letterhamers: de oplossing van P1. Vervagen.
   await s2034.addStyleTag({ content: '.typekop-letter{filter:blur(7px)}' });
   await foto(s2034, 'dua-2034.jpg');
+});
+
+// Enkel de lobby en de uitleg van de lamp: verder in het spel verklapt een beeld te veel.
+test('README: De Luisterpost, de lobby en de lamp op gsm', async ({ context }) => {
+  await voorbereid(context);
+  const posten = ['zolder', 'wolwinkel', 'seinhuis', 'pastorie'];
+  const paginas: Page[] = [];
+  for (const post of posten) {
+    const page = await context.newPage();
+    await page.goto(`${LUI}?sessie=${LUI_CODE}`);
+    if (post === 'seinhuis') await foto(page, 'luisterpost-lobby.jpg');
+    await page.click(`[data-post="${post}"]`);
+    await expect(page).toHaveURL(new RegExp(`post=.*${post}`));
+    paginas.push(page);
+  }
+  const zolder = paginas[0]!;
+  await zolder.click('#btn-start');
+  await expect(zolder.locator('#scherm h1').first()).toHaveText('De lamp');
+  await zolder.setViewportSize({ width: 390, height: 844 });
+  await zolder.getByRole('button', { name: 'Overslaan' }).click(); // zonder ondertitel op de foto
+  await foto(zolder, 'luisterpost-lamp-gsm.jpg');
 });
 
 // ── Promotiebeelden ──────────────────────────────────────────
