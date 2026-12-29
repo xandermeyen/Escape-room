@@ -11,7 +11,7 @@ const en: PaginaWoordenboek = {
   // ── Home ────────────────────────────────────────────────
   'home.head.title': 'Free online escape rooms based on real Belgian mysteries | Bureau X',
   'home.head.description@content':
-    'Bureau X makes online escape rooms based on real places, traditions and stories. Play Kamer 14 (Geel, 2 players) or D.U.A. (Ghent, 2 to 4 players) for free, from home in your browser.',
+    'Bureau X makes online escape rooms based on real places, traditions and stories. Play Kamer 14 (2 players), D.U.A. (2 to 4 players) or De Luisterpost (3 to 5 players) for free, from home in your browser.',
   'home.head.og-title@content': 'Bureau X - Online escape rooms',
   'home.head.og-image@content': 'https://bureau-x.be/assets/img/bureau-x-preview-en.jpg',
   'home.head.og-description@content':
@@ -56,7 +56,7 @@ const en: PaginaWoordenboek = {
   'home.hero.foto-k14': 'Kamer 14 · Geel',
   'home.hero.stempel': 'Free',
   'home.dossiers.label': 'The filing cabinet',
-  'home.dossiers.heading': 'Two case files are open.',
+  'home.dossiers.heading': 'Three case files are open.',
   'home.dossiers.sub':
     'Each case is built around a real place. Each of you plays a different side of the story.',
   'home.dossiers.k14-tab': 'Case 14 · Geel',
@@ -114,21 +114,35 @@ const en: PaginaWoordenboek = {
   'home.faq.gratis-a':
     'Yes. No subscription, no account, no in-game purchases. Bureau X is a hobby project, not a business, so there is no business model behind it.',
   'home.faq.duur-v': 'How long does a session take? <span class="faq-arrow">▾</span>',
+  'home.dossiers.lp-tab': 'Case 1917 · Hombeek',
+  'home.dossiers.lp-beeld@alt':
+    'De Luisterpost: the wool shop, with shelves full of wool and someone knocking on the door',
+  'home.dossiers.lp-gsm@alt':
+    'De Luisterpost on a phone: a silence, with the neighbours’ windows and a lamp',
+  'home.dossiers.lp-stempel': 'New',
+  'home.dossiers.lp-desc':
+    'Belgium, 1917. You count German trains, each from a different house along the railway. If the line clicks, someone is listening in. Then nobody says another word, and every message travels by light from window to window.',
+  'home.dossiers.lp-spelers': '3 to 5 players',
+  'home.dossiers.lp-duur': 'About an hour · in Dutch',
+  'home.dossiers.lp-niveau': 'Difficulty: advanced',
+  'home.dossiers.lp-leeftijd': 'Ages 14 and up',
+  'home.dossiers.start-3': 'Start this case',
+  'home.dossiers.lp-meer': 'More about De Luisterpost',
   'home.faq.duur-a':
-    'Allow 25 to 45 minutes for Kamer 14 and 30 to 60 minutes for D.U.A. In both games you have one hour at most.',
+    'Allow 25 to 45 minutes for Kamer 14 and 30 to 60 minutes for D.U.A. In both games you have one hour at most. De Luisterpost takes about an hour, and there you get 75 minutes.',
   'home.faq.spelers-v': 'How many players do I need? <span class="faq-arrow">▾</span>',
   'home.faq.spelers-a':
-    'Kamer 14 is made for exactly 2 players. D.U.A. is also best with 2: one in 1934, one in 2034. Up to 4 can play, then you share an era.',
+    'Kamer 14 is made for exactly 2 players. D.U.A. is also best with 2: one in 1934, one in 2034. Up to 4 can play, then you share an era. De Luisterpost needs 3 to 5 of you.',
   'home.faq.vast-v': 'What if we get stuck? <span class="faq-arrow">▾</span>',
   'home.faq.vast-a':
     'You can ask for hints at every puzzle. They go one step further each time, from a nudge in the right direction to almost the answer.',
   'home.faq.niveau-v': 'How hard is it, and from what age? <span class="faq-arrow">▾</span>',
   'home.faq.niveau-a':
-    'D.U.A. is a good first escape room: it starts with a practice round and suits ages 12 and up. Kamer 14 is a bit harder. You compare documents and work with times and amounts. Because of the theme, a missing woman in psychiatric family foster care, we recommend it from age 14.',
+    'D.U.A. is a good first escape room: it starts with a practice round and suits ages 12 and up. Kamer 14 is a bit harder. You compare documents and work with times and amounts. Because of the theme, a missing woman in psychiatric family foster care, we recommend it from age 14. De Luisterpost is the hardest of the three, also from age 14.',
   'home.faq.nodig-v':
     'What do I need, and does it work on a phone? <span class="faq-arrow">▾</span>',
   'home.faq.nodig-a':
-    'A browser on your phone, tablet or computer, and a way to call your fellow players. The documents are easier to read on a bigger screen. Turn your sound on: Kamer 14 has recorded voices and D.U.A. has sound effects. D.U.A. is available in English; Kamer 14 is in Dutch.',
+    'A browser on your phone, tablet or computer, and a way to call your fellow players. The documents are easier to read on a bigger screen. Turn your sound on: there are voices and sound effects. D.U.A. is available in English; Kamer 14 and De Luisterpost are in Dutch.',
   'home.faq.plek-v': 'Do we need to be in the same place? <span class="faq-arrow">▾</span>',
   'home.faq.plek-a':
     'No. Everyone plays on their own screen, wherever they are. So you can easily play together with friends or family who live further away.',
@@ -137,7 +151,7 @@ const en: PaginaWoordenboek = {
     'So we can also email you the game link and you do not lose it. One address is enough: you send the link to your fellow players yourself. You can read more in our <a href="/privacy.html">privacy policy</a>.',
   'home.faq.echt-v': 'Are the stories real? <span class="faq-arrow">▾</span>',
   'home.faq.echt-a':
-    'The settings are. Kamer 14 takes place within Geel’s real family foster care system, run by the psychiatric centre OPZ Geel, but Lena Bogaert and her disappearance are fictional. D.U.A. revolves around the real 1934 theft of The Just Judges from St Bavo’s Cathedral, still unsolved today. The 2034 side is made up.',
+    'The settings are. Kamer 14 takes place within Geel’s real family foster care system, run by the psychiatric centre OPZ Geel, but Lena Bogaert and her disappearance are fictional. D.U.A. revolves around the real 1934 theft of The Just Judges from St Bavo’s Cathedral, still unsolved today. The 2034 side is made up. For De Luisterpost we looked at the Belgians who counted trains from their homes during the First World War. The post itself and its characters are invented.',
   'home.cta.titel': 'Which case will you open first?',
   'home.cta.btn': 'Play for free',
   'home.cta-section.cta-footnote':
@@ -262,7 +276,7 @@ const en: PaginaWoordenboek = {
     'You both open the same game link, each in your own browser and your own place, and each pick a role. Call or video call your fellow player while you play. No download or screen sharing needed.',
   'kamer14.faq.faq-q-3': 'Can I play with more than 2 players? <span class="faq-arrow">▾</span>',
   'kamer14.faq.p-3':
-    'Kamer 14 is designed for exactly 2 players, each in their own place. More players is possible, but then some watch along on the same screen. D.U.A. is also best with 2, but there 3 or 4 players can share an era.',
+    'Kamer 14 is designed for exactly 2 players, each in their own place. More players is possible, but then some watch along on the same screen. D.U.A. is also best with 2, but there 3 or 4 players can share an era. For groups of 3 to 5 there is De Luisterpost.',
   'kamer14.faq.faq-q-4': 'Do I need sound? <span class="faq-arrow">▾</span>',
   'kamer14.faq.p-4':
     'Kamer 14 has recorded voices (in Dutch) and sound. It’s more intense with headphones, but not required: everything is also written out.',
@@ -468,6 +482,163 @@ const en: PaginaWoordenboek = {
   'dua.footer.a-5': 'Cookie settings',
   'dua.footer.a-6': 'Contact',
   'dua.footer.span': '© 2026 Bureau X',
+
+  // ── De Luisterpost ──────────────────────────────────────
+  'luisterpost.head.title': 'De Luisterpost: free online escape room for 3 to 5 players (in Dutch)',
+  'luisterpost.head.description@content':
+    'Belgium, 1917. You are spies, and sometimes nobody may say another word. Free online escape room for 3 to 5 players, each on their own screen. Played in Dutch.',
+  'luisterpost.head.og-title@content': 'De Luisterpost - The enemy is listening | Bureau X',
+  'luisterpost.head.og-description@content':
+    'Spies in 1917, each in a different house. When the line clicks, you fall silent and talk with your lamp. Free, for 3 to 5 players, in Dutch.',
+  'luisterpost.jsonld.product-game': {
+    '@context': 'https://schema.org',
+    '@type': ['Product', 'Game'],
+    '@id': 'https://bureau-x.be/luisterpost/#spel',
+    name: 'De Luisterpost',
+    brand: { '@type': 'Brand', name: 'Bureau X' },
+    description:
+      'Online escape room about a spy post in Hombeek, Belgium, in 1917. Every player sits in a different house. When the line is tapped, the group talks with lamps. For 3 to 5 players, free, played in Dutch.',
+    url: 'https://bureau-x.be/en/luisterpost/',
+    image: 'https://bureau-x.be/assets/img/luisterpost-preview.jpg',
+    category: 'Online escape room',
+    inLanguage: 'nl',
+    timeRequired: 'PT75M',
+    numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 3, maxValue: 5 },
+    publisher: { '@id': 'https://bureau-x.be/#organisatie' },
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'EUR',
+      availability: 'https://schema.org/InStock',
+      url: 'https://bureau-x.be/en/luisterpost/#boek',
+      areaServed: { '@type': 'Country', name: 'Belgium' },
+    },
+  },
+  'luisterpost.jsonld.breadcrumblist': {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Bureau X', item: 'https://bureau-x.be/en/' },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'De Luisterpost',
+        item: 'https://bureau-x.be/en/luisterpost/',
+      },
+    ],
+  },
+  'luisterpost.navLinks.a': 'Experiences',
+  'luisterpost.navLinks.a-2': 'How it works',
+  'luisterpost.navLinks.a-3': 'The story',
+  'luisterpost.navLinks.btn-nav': 'Play for free',
+  'luisterpost.navbar.nav-toggle@aria-label': 'Menu',
+  'luisterpost.hero.dua-over': 'Free online escape room for 3 to 5 players · in Dutch',
+  'luisterpost.hero.dua-kop':
+    'Belgium, 1917. You are spies, and the enemy is listening. When the line clicks, nobody says another word.',
+  'luisterpost.hero.btn': 'Play for free',
+  'luisterpost.hero.btn-2': 'How it works',
+  'luisterpost.hero.li': 'Best with 4, works with 3 or 5',
+  'luisterpost.hero.li-2': 'About an hour',
+  'luisterpost.hero.li-3': 'Ages 14 and up',
+  'luisterpost.hero.li-4': 'Advanced',
+  'luisterpost.hero.img@alt':
+    'The screen of the wool shop: shelves full of wool, a clock and someone knocking on the door',
+  'luisterpost.hero.figcaption': 'Your house',
+  'luisterpost.hero.img@alt-2':
+    'The silence on a phone: two of the neighbours’ windows and a big lamp to press',
+  'luisterpost.hero.figcaption-2': 'The silence',
+  'luisterpost.spelen.label': 'How De Luisterpost works',
+  'luisterpost.spelen.heading': 'Talk, until you no longer can.',
+  'luisterpost.spelen.mech-head': 'The line is open',
+  'luisterpost.spelen.mech-txt':
+    'Everyone sits in a different house along the railway and sees something the others do not. Call each other, say what is there, and work out together what is true.',
+  'luisterpost.spelen.mech-head-2': 'The line clicks',
+  'luisterpost.spelen.mech-txt-2':
+    'Someone is listening in. The screen goes dark and all you have left is a lamp. You only see your neighbours’ windows, so every message travels from house to house.',
+  'luisterpost.spelen.lp-seinkaart@aria-label': 'The signal card',
+  'luisterpost.spelen.span': 'Long short long: are you there?',
+  'luisterpost.spelen.span-2': 'Three times short: a 3',
+  'luisterpost.spelen.span-3': 'Long: understood',
+  'luisterpost.spelen.span-4': 'Long long: again, I lost you',
+  'luisterpost.spelen.stap-kop': 'Gather your group',
+  'luisterpost.spelen.stap-txt':
+    'Enter your email address. You immediately get one link for everyone.',
+  'luisterpost.spelen.stap-kop-2': 'Each choose a post',
+  'luisterpost.spelen.stap-txt-2':
+    'The attic, the wool shop, the signal box, the rectory, and with five also the mill.',
+  'luisterpost.spelen.stap-kop-3': 'Call each other',
+  'luisterpost.spelen.stap-txt-3': 'One group call is enough. If you get stuck, there are hints.',
+  'luisterpost.boek.label': 'Free · 3 to 5 players · from home',
+  'luisterpost.boek.heading': 'Man the post',
+  'luisterpost.boek.sub':
+    'Enter your email address and you immediately get a game link to pass on to your team. No download and no fixed time slot: you play whenever it suits you. The game itself is in Dutch.',
+  'luisterpost.boekForm.form-label': 'Number of players <span class="form-req">*</span>',
+  'luisterpost.boekForm.form-note': 'Not sure yet? You can still change this in the lobby.',
+  'luisterpost.emailVelden.form-label': 'Your email address <span class="form-req">*</span>',
+  'luisterpost.emailVelden.form-input@placeholder': 'you@email.com',
+  'luisterpost.boekForm.boek-btn': 'Start the session',
+  'luisterpost.boekForm.form-note-2':
+    'The link appears here right away and also lands in your inbox.',
+  'luisterpost.boek-ok.boek-ok-titel': '✓ Your session is ready',
+  'luisterpost.boek-ok.boek-ok-code': 'Session code: <strong data-boek="code"></strong>',
+  'luisterpost.boek-ok.boek-btn': 'Open the line',
+  'luisterpost.boek-ok.boek-ok-kopieer': 'Copy link',
+  'luisterpost.boek-ok.form-note':
+    'Send the link to your fellow players now. It is also in your inbox.',
+  'luisterpost.verhaal.label': 'Inspired by true events',
+  'luisterpost.verhaal.heading': 'Ordinary people who counted trains',
+  'luisterpost.verhaal.sub':
+    'During the First World War, Belgians watched the railway from their homes. What they saw went to the Allies in secret.',
+  'luisterpost.verhaal.tl-jaar': 'From 1916',
+  'luisterpost.verhaal.tl-kop': 'La Dame Blanche',
+  'luisterpost.verhaal.tl-txt':
+    'In Liège a spy network is founded that mainly follows German trains. By the end of the war it counts 1,084 members, more than 300 of them women.',
+  'luisterpost.verhaal.tl-jaar-2': '1917, Hombeek',
+  'luisterpost.verhaal.tl-kop-2': 'Counting trains from behind the window',
+  'luisterpost.verhaal.tl-txt-2':
+    'At home, the De Maeyer family writes down which trains pass: the time, the direction, the number of wagons and the cargo.',
+  'luisterpost.verhaal.tl-jaar-3': 'From November 1914',
+  'luisterpost.verhaal.tl-kop-3': 'Three clocks',
+  'luisterpost.verhaal.tl-txt-3':
+    'The occupier imposes German time. Many Belgians refuse to follow it. In the Netherlands it is then another forty minutes earlier than in Germany.',
+  'luisterpost.verhaal.tl-jaar-4': '1915 to 1918',
+  'luisterpost.verhaal.tl-kop-4': 'The Wire of Death',
+  'luisterpost.verhaal.tl-txt-4':
+    'Along the Dutch border stands an electric fence of about 357 kilometres. Hundreds of people die on it. Even so, messages keep crossing the border.',
+  'luisterpost.verhaal.meer-weten':
+    'Read more about <a href="https://encyclopedia.1914-1918-online.net/" target="_blank" rel="noopener">the First World War at 1914-1918-online</a>.',
+  'luisterpost.faq.label': 'Questions',
+  'luisterpost.faq.heading': 'Frequently asked questions',
+  'luisterpost.faq.faq-q': 'Is De Luisterpost free? <span class="faq-arrow">▾</span>',
+  'luisterpost.faq.p': 'Completely free. No account, no subscription and no download.',
+  'luisterpost.faq.faq-q-2': 'Why at least 3 players? <span class="faq-arrow">▾</span>',
+  'luisterpost.faq.p-2':
+    'A light signal travels from house to house, so you need a chain. With 4 it works as intended, with 5 the silence gets longer and more tense. Are there 2 of you? Then play Kamer 14 or D.U.A.',
+  'luisterpost.faq.faq-q-3': 'Do I need to know Morse code? <span class="faq-arrow">▾</span>',
+  'luisterpost.faq.p-3':
+    'No. You get a signal card with four signs, and it stays on screen the whole time. You can practise in the lobby.',
+  'luisterpost.faq.faq-q-4':
+    'Does the game check whether we stay silent? <span class="faq-arrow">▾</span>',
+  'luisterpost.faq.p-4':
+    'No. There is no microphone involved. Every minute the eavesdropper drops out briefly and you may talk for a moment, so you cannot get stuck.',
+  'luisterpost.faq.faq-q-5': 'How long does it take? <span class="faq-arrow">▾</span>',
+  'luisterpost.faq.p-5': 'Allow about an hour. You get 75 minutes.',
+  'luisterpost.faq.faq-q-6': 'What language is the game in? <span class="faq-arrow">▾</span>',
+  'luisterpost.faq.p-6': 'Dutch. There is no English version yet.',
+  'luisterpost.faq.faq-q-7': 'Did this really happen? <span class="faq-arrow">▾</span>',
+  'luisterpost.faq.p-7':
+    'The network La Dame Blanche, the train counting, the electric fence and the different clocks are real. The post in Hombeek, the telephone line, the lamps and the characters are invented. The final screen tells you which is which.',
+  'luisterpost.section.heading': 'Can your group stay silent for a minute?',
+  'luisterpost.section.btn': 'Play for free',
+  'luisterpost.footer.footer-tag':
+    'Online escape rooms based on real Belgian stories and unsolved mysteries.',
+  'luisterpost.footer.footer-head': 'Experiences',
+  'luisterpost.footer.a': 'Back to Bureau X',
+  'luisterpost.footer.footer-head-2': 'Practical',
+  'luisterpost.footer.a-2': 'Privacy policy',
+  'luisterpost.footer.a-3': 'Cookie settings',
+  'luisterpost.footer.a-4': 'Contact',
+  'luisterpost.footer.span': '© 2026 Bureau X',
 
   // ── Privacy ─────────────────────────────────────────────
   'privacy.head.title': 'Privacy policy - Bureau X',

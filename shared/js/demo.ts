@@ -15,6 +15,7 @@ import { teksten } from './i18n.ts';
 export const DEMO_CODES = {
   'kamer-14': 'DEMO-K14',
   dua: 'DEMO-DUA',
+  luisterpost: 'DEMO-LUI',
 } as const;
 
 /** Is dit een demo-sessie? Herkenbaar aan de code, zonder databaseverzoek. */

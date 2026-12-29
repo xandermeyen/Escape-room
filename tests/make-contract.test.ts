@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { leesBoekAntwoord, vulBoekingAan } from '../js/landing.ts';
 import { KAMER14_PUZZELS } from '../experiences/kamer-14/js/kamer14-config.ts';
 import { DUA_PUZZELS } from '../experiences/dua/js/dua-config.ts';
+import { LUISTERPOST_PUZZELS } from '../experiences/luisterpost/js/luisterpost-config.ts';
 
 /**
  * Contract tussen de site en het Make-scenario "Boekingen (webhook)".
@@ -54,6 +55,7 @@ const voorbeeldCode = crypto.randomUUID().replace(/-/g, '').slice(0, 8).toUpperC
 function invullen(tekst: string, speltaal = 'nl'): string {
   return tekst
     .replace(/\{\{2\.sessieCode\}\}/g, voorbeeldCode)
+    .replace(/\{\{1\.aantal_spelers\}\}/g, '5')
     .replace(/\{\{2\.speltaal\}\}/g, speltaal)
     .replace(/\{\{if\(2\.speltaal = "en"; "([^"]*)"; emptystring\)\}\}/g, (_, en: string) =>
       speltaal === 'en' ? en : '',
@@ -77,6 +79,7 @@ describe('Make-blueprint: velden die Make leest, bestaan in de formulieren', () 
   );
   const kamer14 = formulierVelden('kamer-14/index.html');
   const dua = formulierVelden('dua/index.html');
+  const luisterpost = formulierVelden('luisterpost/index.html');
   // Deze velden voegt de browser zelf toe (zie vulBoekingAan in js/landing.ts).
   const doorJs = new Set([
     'datumTekst',
@@ -99,6 +102,8 @@ describe('Make-blueprint: velden die Make leest, bestaan in de formulieren', () 
         'datumTekst',
         'taal',
         'speltaal',
+        // Alleen De Luisterpost: tot vijf spelers past niet in de vier adresvelden.
+        'aantal_spelers',
       ]),
     );
   });
@@ -107,9 +112,22 @@ describe('Make-blueprint: velden die Make leest, bestaan in de formulieren', () 
     expect(dua.has(veld)).toBe(true);
   });
 
-  it.each([...gelezen].filter(v => !doorJs.has(v)))('Kamer 14-formulier heeft %s', veld => {
-    expect(kamer14.has(veld)).toBe(true);
+  it.each([...gelezen].filter(v => !doorJs.has(v)))('Luisterpost-formulier heeft %s', veld => {
+    expect(luisterpost.has(veld)).toBe(true);
   });
+
+  it('De Luisterpost laat enkel 3, 4 of 5 spelers door', () => {
+    const groep = module(2).filter?.conditions.find(g => g.some(c => c.b === 'luisterpost'));
+    const patroon = new RegExp(groep?.find(c => c.a.includes('aantal_spelers'))?.b ?? 'x^');
+    expect(['2', '3', '4', '5', '6', ''].filter(n => patroon.test(n))).toEqual(['3', '4', '5']);
+  });
+
+  it.each([...gelezen].filter(v => !doorJs.has(v) && v !== 'aantal_spelers'))(
+    'Kamer 14-formulier heeft %s',
+    veld => {
+      expect(kamer14.has(veld)).toBe(true);
+    },
+  );
 
   it.each([...doorJs])('de browser voegt %s toe', veld => {
     const velden = new URLSearchParams({ experience: 'dua', email_speler_1: 'a@b.be' });
@@ -120,6 +138,7 @@ describe('Make-blueprint: velden die Make leest, bestaan in de formulieren', () 
   it('de experience-waarden in de filters zijn die van de pagina’s', () => {
     expect(module(5).filter?.conditions[0]?.[0]?.b).toBe(experienceVan('kamer-14/index.html'));
     expect(module(8).filter?.conditions[0]?.[0]?.b).toBe(experienceVan('dua/index.html'));
+    expect(module(17).filter?.conditions[0]?.[0]?.b).toBe(experienceVan('luisterpost/index.html'));
   });
 });
 
@@ -127,6 +146,7 @@ describe('Make-blueprint: het antwoord past bij wat de site verwacht', () => {
   it.each([
     [6, 'kamer-14'],
     [9, 'dua'],
+    [18, 'luisterpost'],
   ])('module %i geeft een antwoord dat leesBoekAntwoord aanvaardt (%s)', (id, ervaring) => {
     const body = JSON.parse(invullen(String(module(id).mapper?.['body'])));
     const antwoord = leesBoekAntwoord(body);
@@ -142,6 +162,7 @@ describe('Make-blueprint: het antwoord past bij wat de site verwacht', () => {
       (module(4).routes?.[route]?.flow ?? []).map(m => m.module.split(':')[1]);
     expect(volgorde(0)).toEqual(['MakeRequest', 'WebhookRespond', 'BasicRouter']);
     expect(volgorde(1)).toEqual(['MakeRequest', 'WebhookRespond', 'BasicRouter']);
+    expect(volgorde(2)).toEqual(['MakeRequest', 'WebhookRespond', 'BasicRouter']);
   });
 
   it('met speltaal en krijgt de D.U.A.-link een taalhint', () => {
@@ -156,6 +177,7 @@ describe('Make-blueprint: de sessie die Make aanmaakt', () => {
   it.each([
     [5, 'kamer-14', KAMER14_PUZZELS],
     [8, 'dua', DUA_PUZZELS],
+    [17, 'luisterpost', LUISTERPOST_PUZZELS],
   ])('module %i maakt een %s-sessie met de puzzels uit de config', (id, ervaring, puzzels) => {
     const sessie = JSON.parse(invullen(String(module(id).mapper?.['jsonStringBodyContent'])));
     expect(sessie.ervaringsId).toBe(ervaring);
@@ -166,7 +188,7 @@ describe('Make-blueprint: de sessie die Make aanmaakt', () => {
   });
 
   it('elke PUT weigert een bestaande code te overschrijven', () => {
-    for (const id of [5, 8]) {
+    for (const id of [5, 8, 17]) {
       expect(module(id).mapper?.['headers']).toEqual([{ name: 'if-match', value: 'null_etag' }]);
     }
   });
@@ -195,6 +217,7 @@ describe('Make-blueprint: taal van de mail en het spel', () => {
   it.each([
     [13, 'Kamer 14'],
     [15, 'D.U.A.'],
+    [19, 'De Luisterpost'],
   ])('router %i stuurt precies één mail: Nederlands of Engels (%s)', id => {
     const routes = module(id).routes ?? [];
     expect(routes).toHaveLength(2);
@@ -210,6 +233,7 @@ describe('Make-blueprint: taal van de mail en het spel', () => {
   it('de Engelse mails melden dat het spel (nog) Nederlands is', () => {
     expect(String(module(14).mapper?.['html'])).toContain('Kamer 14 is played in Dutch');
     expect(String(module(16).mapper?.['html'])).toContain('if(2.speltaal = "nl"');
+    expect(String(module(21).mapper?.['html'])).toContain('played in Dutch');
   });
 });
 
@@ -225,6 +249,7 @@ describe('Make-blueprint: bewaking en webhook-URL', () => {
     const urls = [
       lees('kamer-14/index.html'),
       lees('dua/index.html'),
+      lees('luisterpost/index.html'),
       lees('.github/workflows/boeking-ping.yml'),
       lees('docs/make-scenario.md'),
     ].map(t => hookUrl.exec(t)?.[0]);

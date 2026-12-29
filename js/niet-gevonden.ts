@@ -14,7 +14,12 @@ export function taalUitPad(pad: string): Taal {
   return TALEN.find(t => t !== BRONTAAL && t === eerste) ?? BRONTAAL;
 }
 
-const LINKS: Record<string, string> = { home: '/', kamer14: '/kamer-14/', dua: '/dua/' };
+const LINKS: Record<string, string> = {
+  home: '/',
+  kamer14: '/kamer-14/',
+  dua: '/dua/',
+  luisterpost: '/luisterpost/',
+};
 
 /** Zet de teksten en links van de 404-pagina in de gevraagde taal. */
 export function toonNietGevonden(doc: Document, taal: Taal): void {

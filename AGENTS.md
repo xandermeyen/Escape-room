@@ -5,12 +5,13 @@ Voor mensen: zie README.md.
 
 ## Project in het kort
 
-Bureau X (bureau-x.be): gratis online escape rooms voor 2 tot 4 spelers, elk op een eigen
+Bureau X (bureau-x.be): gratis online escape rooms voor 2 tot 5 spelers, elk op een eigen
 scherm. Statische site met Vite en TypeScript, realtime sync via Firebase Realtime Database,
 boekingen via een Make.com-webhook. Hosting op GitHub Pages. Dit is een hobbyproject, geen
 bedrijf: schrijf nergens "ons bedrijf" of verkooptaal.
 
-Twee experiences: **Kamer 14** (Geel, NL) en **D.U.A.** (Gent, NL en EN).
+Drie experiences: **Kamer 14** (Geel, NL), **D.U.A.** (Gent, NL en EN) en **De Luisterpost**
+(Hombeek, NL, 3 tot 5 spelers).
 
 ## Taal en stijl
 
@@ -38,15 +39,15 @@ Draai voor je klaar bent minstens: `lint`, `typecheck`, `test`, `format:check`,
 
 ## Structuur
 
-| Map                               | Wat                                                  |
-| --------------------------------- | ---------------------------------------------------- |
-| `index.html`, `kamer-14/`, `dua/` | Sitepagina's (Nederlands, de map bepaalt de URL)     |
-| `experiences/<naam>/`             | Spelpagina's met eigen `css/` en `js/`               |
-| `shared/js/`                      | Gedeelde spellogica: sessie, timer, hulp, host, demo |
-| `i18n/`, `scripts/`               | Vertalingen en de scripts die `en/` genereren        |
-| `firebase/database.rules.json`    | Database-rules, de echte beveiliging                 |
-| `tests/`, `e2e/`                  | Vitest en Playwright                                 |
-| `docs/`                           | Beveiliging, Make-scenario, ADR's                    |
+| Map                                               | Wat                                                  |
+| ------------------------------------------------- | ---------------------------------------------------- |
+| `index.html`, `kamer-14/`, `dua/`, `luisterpost/` | Sitepagina's (Nederlands, de map bepaalt de URL)     |
+| `experiences/<naam>/`                             | Spelpagina's met eigen `css/` en `js/`               |
+| `shared/js/`                                      | Gedeelde spellogica: sessie, timer, hulp, host, demo |
+| `i18n/`, `scripts/`                               | Vertalingen en de scripts die `en/` genereren        |
+| `firebase/database.rules.json`                    | Database-rules, de echte beveiliging                 |
+| `tests/`, `e2e/`                                  | Vitest en Playwright                                 |
+| `docs/`                                           | Beveiliging, Make-scenario, ADR's                    |
 
 `en/` wordt gegenereerd. Bewerk het nooit met de hand.
 

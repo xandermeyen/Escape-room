@@ -14,7 +14,7 @@
 import { laadAnalytics, leesKeuze } from './cookies.ts';
 import { isDemoCode } from './demo.ts';
 
-export type Experience = 'kamer_14' | 'dua';
+export type Experience = 'kamer_14' | 'dua' | 'luisterpost';
 
 export type MeetEvent = 'reservation_submit' | 'game_start' | 'game_complete' | 'game_fail';
 
@@ -26,6 +26,7 @@ const EENMALIG_PREFIX = 'bureaux-gemeten:';
 export function experienceUitPad(pad: string = location.pathname): Experience | undefined {
   if (/\/kamer-14(\/|$)/.test(pad)) return 'kamer_14';
   if (/\/dua(\/|$)/.test(pad)) return 'dua';
+  if (/\/luisterpost(\/|$)/.test(pad)) return 'luisterpost';
   return undefined;
 }
 

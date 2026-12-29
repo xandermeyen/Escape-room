@@ -29,7 +29,7 @@ Firebase-console.
 
 Wat een speler mag (zie `firebase/database.rules.json`):
 
-- `puzzels/pX` (p0 tot p6): alleen van `false` naar `true`, of aanmaken.
+- `puzzels/pX` (p0 tot p10): alleen van `false` naar `true`, of aanmaken.
 - `spelers/<rol>`: één keer claimen met `"bezet"`. Vrijgeven kan alleen een beheerder.
 - `timerGestart`, `geopendOp`: één keer, en de waarde moet de servertijd zijn.
 - `rapport`: één keer indienen, daarna ligt het vast. Alleen gekende velden.
@@ -41,6 +41,10 @@ Wat een speler mag (zie `firebase/database.rules.json`):
 - `dua/*`: per veld begrensd (hamers enkel de zes letters, kluisnummer twee
   cijfers en daarna vast, verstopplek alleen gekende plekken, tijdstraf en
   hintteller kunnen alleen stijgen, insignes in `dua/badges` alleen op `true`, ...).
+- `luisterpost/*`: alleen bij een sessie met `ervaringsId` `luisterpost`. Het eerste
+  toestel zet de beginstand. Een fase gaat telkens één stap vooruit, een lamp zendt
+  hoogstens zes keer kort of lang, gedeelde keuzes (`velden`) zijn korte codes en geen
+  vrije tekst, en tijden komen altijd van de server.
 - `stats/*`: zie [speldata](#speldata).
 - Niets verwijderen, behalve de D.U.A.-verstopplek en -pin zolang die puzzel nog
   open staat (2034 wist ze als 1934 een slechte plek koos).

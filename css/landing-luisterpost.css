@@ -1,0 +1,95 @@
+/*
+ * Landingspagina De Luisterpost (/luisterpost/)
+ *
+ * Bouwt voort op de opmaak van D.U.A. (hero, stappen, tijdlijn, formulier) en
+ * wijkt af in kleur: nachtblauw en roet, met lamplicht als enige felle kleur.
+ */
+@import './landing-dua.css';
+
+:root {
+  --bg: #0a101c;
+  --bg-2: #0d1626;
+  --bg-3: #121c2e;
+  --gold: #f6b73c;
+  --gold-dim: #a87f35;
+  --border-gold: rgba(246, 183, 60, 0.28);
+  --sienna: #6b4b14;
+}
+
+.hero {
+  background:
+    radial-gradient(50% 60% at 78% 45%, rgba(246, 183, 60, 0.1), transparent 70%), var(--bg);
+}
+
+.lp-titel {
+  display: block;
+  font-family: var(--ff);
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  line-height: 1.02;
+  font-weight: 400;
+}
+
+.foto--kamer {
+  left: 0;
+  top: 4%;
+  width: 92%;
+  transform: rotate(-1.5deg);
+}
+
+.foto--lamp {
+  right: 0;
+  bottom: 0;
+  width: 34%;
+  transform: rotate(2deg);
+}
+
+.lp-seinkaart {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 520px;
+  margin: 2.5rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-seinkaart li {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+
+.lp-reeks {
+  display: flex;
+  gap: 7px;
+}
+
+.lp-reeks i {
+  display: block;
+  width: 11px;
+  height: 12px;
+  background: var(--gold);
+}
+
+.lp-reeks i.lang {
+  width: 34px;
+}
+
+/* Geen sienna en kobalt van D.U.A., wel nacht en lamplicht. */
+.mech-col.a {
+  background: linear-gradient(150deg, rgba(246, 183, 60, 0.2), var(--bg-3) 60%);
+}
+
+.mech-col.b {
+  background: var(--bg);
+}
+
+.speler-btn.active {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #17130a;
+}
+
+.dossier-head {
+  margin-bottom: 2.5rem;
+}

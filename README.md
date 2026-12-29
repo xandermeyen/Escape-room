@@ -29,7 +29,7 @@ De screenshots en de promotiebeelden voor overzichtssites (`docs/promo/`) maak j
 `pnpm screenshots`. Dat speelt een verse sessie tegen de nep-Firebase, zonder echte data, en
 toont geen oplossingen (het enige antwoord dat in beeld komt, wordt vervaagd).
 
-## De twee experiences
+## De drie experiences
 
 **Kamer 14** speelt zich af in Geel, rond de eeuwenoude gezinsverpleging. Kostgangster Lena
 is verdwenen. Speler A heeft het dossier van het psychiatrisch centrum, Speler B het logboek
@@ -42,14 +42,20 @@ rapport? Daaruit volgt een van de vier eindes, van "De volledige waarheid" tot "
 1934 en verstopt een spoor, de andere kant speelt in 2034 en vindt wat er een eeuw later van
 over is. Wat 1934 verknoeit, merkt 2034 pas later. Twee tot vier spelers; met drie speelt één speler zijn tijdperk alleen. De rollen zijn een label, per tijdperk zien alle spelers hetzelfde dossier.
 
+**De Luisterpost** speelt in Hombeek in 1917. Drie tot vijf spelers bemannen elk een ander huis
+langs het spoor en tellen Duitse treinen. Klikt de lijn, dan mag niemand nog praten en gaat elke
+boodschap met een lamp van buur naar buur. Elf puzzels, vier stiltes, een klok van 75 minuten en
+vijf eindes. Meer in [docs/luisterpost.md](docs/luisterpost.md).
+
 ## Zelf proberen (demo)
 
 Elke experience heeft een vaste demo-sessie, zodat je het spel alleen kan tonen:
 
 - Kamer 14: [`DEMO-K14`](https://bureau-x.be/experiences/kamer-14/?sessie=DEMO-K14)
 - D.U.A.: [`DEMO-DUA`](https://bureau-x.be/experiences/dua/?sessie=DEMO-DUA)
+- De Luisterpost: [`DEMO-LUI`](https://bureau-x.be/experiences/luisterpost/?sessie=DEMO-LUI)
 
-In demomodus staat bovenaan een balk om met één klik van rol te wisselen (Speler A en B, of
+Bij Kamer 14 en D.U.A. staat in demomodus bovenaan een balk om met één klik van rol te wisselen (Speler A en B, of
 1934 en 2034). Demo-sessies tellen niet mee in de statistieken en bewaren geen reviews. De
 host zet een demo vanuit het host-paneel met één knop terug naar het begin.
 
@@ -83,16 +89,16 @@ gedeelde logica staat in `shared/js/` (sessies, timer, antwoordcontrole, speldat
 demomodus, host-onderdelen), de verhaalspecifieke teksten en configuratie in
 `experiences/<naam>/js/`.
 
-| Map                                               | Inhoud                                                                    |
-| ------------------------------------------------- | ------------------------------------------------------------------------- |
-| `index.html`, `kamer-14/`, `dua/`, `privacy.html` | Sitepagina's; de map bepaalt de URL. `404.html` voor GitHub Pages         |
-| `css/`, `js/`                                     | Stijl en code van de sitepagina's; gedeelde basis in `css/landing.css`    |
-| `experiences/<naam>/`                             | De spelpagina's, met eigen `css/` en `js/`                                |
-| `shared/`                                         | Code en stijl die site en spellen delen                                   |
-| `i18n/`, `scripts/`                               | Vertalingen en de buildscripts die `en/` genereren                        |
-| `tests/`, `e2e/`                                  | Unittests (Vitest) en browsertests (Playwright, configs in `e2e/config/`) |
-| `public/`, `assets/`                              | Bestanden die ongewijzigd meegaan, en afbeeldingen die Vite verwerkt      |
-| `firebase/`, `docs/`                              | Database-rules en documentatie                                            |
+| Map                                                               | Inhoud                                                                    |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `index.html`, `kamer-14/`, `dua/`, `luisterpost/`, `privacy.html` | Sitepagina's; de map bepaalt de URL. `404.html` voor GitHub Pages         |
+| `css/`, `js/`                                                     | Stijl en code van de sitepagina's; gedeelde basis in `css/landing.css`    |
+| `experiences/<naam>/`                                             | De spelpagina's, met eigen `css/` en `js/`                                |
+| `shared/`                                                         | Code en stijl die site en spellen delen                                   |
+| `i18n/`, `scripts/`                                               | Vertalingen en de buildscripts die `en/` genereren                        |
+| `tests/`, `e2e/`                                                  | Unittests (Vitest) en browsertests (Playwright, configs in `e2e/config/`) |
+| `public/`, `assets/`                                              | Bestanden die ongewijzigd meegaan, en afbeeldingen die Vite verwerkt      |
+| `firebase/`, `docs/`                                              | Database-rules en documentatie                                            |
 
 ## Ontwerpkeuzes
 

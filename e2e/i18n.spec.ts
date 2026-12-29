@@ -14,7 +14,7 @@ async function zonderCookiebanner(page: Page): Promise<void> {
   });
 }
 
-for (const pad of ['/en/', '/en/kamer-14/', '/en/dua/', '/en/privacy.html']) {
+for (const pad of ['/en/', '/en/kamer-14/', '/en/dua/', '/en/luisterpost/', '/en/privacy.html']) {
   test(`${pad}: Engels, met canonical en hreflang`, async ({ page }) => {
     await zonderCookiebanner(page);
     await page.goto(pad);

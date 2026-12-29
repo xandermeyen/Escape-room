@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>De Luisterpost - Bureau X</title>
+    <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="css/luisterpost.css" />
+  </head>
+  <body>
+    <header class="kop">
+      <span class="merk">De Luisterpost</span>
+      <span id="kop-post"></span>
+      <span id="kop-tabs" class="tabs"></span>
+      <span id="kop-uur" class="zacht"></span>
+      <span id="kop-tijd" class="tijd" role="timer" aria-label="Resterende tijd"></span>
+      <button type="button" id="btn-geluid" class="kopknop" aria-pressed="true">Geluid aan</button>
+      <button type="button" id="btn-hulp" class="kopknop" aria-haspopup="dialog">Hulp</button>
+    </header>
+
+    <main id="scherm">
+      <p class="laden">Even geduld.</p>
+    </main>
+
+    <!-- Het einde: vast in de pagina, zodat het gedeelde reviewformulier het vindt -->
+    <section id="scherm-einde" class="einde" hidden>
+      <div class="einde-links">
+        <p id="einde-nr" class="zacht"></p>
+        <h1 id="einde-titel"></h1>
+        <div id="einde-tekst"></div>
+        <ul id="einde-stemmen" class="stand"></ul>
+        <div id="einde-oplossing" hidden>
+          <h2>Wat er echt aan de hand was</h2>
+          <ul id="oplossing-lijst"></ul>
+        </div>
+        <p id="einde-tijd"></p>
+        <div class="knoppen">
+          <button type="button" id="btn-deel-resultaat" class="knop">Deel jullie einde</button>
+          <a class="knop" href="/">Terug naar de site</a>
+        </div>
+
+        <div id="einde-snap">
+          <h2>Snapte je waarom Godelieve het deed?</h2>
+          <div class="kiesrij" id="snap">
+            <button type="button" class="knop" data-snap="ja" aria-pressed="false">Ja</button>
+            <button type="button" class="knop" data-snap="beetje" aria-pressed="false">
+              Een beetje
+            </button>
+            <button type="button" class="knop" data-snap="nee" aria-pressed="false">Nee</button>
+          </div>
+        </div>
+
+        <h2>Wat vonden jullie ervan?</h2>
+        <p class="zacht">Dit spel is nieuw. Met wat jullie hier schrijven, maken we het beter.</p>
+        <div id="review-sterren" class="sterren" role="radiogroup" aria-label="Beoordeling">
+          <button type="button" class="ster" data-waarde="1" aria-label="1 ster">☆</button>
+          <button type="button" class="ster" data-waarde="2" aria-label="2 sterren">☆</button>
+          <button type="button" class="ster" data-waarde="3" aria-label="3 sterren">☆</button>
+          <button type="button" class="ster" data-waarde="4" aria-label="4 sterren">☆</button>
+          <button type="button" class="ster" data-waarde="5" aria-label="5 sterren">☆</button>
+        </div>
+        <label for="review-tekst">Jullie review (mag leeg blijven)</label>
+        <textarea id="review-tekst" class="invoer" rows="3" maxlength="500"></textarea>
+        <label for="review-naam">Naam (mag leeg blijven)</label>
+        <input id="review-naam" class="invoer" type="text" maxlength="40" />
+        <p id="review-fout" class="review-fout">Kies eerst een aantal sterren.</p>
+        <button type="button" id="btn-review-verstuur" class="knop hoofd">Review versturen</button>
+        <p id="review-dank" class="review-dank">Bedankt voor jullie review!</p>
+      </div>
+      <div class="einde-rechts">
+        <h2>Wat was echt?</h2>
+        <h3>Echt</h3>
+        <p id="einde-echt"></p>
+        <h3>Verzonnen</h3>
+        <p id="einde-verzonnen"></p>
+        <p>
+          Er zijn mensen gestorven voor dit werk. Daarom zeggen we erbij wat wij erbij bedachten.
+        </p>
+      </div>
+    </section>
+
+    <dialog id="hulp" class="hulp" aria-labelledby="hulp-titel">
+      <h2 id="hulp-titel">Hulp</h2>
+      <p>
+        Bel elkaar en deel je scherm niet. Wat je zelf ziet, klopt altijd. Hoor je een klik en wordt
+        het donker, dan praat niemand meer en gebruik je de lamp.
+      </p>
+      <div id="hulp-seinkaart"></div>
+      <h3>Is er iemand weggevallen?</h3>
+      <p>Neem zijn post over. Je krijgt er dan een tabblad bij.</p>
+      <div id="hulp-posten" class="kiesrij"></div>
+      <p>
+        Werkt er iets niet? Herlaad de pagina, je verliest niets. Lukt het dan nog niet, mail naar
+        <a href="mailto:info@bureau-x.be">info@bureau-x.be</a>.
+      </p>
+      <button type="button" id="hulp-sluit" class="knop hoofd">Sluiten</button>
+    </dialog>
+
+    <script type="module" src="js/luisterpost.ts"></script>
+  </body>
+</html>

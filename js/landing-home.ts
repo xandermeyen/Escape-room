@@ -34,7 +34,11 @@ async function laadTeller(): Promise<void> {
   if (!teller || !tekst) return;
   try {
     const { haalDuren } = await import('../shared/js/verdeling.ts');
-    const lijsten = await Promise.all([haalDuren('kamer-14'), haalDuren('dua')]);
+    const lijsten = await Promise.all([
+      haalDuren('kamer-14'),
+      haalDuren('dua'),
+      haalDuren('luisterpost'),
+    ]);
     const aantal = lijsten.reduce((som, l) => som + l.length, 0);
     if (!tellerTonen(aantal)) return;
     const [vet, rest] = teksten().tellerGroepen(aantal);
@@ -56,6 +60,7 @@ void laadTeller();
 const EXPERIENCE_URLS: Record<string, string> = {
   'kamer-14': `https://bureau-x.be${lokaalPad('/kamer-14/')}`,
   dua: `https://bureau-x.be${lokaalPad('/dua/')}`,
+  luisterpost: `https://bureau-x.be${lokaalPad('/luisterpost/')}`,
 };
 
 function injecteerRatingSchema(reviews: Review[]): void {
