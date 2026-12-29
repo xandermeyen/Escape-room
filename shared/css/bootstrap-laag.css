@@ -1,0 +1,9 @@
+/*
+ * bootstrap-laag.css: Bootstrap in een eigen cascade-laag.
+ *
+ * Stijlen buiten een laag winnen altijd van stijlen in een laag. Zo gaat onze
+ * eigen opmaak (game.css, host.css, ...) voor op Bootstrap, in welke volgorde
+ * Vite de bestanden in de productiebuild ook laadt. Die volgorde kan wijzigen
+ * als er een pagina bijkomt: zonder laag werd de achtergrond dan wit.
+ */
+@import 'bootstrap/dist/css/bootstrap.min.css' layer(bootstrap);
