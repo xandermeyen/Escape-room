@@ -128,3 +128,28 @@ for (const pad of ['/dua/', '/en/dua/']) {
     expect(buiten).toEqual([]);
   });
 }
+
+// Bootstrap maakt de achtergrond wit. Laadt het na onze eigen stijlen (de volgorde
+// hangt af van hoe Vite de build opdeelt), dan mag het toch niet winnen.
+for (const pad of [
+  '/experiences/kamer-14/',
+  '/experiences/kamer-14/tijd-voorbij.html',
+  '/experiences/kamer-14/host-panel.html',
+  '/experiences/dua/',
+  '/experiences/dua/host-panel.html',
+  '/experiences/luisterpost/',
+  '/experiences/luisterpost/host-panel.html',
+]) {
+  test(`${pad}: donkere achtergrond, Bootstrap wint niet`, async ({ page }) => {
+    // Enkel de html en css: zonder sessie stuurt het script je anders weg.
+    await page.route('**/*.js', route => route.abort());
+    await page.goto(pad);
+    const helderheid = await page.evaluate(() => {
+      const [r = 255, g = 255, b = 255] = (
+        getComputedStyle(document.body).backgroundColor.match(/\d+/g) ?? []
+      ).map(Number);
+      return Math.max(r, g, b);
+    });
+    expect(helderheid).toBeLessThan(100);
+  });
+}
