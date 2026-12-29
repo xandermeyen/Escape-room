@@ -12,16 +12,19 @@ test('host-paneel: sessie met 5 spelers aanmaken en de demo starten', async ({ c
   const page = await context.newPage();
   const fouten: string[] = [];
   page.on('pageerror', e => fouten.push(e.message));
-  await page.goto('/experiences/luisterpost/host-panel.html');
+  await page.goto('/host/?spel=luisterpost');
   await page.fill('#email-invoer', 'host@voorbeeld.be');
   await page.fill('#ww-invoer', 'geheim');
   await page.click('#login-knop');
   await expect(page.locator('#admin-inhoud')).toBeVisible();
+  await page.click('#btn-nieuw');
+  await expect(page.locator('#select-spel')).toHaveValue('luisterpost');
   await page.selectOption('#select-spelers', '5');
   await page.click('#btn-aanmaken');
-  await expect(page.locator('#status-aanmaken')).toContainText('aangemaakt');
+  await expect(page.locator('#nieuw-klaar')).toContainText('De Luisterpost staat klaar');
   await expect(page.locator('#sessie-tabel .code-tekst').first()).toContainText('LUI-');
-  await expect(page.locator('#stiltes')).toContainText('Lobby geopend, nooit gestart');
+  await expect(page.locator('#sessie-tabel')).toContainText('0 / 5');
+  await expect(page.locator('#extra-inhoud')).toContainText('Lobby geopend, nooit gestart');
 
   page.on('dialog', d => void d.accept());
   await page.click('#btn-demo-reset');

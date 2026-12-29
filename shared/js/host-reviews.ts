@@ -1,5 +1,5 @@
 /**
- * host-reviews.ts — gedeelde reviewlijst-logica voor de host-panels.
+ * host-reviews.ts: reviews lezen en tonen in het host-paneel.
  *
  * Alle reviews lezen en goedkeuren mag alleen een beheerder
  * (`beheerders/<uid>` in firebase/database.rules.json). Het publiek ziet
@@ -15,14 +15,14 @@ export interface ReviewRij {
   data: Review;
 }
 
-/** Haalt alle reviews (goedgekeurd of niet) op voor `ervaring`, nieuwste eerst. */
-export async function haalReviews(ervaring: string): Promise<ReviewRij[]> {
+/** Haalt alle reviews van alle spellen op, goedgekeurd of niet, nieuwste eerst. */
+export async function haalReviews(): Promise<ReviewRij[]> {
   const snap = await get(ref(db, 'reviews'));
   const rijen: ReviewRij[] = [];
   if (snap.exists()) {
     snap.forEach(kind => {
       const d = kind.val() as Review | null;
-      if (d && d.ervaring === ervaring) {
+      if (d) {
         rijen.push({ id: kind.key ?? '', data: d });
       }
     });
@@ -51,8 +51,8 @@ function sterrenTekst(rating: number): string {
   return '★'.repeat(rond) + '☆'.repeat(5 - rond);
 }
 
-/** Eén review-kaart als HTML. `data.tekst`, `data.naam` gaan door escHtml. */
-export function reviewKaartHtml(rij: ReviewRij): string {
+/** Eén review-kaart als HTML, met eventueel de naam van het spel. Alle tekst gaat door escHtml. */
+export function reviewKaartHtml(rij: ReviewRij, spel?: string): string {
   const { id, data } = rij;
   const naam = data.naam ? escHtml(data.naam) : 'Anoniem';
   const datum = data.tijdstip
@@ -78,15 +78,16 @@ export function reviewKaartHtml(rij: ReviewRij): string {
   return `<div class="review-kaart"${laag}>
     <div class="d-flex justify-content-between align-items-start">
       <div>
+        ${spel ? `<div class="review-spel">${escHtml(spel)}</div>` : ''}
         <div style="color:#c9a84c; letter-spacing:2px;">${sterrenTekst(data.rating)}</div>
-        <div style="color:#888; font-size:0.78rem; margin-top:2px;">${naam} · ${datum}</div>
+        <div style="color:#a8a8a8; font-size:0.78rem; margin-top:2px;">${naam} · ${datum}</div>
       </div>
       ${actie}
     </div>
     ${
       data.tekst
         ? `<p style="margin:0.6rem 0 0; color:#ddd; font-size:0.9rem;">${escHtml(data.tekst)}</p>`
-        : '<p style="margin:0.6rem 0 0; color:#888; font-size:0.85rem; font-style:italic;">Enkel sterren, geen tekst.</p>'
+        : '<p style="margin:0.6rem 0 0; color:#a8a8a8; font-size:0.85rem; font-style:italic;">Enkel sterren, geen tekst.</p>'
     }
     ${verbeter}
   </div>`;

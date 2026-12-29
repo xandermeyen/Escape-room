@@ -27,6 +27,7 @@
     "experiences/dua/js",
     "experiences/luisterpost/js",
     "js",
+    "host/js",
     "scripts",
     "tests",
     "e2e"

@@ -13,7 +13,7 @@ laatste hintstap in `luisterpost-hints.ts`.
    naar `main` doet dat daarna vanzelf.
 3. **Make.** Zet de derde tak in het scenario (zie [make-scenario.md](make-scenario.md)).
    Zonder die tak krijgt elke boeking een foutmelding.
-4. **Zelf spelen.** Maak in `/experiences/luisterpost/host-panel.html` een sessie en speel
+4. **Zelf spelen.** Maak in `/host/?spel=luisterpost` een sessie en speel
    ze eens met een echte groep. Lokaal kan dat met `pnpm dev --host`, iedereen op dezelfde wifi.
 5. **Mergen naar `main`.** De pagina staat dan op de homepage en in de sitemap.
 

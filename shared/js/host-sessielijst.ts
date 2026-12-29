@@ -1,11 +1,11 @@
 /**
- * host-sessielijst.ts: de sessielijst van beide host-panels overzichtelijk
+ * host-sessielijst.ts: de sessielijst van het host-paneel overzichtelijk
  * houden, ook met honderden sessies.
  *
  * - Sessies staan per aanmaakdag in een inklapbare groep. Vandaag en gisteren
  *   staan standaard open, oudere dagen dicht.
  * - Filterknoppen (Alles, Bezig, ...) en een zoekveld op code.
- * - De panels geven zelf de rij-markup en de filters mee; deze module zorgt
+ * - Het paneel geeft zelf de rij-markup en de filters mee; deze module zorgt
  *   alleen voor groeperen, filteren en tekenen.
  *
  * De logica zonder DOM (groeperen, filteren, labels) is apart geëxporteerd,
