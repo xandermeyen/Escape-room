@@ -68,3 +68,6 @@ Claude outputs/
 
 # Originele profielfoto (groot, met EXIF). Online staat enkel public/assets/img/xander-*.webp.
 docs/screenshots/profile.jpg
+
+# Persplan en mailsjablonen: enkel lokaal
+docs/outreach.md

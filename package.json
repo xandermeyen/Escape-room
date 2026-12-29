@@ -1,10 +1,12 @@
 {
   "name": "escape-room",
   "private": true,
+  "description": "Gratis online escape rooms voor twee tot vijf spelers, elk op hun eigen scherm.",
+  "homepage": "https://bureau-x.be",
   "version": "0.0.0",
   "type": "module",
   "engines": {
-    "node": ">=22.6"
+    "node": ">=24.12"
   },
   "scripts": {
     "dev": "pnpm i18n && vite",

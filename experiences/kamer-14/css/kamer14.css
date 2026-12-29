@@ -1248,8 +1248,13 @@ body[data-opgelost~='p5'] .leugen::after {
   .closeup-binnen {
     padding: 16px;
   }
+  /* Niet zichtbaar op gsm, wel nodig als naam van de knop voor schermlezers. */
   .voorwerp-label {
-    display: none;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .kwitantie-lijst {
     grid-template-columns: 1fr;

@@ -16,6 +16,7 @@ import {
   woordVarianten,
   normaliseerTijd,
 } from '../experiences/kamer-14/js/kamer14-config.ts';
+import { GEVALLEN } from './kamer14-gevallen.ts';
 
 // ── Hulpfunctie ───────────────────────────────────────────────────────────────
 
@@ -26,101 +27,6 @@ function beoordeel(puzzel: string, invoer: string) {
     KAMER14_ANTWOORD_REGELS[puzzel],
   );
 }
-
-/** Per puzzel of rapportveld: schrijfwijzen die juist moeten zijn, bijna, en fout. */
-const GEVALLEN: Record<string, { juist: string[]; bijna: string[]; fout: string[] }> = {
-  p0: {
-    juist: ['0304', '03/04', '03 04', '03-04'],
-    bijna: [],
-    fout: ['0403', '3042023', '1403', 'april'],
-  },
-  p1: {
-    juist: [
-      'dinsdag donderdag',
-      'Dinsdag Donderdag',
-      'dinsdag en donderdag',
-      'donderdag, dinsdag',
-      'di do',
-      'DI/DO',
-      'dinsdagen en donderdagen',
-      'elke dinsdag en donderdag',
-      'dinsdag-donderdag',
-    ],
-    bijna: ['dinsdag', 'donderdag', 'dinsdag vrijdag', 'maandag donderdag', 'di'],
-    fout: ['maandag woensdag', 'vrijdag', 'weekend'],
-  },
-  p2: {
-    juist: ['7394', '7 3 9 4', '7-3-9-4'],
-    bijna: [],
-    fout: ['7349', '2154', '0000'],
-  },
-  p3: {
-    juist: ['10', '10u', '10 uur', 'tien uur', 'om tien uur', '10:00', 'om 10u', '10h'],
-    bijna: [],
-    fout: ['9', '11', '8u', '10:30'],
-  },
-  p4: {
-    juist: ['285', '€285', '285 euro', '2 8 5'],
-    bijna: [],
-    fout: ['245', '280', '325'],
-  },
-  p5: {
-    juist: ['07:50', '7u50', '7:50', '0750', 'om 7u50', '7.50 uur', 'tien voor acht'],
-    bijna: ['07:35', '07:45', '7u30', '7'],
-    fout: ['08:30', '06:50'],
-  },
-  bestemming: {
-    juist: ['Diest', 'diest', 'Grote Markt Diest', 'op de Grote Markt in Diest', 'Diëst', 'dist'],
-    bijna: [
-      'Grote Markt',
-      'op de Grote Markt',
-      'de markt',
-      'een plein',
-      'Sint Sulpitiuskerk',
-      'de Sint-Sulpitiuskerk',
-      'de Mosterdpot',
-    ],
-    fout: ['Geel', 'Turnhout', 'Grote Markt Turnhout', 'Sint-Sulpitiuskerk Geel', 'Hasselt'],
-  },
-  wie: {
-    juist: [
-      'haar dochter',
-      'Noor',
-      'bij Noor en Marie',
-      'dochter Noor',
-      'haar kind',
-      'dochtertje',
-      'N.',
-      'voor N',
-      'een meisje',
-      'haar kindje',
-    ],
-    bijna: ['Marie', 'bij Marie', 'Marie Stas', 'M.', 'haar pleegmoeder'],
-    fout: ['Katrijn', 'haar ouders', 'Rita', 'alleen'],
-  },
-  vervoer: {
-    juist: ['bus', 'met de bus', 'lijn 19', 'De Lijn', 'autobus', 'te voet en dan de bus'],
-    bijna: [],
-    fout: ['trein', 'met de auto van Luc', 'bus of trein'],
-  },
-  terug: {
-    juist: [
-      '17:51',
-      '17u51',
-      '17:05',
-      'om 17u05',
-      '1705',
-      'vijf over vijf',
-      'om 5 over 5',
-      '5:05',
-      '05u05',
-      'tien voor zes',
-      'negen voor zes',
-    ],
-    bijna: [],
-    fout: ['16:26', '18:32', '17u00', '5 uur', 'half zes', 'vijf voor vijf'],
-  },
-};
 
 // ── Per puzzel: alle schrijfwijzen ────────────────────────────────────────────
 
@@ -151,26 +57,26 @@ for (const [puzzel, { juist, bijna, fout }] of Object.entries(GEVALLEN)) {
 
 describe('normaliseerInvoer', () => {
   it('maakt kleine letters, haalt accenten en leestekens weg en vat spaties samen', () => {
-    expect(normaliseerInvoer('  Dinsdag,   DONDERDAG! ')).toBe('dinsdag donderdag');
-    expect(normaliseerInvoer('Diëst')).toBe('diest');
+    expect(normaliseerInvoer('  Maandag,   WOENSDAG! ')).toBe('maandag woensdag');
+    expect(normaliseerInvoer('Café')).toBe('cafe');
     expect(normaliseerInvoer('7:35')).toBe('7 35');
   });
 
   it('negeert onzichtbare tekens en harde spaties', () => {
-    expect(normaliseerInvoer('di​est')).toBe('diest');
-    expect(normaliseerInvoer('marie stas')).toBe('marie stas');
+    expect(normaliseerInvoer('ca​fe')).toBe('cafe');
+    expect(normaliseerInvoer('jan peeters')).toBe('jan peeters');
   });
 });
 
 describe('normalizers per puzzel', () => {
   it('P1 sorteert dagen in weekvolgorde en laat onbekende woorden staan', () => {
-    expect(normaliseerDagen('do en di')).toBe('dinsdag donderdag');
-    expect(normaliseerDagen('donderdag dinsdag diest')).toBe('dinsdag donderdag diest');
+    expect(normaliseerDagen('wo en ma')).toBe('maandag woensdag');
+    expect(normaliseerDagen('woensdag maandag geel')).toBe('maandag woensdag geel');
   });
 
   it('cijfersloten houden enkel de cijfers', () => {
-    expect(normaliseerCijfers('€ 285')).toBe('285');
-    expect(normaliseerCijfers('03/04')).toBe('0304');
+    expect(normaliseerCijfers('€ 312')).toBe('312');
+    expect(normaliseerCijfers('05/06')).toBe('0506');
     expect(normaliseerCijfers('geen cijfers')).toBe('geen cijfers');
   });
 
@@ -183,10 +89,10 @@ describe('normalizers per puzzel', () => {
   });
 
   it('tijden worden uu:mm', () => {
-    for (const t of ['7u50', '7 50', '0750', '750', '7h50', 'om 7u50']) {
-      expect(normaliseerTijd(normaliseerInvoer(t))).toBe('07:50');
+    for (const t of ['8u20', '8 20', '0820', '820', '8h20', 'om 8u20']) {
+      expect(normaliseerTijd(normaliseerInvoer(t))).toBe('08:20');
     }
-    expect(normaliseerTijd('10')).toBe('10:00');
+    expect(normaliseerTijd('11')).toBe('11:00');
     expect(normaliseerTijd('25 99')).toBe('25 99');
     expect(normaliseerTijd('kwart over zes')).toBe('06:15');
     expect(normaliseerTijd('half acht')).toBe('07:30');
@@ -216,17 +122,14 @@ describe('broncode', () => {
       '../experiences/kamer-14/js/speler-b.ts',
       '../experiences/kamer-14/js/kamer14-speler.ts',
     ];
+    // De vaste schrijfwijzen; losse cijfers zoals een uur staan ook gewoon elders in de code.
+    const verboden = ['p0', 'p1', 'p2', 'p4', 'p5', 'bestemming'].map(p =>
+      GEVALLEN[p]!.juist[0]!.toLowerCase(),
+    );
+    verboden.push(GEVALLEN.p5!.juist[1]!);
     for (const bestand of bestanden) {
       const bron = readFileSync(resolve(__dirname, bestand), 'utf8').toLowerCase();
-      for (const antwoord of [
-        'diest',
-        '0304',
-        '7394',
-        '285',
-        '07:50',
-        '7u50',
-        'dinsdag donderdag',
-      ]) {
+      for (const antwoord of verboden) {
         expect(bron.includes(antwoord), `${bestand} bevat "${antwoord}"`).toBe(false);
       }
     }
@@ -267,11 +170,11 @@ describe('controleerAntwoordHash met regels', () => {
   }
 
   it('aanvaardt een andere tijdnotatie', async () => {
-    expect(await controleer('om 7u50')).toHaveBeenCalledOnce();
+    expect(await controleer(GEVALLEN.p5!.juist[4]!)).toHaveBeenCalledOnce();
   });
 
   it('toont de bijna-melding bij het juiste uur met verkeerde minuten', async () => {
-    const onJuist = await controleer('07:35');
+    const onJuist = await controleer(GEVALLEN.p5!.bijna[0]!);
     expect(onJuist).not.toHaveBeenCalled();
     expect(document.getElementById('fb')!.textContent).toBe(BIJNA_TEKST);
     expect(BIJNA_TEKST).toBe('Je zit dicht bij het antwoord. Overleg nog eens.');

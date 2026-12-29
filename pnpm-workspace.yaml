@@ -14,3 +14,11 @@ overrides:
   esbuild@>=0.27.3 <0.28.1: ^0.28.1
   # Kwetsbaarheid GHSA-gg6h-894w-4m9c, via firebase > @firebase/firestore (niet gebundeld).
   re2js: ^2.8.7
+  # Kwetsbaarheden via firebase > @firebase/database > faye-websocket (enkel Node, niet in de browser).
+  websocket-driver@<0.8.3: ^0.8.3
+  # Kwetsbaarheden in dev-tools (eslint, html-validate, jsdom-types).
+  cross-spawn@>=7.0.0 <7.1.1: ^7.1.2
+  fast-uri@>=3.0.0 <3.1.9: ^3.1.9
+  parse5@>=7.0.0 <8.1.1: ^8.1.1
+  semver@>=7.0.0 <7.8.6: ^7.8.6
+  minimatch@>=11.0.6 <11.0.10: ^11.0.10

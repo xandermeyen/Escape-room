@@ -1,53 +1,80 @@
 <div align="center">
 
-<img src="./assets/img/bureau_x_logo.svg" alt="Bureau X" height="48" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/img/bureau_x_logo_dark.svg" />
+  <img src="./assets/img/bureau_x_logo.svg" alt="Bureau X" height="64" />
+</picture>
 
-**Online escape rooms voor twee tot vier spelers, elk op hun eigen scherm.**
+**Gratis online escape rooms voor twee tot vijf spelers, elk op hun eigen scherm.**
 
-[![CI](https://github.com/xandermeyen/Escape-room/actions/workflows/ci.yml/badge.svg)](https://github.com/xandermeyen/Escape-room/actions/workflows/ci.yml)
+[![CI](https://github.com/xandermeyen/Escape-room/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xandermeyen/Escape-room/actions/workflows/ci.yml)
 [![Live](https://img.shields.io/badge/live-bureau--x.be-black)](https://bureau-x.be)
+
+[Speel gratis](https://bureau-x.be) · [Bekijk een demo](#zelf-proberen) · [Hoe het werkt](#architectuur) · [Lokaal draaien](#lokaal-draaien)
 
 </div>
 
-Bureau X is een online escape room die je met z'n tweeën (of met vier) speelt, terwijl je
-met elkaar belt. Elke speler krijgt een ander dossier en ziet dus andere stukken van het
-verhaal. Geen enkele puzzel los je alleen op: je moet voorlezen, vergelijken en overleggen.
+![Homepage van Bureau X](docs/screenshots/home.jpg)
 
-Ik bouwde dit naast mijn opleiding Graduaat Programmeren. Het draait live op
-[bureau-x.be](https://bureau-x.be) en wordt gespeeld door echte groepen, die via een
-boekingsformulier een sessiecode krijgen.
+Bij Bureau X speel je samen terwijl je met elkaar belt. Elke speler krijgt een ander dossier
+en ziet dus andere stukken van het verhaal. De puzzels los je niet alleen op: je moet
+voorlezen, vergelijken en overleggen. De verhalen vertrekken van echte Belgische plaatsen en
+geschiedenis.
 
-| Homepage                                                     | Homepage in het Engels (`/en/`)                                         |
-| ------------------------------------------------------------ | ----------------------------------------------------------------------- |
-| ![Homepage](docs/screenshots/home.jpg)                       | ![Engelse homepage](docs/screenshots/home-en.jpg)                       |
-| **Kamer 14, Speler A (met hint)**                            | **Kamer 14, Speler B op gsm (390 px)**                                  |
-| ![Kamer 14, Speler A](docs/screenshots/kamer14-speler-a.jpg) | ![Kamer 14, Speler B op gsm](docs/screenshots/kamer14-speler-b-gsm.jpg) |
-| **D.U.A., het tijdperk 1934**                                | **D.U.A., het tijdperk 2034**                                           |
-| ![D.U.A. 1934](docs/screenshots/dua-1934.jpg)                | ![D.U.A. 2034](docs/screenshots/dua-2034.jpg)                           |
+Ik bouw dit in mijn eentje, naast mijn opleiding Graduaat Programmeren. Het staat live op
+[bureau-x.be](https://bureau-x.be): je vult het formulier in en krijgt meteen een link om te
+spelen.
 
-De screenshots en de promotiebeelden voor overzichtssites (`docs/promo/`) maak je opnieuw met
-`pnpm screenshots`. Dat speelt een verse sessie tegen de nep-Firebase, zonder echte data, en
-toont geen oplossingen (het enige antwoord dat in beeld komt, wordt vervaagd).
+> **In English:** Bureau X is a set of free, browser-based co-op escape rooms built around real
+> Belgian history. Every player sees different evidence on their own screen, synced in realtime.
+> Built solo with TypeScript, Vite and Firebase. The site and D.U.A. are available in
+> [English](https://bureau-x.be/en/); the code and docs are in Dutch.
 
 ## De drie experiences
 
-**Kamer 14** speelt zich af in Geel, rond de eeuwenoude gezinsverpleging. Kostgangster Lena
+|               | Kamer 14   | D.U.A.               | De Luisterpost |
+| ------------- | ---------- | -------------------- | -------------- |
+| **Waar**      | Geel       | Gent, 1934 en 2034   | Hombeek, 1917  |
+| **Spelers**   | 2          | 2 tot 4              | 3 tot 5        |
+| **Speelklok** | 60 min     | 60 min               | 75 min         |
+| **Taal**      | Nederlands | Nederlands en Engels | Nederlands     |
+
+### Kamer 14
+
+Kamer 14 speelt zich af in Geel, rond de eeuwenoude gezinsverpleging. Kostgangster Lena
 is verdwenen. Speler A heeft het dossier van het psychiatrisch centrum, Speler B het logboek
-van het gastgezin en de kamer van Lena. Samen zoeken ze uit waar ze heen ging, bij wie, en
-met welke bus, en op een uitgescheurde dagboekbladzijde waarom ze niemand iets zei. Zeven
-puzzels (inclusief een opwarmer), 60 minuten, en een slot met een keuze: wat vertel je in het
+van het gastgezin en de kamer van Lena. Samen zoeken ze uit waar ze heen ging, bij wie
+en hoe, en op een uitgescheurde dagboekbladzijde waarom ze niemand iets zei. Zeven
+puzzels (inclusief een opwarmer) en een slot met een keuze: wat vertel je in het
 rapport? Daaruit volgt een van de vier eindes, van "De volledige waarheid" tot "Vermist".
 
-**D.U.A.** gaat over de diefstal van _De Rechtvaardige Rechters_ in 1934. Eén kant speelt in
-1934 en verstopt een spoor, de andere kant speelt in 2034 en vindt wat er een eeuw later van
-over is. Wat 1934 verknoeit, merkt 2034 pas later. Twee tot vier spelers; met drie speelt één speler zijn tijdperk alleen. De rollen zijn een label, per tijdperk zien alle spelers hetzelfde dossier.
+| Speler A, het bureau in het OPZ                                             | Speler B op gsm, de kamer van Lena                                                                           |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| ![Kamer 14, het bureau van Speler A](docs/screenshots/kamer14-speler-a.jpg) | <img src="docs/screenshots/kamer14-speler-b-gsm.jpg" alt="Kamer 14, de kamer van Lena op gsm" width="260" /> |
 
-**De Luisterpost** speelt in Hombeek in 1917. Drie tot vijf spelers bemannen elk een ander huis
+### D.U.A.
+
+D.U.A. gaat over de diefstal van _De Rechtvaardige Rechters_ in 1934. Eén kant speelt in
+1934 en verstopt een spoor, de andere kant speelt in 2034 en vindt wat er een eeuw later van
+over is. Wat 1934 verknoeit, merkt 2034 pas later. Met drie spelers speelt één speler zijn
+tijdperk alleen. Per tijdperk zien alle spelers hetzelfde dossier.
+
+| Het team van 1934                                                 | Het team van 2034                                             |
+| ----------------------------------------------------------------- | ------------------------------------------------------------- |
+| ![D.U.A., de schrijftafel in 1934](docs/screenshots/dua-1934.jpg) | ![D.U.A., het archief in 2034](docs/screenshots/dua-2034.jpg) |
+
+### De Luisterpost
+
+De Luisterpost speelt in Hombeek in 1917. Drie tot vijf spelers bemannen elk een ander huis
 langs het spoor en tellen Duitse treinen. Klikt de lijn, dan mag niemand nog praten en gaat elke
-boodschap met een lamp van buur naar buur. Elf puzzels, vier stiltes, een klok van 75 minuten en
+boodschap met een lamp van buur naar buur. Elf puzzels, vier stiltes en
 vijf eindes. Meer in [docs/luisterpost.md](docs/luisterpost.md).
 
-## Zelf proberen (demo)
+| De lobby, elk een eigen post                                                           | Seinen met de lamp, op gsm                                                                                          |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| ![De Luisterpost, een post kiezen in de lobby](docs/screenshots/luisterpost-lobby.jpg) | <img src="docs/screenshots/luisterpost-lamp-gsm.jpg" alt="De Luisterpost, seinen met de lamp op gsm" width="260" /> |
+
+## Zelf proberen
 
 Elke experience heeft een vaste demo-sessie, zodat je het spel alleen kan tonen:
 
@@ -55,9 +82,24 @@ Elke experience heeft een vaste demo-sessie, zodat je het spel alleen kan tonen:
 - D.U.A.: [`DEMO-DUA`](https://bureau-x.be/experiences/dua/?sessie=DEMO-DUA)
 - De Luisterpost: [`DEMO-LUI`](https://bureau-x.be/experiences/luisterpost/?sessie=DEMO-LUI)
 
-Bij Kamer 14 en D.U.A. staat in demomodus bovenaan een balk om met één klik van rol te wisselen (Speler A en B, of
-1934 en 2034). Demo-sessies tellen niet mee in de statistieken en bewaren geen reviews. De
+Bij Kamer 14 en D.U.A. staat in demomodus bovenaan een balk om met één klik van rol te
+wisselen (Speler A en B, of 1934 en 2034). Demo-sessies tellen niet mee in de statistieken en bewaren geen reviews. De
 host zet een demo vanuit het host-paneel met één knop terug naar het begin.
+
+## Technisch interessant
+
+- **Antwoordcontrole op hashes.** Wat je intikt, krijgt eerst een vaste vorm ("Ma, Wo" en "woensdag
+  en maandag" zijn hetzelfde) en wordt dan vergeleken als SHA-256-hash.
+- **Realtime zonder eigen server.** De browsers praten rechtstreeks met Firebase. De
+  database-rules bepalen per veld wat een speler mag, en hebben hun eigen tests.
+- **Volledige spelruns in CI.** Playwright speelt elke experience van begin tot einde met
+  meerdere spelers tegelijk, tegen een nep-Firebase. Pas daarna gaat de site live.
+- **Puzzels bijsturen met data.** Tijd, fouten en hints per puzzel worden anoniem bewaard. Zo is
+  puzzel 1 van D.U.A. herwerkt nadat elke groep er de laatste hint voor nodig had.
+- **Meertalig en statisch.** De Engelse pagina's worden bij de build gemaakt, en CI faalt als een
+  vertaling ontbreekt of verouderd is.
+
+De uitleg achter deze en andere keuzes staat in [docs/ontwerpkeuzes.md](docs/ontwerpkeuzes.md).
 
 ## Architectuur
 
@@ -85,100 +127,34 @@ Make.com  ◄── boekingsformulier (webhook, directe link) ── speler
 
 Elke experience heeft dezelfde opbouw: een lobby (code en rol kiezen), een spelerpagina per
 rol, een eindscherm met rapport en review en een tijd-voorbij-scherm. Het host-paneel staat op
-`/host/` en toont alle spellen samen of per spel (`host/js/host-spellen.ts`). De gedeelde logica staat in `shared/js/` (sessies, timer, antwoordcontrole, speldata, hulp,
-demomodus, host-onderdelen), de verhaalspecifieke teksten en configuratie in
-`experiences/<naam>/js/`.
+`/host/` en toont alle spellen samen of per spel (`host/js/host-spellen.ts`). De gedeelde logica
+staat in `shared/js/` (sessies, timer, antwoordcontrole, speldata, hulp, demomodus,
+host-onderdelen), de verhaalspecifieke teksten en configuratie in `experiences/<naam>/js/`.
+
+<details>
+<summary>Mappenstructuur</summary>
 
 | Map                                                               | Inhoud                                                                    |
 | ----------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | `index.html`, `kamer-14/`, `dua/`, `luisterpost/`, `privacy.html` | Sitepagina's; de map bepaalt de URL. `404.html` voor GitHub Pages         |
 | `css/`, `js/`                                                     | Stijl en code van de sitepagina's; gedeelde basis in `css/landing.css`    |
 | `experiences/<naam>/`                                             | De spelpagina's, met eigen `css/` en `js/`                                |
+| `host/`                                                           | Het host-paneel voor alle spellen                                         |
 | `shared/`                                                         | Code en stijl die site en spellen delen                                   |
 | `i18n/`, `scripts/`                                               | Vertalingen en de buildscripts die `en/` genereren                        |
 | `tests/`, `e2e/`                                                  | Unittests (Vitest) en browsertests (Playwright, configs in `e2e/config/`) |
 | `public/`, `assets/`                                              | Bestanden die ongewijzigd meegaan, en afbeeldingen die Vite verwerkt      |
 | `firebase/`, `docs/`                                              | Database-rules en documentatie                                            |
 
-## Ontwerpkeuzes
-
-**Gehashte antwoorden.** In de broncode staan geen antwoorden, alleen SHA-256-hashes. Wie de
-ontwikkelaarstools opent, vindt niets bruikbaars. De oplossing voor het tijd-voorbij-scherm
-staat gecodeerd in de bundel en verschijnt enkel als de sessie gesloten is.
-
-**Normalisatie vóór het hashen.** Spelers typen "dinsdag en donderdag", "Di, Do" of
-"donderdag dinsdag". Een normalisatiestap per puzzel maakt daar één vaste vorm van (dagen in
-weekvolgorde, "vijf weken" wordt 5, "7u35" en "07.35" worden 07:35, "met de bus van De Lijn"
-wordt een vervoermiddel), en pas die vorm wordt gehasht. Zo is de controle soepel zonder dat
-er een antwoord in de code staat. Eén typfout in een naam mag ook: de varianten van de invoer
-worden gehasht, niet die van het antwoord.
-
-**Bijna-meldingen.** Een gedeeltelijk juist antwoord (één van de twee dagen, het juiste uur
-met verkeerde minuten, de juiste plekken in de verkeerde volgorde) krijgt "Je zit dicht bij
-het antwoord". Ook die controle gebeurt op hashes van de deelvormen.
-
-**Nooit vastzitten.** Na twee mislukte pogingen licht de hintknop op. Na acht minuten zonder
-voortgang verschijnt een korte verhaalmelding die richting geeft. Na elke opgeloste puzzel
-staat er wat er vrijkwam en wat de andere speler nu heeft. De hints lopen op: de eerste stap
-stuurt je naar je teamgenoot, de laatste geeft het antwoord zo goed als weg. En er is altijd
-een knop "Hulp nodig?".
-
-**Database-rules als echte beveiliging.** Spelers loggen anoniem in. Ze mogen enkel bestaande
-sessies aanpassen, en per veld enkel wat het spel nodig heeft: een puzzel van `false` naar
-`true`, een rol één keer claimen, een rapport één keer indienen, tellers enkel met +1.
-Aanmaken, resetten en alle sessies lezen kan alleen een beheerder uit `beheerders/<uid>`,
-niet zomaar elk account met een wachtwoord. Zie [docs/beveiliging.md](docs/beveiliging.md).
-
-**Speldata zonder persoonsgegevens.** Per puzzel worden de tijd, de foute en bijna-pogingen
-(met wat er ingetikt werd) en de gebruikte hintstappen (met wanneer ze opengingen) bewaard,
-enkel gekoppeld aan de sessiecode. Het host-paneel toont dat per sessie, plus gemiddelden per
-puzzel met de moeilijkste gemarkeerd. Zo werd D.U.A.-puzzel 1 herwerkt nadat elke groep er de
-laatste hint voor nodig had. Spelers zien op het eindscherm "sneller dan
-X% van de groepen", op basis van een anonieme lijst met tijden die alleen een beheerder kan
-schrijven.
-
-**Eerlijke reviews.** Een lage score wordt gewoon bewaard. Bij 1 tot 3 sterren vraagt het
-formulier kort wat beter kan; dat ziet alleen de host.
-
-**Toestemming voor cookies.** Google Analytics laadt pas na "Accepteren" (Consent Mode v2).
-Wie weigert, laadt het script helemaal niet.
-
-**Boeken zonder wachten.** Het formulier post naar een Make-webhook. Make maakt de sessie
-aan, antwoordt meteen met de code en de link, en mailt pas daarna. De speler kan dus direct
-beginnen. De site rekent een boeking enkel als gelukt bij een geldige code en een link naar
-bureau-x.be zelf.
-
-**FAQ-schema uit de zichtbare FAQ.** Een kleine Vite-plugin (`scripts/vite-faq-schema.ts`)
-maakt het FAQPage-schema bij de build uit de zichtbare vragen. Schema en tekst kunnen zo
-nooit uit elkaar lopen, en een handgeschreven schema laat de build falen.
-
-**Toegankelijkheid.** Tabs, kamerzones, rolkaarten, de typemachine en de stadsplannen werken
-met het toetsenbord (Tab, Enter/spatie, pijltjes, Escape). Kleuren halen minstens 4,5:1
-contrast. Klikdoelen op gsm zijn minstens 44 px.
-
-## Lighthouse
-
-Gemeten met Lighthouse 12 (gsm-profiel, gesimuleerde vertraging) op de productiebuild via
-`vite preview`. Firebase en Google Fonts waren in die testomgeving niet bereikbaar, wat de
-"best practices" (consolefouten) iets drukt.
-
-| Pagina            | Performance | Toegankelijkheid | Best practices | SEO |
-| ----------------- | ----------- | ---------------- | -------------- | --- |
-| Home              | 94          | 100              | 96             | 100 |
-| Kamer 14 (info)   | 100         | 100              | 96             | 100 |
-| Kamer 14 Speler A | 84          | 100              | 96             | 54  |
-
-De spelerpagina's staan bewust op `noindex`; daar komt de lage SEO-score vandaan. Ook de
-lobby's, de tweede spelerpagina, de eindschermen, alle D.U.A.-pagina's, het privacybeleid en
-het host-paneel halen 100 op toegankelijkheid.
+</details>
 
 ## Lokaal draaien
 
-Je hebt Node 22+ en pnpm nodig.
+Je hebt Node 24.12+ en pnpm nodig.
 
 ```bash
 pnpm install
-cp .env.example .env.development   # vul je eigen Firebase-config in
+cp .env.example .env.development   # vul de config van een eigen Firebase-project in
 pnpm dev                           # http://localhost:5173
 ```
 
@@ -196,23 +172,44 @@ pnpm dev                           # http://localhost:5173
 | `pnpm build`         | Productiebuild naar `dist/`                             |
 | `pnpm rookproef`     | Anonieme login en demo-sessie op productie controleren  |
 
-CI draait dit allemaal bij elke push. Op `main` deployt de site pas naar GitHub Pages
-als de volledige CI (kwaliteit, rules-tests en e2e) geslaagd is. Wijzigen de database-rules, dan test en deployt de workflow "Firebase rules
-deployen" ze automatisch. Elk uur controleert een rookproef of spelers op de live site
-nog kunnen inloggen.
+De screenshots in deze README en de promotiebeelden in `docs/promo/` maak je opnieuw met
+`pnpm screenshots`. Dat speelt een verse sessie tegen de nep-Firebase, zonder echte data en
+zonder oplossingen in beeld.
 
-## Talen
+CI draait de controles en tests bij elke push. Op `main` deployt de site pas naar GitHub Pages
+als de volledige CI (kwaliteit, rules-tests en e2e) geslaagd is. Wijzigen de database-rules,
+dan test en deployt de workflow "Firebase rules deployen" ze automatisch. Elk uur controleert
+een rookproef of spelers op de live site nog kunnen inloggen.
 
-De site bestaat in het Nederlands (bron, op de root) en het Engels (`/en/`). De Engelse pagina's worden gegenereerd uit de Nederlandse HTML en `i18n/paginas/en.ts`; zie [ADR-001](docs/adr/001-meertaligheid.md).
+## Lighthouse
 
-- Nieuwe of gewijzigde Nederlandse tekst: `pnpm i18n:sleutels` (nieuwe tekst krijgt een sleutel), daarna de vertaling aanvullen in `i18n/paginas/en.ts` en `pnpm i18n:bevestig <sleutel>` voor de sleutels die je bijwerkte. Een kopie van een element met `data-i18n` geeft een fout: verwijder het attribuut en draai `pnpm i18n:sleutels`.
-- `pnpm i18n:controle` faalt bij ontbrekende of verouderde vertalingen (draait ook in CI).
-- `pnpm dev`, `pnpm build` en `pnpm lint:html` genereren de Engelse pagina's eerst zelf.
+Gemeten op 29 december 2026 met Lighthouse 12 (gsm-profiel) op de productiebuild via
+`vite preview`, zonder verbinding met Firebase.
 
-## Meer documentatie
+| Pagina                | Performance | Toegankelijkheid | Best practices | SEO |
+| --------------------- | ----------- | ---------------- | -------------- | --- |
+| Home                  | 96          | 100              | 96             | 100 |
+| Kamer 14 (info)       | 99          | 100              | 100            | 100 |
+| D.U.A. (info)         | 98          | 100              | 100            | 100 |
+| De Luisterpost (info) | 99          | 100              | 100            | 100 |
 
-- [docs/beveiliging.md](docs/beveiliging.md): rules, beheerders, speldata en een testchecklist
-- [docs/make-scenario.md](docs/make-scenario.md): het boekingsscenario (webhook) in Make.com
+## Documentatie
+
+- [Ontwerpkeuzes](docs/ontwerpkeuzes.md): waarom het zo gebouwd is
+- [Beveiliging](docs/beveiliging.md): rules, beheerders, speldata en een testchecklist
+- [De Luisterpost](docs/luisterpost.md): opbouw en bijsturen
+- [Boekingen](docs/make-scenario.md): het scenario in Make.com
+- [Vertalen](docs/vertalen.md): Nederlandse tekst wijzigen en het Engels bijwerken
+- [ADR-001](docs/adr/001-meertaligheid.md): de keuze voor de meertalige opzet
+- [Roadmap](ROADMAP.md): wat er nog komt
+
+## Bijdragen en gebruik
+
+Dit is een persoonlijk creatief project, dus ik neem geen pull requests aan. Een fout gevonden of
+een idee? Mail naar [info@bureau-x.be](mailto:info@bureau-x.be).
+
+De code staat open om te bekijken, maar er is geen opensourcelicentie: de code, verhalen,
+puzzels, beelden en stemmen mag je niet hergebruiken zonder toestemming.
 
 ---
 
