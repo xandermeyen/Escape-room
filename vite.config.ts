@@ -53,6 +53,10 @@ export default defineConfig({
         duaTijdVoorbij: resolve(import.meta.dirname, 'experiences/dua/tijd-voorbij.html'),
         duaHostPanel: resolve(import.meta.dirname, 'experiences/dua/host-panel.html'),
 
+        // De Luisterpost - prototype, enkel via een verborgen link
+        luisterpost: resolve(import.meta.dirname, 'experiences/luisterpost/index.html'),
+        luisterpostHost: resolve(import.meta.dirname, 'experiences/luisterpost/host.html'),
+
         // Andere talen: gegenereerd door scripts/i18n-paginas.ts (pnpm i18n)
         ...gegenereerdeIngangen(import.meta.dirname),
       },

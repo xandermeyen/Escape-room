@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>De Luisterpost (prototype) - Bureau X</title>
+    <link rel="stylesheet" href="/assets/fonts/fonts.css" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="css/luisterpost.css" />
+  </head>
+  <body>
+    <header class="kop">
+      <span class="merk">De Luisterpost</span>
+      <span id="kop-post" class="zacht">Prototype</span>
+      <span id="kop-tijd" class="tijd"></span>
+    </header>
+
+    <main>
+      <!-- Geen of een foute code -->
+      <section id="scherm-fout" class="scherm" hidden>
+        <h1>Deze link werkt niet</h1>
+        <p id="fout-tekst">
+          Vraag de link opnieuw aan wie de sessie maakte. De code hoort in de link te staan.
+        </p>
+      </section>
+
+      <!-- Post kiezen en wachten op de rest -->
+      <section id="scherm-lobby" class="scherm" hidden>
+        <h1 id="lobby-titel">Kies je post</h1>
+        <p>
+          Bel eerst elkaar. Iedereen neemt een andere post, op een eigen toestel. Deel je scherm
+          niet.
+        </p>
+        <ul id="posten" class="posten"></ul>
+        <p id="lobby-stand" role="status"></p>
+        <div class="knoppen">
+          <button type="button" id="btn-link" class="knop">Kopieer de link</button>
+          <button type="button" id="btn-start" class="knop hoofd" disabled>
+            Iedereen is er, start
+          </button>
+        </div>
+      </section>
+
+      <!-- Praten: tussen de lamp en de eerste klik, en voor de vrije deur -->
+      <section id="scherm-praten" class="scherm" hidden>
+        <h1 id="praat-titel"></h1>
+        <p id="praat-tekst"></p>
+        <div id="praat-vak" class="grijsvak"></div>
+        <ol class="uitgangen" id="praat-uitgangen" aria-label="Uitgangen van de pastorie"></ol>
+        <div class="knoppen">
+          <button type="button" id="btn-klaar" class="knop hoofd">Wij zijn klaar</button>
+        </div>
+      </section>
+
+      <!-- De lamp: P0, de eerste klik en P3 -->
+      <section id="scherm-lamp" class="scherm" hidden>
+        <div class="lamp-kop">
+          <h1 id="lamp-titel"></h1>
+          <p id="lamp-klok" class="zacht"></p>
+        </div>
+        <div class="buren">
+          <div class="buur" id="buur-links">
+            <div class="raam" aria-hidden="true"></div>
+            <strong class="naam"></strong>
+            <span class="reeks" role="img"></span>
+            <span class="leeg zacht"></span>
+          </div>
+          <div class="buur" id="buur-rechts">
+            <div class="raam" aria-hidden="true"></div>
+            <strong class="naam"></strong>
+            <span class="reeks" role="img"></span>
+            <span class="leeg zacht"></span>
+          </div>
+        </div>
+        <p id="opdracht" class="opdracht"></p>
+        <ol class="uitgangen" id="uitgangen" aria-label="Uitgangen van de pastorie"></ol>
+        <div class="kaart">
+          <h2>Seinkaart</h2>
+          <ul id="seinkaart"></ul>
+        </div>
+        <div class="zenden">
+          <p id="melding" role="status"></p>
+          <span id="eigen-reeks" class="reeks" role="img" aria-label="Nog niets gezonden"></span>
+          <button type="button" id="lamp" class="lamp">Lamp</button>
+          <span class="zacht">Tik is kort, inhouden is lang</span>
+        </div>
+      </section>
+
+      <!-- Terugblik en meting -->
+      <section id="scherm-klaar" class="scherm" hidden>
+        <h1>Fons is buiten</h1>
+        <p id="klaar-tekst"></p>
+        <h2>Wat elke post doorgaf</h2>
+        <ul id="terugblik" class="terugblik"></ul>
+        <h2>Hoe was het om te zwijgen?</h2>
+        <div class="knoppen" id="mening">
+          <button type="button" class="knop" data-mening="1" aria-pressed="false">Saai</button>
+          <button type="button" class="knop" data-mening="2" aria-pressed="false">Gaat wel</button>
+          <button type="button" class="knop" data-mening="3" aria-pressed="false">Spannend</button>
+        </div>
+        <p id="mening-dank" role="status"></p>
+        <h2>Hoe snel kwam het licht aan?</h2>
+        <ul id="metingen" class="terugblik"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="js/luisterpost.ts"></script>
+  </body>
+</html>

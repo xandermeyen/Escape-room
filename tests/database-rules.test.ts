@@ -520,6 +520,94 @@ describe.skipIf(!EMULATOR)('database.rules.json', () => {
     });
   });
 
+  // ── De Luisterpost (prototype) ──────────────────────────
+  describe('De Luisterpost', () => {
+    const pad = `sessions/${CODE}/luisterpost`;
+    const lamp = { r: 'LKL', n: 1, dicht: true, t: SV_NU, cijfer: 0, onleesbaar: 0 };
+    const fase = { nr: 1, start: 1_700_000_000_000, keten: 0 };
+
+    beforeEach(async () => {
+      await seed(`sessions/${CODE}/ervaringsId`, 'luisterpost');
+      await seed(pad, { vrij: 2, fase });
+    });
+
+    it('alleen een beheerder zet de beginstand', async () => {
+      const begin = { vrij: 3, fase: { nr: 0, start: SV_NU, keten: 0 } };
+      await assertFails(speler().ref(pad).set(begin));
+      await assertFails(speler().ref(`${pad}/vrij`).set(1));
+      await assertSucceeds(host().ref(pad).set(begin));
+      await assertFails(host().ref(`${pad}/vrij`).set(5));
+    });
+
+    it('een fase gaat één stap vooruit, met de servertijd', async () => {
+      const ref = speler().ref(`${pad}/fase`);
+      await assertFails(anoniemLoos().ref(`${pad}/fase`).set({ nr: 2, start: SV_NU, keten: 0 }));
+      await assertFails(ref.set({ nr: 3, start: SV_NU, keten: 0 }));
+      await assertFails(ref.set({ nr: 0, start: SV_NU, keten: 0 }));
+      await assertFails(ref.set({ nr: 2, start: 1, keten: 0 }));
+      await assertFails(ref.remove());
+      await assertSucceeds(ref.set({ nr: 2, start: SV_NU, keten: 0 }));
+    });
+
+    it('de keten gaat één stap vooruit binnen dezelfde fase', async () => {
+      const ref = speler().ref(`${pad}/fase`);
+      await assertFails(ref.set({ ...fase, keten: 2 }));
+      await assertSucceeds(ref.set({ ...fase, keten: 1 }));
+      await assertFails(ref.set({ ...fase, keten: 1 }));
+    });
+
+    it('een lamp zendt hoogstens zes flitsen, alleen voor een gekende post', async () => {
+      await assertSucceeds(speler().ref(`${pad}/lamp/zolder`).set(lamp));
+      await assertFails(speler().ref(`${pad}/lamp/kelder`).set(lamp));
+      await assertFails(
+        speler()
+          .ref(`${pad}/lamp/zolder`)
+          .set({ ...lamp, r: 'KKKKKKK' }),
+      );
+      await assertFails(
+        speler()
+          .ref(`${pad}/lamp/zolder`)
+          .set({ ...lamp, r: 'hallo' }),
+      );
+      await assertFails(
+        speler()
+          .ref(`${pad}/lamp/zolder`)
+          .set({ ...lamp, n: 0 }),
+      );
+      await assertFails(
+        speler()
+          .ref(`${pad}/lamp/zolder`)
+          .set({ ...lamp, extra: 1 }),
+      );
+    });
+
+    it('een deur kiezen kan alleen tijdens de vrije deur, poging per poging', async () => {
+      const ref = speler().ref(`${pad}/keuze`);
+      await assertFails(ref.set({ deur: 1, poging: 1, t: SV_NU }));
+      await seed(`${pad}/fase/nr`, 5);
+      await assertFails(ref.set({ deur: 5, poging: 1, t: SV_NU }));
+      await assertSucceeds(ref.set({ deur: 1, poging: 1, t: SV_NU }));
+      await assertFails(ref.set({ deur: 2, poging: 1, t: SV_NU }));
+      await assertSucceeds(ref.set({ deur: 2, poging: 2, t: SV_NU }));
+    });
+
+    it('meting en mening zijn begrensd', async () => {
+      await assertSucceeds(
+        speler().ref(`${pad}/meting/zolder`).set({ n: 4, mediaan: 80, max: 210 }),
+      );
+      await assertFails(speler().ref(`${pad}/meting/zolder`).set({ n: 4, mediaan: 80, max: 'x' }));
+      await assertSucceeds(speler().ref(`${pad}/mening/zolder`).set(3));
+      await assertFails(speler().ref(`${pad}/mening/zolder`).set(4));
+      await assertFails(speler().ref(`${pad}/iets`).set(true));
+    });
+
+    it('zonder beginstand kan een speler niets schrijven', async () => {
+      await seed(pad, null);
+      await assertFails(speler().ref(`${pad}/lamp/zolder`).set(lamp));
+      await assertFails(speler().ref(`${pad}/fase`).set({ nr: 1, start: SV_NU, keten: 0 }));
+    });
+  });
+
   // ── Reviews ─────────────────────────────────────────────
   describe('reviews', () => {
     const review = {

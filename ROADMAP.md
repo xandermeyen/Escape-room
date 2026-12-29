@@ -7,7 +7,7 @@ Laatst bijgewerkt: november 2026
 
 ## Nu bezig
 
-- [ ] _(vul aan)_
+- [ ] Prototype van De Luisterpost testen op echte toestellen (docs/luisterpost-prototype.md)
 
 ## Volgende
 

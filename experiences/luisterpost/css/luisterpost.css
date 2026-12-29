@@ -1,0 +1,413 @@
+/* Prototype van De Luisterpost. Bewust kaal: grijze vlakken, geen kamers. */
+:root {
+  --nacht: #0a101c;
+  --roet: #04070d;
+  --vlak: #121c2e;
+  --rand: #5b6882;
+  --tekst: #ece4d3;
+  --zacht: #b4bdcc;
+  --licht: #f6b73c;
+  --inkt: #17130a;
+  --papier: #e7d9bb;
+  --fout: #f2a48f;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--nacht);
+  color: var(--tekst);
+  font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+body.stil {
+  background: var(--roet);
+}
+
+h1,
+.merk {
+  font-family: 'Special Elite', 'Courier New', monospace;
+  font-weight: 400;
+}
+
+h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.15;
+}
+
+h2 {
+  margin: 28px 0 8px;
+  font-size: 19px;
+}
+
+p {
+  margin: 10px 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zacht {
+  color: var(--zacht);
+  font-size: 16px;
+}
+
+.kop {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 12px 18px;
+}
+
+body.stil main {
+  padding-top: 18px;
+}
+
+body.stil .kop {
+  visibility: hidden;
+  height: 0;
+  padding: 0;
+}
+
+.merk {
+  font-size: 19px;
+}
+
+.tijd {
+  margin-left: auto;
+  color: var(--licht);
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 10px 18px 28px;
+}
+
+/* ── Knoppen ── */
+.knoppen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.knop {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--rand);
+  background: var(--vlak);
+  color: var(--tekst);
+  font: inherit;
+  cursor: pointer;
+}
+
+.knop.hoofd,
+.knop[aria-pressed='true'] {
+  border-color: var(--licht);
+  background: var(--licht);
+  color: var(--inkt);
+  font-weight: 700;
+}
+
+.knop:disabled {
+  border-color: var(--rand);
+  background: var(--vlak);
+  color: var(--zacht);
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ── Lobby ── */
+.posten {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.posten li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.posten .knop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  text-align: left;
+}
+
+/* ── Praten ── */
+.grijsvak {
+  display: grid;
+  place-items: center;
+  min-height: 200px;
+  margin-top: 16px;
+  padding: 20px;
+  background: #3b4556;
+  text-align: center;
+  font-size: 20px;
+}
+
+/* ── De lamp ── */
+#scherm-lamp {
+  display: grid;
+  gap: 14px;
+}
+
+.lamp-kop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.lamp-kop p,
+.opdracht,
+#melding {
+  margin: 0;
+}
+
+.buren {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.buur {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 150px;
+}
+
+.raam {
+  width: 84px;
+  height: 84px;
+  border: 8px solid #141d2e;
+  background: #141d2e;
+}
+
+/* Geen overgang: kort en lang moeten scherp te onderscheiden zijn. */
+.raam.aan {
+  background: var(--licht);
+  box-shadow: 0 0 44px 10px rgba(246, 183, 60, 0.45);
+}
+
+.reeks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 14px;
+}
+
+.reeks i {
+  display: block;
+  width: 10px;
+  height: 11px;
+  background: currentcolor;
+}
+
+.reeks i.lang {
+  width: 32px;
+}
+
+.buur .reeks,
+#eigen-reeks {
+  color: var(--licht);
+}
+
+.uitgangen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 8px;
+}
+
+.uitgangen li,
+.uitgangen .knop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+}
+
+.uitgangen b {
+  color: var(--licht);
+}
+
+.uitgangen .soldaten {
+  color: var(--fout);
+}
+
+.kaart {
+  padding-top: 10px;
+  border-top: 1px solid #2a3852;
+}
+
+.kaart h2 {
+  margin: 0 0 4px;
+  color: var(--zacht);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.kaart li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 28px;
+  font-size: 16px;
+}
+
+.kaart .reeks {
+  justify-content: flex-start;
+  flex: 0 0 100px;
+  color: var(--licht);
+}
+
+.zenden {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+#melding {
+  min-height: 26px;
+}
+
+.lamp {
+  width: 170px;
+  height: 170px;
+  border: 6px solid #6b4b14;
+  border-radius: 50%;
+  background: var(--licht);
+  color: var(--inkt);
+  font:
+    700 24px 'Atkinson Hyperlegible',
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.lamp.aan {
+  background: #fff1cc;
+}
+
+/* ── Klaar en host ── */
+.terugblik li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid #2a3852;
+}
+
+.host label {
+  display: block;
+  margin: 14px 0 6px;
+}
+
+.host input,
+.host select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--rand);
+  background: var(--vlak);
+  color: var(--tekst);
+  font: inherit;
+}
+
+.host a {
+  color: var(--licht);
+}
+
+#login-fout {
+  color: var(--fout);
+}
+
+/* Kleine gsm: de lamp moet zonder scrollen in beeld blijven. */
+@media (max-width: 699px) and (max-height: 900px) {
+  #scherm-lamp {
+    gap: 8px;
+  }
+
+  .buur {
+    min-height: 122px;
+    gap: 4px;
+  }
+
+  .raam {
+    width: 68px;
+    height: 68px;
+  }
+
+  .zenden {
+    gap: 6px;
+  }
+
+  .lamp {
+    width: 146px;
+    height: 146px;
+  }
+}
+
+@media (min-width: 700px) {
+  #scherm-lamp {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+  }
+
+  #scherm-lamp .lamp-kop,
+  #scherm-lamp .buren,
+  #scherm-lamp .opdracht {
+    grid-column: 1 / -1;
+  }
+
+  .zenden {
+    grid-column: 2;
+    grid-row: 4 / span 2;
+  }
+
+  .uitgangen {
+    align-content: start;
+  }
+}

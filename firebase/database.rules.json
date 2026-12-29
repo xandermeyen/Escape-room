@@ -161,6 +161,88 @@
             ".validate": false
           }
         },
+        "luisterpost": {
+          "vrij": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 4"
+          },
+          "fase": {
+            ".write": "auth != null && data.exists() && newData.exists() && root.child('sessions').child($sessie).child('aangemaakt').exists()",
+            ".validate": "newData.hasChildren(['nr', 'start', 'keten']) && (root.child('beheerders').child(auth.uid).val() === true || (newData.child('nr').val() === data.child('nr').val() && newData.child('start').val() === data.child('start').val() && newData.child('keten').val() === data.child('keten').val() + 1) || (newData.child('nr').val() === data.child('nr').val() + 1 && newData.child('start').val() === now && newData.child('keten').val() === 0))",
+            "nr": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 6"
+            },
+            "start": {
+              ".validate": "newData.isNumber()"
+            },
+            "keten": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 8"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "lamp": {
+            "$post": {
+              ".write": "auth != null && newData.exists() && data.parent().parent().child('fase').exists() && root.child('sessions').child($sessie).child('aangemaakt').exists()",
+              ".validate": "$post.matches(/^(molen|zolder|wolwinkel|seinhuis|pastorie)$/) && newData.hasChildren(['r', 'n', 'dicht', 't', 'cijfer', 'onleesbaar']) && (!data.exists() || newData.child('n').val() >= data.child('n').val())",
+              "r": {
+                ".validate": "newData.isString() && newData.val().matches(/^[KL]{1,6}$/)"
+              },
+              "n": {
+                ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 2000"
+              },
+              "dicht": {
+                ".validate": "newData.isBoolean()"
+              },
+              "t": {
+                ".validate": "newData.isNumber() && newData.val() >= now - 60000 && newData.val() <= now + 60000"
+              },
+              "cijfer": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 6"
+              },
+              "onleesbaar": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2000"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          },
+          "keuze": {
+            ".write": "auth != null && newData.exists() && data.parent().child('fase').child('nr').val() === 5 && root.child('sessions').child($sessie).child('aangemaakt').exists()",
+            ".validate": "newData.hasChildren(['deur', 'poging', 't'])",
+            "deur": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 4"
+            },
+            "poging": {
+              ".validate": "newData.isNumber() && newData.val() <= 500 && ((!data.exists() && newData.val() === 1) || newData.val() === data.val() + 1)"
+            },
+            "t": {
+              ".validate": "newData.isNumber() && newData.val() >= now - 60000 && newData.val() <= now + 60000"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "meting": {
+            "$post": {
+              ".write": "auth != null && newData.exists() && data.parent().parent().child('fase').exists() && root.child('sessions').child($sessie).child('aangemaakt').exists()",
+              ".validate": "$post.matches(/^(molen|zolder|wolwinkel|seinhuis|pastorie)$/) && newData.hasChildren(['n', 'mediaan', 'max'])",
+              "$veld": {
+                ".validate": "$veld.matches(/^(n|mediaan|max)$/) && newData.isNumber() && newData.val() >= 0 && newData.val() <= 3600000"
+              }
+            }
+          },
+          "mening": {
+            "$post": {
+              ".write": "auth != null && newData.exists() && data.parent().parent().child('fase').exists() && root.child('sessions').child($sessie).child('aangemaakt').exists()",
+              ".validate": "$post.matches(/^(molen|zolder|wolwinkel|seinhuis|pastorie)$/) && newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 3"
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
         "stats": {
           "$p": {
             ".validate": "$p.matches(/^p[0-6]$/)",

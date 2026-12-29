@@ -41,6 +41,9 @@ Wat een speler mag (zie `firebase/database.rules.json`):
 - `dua/*`: per veld begrensd (hamers enkel de zes letters, kluisnummer twee
   cijfers en daarna vast, verstopplek alleen gekende plekken, tijdstraf en
   hintteller kunnen alleen stijgen, insignes in `dua/badges` alleen op `true`, ...).
+- `luisterpost/*` (prototype): alleen als een beheerder de beginstand zette. Een fase
+  gaat telkens één stap vooruit, een lamp zendt hoogstens zes keer kort of lang, en
+  een deur kiezen kan alleen in de juiste fase.
 - `stats/*`: zie [speldata](#speldata).
 - Niets verwijderen, behalve de D.U.A.-verstopplek en -pin zolang die puzzel nog
   open staat (2034 wist ze als 1934 een slechte plek koos).
