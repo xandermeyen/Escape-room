@@ -173,6 +173,7 @@ pnpm dev                           # http://localhost:5173
 | `pnpm typecheck`     | TypeScript zonder build                                 |
 | `pnpm build`         | Productiebuild naar `dist/`                             |
 | `pnpm rookproef`     | Anonieme login en demo-sessie op productie controleren  |
+| `pnpm backup:open`   | Een versleutelde back-up van de database openen         |
 
 De screenshots in deze README, de promotiebeelden in `docs/promo/` en het deelbeeld van de
 homepage maak je opnieuw met `pnpm screenshots`. Dat speelt een verse sessie tegen de nep-Firebase, zonder echte data en
@@ -181,7 +182,8 @@ zonder oplossingen in beeld.
 CI draait de controles en tests bij elke PR en opnieuw na het mergen naar `main`. Pas als de
 volledige CI (kwaliteit, rules-tests en e2e) geslaagd is, gaan eerst de database-rules live en
 daarna de site op GitHub Pages. Elk uur controleert een rookproef of spelers op de live site nog
-kunnen inloggen.
+kunnen inloggen. Elke zondag maakt een workflow een versleutelde back-up van de database en telt of
+verwijdert hij sessies die te oud zijn.
 
 ## Lighthouse
 

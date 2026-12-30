@@ -28,6 +28,7 @@
     "i18n:bevestig": "node --experimental-strip-types scripts/i18n.ts --bevestig",
     "i18n:sleutels": "node --experimental-strip-types scripts/i18n-sleutels.ts",
     "rookproef": "node --experimental-strip-types scripts/rookproef.ts",
+    "backup:open": "node --experimental-strip-types scripts/backup.ts open",
     "lint:html": "pnpm i18n && html-validate \"*.html\" \"kamer-14/*.html\" \"dua/*.html\" \"luisterpost/*.html\" \"host/*.html\" \"experiences/**/*.html\" \"en/**/*.html\""
   },
   "devDependencies": {
