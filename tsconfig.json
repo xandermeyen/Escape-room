@@ -30,6 +30,8 @@
     "host/js",
     "scripts",
     "tests",
-    "e2e"
+    "e2e",
+    "vite.config.ts",
+    "playwright.config.ts"
   ]
 }

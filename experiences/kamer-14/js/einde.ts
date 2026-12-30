@@ -1,14 +1,13 @@
 import '../../../shared/js/sentry.ts';
+import { sluitSessie, haalTijden } from '../../../shared/js/session.ts';
 import {
   luisterNaarRapport,
   diendRapportIn,
   registreerFoutRapport,
   bewaarFoutVelden,
   zetConcept,
-  sluitSessie,
-  haalTijden,
   type RapportInhoud,
-} from '../../../shared/js/session.ts';
+} from './kamer14-rapport.ts';
 import { beoordeelAntwoord, sessieUitUrl, type Beoordeling } from '../../../shared/js/utils.ts';
 import { KAMER14_ANTWOORD_HASHES, KAMER14_ANTWOORD_REGELS } from './kamer14-config.ts';
 import { formateerTijd, TIJDSLIMIET_MS } from '../../../shared/js/timer.ts';

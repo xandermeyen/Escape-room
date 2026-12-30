@@ -174,7 +174,7 @@ export function koppelReviewFormulier(ervaring: string, sessie?: string | null):
     });
   });
 
-  reviewBtn.addEventListener('click', async () => {
+  async function verstuur(reviewBtn: HTMLButtonElement): Promise<void> {
     const tekstVeld = document.getElementById('review-tekst') as HTMLTextAreaElement | null;
     const naamVeld = document.getElementById('review-naam') as HTMLInputElement | null;
     const fout = document.getElementById('review-fout');
@@ -229,5 +229,6 @@ export function koppelReviewFormulier(ervaring: string, sessie?: string | null):
         fout.style.display = 'block';
       }
     }
-  });
+  }
+  reviewBtn.addEventListener('click', () => void verstuur(reviewBtn));
 }

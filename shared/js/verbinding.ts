@@ -45,6 +45,29 @@ export function meldSchrijffout(context: string, err: unknown): void {
   toonVerbindingsfout();
 }
 
+/** Weigerden de database-rules dit? Vaak betekent dat gewoon dat iemand anders eerst was. */
+export function isGeweigerd(err: unknown): boolean {
+  const { code, message } = (err ?? {}) as { code?: unknown; message?: unknown };
+  return code === 'PERMISSION_DENIED' || /permission[_ ]denied/i.test(String(message ?? err));
+}
+
+/**
+ * Maakt van een async handler een gewone event-handler. Loopt er iets mis, dan gaat de
+ * fout naar de console en Sentry in plaats van stil te verdwijnen. De balk voor de speler
+ * komt van schrijf().
+ */
+export function metVangnet<A extends unknown[]>(
+  context: string,
+  handler: (...args: A) => Promise<void>,
+): (...args: A) => void {
+  return (...args) => {
+    handler(...args).catch((err: unknown) => {
+      console.error(`Fout in ${context}:`, err);
+      Sentry.captureException(err, { tags: { context } });
+    });
+  };
+}
+
 /**
  * schrijf: wrap een Firebase-schrijfactie. Bij afwijzing wordt de fout
  * zichtbaar gemaakt en naar Sentry gestuurd, daarna opnieuw gegooid zodat

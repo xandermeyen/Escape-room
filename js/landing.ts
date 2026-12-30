@@ -6,6 +6,7 @@
 import { huidigeTaal, teksten, type Taal } from '../shared/js/i18n.ts';
 import { speltaalVoorBoeking } from '../shared/js/speltaal.ts';
 import { experienceUitPad, meetEvent } from '../shared/js/meet.ts';
+import { isGeldigeSessieCode } from '../shared/js/sessiecode.ts';
 
 /** Navigatiebalk krijgt een achtergrond zodra je scrollt. */
 export function koppelNavbar(): void {
@@ -92,7 +93,7 @@ export function leesBoekAntwoord(data: unknown): BoekAntwoord {
   const d = data as Partial<BoekAntwoord> | null;
   if (
     typeof d?.sessieCode !== 'string' ||
-    !/^[A-Z0-9-]{3,20}$/.test(d.sessieCode) ||
+    !isGeldigeSessieCode(d.sessieCode) ||
     typeof d.link !== 'string' ||
     !d.link.startsWith('https://bureau-x.be/experiences/')
   ) {
@@ -170,8 +171,7 @@ export function koppelBoekformulier(fetcher: typeof fetch = (...a) => fetch(...a
   const knop = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   const knopTekst = knop?.textContent ?? teksten().boekStart;
 
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
+  async function verstuur(form: HTMLFormElement): Promise<void> {
     if (fout) fout.hidden = true;
     if (knop) {
       knop.disabled = true;
@@ -202,6 +202,10 @@ export function koppelBoekformulier(fetcher: typeof fetch = (...a) => fetch(...a
         fout.hidden = false;
       }
     }
+  }
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    void verstuur(form);
   });
 }
 

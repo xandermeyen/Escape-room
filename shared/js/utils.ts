@@ -159,34 +159,37 @@ export function eenTypfoutVarianten(
   return [...uit];
 }
 
+export interface AntwoordControle {
+  /** Sleutel in `hashes` en `regels`, bv. 'p1'. */
+  puzzelNr: string;
+  inputId: string;
+  feedbackId: string;
+  btnId: string;
+  /** Per puzzel de SHA-256-hashes van de juiste antwoorden. */
+  hashes: Record<string, string[]>;
+  onJuist: () => void;
+  /** Wat er onder het veld komt bij een fout antwoord. */
+  foutTekst: string;
+  regels?: Record<string, AntwoordRegel>;
+  /** Krijgt elk oordeel, voor speldata en hulpmeldingen. */
+  opOordeel?: (oordeel: Beoordeling) => void;
+}
+
 /**
- * controleerAntwoordHash
- * ──────────────────────────────────────────────────────────────────────────
- * Checks a puzzle answer by SHA-256 hashing the player's (normalised) input
- * and comparing it against a set of pre-computed hashes. Plain-text answers
- * are never stored in the source — a player opening DevTools sees only hashes.
- *
- * @param puzzelNr   - Key into `hashes` (e.g. 'p1')
- * @param inputId    - ID of the <input> element
- * @param feedbackId - ID of the feedback element
- * @param btnId      - ID of the submit button
- * @param hashes     - Map of puzzelNr → string[] of SHA-256 hex hashes
- * @param onJuist    - Called when the answer is correct
- * @param foutTekst  - Feedback text shown on a wrong answer
- * @param regels     - Optional per-puzzle normalisation rules
- * @param opOordeel  - Optional callback with the verdict (speldata, hulpmeldingen)
+ * Kijkt het antwoord in een invoerveld na en toont het resultaat eronder. In de broncode
+ * staan enkel hashes, dus in DevTools valt er geen antwoord te lezen.
  */
-export async function controleerAntwoordHash(
-  puzzelNr: string,
-  inputId: string,
-  feedbackId: string,
-  btnId: string,
-  hashes: Record<string, string[]>,
-  onJuist: () => void,
-  foutTekst: string,
-  regels: Record<string, AntwoordRegel> = {},
-  opOordeel?: (oordeel: Beoordeling) => void,
-): Promise<void> {
+export async function controleerAntwoordHash({
+  puzzelNr,
+  inputId,
+  feedbackId,
+  btnId,
+  hashes,
+  onJuist,
+  foutTekst,
+  regels = {},
+  opOordeel,
+}: AntwoordControle): Promise<void> {
   const input = requireEl<HTMLInputElement>(inputId);
   const feedback = requireEl<HTMLElement>(feedbackId);
   const btn = requireEl<HTMLButtonElement>(btnId);

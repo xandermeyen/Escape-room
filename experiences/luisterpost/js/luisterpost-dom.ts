@@ -61,9 +61,13 @@ export function klokTekst(ms: number): string {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
+export function sluitMelding(): void {
+  document.getElementById('nieuws')?.remove();
+}
+
 /** Een melding bovenaan, voor nieuws dat de hele groep aangaat. */
 export function toonMelding(titel: string, tekst: string): void {
-  document.getElementById('nieuws')?.remove();
+  sluitMelding();
   const balk = maak(
     'div',
     { id: 'nieuws', class: 'nieuws', role: 'status' },

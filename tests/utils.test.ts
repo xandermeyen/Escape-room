@@ -19,7 +19,15 @@ describe('controleerAntwoordHash', () => {
     const hashes = { p1: ['2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824'] };
     const onJuist = vi.fn();
 
-    await controleerAntwoordHash('p1', 'inp', 'fb', 'btn', hashes, onJuist, 'Fout');
+    await controleerAntwoordHash({
+      puzzelNr: 'p1',
+      inputId: 'inp',
+      feedbackId: 'fb',
+      btnId: 'btn',
+      hashes,
+      onJuist,
+      foutTekst: 'Fout',
+    });
 
     expect(onJuist).toHaveBeenCalledOnce();
   });
@@ -29,7 +37,15 @@ describe('controleerAntwoordHash', () => {
 
     const hashes = { p1: ['2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824'] };
 
-    await controleerAntwoordHash('p1', 'inp', 'fb', 'btn', hashes, vi.fn(), 'Fout');
+    await controleerAntwoordHash({
+      puzzelNr: 'p1',
+      inputId: 'inp',
+      feedbackId: 'fb',
+      btnId: 'btn',
+      hashes,
+      onJuist: vi.fn(),
+      foutTekst: 'Fout',
+    });
 
     expect(document.getElementById('fb')!.textContent).toContain('Juist');
   });
@@ -38,15 +54,15 @@ describe('controleerAntwoordHash', () => {
     (document.getElementById('inp') as HTMLInputElement).value = 'foutantwoord';
 
     const onJuist = vi.fn();
-    await controleerAntwoordHash(
-      'p1',
-      'inp',
-      'fb',
-      'btn',
-      { p1: ['abc'] },
+    await controleerAntwoordHash({
+      puzzelNr: 'p1',
+      inputId: 'inp',
+      feedbackId: 'fb',
+      btnId: 'btn',
+      hashes: { p1: ['abc'] },
       onJuist,
-      'Niet correct.',
-    );
+      foutTekst: 'Niet correct.',
+    });
 
     expect(onJuist).not.toHaveBeenCalled();
   });
@@ -54,15 +70,15 @@ describe('controleerAntwoordHash', () => {
   it('toont foutTekst bij fout antwoord', async () => {
     (document.getElementById('inp') as HTMLInputElement).value = 'foutantwoord';
 
-    await controleerAntwoordHash(
-      'p1',
-      'inp',
-      'fb',
-      'btn',
-      { p1: ['abc'] },
-      vi.fn(),
-      'Probeer opnieuw.',
-    );
+    await controleerAntwoordHash({
+      puzzelNr: 'p1',
+      inputId: 'inp',
+      feedbackId: 'fb',
+      btnId: 'btn',
+      hashes: { p1: ['abc'] },
+      onJuist: vi.fn(),
+      foutTekst: 'Probeer opnieuw.',
+    });
 
     expect(document.getElementById('fb')!.textContent).toBe('Probeer opnieuw.');
   });
@@ -71,7 +87,15 @@ describe('controleerAntwoordHash', () => {
     (document.getElementById('inp') as HTMLInputElement).value = '   '; // alleen spaties
 
     const onJuist = vi.fn();
-    await controleerAntwoordHash('p1', 'inp', 'fb', 'btn', {}, onJuist, 'Fout');
+    await controleerAntwoordHash({
+      puzzelNr: 'p1',
+      inputId: 'inp',
+      feedbackId: 'fb',
+      btnId: 'btn',
+      hashes: {},
+      onJuist,
+      foutTekst: 'Fout',
+    });
 
     expect(onJuist).not.toHaveBeenCalled();
   });
@@ -83,7 +107,15 @@ describe('controleerAntwoordHash', () => {
     const hashes = { p1: ['2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824'] };
     const onJuist = vi.fn();
 
-    await controleerAntwoordHash('p1', 'inp', 'fb', 'btn', hashes, onJuist, 'Fout');
+    await controleerAntwoordHash({
+      puzzelNr: 'p1',
+      inputId: 'inp',
+      feedbackId: 'fb',
+      btnId: 'btn',
+      hashes,
+      onJuist,
+      foutTekst: 'Fout',
+    });
 
     expect(onJuist).toHaveBeenCalledOnce();
   });
@@ -94,7 +126,15 @@ describe('controleerAntwoordHash', () => {
     const hashes = { p1: ['2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824'] };
     const onJuist = vi.fn();
 
-    await controleerAntwoordHash('p1', 'inp', 'fb', 'btn', hashes, onJuist, 'Fout');
+    await controleerAntwoordHash({
+      puzzelNr: 'p1',
+      inputId: 'inp',
+      feedbackId: 'fb',
+      btnId: 'btn',
+      hashes,
+      onJuist,
+      foutTekst: 'Fout',
+    });
 
     expect(onJuist).toHaveBeenCalledOnce();
   });
@@ -110,7 +150,15 @@ describe('controleerAntwoordHash', () => {
     };
     const onJuist = vi.fn();
 
-    await controleerAntwoordHash('p1', 'inp', 'fb', 'btn', hashes, onJuist, 'Fout');
+    await controleerAntwoordHash({
+      puzzelNr: 'p1',
+      inputId: 'inp',
+      feedbackId: 'fb',
+      btnId: 'btn',
+      hashes,
+      onJuist,
+      foutTekst: 'Fout',
+    });
 
     expect(onJuist).toHaveBeenCalledOnce();
   });
@@ -119,7 +167,15 @@ describe('controleerAntwoordHash', () => {
     (document.getElementById('inp') as HTMLInputElement).value = 'hello';
 
     const hashes = { p1: ['2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824'] };
-    await controleerAntwoordHash('p1', 'inp', 'fb', 'btn', hashes, vi.fn(), 'Fout');
+    await controleerAntwoordHash({
+      puzzelNr: 'p1',
+      inputId: 'inp',
+      feedbackId: 'fb',
+      btnId: 'btn',
+      hashes,
+      onJuist: vi.fn(),
+      foutTekst: 'Fout',
+    });
 
     expect((document.getElementById('btn') as HTMLButtonElement).disabled).toBe(true);
   });
@@ -217,33 +273,33 @@ describe('controleerAntwoordHash: opOordeel', () => {
   it('geeft het oordeel door, ook bij een fout antwoord', async () => {
     (document.getElementById('inp') as HTMLInputElement).value = 'fout';
     const opOordeel = vi.fn();
-    await controleerAntwoordHash(
-      'p1',
-      'inp',
-      'fb',
-      'btn',
-      { p1: ['abc'] },
-      vi.fn(),
-      'Fout',
-      {},
+    await controleerAntwoordHash({
+      puzzelNr: 'p1',
+      inputId: 'inp',
+      feedbackId: 'fb',
+      btnId: 'btn',
+      hashes: { p1: ['abc'] },
+      onJuist: vi.fn(),
+      foutTekst: 'Fout',
+      regels: {},
       opOordeel,
-    );
+    });
     expect(opOordeel).toHaveBeenCalledWith('fout');
   });
 
   it('roept niets aan bij een lege invoer', async () => {
     const opOordeel = vi.fn();
-    await controleerAntwoordHash(
-      'p1',
-      'inp',
-      'fb',
-      'btn',
-      { p1: ['abc'] },
-      vi.fn(),
-      'Fout',
-      {},
+    await controleerAntwoordHash({
+      puzzelNr: 'p1',
+      inputId: 'inp',
+      feedbackId: 'fb',
+      btnId: 'btn',
+      hashes: { p1: ['abc'] },
+      onJuist: vi.fn(),
+      foutTekst: 'Fout',
+      regels: {},
       opOordeel,
-    );
+    });
     expect(opOordeel).not.toHaveBeenCalled();
   });
 });

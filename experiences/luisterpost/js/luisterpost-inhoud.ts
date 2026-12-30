@@ -418,7 +418,7 @@ function bijTreinen(trein: number, aantal: Aantal): Bij {
 const DUIVEN = 'Aangeplakt door de bezetter:\n“Duiven en duivenkorven zijn verboden.”';
 const KIJKERS = 'Aangeplakt door de bezetter:\n“Verrekijkers moeten ingeleverd zijn.”';
 
-function bij(fase: number, aantal: Aantal, trein: number): Bij {
+function bijgelegdeDingen(fase: number, aantal: Aantal, trein: number): Bij {
   const vijf = aantal === 5;
   switch (fase) {
     case FASE.KLOPPEN: {
@@ -571,7 +571,7 @@ function bij(fase: number, aantal: Aantal, trein: number): Bij {
 
 /** Alles wat een post in deze scène kan bekijken. */
 export function dingenVoor(post: Post, fase: number, aantal: Aantal, trein: number): Ding[] {
-  const extra = bij(fase, aantal, trein)[post] ?? [];
+  const extra = bijgelegdeDingen(fase, aantal, trein)[post] ?? [];
   const vast = KAMERS[post].dingen.map(ding => {
     const nieuw = extra.find(e => e.id === ding.id);
     return nieuw ? { ...ding, ...nieuw, naam: ding.naam } : { ...ding };

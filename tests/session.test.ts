@@ -24,13 +24,12 @@ import {
   valideerSessie,
   puzzelVoltooid,
   claimRol,
-  diendRapportIn,
   luisterNaarStatus,
-  luisterNaarRapport,
   maakSessie,
   bepaalSpeltaal,
   bewaakSessieGesloten,
 } from '../shared/js/session.ts';
+import { diendRapportIn, luisterNaarRapport } from '../experiences/kamer-14/js/kamer14-rapport.ts';
 import { KAMER14_PUZZELS } from '../experiences/kamer-14/js/kamer14-config.ts';
 
 // Korte alias zodat de tests de mocks kunnen sturen
@@ -79,6 +78,14 @@ describe('puzzelVoltooid', () => {
     await puzzelVoltooid('ABC', 3);
     expect(refMock).toHaveBeenCalledWith({}, 'sessions/ABC/puzzels/p3');
     expect(setMock).toHaveBeenCalledWith({ path: 'sessions/ABC/puzzels/p3' }, true);
+  });
+
+  it('zegt of het bewaren lukte, en gooit niet', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    expect(await puzzelVoltooid('ABC', 3)).toBe(true);
+    setMock.mockRejectedValueOnce(new Error('PERMISSION_DENIED'));
+    expect(await puzzelVoltooid('ABC', 3)).toBe(false);
+    expect(document.getElementById('verbinding-fout')).not.toBeNull();
   });
 });
 

@@ -144,6 +144,16 @@ describe('initialiseerTimer', () => {
     expect(setMock).not.toHaveBeenCalled();
   });
 
+  it('toont de verbindingsbalk als de starttijd niet te lezen is', async () => {
+    const { initialiseerTimer } = await laadTimer(true);
+    const { get } = await import('firebase/database');
+    vi.mocked(get).mockReset().mockRejectedValue(new Error('Client is offline'));
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    await initialiseerTimer('ABC');
+    expect(document.getElementById('verbinding-fout')).not.toBeNull();
+    expect(document.getElementById('timer-klok-knop')).toBeNull();
+  });
+
   it('bouwt de klokknop in de pagina', async () => {
     const { initialiseerTimer } = await laadTimer(true);
     await initialiseerTimer('ABC');

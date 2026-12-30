@@ -125,7 +125,7 @@ export function wisselGeluid(): boolean {
     document.dispatchEvent(new CustomEvent('dua-gedempt'));
   } else {
     fx.klik();
-    speel(sfeer);
+    void speel(sfeer);
   }
   return gedempt;
 }

@@ -156,16 +156,16 @@ describe('controleerAntwoordHash met regels', () => {
 
   async function controleer(invoer: string, onJuist = vi.fn()) {
     (document.getElementById('inp') as HTMLInputElement).value = invoer;
-    await controleerAntwoordHash(
-      'p5',
-      'inp',
-      'fb',
-      'btn',
-      KAMER14_ANTWOORD_HASHES,
+    await controleerAntwoordHash({
+      puzzelNr: 'p5',
+      inputId: 'inp',
+      feedbackId: 'fb',
+      btnId: 'btn',
+      hashes: KAMER14_ANTWOORD_HASHES,
       onJuist,
-      'Niet correct.',
-      KAMER14_ANTWOORD_REGELS,
-    );
+      foutTekst: 'Niet correct.',
+      regels: KAMER14_ANTWOORD_REGELS,
+    });
     return onJuist;
   }
 

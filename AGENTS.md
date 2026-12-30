@@ -58,7 +58,8 @@ Draai voor je klaar bent minstens: `lint`, `typecheck`, `test`, `format:check`,
    `experiences/<naam>/js/*-config.ts`. Zet geen platte antwoorden of oplossingen in
    HTML, gewone broncode, commits, screenshots of docs. Uitzondering: de laatste
    hintstap mag het antwoord geven, maar alleen in het hintbestand
-   (`dua-hints.ts` en dergelijke), dat de tekst pas toont als de hint opengaat.
+   (`dua-hints.ts` en dergelijke), dat de tekst pas toont als de hint opengaat. Ook de
+   hamervolgorde van D.U.A. (`HAMERS_GOED`) mag: die staat al leesbaar op het scherm van 2034.
 2. **Geen ongesanitiseerde `innerHTML`.** ESLint blokkeert dit. Gebruik `textContent`
    of DOM-methodes. Leegmaken met `el.innerHTML = ''` mag.
 3. **Rules wijzigen = rules testen.** Pas je `firebase/database.rules.json` aan, voeg dan

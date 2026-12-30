@@ -145,7 +145,7 @@ function kruipScherm(): Deel {
       el as unknown as HTMLElement,
       maak('div', { class: 'draadvoet' }, melding, k, teller),
     ),
-    bij: () => {
+    ververs: () => {
       for (const l of lampen) {
         const aan = brandt(l.p);
         l.raam.classList.toggle('aan', aan);
@@ -233,7 +233,7 @@ function wachtScherm(ik: Post): Deel {
       maak('div', { class: 'zenden' }, status, lamp, teller),
       el as unknown as HTMLElement,
     ),
-    bij: () => {
+    ververs: () => {
       const stand = nu();
       const dicht = nabijheid(n, i, stand);
       // Van links naderen, door de zone, en rechts weer weg.
@@ -256,7 +256,7 @@ function wachtScherm(ik: Post): Deel {
       zetStap(stap());
       zetTekst(teller, `Stap ${stap()} van ${STAPPEN}`);
     },
-    weg: () => {
+    ruimOp: () => {
       document.removeEventListener('visibilitychange', bijWegval);
       window.removeEventListener('pagehide', uit);
     },

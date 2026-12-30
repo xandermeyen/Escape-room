@@ -56,11 +56,13 @@ export const spel: Spel = {
   klokStart: null,
 };
 
-/** Een stuk scherm: bij() ververst het, weg() ruimt op. */
+/** Een stuk scherm: ververs() tekent het opnieuw, ruimOp() stopt klokken en luisteraars. */
 export interface Deel {
   el: HTMLElement;
-  bij?: () => void;
-  weg?: () => void;
+  ververs?: () => void;
+  ruimOp?: () => void;
+  /** Een andere post seint: enkel het lampscherm doet daar iets mee. */
+  ontvangLamp?: (post: Post, lamp: Lamp | null) => void;
 }
 
 export const veld = (naam: string): string => spel.velden[naam] ?? '';
@@ -111,7 +113,7 @@ export interface Val {
   bewijst: boolean;
 }
 
-export function val(): Val {
+export function valStand(): Val {
   if (spel.fase.nr < FASE.KLOKKEN) return { plaats: null, bewijst: false };
   const alle = Object.values(lokaas()).every(Boolean);
   const sinds = Math.max(spel.fase.start, spel.tijd['val'] ?? 0);

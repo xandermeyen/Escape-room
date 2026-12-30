@@ -12,14 +12,16 @@ vi.mock('../shared/js/sentry.ts', () => ({}));
 vi.mock('../shared/js/firebase-config.ts', () => ({ db: {}, app: {} }));
 vi.mock('../shared/js/auth.ts', () => ({ authReady: Promise.resolve() }));
 vi.mock('../shared/js/session.ts', () => ({
+  sluitSessie: (...args: unknown[]) => sluitSessie(...(args as [])),
+  haalTijden: () => Promise.resolve({}),
+}));
+vi.mock('../experiences/kamer-14/js/kamer14-rapport.ts', () => ({
   luisterNaarRapport: (_s: string, cb: (r: Rapport) => void) => rapportLuisteraars.push(cb),
   diendRapportIn: (...args: unknown[]) => diendRapportIn(...(args as [])),
-  sluitSessie: (...args: unknown[]) => sluitSessie(...(args as [])),
   // Geen server in deze tests: einde.ts valt terug op de lokale teller.
   registreerFoutRapport: () => Promise.reject(new Error('offline')),
   bewaarFoutVelden: () => Promise.resolve(),
   zetConcept: () => Promise.resolve(),
-  haalTijden: () => Promise.resolve({}),
 }));
 vi.mock('../shared/js/review-form.ts', () => ({ koppelReviewFormulier: () => {} }));
 vi.mock('../shared/js/deel.ts', () => ({ koppelDeelKnop: () => {} }));

@@ -20,8 +20,16 @@ import {
 import { vertragingen } from './luisterpost-stilte.ts';
 import type { EindeId } from './luisterpost-slot.ts';
 
-// Verklapt het verhaal, dus pas laden als de groep er is.
+// Verklapt het verhaal, dus pas laden als de groep er (bijna) is.
 const slot = () => import('./luisterpost-slot.ts');
+
+/**
+ * Haalt het slot al op tijdens de draad, zodat een haperend netwerk de finale niet
+ * ophoudt. Lukt het niet, dan probeert de scène zelf het later opnieuw.
+ */
+export function laadSlotAlvast(): void {
+  void slot().catch(() => undefined);
+}
 
 const deuropening = () =>
   maak('img', {
@@ -98,7 +106,7 @@ export async function bouwStemming(): Promise<Deel> {
         maak('div', { class: 'knoppen' }, vast),
       ),
     ),
-    bij: () => {
+    ververs: () => {
       for (const [id, k] of knoppen) k.setAttribute('aria-pressed', String(stem(ik) === id));
       const n = spel.keten.filter(stem).length;
       const alle = n === spel.keten.length;
@@ -132,11 +140,14 @@ function uitkomst(): EindeId {
 
 let getoond = false;
 
-/** Het eindscherm. `bel`: de klok is om. */
+/**
+ * Het eindscherm, één keer. `bel`: de klok is om. Laadt het slot niet, dan gooit dit en
+ * mag je het opnieuw proberen.
+ */
 export async function toonEinde(bel = false): Promise<void> {
   if (getoond) return;
-  getoond = true;
   const s = await slot();
+  getoond = true;
   const id: EindeId = bel ? 'bel' : uitkomst();
   const einde = s.EINDES[id];
   requireEl('scherm').hidden = true;

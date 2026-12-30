@@ -53,6 +53,7 @@ import {
   zoekSpel,
   type HostSpel,
 } from './host-spellen.ts';
+import { isGeldigeSessieCode } from '../../shared/js/sessiecode.ts';
 
 let spel: HostSpel | undefined = spelUitAdres(location.search);
 let sessies: SessieRij[] = [];
@@ -166,7 +167,7 @@ async function maakSessieAan(): Promise<void> {
   }
   const eigen = eigenVeld.value.trim().toUpperCase();
   const code = eigen || nieuweSessieCode(doel.voorvoegsel);
-  if (!/^[A-Z0-9-]{3,20}$/.test(code) || isDemoCode(code)) {
+  if (!isGeldigeSessieCode(code) || isDemoCode(code)) {
     toonStatus(
       status,
       'Ongeldige code. Gebruik 3 tot 20 letters, cijfers of koppeltekens, en niet DEMO- vooraan.',

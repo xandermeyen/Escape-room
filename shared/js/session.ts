@@ -1,38 +1,9 @@
 import { db } from './firebase-config.ts';
-import {
-  ref,
-  set,
-  get,
-  update,
-  onValue,
-  serverTimestamp,
-  runTransaction,
-  increment,
-} from 'firebase/database';
+import { ref, set, get, update, onValue, serverTimestamp, runTransaction } from 'firebase/database';
 import { authReady, authGelukt } from './auth.ts';
-import { schrijf, meldSchrijffout } from './verbinding.ts';
+import { isGeldigeSessieCode } from './sessiecode.ts';
+import { isGeweigerd, meldSchrijffout, schrijf } from './verbinding.ts';
 import { kiesSpeltaal, taalHintUitUrl, type Speltaal } from './speltaal.ts';
-
-export interface RapportInhoud {
-  bestemming: string;
-  wie: string;
-  vervoer: string;
-  tijdstip: string;
-  /** Vrije conclusie of keuze van de spelers (Kamer 14: alles, morgen, niets). */
-  conclusie?: string;
-}
-
-interface RapportData {
-  ingediend?: boolean;
-  inhoud?: Partial<RapportInhoud>;
-  tijdstip?: number;
-  /** Kamer 14: aantal foute rapporten in deze sessie (alle spelers samen). */
-  fouten?: number;
-  /** Kamer 14: per poging (1, 2) welke vragen fout waren, bv. "tijdstip,wie". */
-  foutVelden?: Record<string, string>;
-  /** Kamer 14: het gezamenlijke rapport terwijl de spelers het invullen. */
-  concept?: Partial<Record<keyof RapportInhoud, string>>;
-}
 
 type PuzzelStatus = Record<string, boolean>;
 type SpelersStatus = Record<string, string>;
@@ -95,8 +66,6 @@ export async function maakSessie(sessieCode: string, opties: MaakSessieOpties): 
 // Codes komen vaak via copy-paste uit een e-mail: met spaties, een lang
 // streepje (–) of onzichtbare tekens. Die maken we hier gelijk, zodat een
 // geldige code niet als "ongeldig" wordt geweigerd.
-const GELDIGE_CODE = /^[A-Z0-9-]{3,20}$/;
-
 export function normaliseerSessieCode(invoer: string): string {
   return invoer
     .normalize('NFKC')
@@ -110,7 +79,7 @@ export function normaliseerSessieCode(invoer: string): string {
 export async function valideerSessie(sessieCode: string): Promise<boolean> {
   // Een punt, #, $, [ of / in het pad laat Firebase een fout gooien; zo'n
   // code kan sowieso niet bestaan (zie database.rules.json).
-  if (!GELDIGE_CODE.test(sessieCode)) return false;
+  if (!isGeldigeSessieCode(sessieCode)) return false;
   const sessieRef = ref(db, `sessions/${sessieCode}`);
   const snapshot = await get(sessieRef);
 
@@ -176,13 +145,17 @@ export async function resetDemo(sessieCode: string, opties: MaakSessieOpties): P
   if (!ok) throw new Error('Demo-sessie opnieuw aanmaken mislukt');
 }
 
-// Puzzel markeren als voltooid
-export async function puzzelVoltooid(sessieCode: string, puzzelNr: number): Promise<void> {
+/**
+ * Markeert een puzzel als voltooid. Geeft false terug als dat niet bewaard raakte: toon dan
+ * niet dat de puzzel opgelost is. De balk en de melding aan Sentry komen van schrijf().
+ */
+export async function puzzelVoltooid(sessieCode: string, puzzelNr: number): Promise<boolean> {
   await authReady;
   const puzzelRef = ref(db, `sessions/${sessieCode}/puzzels/p${puzzelNr}`);
-  // schrijf() toont de balk + meldt aan Sentry; we slikken het opnieuw gooien
-  // zodat een mislukte markering de klik-handler niet onderbreekt.
-  await schrijf(`puzzelVoltooid p${puzzelNr}`, set(puzzelRef, true)).catch(() => {});
+  return schrijf(`puzzelVoltooid p${puzzelNr}`, set(puzzelRef, true)).then(
+    () => true,
+    () => false,
+  );
 }
 
 // Live luisteren naar puzzelstatus
@@ -193,96 +166,6 @@ export function luisterNaarStatus(
 ): () => void {
   const puzzelsRef = ref(db, `sessions/${sessieCode}/puzzels`);
   return onValue(puzzelsRef, snapshot => {
-    callback(snapshot.val() || {});
-  });
-}
-
-// Rapport indienen
-export async function diendRapportIn(sessieCode: string, inhoud: RapportInhoud): Promise<void> {
-  await authReady;
-  const rapportRef = ref(db, `sessions/${sessieCode}/rapport`);
-  await schrijf(
-    'diendRapportIn',
-    update(rapportRef, {
-      ingediend: true,
-      inhoud: inhoud,
-      tijdstip: serverTimestamp(),
-    }),
-  );
-}
-
-/**
- * registreerFoutRapport (Kamer 14): telt een fout rapport voor de hele sessie
- * (rapport/fouten, +1 op de server) en geeft het nieuwe totaal terug. Zo delen
- * beide spelers dezelfde pogingen en hetzelfde einde. Staat de teller al op
- * het maximum, dan weigeren de rules de +1; we lezen dan gewoon de stand.
- * Gooit bij een verbindingsfout, zodat einde.ts kan terugvallen op de lokale
- * teller.
- */
-export async function registreerFoutRapport(sessieCode: string): Promise<number> {
-  await authReady;
-  const foutenRef = ref(db, `sessions/${sessieCode}/rapport/fouten`);
-  try {
-    await set(foutenRef, increment(1));
-  } catch (err) {
-    if (!isPermissionDenied(err)) throw err;
-  }
-  const snap = await get(foutenRef);
-  const waarde: unknown = snap.val();
-  return typeof waarde === 'number' ? waarde : 0;
-}
-
-/**
- * bewaarFoutVelden (Kamer 14): welke vragen fout waren bij poging `poging`
- * (1 of 2). Enkel veldnamen, nooit wat er ingevuld werd. Zo ziet de andere
- * speler welke vragen An aanduidde, en het host-paneel waar groepen
- * vastlopen. Mislukt dit, dan loopt het spel gewoon verder.
- */
-export async function bewaarFoutVelden(
-  sessieCode: string,
-  poging: number,
-  velden: string[],
-): Promise<void> {
-  if (poging < 1 || poging > 2 || velden.length === 0) return;
-  await authReady;
-  const veldRef = ref(db, `sessions/${sessieCode}/rapport/foutVelden/${poging}`);
-  await set(veldRef, velden.join(',')).catch((err: unknown) => {
-    if (!isPermissionDenied(err)) throw err;
-  });
-}
-
-/**
- * zetConcept (Kamer 14): één veld van het gezamenlijke rapport, live gedeeld
- * met de andere speler. Na indienen of na "Vermist" weigeren de rules dat;
- * dat negeren we, want dan is het rapport toch voorbij.
- */
-export async function zetConcept(
-  sessieCode: string,
-  veld: keyof RapportInhoud,
-  waarde: string,
-): Promise<void> {
-  await authReady;
-  const veldRef = ref(db, `sessions/${sessieCode}/rapport/concept/${veld}`);
-  await set(veldRef, waarde.slice(0, 60)).catch((err: unknown) => {
-    if (!isPermissionDenied(err)) throw err;
-  });
-}
-
-/** Aantal foute rapporten van deze sessie, 0 als er nog geen zijn. */
-export async function haalFoutRapporten(sessieCode: string): Promise<number> {
-  const snap = await get(ref(db, `sessions/${sessieCode}/rapport/fouten`));
-  const waarde: unknown = snap.val();
-  return typeof waarde === 'number' ? waarde : 0;
-}
-
-// Luisteren naar rapport (voor briefkaart reveal)
-// Geeft de unsubscribe-functie terug
-export function luisterNaarRapport(
-  sessieCode: string,
-  callback: (rapport: RapportData) => void,
-): () => void {
-  const rapportRef = ref(db, `sessions/${sessieCode}/rapport`);
-  return onValue(rapportRef, snapshot => {
     callback(snapshot.val() || {});
   });
 }
@@ -358,18 +241,10 @@ export async function claimRol(sessieCode: string, rol: string): Promise<boolean
     // schrijfactie. De rules (`!data.exists()`) weigeren die vóór de server
     // een retry vraagt: permission_denied in plaats van committed: false.
     // Met een geldige login betekent dat dus gewoon "rol al bezet".
-    if (authGelukt && isPermissionDenied(err)) return false;
+    if (authGelukt && isGeweigerd(err)) return false;
     meldSchrijffout('claimRol', err);
     throw err;
   }
-}
-
-function isPermissionDenied(err: unknown): boolean {
-  const e = err as { code?: string; message?: string } | null;
-  return (
-    e?.code === 'PERMISSION_DENIED' ||
-    (typeof e?.message === 'string' && e.message.toLowerCase().includes('permission_denied'))
-  );
 }
 
 // Live luisteren naar welke rollen bezet zijn

@@ -30,13 +30,15 @@ vi.mock('../shared/js/firebase-config.ts', () => ({ db: {}, app: {} }));
 vi.mock('../shared/js/auth.ts', () => ({ authReady: Promise.resolve() }));
 vi.mock('../shared/js/meet.ts', () => ({ meetSpel: () => {} }));
 vi.mock('../shared/js/session.ts', () => ({
+  sluitSessie: (...args: unknown[]) => sluitSessie(...(args as [])),
+  haalTijden: () => Promise.resolve({}),
+}));
+vi.mock('../experiences/kamer-14/js/kamer14-rapport.ts', () => ({
   luisterNaarRapport: (_s: string, cb: (r: Rapport) => void) => rapportLuisteraars.push(cb),
   diendRapportIn: (...args: unknown[]) => diendRapportIn(...(args as [])),
-  sluitSessie: (...args: unknown[]) => sluitSessie(...(args as [])),
   registreerFoutRapport: (s: string) => registreerFoutRapport(s),
   bewaarFoutVelden: (s: string, p: number, v: string[]) => bewaarFoutVelden(s, p, v),
   zetConcept: (s: string, veld: string, waarde: string) => zetConcept(s, veld, waarde),
-  haalTijden: () => Promise.resolve({}),
 }));
 vi.mock('../shared/js/review-form.ts', () => ({ koppelReviewFormulier: () => {} }));
 vi.mock('../shared/js/deel.ts', () => ({ koppelDeelKnop: () => {} }));
