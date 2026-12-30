@@ -2,16 +2,7 @@
  * luisterpost-posten.ts: welke posten dit toestel heeft, en welke er bezet zijn.
  */
 import { claimRol } from '../../../shared/js/session.ts';
-import {
-  FASE,
-  isAantal,
-  ketenVoor,
-  postenVan,
-  schakelVan,
-  speeltMee,
-  type Aantal,
-  type Post,
-} from './luisterpost-regels.ts';
+import { FASE, isAantal, ketenVoor, type Aantal, type Post } from './luisterpost-regels.ts';
 import { geefPostVrij } from './luisterpost-sessie.ts';
 import { spel, veld } from './luisterpost-spel.ts';
 
@@ -37,11 +28,7 @@ export function werkAantalBij(): void {
   const gekozen = Number(veld('aantal'));
   spel.aantal = isAantal(gekozen) ? gekozen : geboekt;
   spel.keten = ketenVoor(spel.aantal);
-  spel.mijn = spel.mijn.filter(p => speeltMee(spel.keten, p));
-  // Van vier naar drie: wie de pastorie heeft, krijgt er het seinhuis bij.
-  spel.mijn = [
-    ...new Set(spel.mijn.flatMap(p => postenVan(spel.keten, schakelVan(spel.keten, p)))),
-  ];
+  spel.mijn = spel.mijn.filter(p => spel.keten.includes(p));
   if (!spel.mijn.includes(spel.ik)) spel.ik = spel.mijn[0] ?? spel.ik;
 }
 
@@ -55,7 +42,7 @@ const claim = (post: Post): void => void claimRol(spel.code, post).catch(() => f
  */
 export function stemPostenAf(): void {
   if (spel.fase.nr !== FASE.LOBBY) return;
-  const nodig = new Set(spel.mijn.map(p => schakelVan(spel.keten, p)));
+  const nodig = new Set(spel.mijn);
   for (const post of vastgehouden) {
     if (nodig.has(post)) continue;
     vastgehouden.delete(post);
@@ -70,10 +57,9 @@ export function stemPostenAf(): void {
 /** Neemt een of meer posten. Een bezette post kan je overnemen. */
 export function neemPosten(posten: Post[]): void {
   for (const post of posten) {
-    const schakel = schakelVan(spel.keten, post);
-    vastgehouden.add(schakel);
-    claim(schakel);
-    for (const p of postenVan(spel.keten, schakel)) if (!spel.mijn.includes(p)) spel.mijn.push(p);
+    vastgehouden.add(post);
+    claim(post);
+    if (!spel.mijn.includes(post)) spel.mijn.push(post);
   }
   if (!spel.mijn.includes(spel.ik)) spel.ik = spel.mijn[0] ?? spel.ik;
   const params = new URLSearchParams(location.search);

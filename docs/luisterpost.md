@@ -20,8 +20,10 @@ foutmelding. Zelf testen kan met een sessie uit `/host/?spel=luisterpost`, of lo
 - Geen toestel is de baas. Elk toestel probeert de volgende fase te starten zodra ze klaar
   is, en een transactie laat er één door. Herladen, een ander toestel nemen of een post
   overnemen (knop Hulp) kan dus altijd.
-- Met drie bemant de pastorie ook het seinhuis, met een tabblad per post. Met vijf komt de
-  molen erbij. Het aantal is in de lobby nog aan te passen.
+- Iedereen heeft één huis. Met drie zijn dat de zolder, de wolwinkel en de pastorie, met vier
+  komt het seinhuis erbij en met vijf de molen. Wat er met drie anders ligt, staat in
+  `dingenMetDrie` (`luisterpost-inhoud.ts`), met eigen hints in `HINTS_MET_DRIE`. Tabbladen zie
+  je enkel nog als je een post overneemt. Het aantal is in de lobby nog aan te passen.
 - De vrije uitgang van P3 volgt uit de sessiecode en is dus telkens anders.
 - Een fout antwoord zegt waar het misgaat en kost 15 seconden.
 

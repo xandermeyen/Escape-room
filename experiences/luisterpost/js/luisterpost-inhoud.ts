@@ -5,7 +5,7 @@
  * of iets bijleggen (dingenVoor). Regel uit het concept: elke post heeft in elke
  * puzzel iets dat de groep nodig heeft, met drie, vier en vijf spelers.
  */
-import { FASE, type Aantal, type Post } from './luisterpost-regels.ts';
+import { FASE, POST_NAMEN, verzamelpost, type Aantal, type Post } from './luisterpost-regels.ts';
 import type { FiguurId } from './luisterpost-figuren.ts';
 
 export interface Ding {
@@ -234,11 +234,10 @@ export function winkelUur(fase: number, trein: number): string {
 }
 
 // ── P1: kloppen ──
-export const KLOPPEN: Partial<Record<Post, string>> = {
-  wolwinkel: 'LKL',
-  seinhuis: 'KKK',
-  pastorie: 'KKL',
-};
+/** Bij wie er geklopt wordt, en hoe. Zonder seinhuis staan de soldaten bij de zolder. */
+export function kloppen(aantal: Aantal): Partial<Record<Post, string>> {
+  return { wolwinkel: 'LKL', [aantal === 3 ? 'zolder' : 'seinhuis']: 'KKK', pastorie: 'KKL' };
+}
 
 // ── P5: de regels van de rapporten ──
 export type Rij = 'hombeek' | 'haacht' | 'muizen' | 'londerzeel';
@@ -276,14 +275,19 @@ export const REGELS: Regel[] = [
   { id: 'i4', rij: 'londerzeel', uur: '21u45', tekst: '8 gesloten' },
 ];
 
-/** Welke post welke regels in handen heeft. Met vijf splitst het telboek. */
+/** Welke post welke regels in handen heeft. Met drie en met vijf splitst het telboek. */
 export function regelsVan(post: Post, aantal: Aantal): Regel[] {
+  const metDrie: Partial<Record<Post, string[]>> = {
+    zolder: ['h3', 'h4', 'j1', 'j2', 'j3', 'j4'],
+    wolwinkel: ['h1', 'h2', 'g1', 'g2', 'g3', 'niets'],
+  };
   const ids: Record<Post, string[]> = {
     molen: ['h1', 'h2'],
     zolder: aantal === 5 ? ['h3', 'h4'] : ['h1', 'h2', 'h3', 'h4'],
     wolwinkel: ['g1', 'g2', 'g3', 'niets'],
     seinhuis: ['j1', 'j2', 'j3', 'j4'],
     pastorie: ['i1', 'i2', 'i3', 'i4'],
+    ...(aantal === 3 ? metDrie : {}),
   };
   return REGELS.filter(r => ids[post].includes(r.id));
 }
@@ -333,11 +337,13 @@ export const VERDACHTEN: Record<Verdachte, { naam: string; wie: string; weet: st
     weet: 'Hij heeft een sleutel van de offerblok. Nieuwe schoenen, veel vragen, en altijd net te laat.',
   },
 };
-export const GESPREKKEN: Partial<Record<Post, Verdachte>> = {
-  wolwinkel: 'godelieve',
-  seinhuis: 'juul',
-  pastorie: 'fons',
-};
+export function gesprekken(aantal: Aantal): Partial<Record<Post, Verdachte>> {
+  return {
+    wolwinkel: 'godelieve',
+    [aantal === 3 ? 'zolder' : 'seinhuis']: 'juul',
+    pastorie: 'fons',
+  };
+}
 
 // ── P4: wat er weg moet ──
 /** Wat elke post kan verbergen. De klok in de wolwinkel kan je ook gelijkzetten. */
@@ -367,12 +373,13 @@ const anders = (id: string, tekst: string, figuur?: FiguurId): Ding => ({
   ...(figuur ? { figuur } : {}),
 });
 
+const kantVan = (t: Trein): string =>
+  t.richting === 'west'
+    ? 'richting Dendermonde, naar het westen'
+    : 'richting Leuven, naar het oosten';
+
 function bijTreinen(trein: number, aantal: Aantal): Bij {
   const t = TREINEN[trein - 1] ?? TREINEN[0];
-  const kant =
-    t.richting === 'west'
-      ? 'richting Dendermonde, naar het westen'
-      : 'richting Leuven, naar het oosten';
   return {
     molen: [
       anders(
@@ -401,22 +408,136 @@ function bijTreinen(trein: number, aantal: Aantal): Bij {
         'hendels',
         aantal === 5
           ? 'Het sein staat op doorrijden. Door de stoom zie je niet welke kant de trein uitgaat.'
-          : `Het sein staat op doorrijden, ${kant}.`,
+          : `Het sein staat op doorrijden, ${kantVan(t)}.`,
       ),
     ],
-    pastorie: [
-      papier(
-        'wagenblad',
-        'Blad met wagons',
-        'Van tante Wies. Onderaan staat: “Elke tiende wagon draagt een lantaarn.”',
-        'wagenblad',
-      ),
-    ],
+    pastorie: [wagenblad()],
   };
 }
 
+const wagenblad = () =>
+  papier(
+    'wagenblad',
+    'Blad met wagons',
+    'Van tante Wies. Onderaan staat: “Elke tiende wagon draagt een lantaarn.”',
+    'wagenblad',
+  );
+
 const DUIVEN = 'Aangeplakt door de bezetter:\n“Duiven en duivenkorven zijn verboden.”';
+const KLOKKEN = 'Aangeplakt:\n“Elke klok wijst de Duitse tijd aan.”';
 const KIJKERS = 'Aangeplakt door de bezetter:\n“Verrekijkers moeten ingeleverd zijn.”';
+
+const BEIDE_PATRONEN =
+  'Winterpatroon: de ribbels zijn de tientallen, de gaatjes de eenheden.\nZomerpatroon: net omgekeerd.';
+const ROOSTER = {
+  kop: 'Rooster van de patrouilles, in Duitse tijd.',
+  weelde: 'Weelde: draad onbewaakt van 0u45 tot 1u15.',
+  essen: 'Essen: draad onbewaakt van 2u00 tot 2u30.',
+  ravels: 'Ravels: draad onbewaakt van 1u50 tot 2u10.',
+};
+
+const rapportHaacht = () =>
+  papier(
+    'rapport',
+    'Rapport Haacht',
+    `Van Juul.\n${alsRapport('haacht')}\nOnderaan: “Op mijn klok. Niet op die van hen.”`,
+  );
+const rapportMuizen = () =>
+  papier('rapport', 'Rapport Muizen', `Van Godelieve.\n${alsRapport('muizen')}`);
+const rapportLonderzeel = () =>
+  papier('rapport', 'Rapport Londerzeel', `Van Irma.\n${alsRapport('londerzeel')}`);
+const kleurenkaart = () =>
+  papier('kleuren', 'Kleurenkaart', 'Voor wie een sjaal wil lezen.', 'kleuren');
+const sjaal = () =>
+  papier(
+    'sjaal',
+    'Sjaal',
+    'Van Irma, uit Londerzeel. Haar zus bracht hem rechtstreeks. Aan de sjaal hangt een label: “wintergoed”.',
+    'sjaal',
+  );
+const achterkant = () =>
+  papier(
+    'achterkant',
+    'Achterkant',
+    'De weg van dit papier:\nIrma schrijft het thuis.\nVanaf middernacht: in de offerblok in Mechelen.\nOm 4u: verzegeld opgehaald.\nOm 5u: in de pastorie, zegel nog heel.',
+  );
+const notaVanFrieda = () =>
+  papier(
+    'nota',
+    'Nota van Frieda',
+    '“Ik sta klaar aan mijn kant, tien minuten lang:\nWeelde om 0u50\nRavels om 1u20\nEssen om 2u05\nLiefs vanuit Nederland, Frieda.”',
+  );
+
+/**
+ * Met drie spelers is er geen seinhuis. Wat daar lag, is hier verdeeld zodat iedereen
+ * ongeveer evenveel heeft. Een post die hier niet staat, heeft hetzelfde als met vier.
+ */
+function dingenMetDrie(fase: number, trein: number): Bij {
+  const t = TREINEN[trein - 1] ?? TREINEN[0];
+  switch (fase) {
+    case FASE.KLOPPEN:
+      return {
+        zolder: [
+          papier(
+            'kaartje',
+            'Kaartje',
+            'Er staat op:\n“Fons klopt kort kort lang.\nGodelieve klopt lang kort lang.”',
+          ),
+        ],
+      };
+    case FASE.TREINEN:
+      return {
+        zolder: [
+          anders(
+            'raam',
+            `Te ver om te tellen, maar de vorm van de wagons zie je goed. De trein rijdt ${kantVan(t)}.`,
+            `wagon-${t.vorm}`,
+          ),
+        ],
+        pastorie: [
+          wagenblad(),
+          papier('horloge', 'Zakhorloge', `Van meneer pastoor. Het is ${t.uur}, Duitse tijd.`),
+        ],
+      };
+    case FASE.CONTROLE:
+      return {
+        pastorie: [
+          papier('regel', 'Regel', KLOKKEN),
+          papier('horloge', 'Zakhorloge', 'Tien over tien, Duitse tijd. Dat loopt juist.'),
+        ],
+      };
+    case FASE.RAPPORTEN:
+      return {
+        zolder: [
+          papier('telboek', 'Telboek', 'Bladzijde 2, van trein 3 en 4. Hang ze op het bord.'),
+          rapportHaacht(),
+          papier('patroon', 'Breiboekje', BEIDE_PATRONEN),
+        ],
+        wolwinkel: [
+          papier('telboek', 'Telboek', 'Bladzijde 1, van trein 1 en 2. Hang ze op het bord.'),
+          rapportMuizen(),
+          sjaal(),
+        ],
+        pastorie: [rapportLonderzeel(), achterkant(), kleurenkaart()],
+      };
+    case FASE.KLOKKEN: {
+      const { kop, weelde, essen, ravels } = ROOSTER;
+      return {
+        zolder: [papier('rooster', 'Rooster', [kop, weelde, essen, ravels].join('\n'))],
+        pastorie: [
+          notaVanFrieda(),
+          papier(
+            'landkaart',
+            'Landkaart',
+            'De grensstreek, van Essen tot Ravels. Duid hier aan waar en wanneer jullie oversteken.',
+          ),
+        ],
+      };
+    }
+    default:
+      return {};
+  }
+}
 
 function bijgelegdeDingen(fase: number, aantal: Aantal, trein: number): Bij {
   const vijf = aantal === 5;
@@ -469,7 +590,7 @@ function bijgelegdeDingen(fase: number, aantal: Aantal, trein: number): Bij {
           anders('klok', 'Hij wijst tien over negen aan.'),
         ],
         seinhuis: [
-          papier('regel', 'Regel', 'Aangeplakt:\n“Elke klok wijst de Duitse tijd aan.”'),
+          papier('regel', 'Regel', KLOKKEN),
           anders('klok', 'Tien over tien op de stationsklok. Die klopt, daar zorgen zij voor.'),
         ],
         pastorie: [papier('regel', 'Regel', 'Aangeplakt:\n“Landkaarten moeten ingeleverd zijn.”')],
@@ -497,34 +618,12 @@ function bijgelegdeDingen(fase: number, aantal: Aantal, trein: number): Bij {
             'Breiboekje',
             vijf
               ? 'Winterpatroon: de ribbels zijn de tientallen, de gaatjes de eenheden.'
-              : 'Winterpatroon: de ribbels zijn de tientallen, de gaatjes de eenheden.\nZomerpatroon: net omgekeerd.',
+              : BEIDE_PATRONEN,
           ),
         ],
-        wolwinkel: [
-          papier('rapport', 'Rapport Muizen', `Van Godelieve.\n${alsRapport('muizen')}`),
-          papier(
-            'sjaal',
-            'Sjaal',
-            'Van Irma, uit Londerzeel. Haar zus bracht hem rechtstreeks. Aan de sjaal hangt een label: “wintergoed”.',
-            'sjaal',
-          ),
-        ],
-        seinhuis: [
-          papier(
-            'rapport',
-            'Rapport Haacht',
-            `Van Juul.\n${alsRapport('haacht')}\nOnderaan: “Op mijn klok. Niet op die van hen.”`,
-          ),
-          papier('kleuren', 'Kleurenkaart', 'Voor wie een sjaal wil lezen.', 'kleuren'),
-        ],
-        pastorie: [
-          papier('rapport', 'Rapport Londerzeel', `Van Irma.\n${alsRapport('londerzeel')}`),
-          papier(
-            'achterkant',
-            'Achterkant',
-            'De weg van dit papier:\nIrma schrijft het thuis.\nVanaf middernacht: in de offerblok in Mechelen.\nOm 4u: verzegeld opgehaald.\nOm 5u: in de pastorie, zegel nog heel.',
-          ),
-        ],
+        wolwinkel: [rapportMuizen(), sjaal()],
+        seinhuis: [rapportHaacht(), kleurenkaart()],
+        pastorie: [rapportLonderzeel(), achterkant()],
       };
     case FASE.LOKAAS:
       return {
@@ -539,9 +638,7 @@ function bijgelegdeDingen(fase: number, aantal: Aantal, trein: number): Bij {
         ],
       };
     case FASE.KLOKKEN: {
-      const weelde = 'Weelde: draad onbewaakt van 0u45 tot 1u15.';
-      const essen = 'Essen: draad onbewaakt van 2u00 tot 2u30.';
-      const kop = 'Rooster van de patrouilles, in Duitse tijd.';
+      const { kop, weelde, essen, ravels } = ROOSTER;
       return {
         molen: [papier('rooster', 'Rooster', `${kop}\n${weelde}`)],
         zolder: [papier('rooster', 'Rooster', `${kop}\n${vijf ? essen : `${weelde}\n${essen}`}`)],
@@ -552,16 +649,10 @@ function bijgelegdeDingen(fase: number, aantal: Aantal, trein: number): Bij {
           ),
         ],
         seinhuis: [
-          papier('rooster', 'Rooster', `${kop}\nRavels: draad onbewaakt van 1u50 tot 2u10.`),
+          papier('rooster', 'Rooster', `${kop}\n${ravels}`),
           anders('landkaart', 'De grensstreek. Duid hier aan waar en wanneer jullie oversteken.'),
         ],
-        pastorie: [
-          papier(
-            'nota',
-            'Nota van Frieda',
-            '“Ik sta klaar aan mijn kant, tien minuten lang:\nWeelde om 0u50\nRavels om 1u20\nEssen om 2u05\nLiefs vanuit Nederland, Frieda.”',
-          ),
-        ],
+        pastorie: [notaVanFrieda()],
       };
     }
     default:
@@ -571,7 +662,11 @@ function bijgelegdeDingen(fase: number, aantal: Aantal, trein: number): Bij {
 
 /** Alles wat een post in deze scène kan bekijken. */
 export function dingenVoor(post: Post, fase: number, aantal: Aantal, trein: number): Ding[] {
-  const extra = bijgelegdeDingen(fase, aantal, trein)[post] ?? [];
+  const bij = {
+    ...bijgelegdeDingen(fase, aantal, trein),
+    ...(aantal === 3 ? dingenMetDrie(fase, trein) : {}),
+  };
+  const extra = bij[post] ?? [];
   const vast = KAMERS[post].dingen.map(ding => {
     const nieuw = extra.find(e => e.id === ding.id);
     return nieuw ? { ...ding, ...nieuw, naam: ding.naam } : { ...ding };
@@ -586,7 +681,7 @@ export interface Kop {
   wies?: string;
 }
 
-export const KOPPEN: Partial<Record<number, Kop>> = {
+const KOPPEN: Partial<Record<number, Kop>> = {
   [FASE.KLOPPEN]: {
     titel: 'Wie klopt daar?',
     uitleg:
@@ -623,7 +718,7 @@ export const KOPPEN: Partial<Record<number, Kop>> = {
   [FASE.TEKENS]: {
     titel: 'Een trein zonder uur',
     uitleg:
-      'Zo meteen passeert er een trein die nergens op staat. Elke post zal één teken zien, en het seinhuis moet weten welke post welk teken zag. Jullie lampen kennen alleen cijfers van 1 tot 6. Spreek een code af.',
+      'Zo meteen passeert er een trein die nergens op staat. Elke post zal één teken zien, en {verzamelpost} moet weten welke post welk teken zag. Jullie lampen kennen alleen cijfers van 1 tot 6. Spreek een code af.',
     wies: 'Kijk goed of jullie allemaal hetzelfde blad hebben.',
   },
   [FASE.LOKAAS]: {
@@ -646,3 +741,9 @@ export const KOPPEN: Partial<Record<number, Kop>> = {
   },
   [FASE.WAAROM]: { titel: 'Het bericht is over de grens', uitleg: '' },
 };
+
+export function kopVan(fase: number, aantal: Aantal): Kop | undefined {
+  const kop = KOPPEN[fase];
+  const post = POST_NAMEN[verzamelpost(aantal)].toLowerCase();
+  return kop && { ...kop, uitleg: kop.uitleg.replace('{verzamelpost}', post) };
+}

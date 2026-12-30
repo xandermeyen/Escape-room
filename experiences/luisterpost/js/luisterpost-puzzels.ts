@@ -10,26 +10,25 @@ import { fouteDelen } from './luisterpost-antwoord.ts';
 import { klokTekst, knop, maak, maakReeks, svg, zetTekst } from './luisterpost-dom.ts';
 import { effect, goed, klop, mis } from './luisterpost-geluid.ts';
 import {
-  GESPREKKEN,
   KAMERS,
-  KLOPPEN,
   REGELS,
   RIJEN,
   VERDACHTEN,
   VERSTOPPEN,
+  gesprekken,
+  kloppen,
   regelsVan,
   type Regel,
   type Rij,
   type Verdachte,
 } from './luisterpost-inhoud.ts';
-import { PLAATSEN, POST_NAMEN, WACHT_MS, allePosten, type Post } from './luisterpost-regels.ts';
+import { PLAATSEN, POST_NAMEN, WACHT_MS, verzamelpost, type Post } from './luisterpost-regels.ts';
 import { zetTijd } from './luisterpost-sessie.ts';
 import {
   isKlaar,
   kruiper,
   lokaas,
   losOp,
-  postNaam,
   spel,
   treinNu,
   valStand,
@@ -168,8 +167,9 @@ const opsomming = (lijst: string[]): string =>
 
 // ── P1: kloppen ───────────────────────────────────────────
 export function deuren(): Deel {
-  const ritme = KLOPPEN[spel.ik];
-  const posten = Object.keys(KLOPPEN) as Post[];
+  const deurenNu = kloppen(spel.aantal);
+  const ritme = deurenNu[spel.ik];
+  const posten = spel.keten.filter(p => deurenNu[p]);
   const stand = maak('ul', { class: 'stand' });
   return samen(
     'werk',
@@ -288,7 +288,7 @@ export function telboeken(): Deel {
 
 // ── P4: de controle ───────────────────────────────────────
 export function verstoppen(): Deel {
-  const posten = allePosten(spel.keten);
+  const posten = spel.keten;
   const naam = (p: Post, id: string) => KAMERS[p].dingen.find(d => d.id === id)?.naam ?? id;
   const klokUren = ['20u10', '21u10', '22u10', '23u10'];
   const opties: Opties = VERSTOPPEN[spel.ik].flatMap(id =>
@@ -500,7 +500,7 @@ export function rapporten(): Deel {
 const PLAATS_OPTIES: Opties = Object.entries(PLAATSEN).map(([id, naam]) => [id, `Bij ${naam}`]);
 
 export function gesprek(): Deel {
-  const wie = GESPREKKEN[spel.ik];
+  const wie = gesprekken(spel.aantal)[spel.ik];
   const status = maak('p', { class: 'uitslag', role: 'status' });
   if (!wie) {
     return {
@@ -653,14 +653,15 @@ export function oversteek(): Deel {
     const u = `${Math.floor(m / 60)}u${String(m % 60).padStart(2, '0')}`;
     return [u, u] as const;
   });
-  const wie = GESPREKKEN[spel.ik];
+  const wie = gesprekken(spel.aantal)[spel.ik];
+  const kaartpost = verzamelpost(spel.aantal);
   const status = maak('p', { class: 'zacht' });
   const nieuws = maak('div', { class: 'val', role: 'status' });
   const opnieuw = wie ? gesprek() : null;
   let nieuwsStand = '';
 
   const invul: Deel =
-    spel.ik === 'seinhuis'
+    spel.ik === kaartpost
       ? samen(
           'werk',
           kaart(),
@@ -688,7 +689,7 @@ export function oversteek(): Deel {
         status,
         isKlaar('p9')
           ? 'Plaats en uur staan vast.'
-          : `Op de kaart in het seinhuis: ${p ? p[0].toUpperCase() + p.slice(1) : 'nog geen plaats'}, ${veld('p9-uur') || 'nog geen uur'}.`,
+          : `Op de kaart in ${POST_NAMEN[kaartpost].toLowerCase()}: ${p ? p[0].toUpperCase() + p.slice(1) : 'nog geen plaats'}, ${veld('p9-uur') || 'nog geen uur'}.`,
       );
       const v = valStand();
       // Een nieuw gesprek is pas nodig als de val niets bewees.
@@ -765,7 +766,7 @@ export function vertrek(): Deel {
     kiesrij(
       'kruiper',
       'Wie kruipt',
-      spel.keten.map(p => [p, postNaam(p)] as const),
+      spel.keten.map(p => [p, POST_NAMEN[p]] as const),
     ),
     {
       el: maak(

@@ -48,16 +48,7 @@ import {
   zetGeboektAantal,
   zetRollen,
 } from './luisterpost-posten.ts';
-import {
-  FASE,
-  POST_NAMEN,
-  SPEELTIJD_MS,
-  isPost,
-  isStil,
-  schakelVan,
-  speeltMee,
-  type Post,
-} from './luisterpost-regels.ts';
+import { FASE, POST_NAMEN, SPEELTIJD_MS, isPost, isStil, type Post } from './luisterpost-regels.ts';
 import { SCENES, type Scene, type SceneNr } from './luisterpost-scenes.ts';
 import {
   haalStand,
@@ -67,7 +58,7 @@ import {
   luisterNaarVelden,
   naarVolgendeFase,
 } from './luisterpost-sessie.ts';
-import { isKlaar, postNaam, spel, treinNu, zet, type Deel } from './luisterpost-spel.ts';
+import { isKlaar, spel, treinNu, zet, type Deel } from './luisterpost-spel.ts';
 import { seinkaart } from './luisterpost-stilte.ts';
 
 const TIK_MS = 250;
@@ -123,7 +114,7 @@ async function start(): Promise<void> {
   const gevraagd = (params.get('post') ?? '')
     .split(',')
     .filter(isPost)
-    .filter(p => speeltMee(spel.keten, p));
+    .filter(p => spel.keten.includes(p));
   if (gevraagd.length) neemPosten(gevraagd);
 
   houdSchermWakker();
@@ -276,11 +267,7 @@ function openScene(nr: number): void {
 // ── De kop ────────────────────────────────────────────────
 /** Heb je meer dan een post, dan wissel je daar met tabbladen tussen. */
 function tekenTabs(): void {
-  const { nr } = spel.fase;
-  // Met de lamp telt de schakel in de keten: met drie zijn seinhuis en pastorie er één.
-  const inKeten = isStil(nr) || nr === FASE.LAMP || nr === FASE.STEMMING;
-  const naarTab = (post: Post): Post => (inKeten ? schakelVan(spel.keten, post) : post);
-  const tabs = [...new Set(spel.mijn.map(naarTab))];
+  const tabs = spel.mijn;
   const el = requireEl('kop-tabs');
   const stand = `${tabs.join()}/${spel.ik}`;
   if (el.dataset.stand === stand) return;
@@ -288,12 +275,12 @@ function tekenTabs(): void {
   if (tabs.length < 2) return el.replaceChildren();
   el.replaceChildren(
     ...tabs.map(post => {
-      const tab = knop(inKeten ? postNaam(post) : POST_NAMEN[post], () => {
+      const tab = knop(POST_NAMEN[post], () => {
         spel.ik = post;
         tik();
       });
       tab.dataset.tab = post;
-      tab.setAttribute('aria-pressed', String(naarTab(spel.ik) === post));
+      tab.setAttribute('aria-pressed', String(spel.ik === post));
       return tab;
     }),
   );
@@ -307,7 +294,7 @@ function uurTekst(nr: number): string {
 
 function tekenKop(): void {
   const { nr } = spel.fase;
-  zetTekst(requireEl('kop-post'), spel.mijn.length === 1 ? postNaam(spel.ik) : '');
+  zetTekst(requireEl('kop-post'), spel.mijn.length === 1 ? POST_NAMEN[spel.ik] : '');
   tekenTabs();
   zetTekst(requireEl('kop-uur'), uurTekst(nr));
   zetTekst(
@@ -417,7 +404,7 @@ requireEl('btn-hulp').addEventListener('click', () => {
     ...spel.keten
       .filter(p => spel.mijn.length > 0 && !spel.mijn.includes(p))
       .map(post => {
-        const neemOver = knop(postNaam(post), () => {
+        const neemOver = knop(POST_NAMEN[post], () => {
           neemPosten([post]);
           hulp.close();
           tik();

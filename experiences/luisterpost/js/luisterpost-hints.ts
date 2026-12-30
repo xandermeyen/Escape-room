@@ -3,7 +3,11 @@
  * oplossing. Een stap komt pas op het scherm als iemand erom vraagt, en dan
  * ziet de hele groep hem.
  */
-export const HINTS: Record<string, readonly [string, string, string]> = {
+import type { Aantal } from './luisterpost-regels.ts';
+
+type Stappen = readonly [string, string, string];
+
+export const HINTS: Record<string, Stappen> = {
   p0: [
     'Je ziet enkel de ramen van je buren. Wacht tot het teken bij jou is.',
     'Lang is de lamp even inhouden, kort is een tik.',
@@ -60,3 +64,31 @@ export const HINTS: Record<string, readonly [string, string, string]> = {
     'Doe je lamp uit zodra jouw gevaar dichtbij komt, en weer aan als het weg is. Wie kruipt, zet alleen stappen als alle lampen branden, twee of drie per ronde.',
   ],
 };
+
+/** Met drie spelers is er geen seinhuis. Deze hints komen dan in de plaats. */
+export const HINTS_MET_DRIE: Record<string, Stappen> = {
+  p1: [
+    HINTS.p1[0],
+    HINTS.p1[1],
+    'De zolder houdt de deur dicht, want dat zijn soldaten. De wolwinkel (Godelieve) en de pastorie (Fons) doen open.',
+  ],
+  p2: [
+    HINTS.p2[0],
+    HINTS.p2[1],
+    'Tel tien per lantaarn en doe er de wagons na de laatste lantaarn bij. Het uur komt van de pastorie, de kant van de zolder, de lading van de zolder en het blad.',
+  ],
+  p4: [
+    HINTS.p4[0],
+    'Hoe laat is het in de pastorie, en hoe laat in de wolwinkel?',
+    'Weg moeten: de duivenkorf en de krant zonder stempel. De klok in de wolwinkel moet op 22u10.',
+  ],
+  p7: [
+    HINTS.p7[0],
+    HINTS.p7[1],
+    'De zolder ziet de toren, de wolwinkel de gans en de pastorie de ster.',
+  ],
+};
+
+export function hintsVan(puzzel: string, aantal: Aantal): Stappen {
+  return (aantal === 3 && HINTS_MET_DRIE[puzzel]) || HINTS[puzzel];
+}

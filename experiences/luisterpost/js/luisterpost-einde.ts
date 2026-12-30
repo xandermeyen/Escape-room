@@ -5,18 +5,16 @@ import { koppelReviewFormulier } from '../../../shared/js/review-form.ts';
 import { meetSpel } from '../../../shared/js/meet.ts';
 import { klokTekst, knop, maak, zetTekst } from './luisterpost-dom.ts';
 import { spreek, zetSfeer } from './luisterpost-geluid.ts';
-import { KEUZES, telStemmen, vatSamen, type Post, type Stemkeuze } from './luisterpost-regels.ts';
-import { bewaarMeting, rondAf } from './luisterpost-sessie.ts';
 import {
-  kruiper,
-  naamKlopt,
-  postNaam,
-  spel,
-  veld,
-  verder,
-  zet,
-  type Deel,
-} from './luisterpost-spel.ts';
+  KEUZES,
+  telStemmen,
+  vatSamen,
+  type Post,
+  type Stemkeuze,
+  POST_NAMEN,
+} from './luisterpost-regels.ts';
+import { bewaarMeting, rondAf } from './luisterpost-sessie.ts';
+import { kruiper, naamKlopt, spel, veld, verder, zet, type Deel } from './luisterpost-spel.ts';
 import { vertragingen } from './luisterpost-lampscherm.ts';
 import type { EindeId } from './luisterpost-slot.ts';
 
@@ -122,7 +120,7 @@ export async function bouwStemming(): Promise<Deel> {
               maak(
                 'li',
                 {},
-                maak('span', {}, postNaam(p)),
+                maak('span', {}, POST_NAMEN[p]),
                 maak('span', {}, s.STEMKEUZES[stem(p) as Stemkeuze].titel),
               ),
             )
@@ -169,7 +167,7 @@ export async function toonEinde(bel = false): Promise<void> {
           maak(
             'li',
             {},
-            maak('span', {}, postNaam(p)),
+            maak('span', {}, POST_NAMEN[p]),
             maak('span', {}, s.STEMKEUZES[stem(p) as Stemkeuze]?.titel ?? 'niet gestemd'),
           ),
         )

@@ -146,7 +146,7 @@ export const SPELLEN: readonly HostSpel[] = [
       links: [
         ['Zolder', '?sessie=DEMO-LUI&post=zolder'],
         ['Wolwinkel', '?sessie=DEMO-LUI&post=wolwinkel'],
-        ['Seinhuis en pastorie', '?sessie=DEMO-LUI&post=pastorie'],
+        ['Pastorie', '?sessie=DEMO-LUI&post=pastorie'],
         ['Lobby', '?sessie=DEMO-LUI'],
       ],
     },

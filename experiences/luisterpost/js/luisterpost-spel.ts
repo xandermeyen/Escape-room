@@ -11,7 +11,6 @@ import { deelKlopt } from './luisterpost-antwoord.ts';
 import { VERDACHTEN, type Verdachte } from './luisterpost-inhoud.ts';
 import {
   FASE,
-  POST_NAMEN,
   VAL_MS,
   isPost,
   valBewijst,
@@ -26,7 +25,7 @@ export interface Spel {
   code: string;
   aantal: Aantal;
   keten: Post[];
-  /** De posten op dit toestel. Meestal één, met drie spelers of na overnemen meer. */
+  /** De posten op dit toestel. Meestal één, na overnemen meer. */
   mijn: Post[];
   /** De post waar je nu naar kijkt. */
   ik: Post;
@@ -65,11 +64,6 @@ export const zet = (naam: string, waarde: string | null): void =>
   void zetVeld(spel.code, naam, waarde);
 export const isKlaar = (puzzel: string): boolean => veld(`ok-${puzzel}`) === '1';
 export const verder = (): void => void naarVolgendeFase(spel.code, spel.fase.nr);
-
-/** Naam van een post, met drie spelers inclusief het seinhuis. */
-export function postNaam(p: Post): string {
-  return p === 'pastorie' && spel.keten.length === 3 ? 'Seinhuis en pastorie' : POST_NAMEN[p];
-}
 
 /** Een puzzel is opgelost: voor de groep, het host-paneel en de speldata. */
 export function losOp(puzzel: string): void {

@@ -17,7 +17,7 @@ export type Post = keyof typeof POST_NAMEN;
 export type Aantal = 3 | 4 | 5;
 
 const KETENS: Record<number, Post[]> = {
-  // Met drie neemt de laatste speler het seinhuis en de pastorie samen.
+  // Met drie is er geen seinhuis: wat daar lag, ligt dan op de zolder en in de pastorie.
   3: ['zolder', 'wolwinkel', 'pastorie'],
   4: ['zolder', 'wolwinkel', 'seinhuis', 'pastorie'],
   5: ['molen', 'zolder', 'wolwinkel', 'seinhuis', 'pastorie'],
@@ -31,24 +31,12 @@ export function isAantal(n: unknown): n is Aantal {
   return n === 3 || n === 4 || n === 5;
 }
 
-/** Welke posten één speler bemant. Met drie doet de pastorie ook het seinhuis. */
-export function postenVan(keten: Post[], gekozen: Post): Post[] {
-  return keten.length === 3 && gekozen === 'pastorie' ? ['seinhuis', 'pastorie'] : [gekozen];
-}
-
-/** Wie in de keten staat voor een post: met drie zendt het seinhuis via de pastorie. */
-export function schakelVan(keten: Post[], post: Post): Post {
-  return keten.includes(post) ? post : 'pastorie';
-}
-
-/** Speelt deze post mee? De molen enkel met vijf, het seinhuis altijd (met drie via de pastorie). */
-export function speeltMee(keten: Post[], post: Post): boolean {
-  return keten.includes(post) || post === 'seinhuis';
-}
-
-/** Alle posten die meespelen, ook het seinhuis als dat bij de pastorie zit. */
-export function allePosten(keten: Post[]): Post[] {
-  return keten.flatMap(p => postenVan(keten, p));
+/**
+ * De post waar alles samenkomt: daar wordt in P7 gestempeld en ligt in P9 de landkaart.
+ * Dat is het seinhuis, en zonder seinhuis de pastorie.
+ */
+export function verzamelpost(aantal: Aantal): Post {
+  return aantal === 3 ? 'pastorie' : 'seinhuis';
 }
 
 export function isPost(waarde: string | null): waarde is Post {

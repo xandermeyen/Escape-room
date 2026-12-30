@@ -578,7 +578,7 @@ const en: PaginaWoordenboek = {
     'Enter your email address. You immediately get one link for everyone.',
   'luisterpost.spelen.stap-kop-2': 'Each choose a post',
   'luisterpost.spelen.stap-txt-2':
-    'The attic, the wool shop, the signal box, the rectory, and with five also the mill.',
+    'The attic, the wool shop or the rectory. With four you add the signal box, with five also the mill.',
   'luisterpost.spelen.stap-kop-3': 'Call each other',
   'luisterpost.spelen.stap-txt-3': 'One group call is enough. If you get stuck, there are hints.',
   'luisterpost.boek.label': 'Free · 3 to 5 players · from home',

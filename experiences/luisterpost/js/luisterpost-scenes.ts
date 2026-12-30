@@ -10,7 +10,7 @@ import { bouwDraad } from './luisterpost-draad.ts';
 import { bouwStemming, bouwWaarom, laadSlotAlvast } from './luisterpost-einde.ts';
 import { effect, klik, klop, spreekEens } from './luisterpost-geluid.ts';
 import type { HintKnop } from './luisterpost-hintblok.ts';
-import { KLOPPEN } from './luisterpost-inhoud.ts';
+import { kloppen } from './luisterpost-inhoud.ts';
 import { bouwAfspraak, bouwKamerScene } from './luisterpost-kamerscene.ts';
 import {
   bord,
@@ -26,7 +26,9 @@ import {
   DEUREN,
   FASE,
   KLIK_MS,
+  POST_NAMEN,
   praatDuur,
+  verzamelpost,
   vrijeDeur,
   zendVolgorde,
   type FaseNr,
@@ -36,7 +38,6 @@ import {
   lokaas,
   losOp,
   naamKlopt,
-  postNaam,
   spel,
   valStand,
   veld,
@@ -106,7 +107,7 @@ const deurIsJuist = (): boolean => Number(veld('deur')) === vrijeDeur(spel.code)
 function vertelOverDeDeur(): void {
   const gezonden = spel.keten
     .slice(0, -1)
-    .map(p => `${postNaam(p).toLowerCase()} ${spel.lampen[p]?.cijfer || 'niets'}`);
+    .map(p => `${POST_NAMEN[p].toLowerCase()} ${spel.lampen[p]?.cijfer || 'niets'}`);
   toonMelding(
     `Fons is buiten, langs ${DEUREN[vrijeDeur(spel.code) - 1]}.`,
     `Wat er langs de lampen ging: ${gezonden.join(', ')}. Pogingen: ${veld('deur-poging') || 1}.`,
@@ -140,7 +141,7 @@ export const SCENES: Record<SceneNr, Scene> = {
     bouw: hints => bouwKamerScene(hints, { werk: deuren }),
     hints: [{ puzzel: 'p1' }],
     opening: () => {
-      const ritme = KLOPPEN[spel.ik];
+      const ritme = kloppen(spel.aantal)[spel.ik];
       if (ritme) setTimeout(() => klop(ritme), VOOR_KLOP_MS);
     },
     isAf: () => isKlaar('p1'),
@@ -228,7 +229,7 @@ export const SCENES: Record<SceneNr, Scene> = {
       spreekEens('lokaas', spel.code);
       toonMelding(
         'Alle tekens zijn gestempeld.',
-        'Het seinhuis heeft ze allemaal. Dat gaat mee in het bericht.',
+        `${POST_NAMEN[verzamelpost(spel.aantal)]} heeft ze allemaal. Dat gaat mee in het bericht.`,
       );
     },
     volgOp: () => {

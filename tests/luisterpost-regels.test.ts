@@ -6,26 +6,24 @@ import {
   PRAAT_MS,
   RONDE_MS,
   ZWIJG_MS,
-  allePosten,
   burenVan,
   isGevaar,
   ketenVoor,
   leesReeks,
   nabijheid,
   nieuweFlitsen,
-  postenVan,
   praatDuur,
   reeksInWoorden,
   rondeStand,
-  schakelVan,
-  speeltMee,
   soldatenBij,
   stilteStand,
   telStemmen,
   valBewijst,
+  verzamelpost,
   vatSamen,
   vrijeDeur,
   zendVolgorde,
+  type Aantal,
 } from '../experiences/luisterpost/js/luisterpost-regels.ts';
 
 describe('lichtketen', () => {
@@ -126,13 +124,14 @@ describe('meting', () => {
   });
 });
 
-describe('drie spelers', () => {
-  it('de pastorie bemant ook het seinhuis, en zendt voor allebei', () => {
-    const keten = ketenVoor(3);
-    expect(postenVan(keten, 'pastorie')).toEqual(['seinhuis', 'pastorie']);
-    expect(schakelVan(keten, 'seinhuis')).toBe('pastorie');
-    expect(allePosten(keten)).toEqual(['zolder', 'wolwinkel', 'seinhuis', 'pastorie']);
-    expect(postenVan(ketenVoor(4), 'pastorie')).toEqual(['pastorie']);
+describe('verzamelpost', () => {
+  it('is het seinhuis, en met drie de pastorie, en speelt altijd mee', () => {
+    expect([3, 4, 5].map(n => verzamelpost(n as Aantal))).toEqual([
+      'pastorie',
+      'seinhuis',
+      'seinhuis',
+    ]);
+    for (const n of [3, 4, 5] as const) expect(ketenVoor(n)).toContain(verzamelpost(n));
   });
 });
 
@@ -209,12 +208,5 @@ describe('de stemming', () => {
     };
     expect(KEUZES).toContain(telStemmen(twee, 'pastorie'));
     expect(telStemmen(twee, 'pastorie')).not.toBe('dubbelspel');
-  });
-});
-
-describe('speeltMee', () => {
-  it('de molen enkel met vijf, het seinhuis altijd', () => {
-    expect([3, 4, 5].map(n => speeltMee(ketenVoor(n), 'molen'))).toEqual([false, false, true]);
-    expect([3, 4, 5].map(n => speeltMee(ketenVoor(n), 'seinhuis'))).toEqual([true, true, true]);
   });
 });

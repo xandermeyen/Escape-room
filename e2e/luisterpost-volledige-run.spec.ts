@@ -96,15 +96,14 @@ for (const aantal of [3, 4, 5]) {
     const spelers = [...paginas.values()];
     const eerste = spelers[0]!;
     const laatste = spelers.at(-1)!;
-    /** De pagina van een post; met drie zit het seinhuis achter een tabblad. */
-    const bij = async (post: string): Promise<Page> => {
-      const page = paginas.get(post) ?? paginas.get('pastorie')!;
-      const tab = page.locator(`[data-tab="${post}"]`);
-      if (await tab.count()) await tab.click();
-      return page;
-    };
-    const posten = aantal === 3 ? ['zolder', 'wolwinkel', 'seinhuis', 'pastorie'] : keten;
+    const bij = (post: string): Page => paginas.get(post)!;
+    // Zonder seinhuis zijn de soldaten en Juul bij de zolder, en de kaart in de pastorie.
+    const drie = aantal === 3;
+    const soldatenpost = drie ? 'zolder' : 'seinhuis';
+    const verzamelpost = drie ? 'pastorie' : 'seinhuis';
     await eerste.click('#btn-start');
+    // Iedereen heeft één huis, dus nergens tabbladen.
+    for (const page of spelers) await expect(page.locator('[data-tab]')).toHaveCount(0);
 
     // P0: de lamp, heen en terug.
     for (const page of spelers) await titel(page, 'De lamp');
@@ -117,14 +116,14 @@ for (const aantal of [3, 4, 5]) {
     for (const page of spelers) await titel(page, 'Wie klopt daar?');
     for (const [post, keuze] of [
       ['wolwinkel', 'open'],
-      ['seinhuis', 'open'],
+      [soldatenpost, 'open'],
       ['pastorie', 'open'],
     ] as const)
-      await (await bij(post)).click(`[data-kies="p1-${post}:${keuze}"]`);
+      await bij(post).click(`[data-kies="p1-${post}:${keuze}"]`);
     await eerste.click('#controle-p1');
     await expect(laatste.locator('.uitslag').first()).toContainText('Eén deur is verkeerd');
     await spoel(eerste, code, 16_000);
-    await (await bij('seinhuis')).click('[data-kies="p1-seinhuis:dicht"]');
+    await bij(soldatenpost).click(`[data-kies="p1-${soldatenpost}:dicht"]`);
     await eerste.click('#controle-p1');
 
     // Bezoek, en dan de eerste klik.
@@ -195,8 +194,7 @@ for (const aantal of [3, 4, 5]) {
       seinhuis: 'landkaart',
       pastorie: 'krant-links',
     };
-    for (const post of posten)
-      await (await bij(post)).click(`[data-kies="p4-${post}:${weg[post]}"]`);
+    for (const post of keten) await bij(post).click(`[data-kies="p4-${post}:${weg[post]}"]`);
     await eerste.click('#controle-p4');
 
     // P5: het bord. Elke post hangt zijn eigen regels op.
@@ -233,7 +231,7 @@ for (const aantal of [3, 4, 5]) {
     for (const page of spelers) await titel(page, 'Een trein zonder uur');
     for (const page of spelers) await page.click('#btn-klaar');
     for (const page of spelers) await titel(page, 'Niet praten.');
-    const seinhuis = paginas.get('seinhuis') ?? laatste;
+    const stempelaar = bij(verzamelpost);
     const tekens: Record<string, string> = {
       molen: 'maan',
       zolder: 'toren',
@@ -241,35 +239,35 @@ for (const aantal of [3, 4, 5]) {
       seinhuis: 'wiel',
       pastorie: 'ster',
     };
-    for (const post of posten) await seinhuis.selectOption(`[data-stempel="${post}"]`, 'gans');
-    await seinhuis.click('#btn-stempel');
+    for (const post of keten) await stempelaar.selectOption(`[data-stempel="${post}"]`, 'gans');
+    await stempelaar.click('#btn-stempel');
     await expect(eerste.locator('#melding')).toContainText('1 van de');
-    await seinhuis.click('#btn-stempel');
+    await stempelaar.click('#btn-stempel');
     await titel(eerste, 'Praten mag even.');
-    for (const post of posten)
-      await seinhuis.selectOption(`[data-stempel="${post}"]`, tekens[post]!);
-    await seinhuis.click('#btn-stempel');
+    for (const post of keten)
+      await stempelaar.selectOption(`[data-stempel="${post}"]`, tekens[post]!);
+    await stempelaar.click('#btn-stempel');
 
     // P8: het lokaas. Twee keer dezelfde plaats, dus de val bewijst niets.
     for (const page of spelers) await titel(page, 'Er is een lek');
     const vertel = async (post: string, plaats: string) => {
-      const page = await bij(post);
+      const page = bij(post);
       await page.click(`[data-plaats="${plaats}"]`);
       await page.click('#zeg-lokaas');
     };
     await vertel('wolwinkel', 'brug');
-    await vertel('seinhuis', 'brug');
+    await vertel(soldatenpost, 'brug');
     await vertel('pastorie', 'hoeve');
     for (const page of spelers) await titel(page, 'Waar en wanneer?');
     await spoel(eerste, code, 46_000);
     await expect(eerste.locator('.val')).toContainText('Dit bewijst niets');
     await eerste.click('text="Nieuwe berichten"');
     await vertel('wolwinkel', 'hoeve');
-    await vertel('seinhuis', 'brug');
+    await vertel(soldatenpost, 'brug');
     await vertel('pastorie', 'watertoren');
     await spoel(eerste, code, 46_000);
     await expect(laatste.locator('.val')).toContainText('De val is dichtgeklapt');
-    const zolder = await bij('zolder');
+    const zolder = bij('zolder');
     await zolder.click('[data-ding="raam"]');
     await expect(zolder.locator('.blad p')).toHaveText('Soldaten bij de hoeve. Ze zoeken iets.');
     if (vijf) {
@@ -277,8 +275,8 @@ for (const aantal of [3, 4, 5]) {
       await expect(eerste.locator('.blad p')).not.toContainText('Soldaten');
     }
 
-    // P9: de kaart in het seinhuis.
-    const kaart = await bij('seinhuis');
+    // P9: de kaart in het seinhuis, of met drie in de pastorie.
+    const kaart = bij(verzamelpost);
     await kaart.click('[data-stad="ravels"]');
     await kaart.selectOption('[data-veld="p9-uur"]', '2u00');
     await kaart.click('#controle-p9');
@@ -289,7 +287,7 @@ for (const aantal of [3, 4, 5]) {
       await titel(page, 'Voor jullie vertrekken');
       await expect(page.locator('.val')).toContainText('De val is dichtgeklapt');
     }
-    await expect((await bij('zolder')).locator('.blad p')).toHaveText(
+    await expect(bij('zolder').locator('.blad p')).toHaveText(
       'Soldaten bij de hoeve. Ze zoeken iets.',
     );
     await eerste.click('[data-kies="lek:godelieve"]');
