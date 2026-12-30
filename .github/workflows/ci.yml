@@ -1,13 +1,24 @@
 name: CI
 
+# Eén run per wijziging: een branch wordt gecontroleerd via zijn PR, main na het
+# mergen. De deploy (deploy.yml) wacht op de run van main.
 on:
   push:
-    branches: ['**']
+    branches: [main]
   pull_request:
+
+permissions:
+  contents: read
+
+# Een nieuwe push naar een PR stopt de oude run. Op main loopt een run altijd af.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   kwaliteit:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -50,6 +61,7 @@ jobs:
   rules:
     name: Firebase rules (emulator)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -77,9 +89,24 @@ jobs:
       - name: Rules testen tegen de emulator
         run: pnpm test:rules
 
-  e2e:
-    name: End-to-end (Playwright, twee spelers)
+  # Playwright verdeelt de testbestanden zelf over de delen, dus een nieuw
+  # testbestand draait vanzelf mee.
+  e2e-delen:
+    name: E2E ${{ matrix.naam }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      # Toon alle fouten, ook als een ander deel al faalde.
+      fail-fast: false
+      matrix:
+        include:
+          - naam: deel-1
+            commando: pnpm test:e2e --shard=1/2
+          - naam: deel-2
+            commando: pnpm test:e2e --shard=2/2
+          # Tegen de productiebuild in plaats van de devserver.
+          - naam: opmaak
+            commando: pnpm test:opmaak
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -101,16 +128,29 @@ jobs:
       - name: Chromium voor Playwright installeren
         run: pnpm exec playwright install --with-deps chromium
 
-      - name: E2E (Kamer 14, D.U.A., boeken)
-        run: pnpm test:e2e
-
-      - name: Opmaak van de productiebuild
-        run: pnpm test:opmaak
+      - name: Tests draaien
+        run: ${{ matrix.commando }}
 
       - name: Sporen bewaren bij een mislukte test
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-sporen
+          name: playwright-sporen-${{ matrix.naam }}
           path: test-results/
           retention-days: 7
+
+  # Vat de delen samen onder één vaste naam, zodat een verplichte check op GitHub
+  # niet verandert als de verdeling wijzigt.
+  e2e:
+    name: End-to-end (Playwright, twee spelers)
+    needs: e2e-delen
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Alle delen geslaagd?
+        env:
+          RESULTAAT: ${{ needs.e2e-delen.result }}
+        run: |
+          echo "Resultaat van de delen: $RESULTAAT"
+          [ "$RESULTAAT" = success ]

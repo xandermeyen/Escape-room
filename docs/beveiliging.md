@@ -138,11 +138,14 @@ Push naar `main`. De site deployt automatisch zodra de volledige CI geslaagd is.
 
 ### 5. Rules deployen
 
-Gebeurt automatisch: een push naar `main` die `firebase/database.rules.json`
-wijzigt, start de workflow "Firebase rules deployen". Die draait eerst de
-rules-tests tegen de emulator en deployt pas als ze slagen. Handmatig kan
-ook: **Actions > "Firebase rules deployen" > Run workflow** (bv. na een
-terugrol).
+Gebeurt automatisch bij elke deploy, na een geslaagde CI en vlak voor de site.
+De workflow "Firebase rules deployen" draait eerst de rules-tests tegen de
+emulator. Mislukt dat of de rules-deploy, dan blijft ook de oude site staan.
+Handmatig kan ook, enkel vanaf `main`: **Actions > "Firebase rules deployen" >
+Run workflow** (bv. na een terugrol).
+
+Wijzig de rules altijd in `firebase/database.rules.json`: wat je in de
+Firebase-console aanpast, wordt bij de volgende deploy overschreven.
 
 ### 6. Testen
 

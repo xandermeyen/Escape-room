@@ -178,10 +178,10 @@ De screenshots in deze README, de promotiebeelden in `docs/promo/` en het deelbe
 homepage maak je opnieuw met `pnpm screenshots`. Dat speelt een verse sessie tegen de nep-Firebase, zonder echte data en
 zonder oplossingen in beeld.
 
-CI draait de controles en tests bij elke push. Op `main` deployt de site pas naar GitHub Pages
-als de volledige CI (kwaliteit, rules-tests en e2e) geslaagd is. Wijzigen de database-rules,
-dan test en deployt de workflow "Firebase rules deployen" ze automatisch. Elk uur controleert
-een rookproef of spelers op de live site nog kunnen inloggen.
+CI draait de controles en tests bij elke PR en opnieuw na het mergen naar `main`. Pas als de
+volledige CI (kwaliteit, rules-tests en e2e) geslaagd is, gaan eerst de database-rules live en
+daarna de site op GitHub Pages. Elk uur controleert een rookproef of spelers op de live site nog
+kunnen inloggen.
 
 ## Lighthouse
 

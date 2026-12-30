@@ -2,9 +2,13 @@ name: Firebase rules deployen
 
 # Zet firebase/database.rules.json live.
 #
-# - Automatisch bij een push naar main die de rules wijzigt, zodat code en rules
-#   niet uit elkaar lopen (bv. een nieuwe puzzel die de rules eerst moeten toelaten).
+# - Automatisch als stap van deploy.yml: na een geslaagde CI op main en vlak voor de
+#   site, zodat code en rules niet uit elkaar lopen (bv. een nieuwe puzzel die de
+#   rules eerst moeten toelaten). Dat gebeurt bij elke deploy, ook als de rules niet
+#   wijzigden: dezelfde rules opnieuw zetten verandert niets.
 # - Handmatig via "Run workflow" (Actions-tab), bv. na een terugrol.
+#
+# De repo is de bron: een wijziging in de Firebase-console wordt overschreven.
 #
 # Er wordt pas gedeployed als de rules-tests tegen de emulator slagen.
 #
@@ -18,12 +22,16 @@ name: Firebase rules deployen
 # de aanbevolen manier. De oude --token methode is in firebase-tools v14 verwijderd.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'firebase/database.rules.json'
-      - 'firebase.json'
+  workflow_call:
+    secrets:
+      FIREBASE_SERVICE_ACCOUNT:
+        required: true
+      VITE_FIREBASE_PROJECT_ID:
+        required: true
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 # Nooit twee deploys door elkaar.
 concurrency:
@@ -39,9 +47,13 @@ jobs:
   test-rules:
     name: Rules testen (emulator)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          # Vanuit deploy.yml: exact de commit die CI goedkeurde
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - name: pnpm installeren
         uses: pnpm/action-setup@v6
@@ -69,10 +81,16 @@ jobs:
   deploy-rules:
     name: Rules deployen
     needs: test-rules
+    # Nooit rules van een andere branch live zetten, ook niet handmatig.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          # Vanuit deploy.yml: exact de commit die CI goedkeurde
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - name: Node.js instellen
         uses: actions/setup-node@v6
@@ -85,11 +103,12 @@ jobs:
           # Via een variabele, niet rechtstreeks in het script: zo breekt een ' in
           # de JSON het commando niet en komt de sleutel niet in de shellcode.
           SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
         run: |
           printf '%s' "$SERVICE_ACCOUNT" > "$GOOGLE_APPLICATION_CREDENTIALS"
           npx --yes "$FIREBASE_TOOLS" deploy \
             --only database \
-            --project ${{ secrets.VITE_FIREBASE_PROJECT_ID }} \
+            --project "$PROJECT_ID" \
             --non-interactive
 
       - name: Service-account-bestand opruimen
