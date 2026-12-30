@@ -673,7 +673,7 @@ const en: PaginaWoordenboek = {
   'privacy.sectie-donker.meta-value': 'Xander Meyen - Bureau X',
   'privacy.sectie-donker.meta-label-2': 'Contact',
   'privacy.sectie-donker.meta-label-3': 'Last updated',
-  'privacy.sectie-donker.meta-value-2': '26 December 2026',
+  'privacy.sectie-donker.meta-value-2': '30 December 2026',
   'privacy.sectie-donker.meta-label-4': 'Legal basis',
   'privacy.sectie-donker.meta-value-3': 'GDPR - art. 6.1.a, 6.1.b and 6.1.f',
   'privacy.sectie-donker.artikel-nummer': 'Introduction',
@@ -742,7 +742,7 @@ const en: PaginaWoordenboek = {
   'privacy.sectie-donker.td-17': 'Google Analytics',
   'privacy.sectie-donker.td-18': 'Cookies at most 2 years, statistics at most 14 months',
   'privacy.sectie-donker.mt-3-2':
-    'After that, the data is deleted. You can always ask us to delete your data sooner, see article 8.',
+    'After that, the data is deleted. You can always ask us to delete your data sooner, see article 8. Game data and reviews that we delete remain in an encrypted backup for at most 30 more days. For game data, that time is already included in the 12 months.',
   'privacy.sectie-donker.artikel-nummer-7': 'Article 6',
   'privacy.sectie-donker.artikel-titel-7': 'Processors',
   'privacy.sectie-donker.p-8':
@@ -753,18 +753,22 @@ const en: PaginaWoordenboek = {
     '<strong>Combell</strong> (Combell nv, Belgium): sends the confirmation emails with the game links from info@bureau-x.be.',
   'privacy.sectie-donker.li-18':
     '<strong>Google Firebase</strong> (Google): stores the game data, session progress and reviews. The database is in the europe-west1 region (Belgium). For the game you get an anonymous user ID through Firebase Authentication.',
+  'privacy.sectie-donker.li-github':
+    '<strong>GitHub</strong> (GitHub Inc., Microsoft group): stores encrypted backups of the game database, containing the game data, session progress and reviews. They cannot be read without our password.',
   'privacy.sectie-donker.li-19':
     '<strong>Sentry</strong> (Functional Software Inc.): technical error reports, stored on servers in the EU (Germany).',
   'privacy.sectie-donker.li-20':
     '<strong>Google Analytics 4</strong> (Google Ireland Ltd.): only with your consent, see article 9.',
   'privacy.sectie-donker.recaptcha-melding':
     'To prevent misuse of the game database, <strong>Google reCAPTCHA</strong> (through Firebase App Check) checks whether a request comes from a real visitor of this site. For this, Google processes technical data about your browser and device; Google’s <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="link-accent">privacy policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" class="link-accent">terms of service</a> apply.',
+  'privacy.sectie-donker.p-github':
+    'This site is hosted on <strong>GitHub Pages</strong>. On every visit, GitHub stores your IP address to keep the service secure. GitHub does this itself, and we do not get to see those addresses. You can read more in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer" class="link-accent">GitHub’s privacy statement</a>.',
   'privacy.sectie-donker.p-9':
     'The fonts on this site are loaded locally, not through Google Fonts. As a result, your IP address is not sent to Google when a page loads.',
   'privacy.sectie-donker.artikel-nummer-8': 'Article 7',
   'privacy.sectie-donker.artikel-titel-8': 'Transfers outside the European Union',
   'privacy.sectie-donker.p-10':
-    'Sentry and Google are (partly) American companies. As a result, data may end up in the United States. This only happens with appropriate safeguards: on the basis of the EU-US Data Privacy Framework or the standard contractual clauses of the European Commission.',
+    'Sentry, Google and GitHub are (partly) American companies. As a result, data may end up in the United States. This only happens with appropriate safeguards: on the basis of the EU-US Data Privacy Framework or the standard contractual clauses of the European Commission.',
   'privacy.sectie-donker.artikel-nummer-9': 'Article 8',
   'privacy.sectie-donker.artikel-titel-9': 'Your rights as a data subject',
   'privacy.sectie-donker.p-11':

@@ -1,0 +1,70 @@
+name: Back-up en opruimen
+
+# Elke zondag: een versleutelde kopie van de hele database, 30 dagen bewaard als
+# artifact. Daarna de oude sessies, want de privacypagina belooft dat speldata
+# maximaal 12 maanden blijft. Mislukt de back-up, dan wordt er niets opgeruimd.
+# Zie "Back-up en opruimen" in docs/beveiliging.md.
+#
+# De repo is openbaar: artifacts en logs dus ook. Upload enkel het .bxb-bestand.
+#
+# Vereiste repository-secrets:
+#   BACKUP_WACHTWOORD           -> minstens 16 tekens, bewaar het ook elders
+#   FIREBASE_SERVICE_ACCOUNT    -> bestaat al (deploy-rules.yml)
+#   VITE_FIREBASE_DATABASE_URL  -> bestaat al (deploy.yml)
+#
+# Repository-variabele:
+#   OPRUIMEN = echt             -> pas dan worden oude sessies echt verwijderd.
+#                                  Zonder die variabele telt de stap enkel.
+#
+# Let op: GitHub zet geplande workflows uit na 60 dagen zonder activiteit in de
+# repo. Je krijgt daar vooraf een mail over; één klik op "Enable" volstaat.
+
+on:
+  schedule:
+    - cron: '23 3 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Bewust geen pnpm install: de scripts gebruiken enkel Node zelf.
+      - name: Node.js instellen
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Back-up maken en versleutelen
+        env:
+          BACKUP_WACHTWOORD: ${{ secrets.BACKUP_WACHTWOORD }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          VITE_FIREBASE_DATABASE_URL: ${{ secrets.VITE_FIREBASE_DATABASE_URL }}
+        run: node --experimental-strip-types scripts/backup.ts maak
+
+      - name: Back-up bewaren
+        uses: actions/upload-artifact@v7
+        with:
+          name: backup
+          path: backup/bureau-x.bxb
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Oude sessies opruimen
+        env:
+          OPRUIMEN: ${{ vars.OPRUIMEN }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          VITE_FIREBASE_DATABASE_URL: ${{ secrets.VITE_FIREBASE_DATABASE_URL }}
+        run: node --experimental-strip-types scripts/opruimen.ts

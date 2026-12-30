@@ -27,6 +27,10 @@ Thumbs.db
 *.p12
 *.pfx
 
+# Back-ups van de database (scripts/backup.ts), ook geopende
+/backup/
+*.bxb
+
 # Firebase CLI-cache en logs van de emulator
 .firebase/
 *-debug.log

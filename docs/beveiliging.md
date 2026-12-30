@@ -191,6 +191,41 @@ en registreer dat token onder _App Check > Apps > Debugtokens beheren_.
   een nieuwe fout, ook bij een mislukte anonieme login (tag
   `context: anonieme-login`).
 
+## Back-up en opruimen
+
+De workflow **"Back-up en opruimen"** (`.github/workflows/backup.yml`) draait elke zondag en
+kan ook handmatig via **Actions > Run workflow**.
+
+1. **Back-up** (`scripts/backup.ts`): de hele database, versleuteld met het secret
+   `BACKUP_WACHTWOORD` (minstens 16 tekens). Hij staat 30 dagen als artifact bij de run. De
+   repo is openbaar, dus iedereen met een GitHub-account kan het bestand downloaden: het
+   wachtwoord is de enige bescherming. Bewaar het ook in een wachtwoordbeheerder, want
+   zonder is elke back-up waardeloos.
+2. **Opruimen** (`scripts/opruimen.ts`): sessies waar 325 dagen niets gebeurde. Met de
+   back-ups erbij blijft speldata zo onder de 12 maanden van de privacypagina. Demo's en
+   sessies zonder bruikbare datum blijven staan.
+
+Opruimen **telt enkel**, tot de repository-variabele `OPRUIMEN` op `echt` staat (**Settings >
+Secrets and variables > Actions > Variables**). Weg is weg: na 30 dagen is er ook geen back-up
+meer. Zijn het er verdacht veel in één keer, dan stopt het script met een fout.
+
+De percentages op het eindscherm ("sneller dan X% van de groepen") worden berekend uit de
+sessies die er nog zijn. Na het opruimen tellen oude groepen dus niet meer mee.
+
+**Niet inbegrepen:** boekingsgegevens (namen, e-mailadressen) staan niet in Firebase maar in de
+mailbox en in de geschiedenis van Make. Die moet je zelf wissen, binnen 3 maanden na de speeldatum.
+
+### Een back-up terugzetten
+
+1. **Actions > Back-up en opruimen**, open een run en download het artifact `backup`. Pak de
+   zip uit.
+2. `pnpm backup:open pad/naar/bureau-x.bxb` vraagt het wachtwoord en schrijft
+   `backup/bureau-x.json` (staat in `.gitignore`).
+3. Zet enkel terug wat je mist. **Import JSON** in de Firebase-console **vervangt de hele
+   knoop** waar je op staat: importeer nooit op de root, maar ga eerst naar de knoop zelf (bv.
+   `sessions/<code>`) en gebruik een bestand met enkel dat stuk.
+4. Verwijder `backup/bureau-x.json`.
+
 ## Rules testen
 
 Automatisch, tegen de Realtime Database-emulator:
