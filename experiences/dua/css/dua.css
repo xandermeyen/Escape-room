@@ -288,6 +288,25 @@ html[lang='en'] .stuk.klaar:not(.ingeklapt)::after {
   padding-left: 10px;
   border-left: 3px solid var(--d-rood);
 }
+.wacht-andere p {
+  margin: 0 0 10px;
+}
+.wacht-link {
+  font-family: 'Courier New', monospace;
+  overflow-wrap: anywhere;
+}
+.wacht-knoppen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.wacht-knoppen .d-knop {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
 
 .hintje {
   font-size: 12px;

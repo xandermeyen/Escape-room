@@ -40,7 +40,7 @@
         },
         "spelers": {
           "$rol": {
-            ".write": "auth != null && root.child('sessions').child($sessie).child('aangemaakt').exists() && ((!data.exists() && newData.val() === 'bezet') || (data.exists() && !newData.exists() && root.child('sessions').child($sessie).child('ervaringsId').val() === 'luisterpost' && root.child('sessions').child($sessie).child('luisterpost').child('fase').child('nr').val() === 0))",
+            ".write": "auth != null && root.child('sessions').child($sessie).child('aangemaakt').exists() && ((!data.exists() && newData.val() === 'bezet') || (data.exists() && !newData.exists() && ((root.child('sessions').child($sessie).child('ervaringsId').val() === 'luisterpost' && root.child('sessions').child($sessie).child('luisterpost').child('fase').child('nr').val() === 0) || (root.child('sessions').child($sessie).child('ervaringsId').val() === 'kamer-14' && !root.child('sessions').child($sessie).child('timerGestart').exists()))))",
             ".validate": "$rol.matches(/^[a-z]{1,16}$/) && newData.isString() && newData.val().length <= 16"
           }
         },

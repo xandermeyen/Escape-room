@@ -383,3 +383,36 @@ export function luisterNaarRollen(
     callback(snapshot.val() || {});
   });
 }
+
+/**
+ * laatRolLos: geeft de eigen rol weer vrij, zolang het spel niet gestart is (de rules
+ * weigeren het daarna). Geeft false terug als dat niet lukte.
+ */
+export async function laatRolLos(sessieCode: string, rol: string): Promise<boolean> {
+  await authReady;
+  try {
+    await set(ref(db, `sessions/${sessieCode}/spelers/${rol}`), null);
+    return true;
+  } catch (err) {
+    console.warn('Rol vrijgeven mislukt:', err);
+    return false;
+  }
+}
+
+/** Roept `callback` op zodra de klok van de sessie loopt (meteen als ze al liep). */
+export function luisterNaarStart(sessieCode: string, callback: () => void): () => void {
+  return onValue(ref(db, `sessions/${sessieCode}/timerGestart`), snapshot => {
+    if (snapshot.exists()) callback();
+  });
+}
+
+/** Wat de lobby over een andere sessie moet weten: welk spel, en wie er al zit. */
+export async function haalLobbyStand(
+  sessieCode: string,
+): Promise<{ ervaringsId: string | null; rollen: SpelersStatus }> {
+  const [ervaring, spelers] = await Promise.all([
+    get(ref(db, `sessions/${sessieCode}/ervaringsId`)),
+    get(ref(db, `sessions/${sessieCode}/spelers`)),
+  ]);
+  return { ervaringsId: ervaring.val() ?? null, rollen: spelers.val() || {} };
+}

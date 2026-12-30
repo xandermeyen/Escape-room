@@ -219,6 +219,72 @@
       </div>
     </div>
 
+    <!-- STAP 4: WACHTEN OP DE ANDERE SPELER (zie js/wachten.ts) -->
+    <div id="scherm-wacht" class="scherm">
+      <div class="container-smal">
+        <p id="wacht-status" class="visually-hidden" role="status"></p>
+
+        <div id="wacht-alleen">
+          <h2 class="game-subtitel">Wachten op <span id="wacht-ander"></span></h2>
+          <p>
+            Is je medespeler nog niet binnen? Stuur deze link door. De klok start pas als jullie er
+            allebei zijn.
+          </p>
+          <p id="wacht-link" class="wacht-link"></p>
+          <div class="wacht-knoppen">
+            <button type="button" id="wacht-kopieer" class="btn btn-game">Kopieer de link</button>
+            <a
+              id="wacht-whatsapp"
+              class="btn btn-game"
+              href="https://wa.me/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Stuur via WhatsApp</a
+            >
+          </div>
+
+          <form id="wacht-overstap" class="wacht-apart" novalidate>
+            <h3>Zie je medespeler ook een wachtscherm?</h3>
+            <p>
+              Dan zitten jullie elk in een andere sessie. Spreek af wie overstapt. Die vult hier de
+              code van de ander in, de ander blijft gewoon wachten.
+            </p>
+            <p>Jouw code: <strong id="wacht-code"></strong></p>
+            <label for="wacht-andere-code">Code van je medespeler</label>
+            <div class="wacht-knoppen">
+              <input
+                type="text"
+                id="wacht-andere-code"
+                class="wacht-invoer"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+              />
+              <button type="submit" id="wacht-stap-over" class="btn btn-game">Stap over</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="wacht-klaar" hidden>
+          <h2 class="game-subtitel">Jullie zijn allebei binnen</h2>
+          <p>
+            Bellen jullie al met elkaar? Eén van jullie klikt op start. Dan gaat het spel bij jullie
+            allebei open en beginnen de 60 minuten.
+          </p>
+          <button type="button" id="btn-start" class="btn btn-game btn-lg">
+            Iedereen is er, start
+          </button>
+        </div>
+
+        <p id="wacht-fout" class="wacht-fout verborgen" role="alert"></p>
+        <p class="wacht-los">
+          <button type="button" id="wacht-los" class="btn-terug">
+            Andere rol kiezen of verder op een ander toestel
+          </button>
+        </p>
+      </div>
+    </div>
+
     <script type="module" src="js/lobby.ts"></script>
     <script type="module" src="/shared/js/bootstrap.ts"></script>
   </body>

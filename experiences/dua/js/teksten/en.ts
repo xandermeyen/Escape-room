@@ -21,6 +21,10 @@ export const en: DuaTeksten = {
     straf: 'The police nearly stepped in. You went into hiding: 5 MINUTES lost.',
     andereAfwezig:
       'Nobody has arrived in {era} yet. Send your teammate the session code {sessie} and call each other. The clock only starts after the handshake.',
+    andereApart:
+      'Does your teammate see a message like this too? Then you are each in a different session. Agree who opens the other one’s link. The other just keeps waiting.',
+    kopieerLink: 'Copy the link',
+    stuurWhatsapp: 'Send via WhatsApp',
     stukOpen: 'Look again',
     stukDicht: 'Fold away',
     geluidAan: '♪ on',

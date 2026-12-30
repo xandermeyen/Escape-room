@@ -57,6 +57,16 @@ export interface RolConfig {
   naam: string;
 }
 
+/** Wat een wachtscherm nodig heeft om de speler verder of terug te sturen. */
+export interface WachtContext {
+  code: string;
+  rol: string;
+  /** Naar de spelerpagina. */
+  naarSpel: () => void;
+  /** Terug naar de rolkeuze, eventueel in een andere sessie (daar meteen `rol` claimen). */
+  naarRolkeuze: (over?: { code: string; rol: string }) => void;
+}
+
 export interface LobbyConfig {
   rollen: Record<string, RolConfig>;
   /** Voeg &rol= toe aan de spelerpagina-URL (D.U.A.). */
@@ -68,9 +78,18 @@ export interface LobbyConfig {
    * blokkeren, of null om door te laten. `spelers` is de live rolstatus.
    */
   magClaimen?: (rol: string, spelers: Record<string, string>) => string | null;
+  /**
+   * Scherm tussen rolkeuze en spel (#scherm-wacht), voor een spel dat pas mag starten
+   * als iedereen er is. Zonder dit gaat een speler meteen door.
+   */
+  wacht?: (ctx: WachtContext) => void;
 }
 
 const ROL_OPSLAG_PREFIX = 'bureaux-rol-';
+// Per tabblad: wie even naar WhatsApp gaat en een herladen pagina terugkrijgt, komt zo
+// weer op het wachtscherm. Niet in localStorage, want twee tabbladen in één browser
+// kunnen elk een andere rol spelen.
+const WACHT_OPSLAG_PREFIX = 'bureaux-wacht-';
 
 export function initLobby(config: LobbyConfig): void {
   const rolNamen = Object.keys(config.rollen);
@@ -159,7 +178,7 @@ export function initLobby(config: LobbyConfig): void {
       knop.className = 'rol-hervat-knop';
       knop.textContent = teksten().lobbyVerder;
       knop.addEventListener('click', () => {
-        naarSpelerPagina(eerderGekozen, code);
+        betreed(eerderGekozen, code);
       });
 
       banner.appendChild(tekst);
@@ -174,6 +193,44 @@ export function initLobby(config: LobbyConfig): void {
     if (!rolConfig) return;
     const rolParam = config.metRolParam ? `&rol=${encodeURIComponent(rol)}` : '';
     window.location.href = `${rolConfig.pagina}?sessie=${encodeURIComponent(code)}${rolParam}`;
+  }
+
+  // ── Naar het spel, langs het wachtscherm als het spel er een heeft ──
+  function betreed(rol: string, code: string): void {
+    if (!config.wacht) {
+      naarSpelerPagina(rol, code);
+      return;
+    }
+    sessionStorage.setItem(WACHT_OPSLAG_PREFIX + code, rol);
+    history.replaceState(history.state, '', `?sessie=${encodeURIComponent(code)}`);
+    toonScherm('scherm-wacht');
+    config.wacht({
+      code,
+      rol,
+      naarSpel: () => {
+        sessionStorage.removeItem(WACHT_OPSLAG_PREFIX + code);
+        naarSpelerPagina(rol, code);
+      },
+      naarRolkeuze: over => {
+        sessionStorage.removeItem(WACHT_OPSLAG_PREFIX + code);
+        localStorage.removeItem(ROL_OPSLAG_PREFIX + code);
+        document.getElementById('rol-hervat')?.remove();
+        if (over) {
+          sessionStorage.setItem('sessieCode', over.code);
+          history.replaceState(history.state, '', `?sessie=${encodeURIComponent(over.code)}`);
+          void markeerGeopend(over.code);
+        }
+        toonScherm('scherm-rol');
+        if (over) void kiesRol(over.rol);
+      },
+    });
+  }
+
+  /** Stond dit tabblad op het wachtscherm toen het herlaadde? Dan meteen terug daarheen. */
+  function hervatWachten(): void {
+    if (!config.wacht || !urlSessie) return;
+    const rol = sessionStorage.getItem(WACHT_OPSLAG_PREFIX + urlSessie);
+    if (rol && config.rollen[rol]) betreed(rol, urlSessie);
   }
 
   // ── Sessiecode valideren ──
@@ -265,7 +322,7 @@ export function initLobby(config: LobbyConfig): void {
       const succes = await claimRol(code, rol);
       if (succes) {
         localStorage.setItem(ROL_OPSLAG_PREFIX + code, rol);
-        naarSpelerPagina(rol, code);
+        betreed(rol, code);
       } else {
         toonRolFout(teksten().lobbyRolBezet);
       }
@@ -312,4 +369,6 @@ export function initLobby(config: LobbyConfig): void {
     }
     toonScherm('scherm-code');
   });
+
+  hervatWachten();
 }
