@@ -70,7 +70,8 @@ export function koppelServerTijd(): Promise<void> {
   offsetKlaar = new Promise<void>(resolve => {
     const noodUitgang = setTimeout(resolve, 3000);
     onValue(ref(db, '.info/serverTimeOffset'), snap => {
-      serverOffsetMs = typeof snap.val() === 'number' ? snap.val() : 0;
+      const offset: unknown = snap.val();
+      serverOffsetMs = typeof offset === 'number' ? offset : 0;
       clearTimeout(noodUitgang);
       resolve();
     });
@@ -124,7 +125,7 @@ async function leesOfZetStartTijd(sessieCode: string): Promise<number | null> {
 
   // Lees de (eventueel net aangemaakte) starttijd
   const startSnapshot = await get(timerRef);
-  const startTijd: number | null = startSnapshot.val();
+  const startTijd: unknown = startSnapshot.val();
   return typeof startTijd === 'number' ? startTijd : null;
 }
 

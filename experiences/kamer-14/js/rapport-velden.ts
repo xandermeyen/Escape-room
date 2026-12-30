@@ -8,6 +8,7 @@
  */
 import { EINDES, isKeuze, type EindeId } from './eindes.ts';
 import { escHtml } from '../../../shared/js/utils.ts';
+import type { SessieData, SessieRapport } from '../../../shared/js/sessiedata.ts';
 
 export const RAPPORT_VELDEN = ['bestemming', 'wie', 'vervoer', 'tijdstip'] as const;
 export type RapportVeld = (typeof RAPPORT_VELDEN)[number];
@@ -24,16 +25,6 @@ export function isRapportVeld(waarde: unknown): waarde is RapportVeld {
   return typeof waarde === 'string' && (RAPPORT_VELDEN as readonly string[]).includes(waarde);
 }
 
-interface RapportDeel {
-  ingediend?: unknown;
-  fouten?: unknown;
-  foutVelden?: unknown;
-  inhoud?: { conclusie?: unknown };
-}
-
-const rapportVan = (data: Record<string, unknown>): RapportDeel =>
-  (data.rapport as RapportDeel | undefined) ?? {};
-
 /** "tijdstip,wie" → ['tijdstip', 'wie']. Onbekende namen vallen weg. */
 export function leesVelden(tekst: unknown): RapportVeld[] {
   if (typeof tekst !== 'string') return [];
@@ -42,38 +33,35 @@ export function leesVelden(tekst: unknown): RapportVeld[] {
 
 /** Foute vragen bij poging `poging` (1 of 2) van dit rapport. */
 export function foutVeldenBijPoging(
-  rapport: { foutVelden?: unknown } | undefined,
+  rapport: Pick<SessieRapport, 'foutVelden'> | undefined,
   poging: number,
 ): RapportVeld[] {
-  const alle = rapport?.foutVelden as Record<string, unknown> | undefined;
-  return leesVelden(alle?.[String(poging)]);
+  return leesVelden(rapport?.foutVelden?.[String(poging)]);
 }
 
 /** Alle foute vragen van een sessie, per poging na elkaar. */
-export function foutVeldenVanSessie(data: Record<string, unknown>): RapportVeld[][] {
-  const rapport = rapportVan(data);
-  return [1, 2].map(p => foutVeldenBijPoging(rapport, p)).filter(v => v.length > 0);
+export function foutVeldenVanSessie(data: SessieData): RapportVeld[][] {
+  return [1, 2].map(p => foutVeldenBijPoging(data.rapport, p)).filter(v => v.length > 0);
 }
 
 /**
  * Welk einde kreeg deze sessie? Ingediend: de keuze in het rapport.
  * Twee keer fout: vermist. Anders (nog) geen einde.
  */
-export function eindeVanSessie(data: Record<string, unknown>): EindeId | null {
-  const rapport = rapportVan(data);
-  if (rapport.ingediend === true) {
+export function eindeVanSessie(data: SessieData): EindeId | null {
+  const { rapport } = data;
+  if (rapport?.ingediend) {
     const keuze = rapport.inhoud?.conclusie;
     return isKeuze(keuze) ? keuze : 'morgen';
   }
-  const fouten = typeof rapport.fouten === 'number' ? rapport.fouten : 0;
-  return fouten >= 2 ? 'vermist' : null;
+  return (rapport?.fouten ?? 0) >= 2 ? 'vermist' : null;
 }
 
 /**
  * Compact onder de rapportbadge: "4 fouten", uitklapbaar naar de foute
  * vragen per poging. Met <details>, zodat het ook met het toetsenbord werkt.
  */
-export function foutVeldenDetailsHtml(data: Record<string, unknown>): string {
+export function foutVeldenDetailsHtml(data: SessieData): string {
   const pogingen = foutVeldenVanSessie(data);
   if (pogingen.length === 0) return '';
   const totaal = pogingen.reduce((som, v) => som + v.length, 0);
@@ -93,8 +81,8 @@ const EINDE_VOLGORDE: EindeId[] = ['alles', 'morgen', 'niets', 'vermist'];
  * (ook wie het einde "Vermist" kreeg, want die losten alle puzzels op),
  * welk einde ze kregen en bij welke vragen van het rapport ze fout gingen.
  */
-export function rapportOverzichtHtml(sessies: Record<string, unknown>[]): string {
-  const gestart = sessies.filter(d => typeof d.timerGestart === 'number').length;
+export function rapportOverzichtHtml(sessies: SessieData[]): string {
+  const gestart = sessies.filter(d => d.timerGestart !== undefined).length;
   const eindes = new Map<EindeId, number>();
   for (const d of sessies) {
     const einde = eindeVanSessie(d);

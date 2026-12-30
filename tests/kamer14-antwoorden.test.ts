@@ -121,6 +121,8 @@ describe('broncode', () => {
       '../experiences/kamer-14/js/speler-a.ts',
       '../experiences/kamer-14/js/speler-b.ts',
       '../experiences/kamer-14/js/kamer14-speler.ts',
+      '../experiences/kamer-14/js/kamer14-puzzels.ts',
+      '../experiences/kamer-14/js/kamer14-geluid.ts',
     ];
     // De vaste schrijfwijzen; losse cijfers zoals een uur staan ook gewoon elders in de code.
     const verboden = ['p0', 'p1', 'p2', 'p4', 'p5', 'bestemming'].map(p =>

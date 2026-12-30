@@ -1,8 +1,11 @@
 /**
- * lobby-ui.ts — gedeelde lobbyflow voor beide experiences.
+ * lobby-ui.ts: gedeelde lobbyflow van Kamer 14 en D.U.A.
  * De rolset, de doelpagina's en experience-specifieke stappen (bv. initDua)
- * komen binnen via `LobbyConfig`; de rest van de flow — code valideren,
- * rollen live tonen, claimen, terugkeer-banner — is identiek en leeft hier.
+ * komen binnen via `LobbyConfig`. De rest van de flow is voor elk spel dezelfde: code
+ * nakijken, rollen live tonen, claimen en na een herlaad verdergaan.
+ *
+ * Wat er op het scherm komt staat in lobby-schermen.ts, wat de browser onthoudt in
+ * lobby-opslag.ts.
  */
 import { isDemoCode } from './demo.ts';
 import { toonRecaptchaMeldingen } from './app-check-status.ts';
@@ -16,39 +19,23 @@ import {
   luisterNaarRollen,
 } from './session.ts';
 import { teksten } from './i18n.ts';
-
-/** Wisselt het actieve .scherm naar `id` en scrollt naar boven. */
-export function activeerScherm(id: string): void {
-  document.querySelectorAll('.scherm').forEach(s => s.classList.remove('actief'));
-  document.getElementById(id)?.classList.add('actief');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-/** Houdt de speler op het rolscherm bij gebruik van de browserterugknop. */
-export function bewaakRolScherm(): void {
-  window.addEventListener('popstate', () => {
-    if (document.querySelector('.scherm.actief')?.id === 'scherm-rol') {
-      history.pushState({ scherm: 'rol' }, '');
-    }
-  });
-}
-
-/** Koppelt het sessiecode-invoerveld: fout wissen bij typen, Enter = valideren. */
-export function koppelCodeInvoer(valideer: () => void): void {
-  const input = document.getElementById('sessieCodeInput') as HTMLInputElement | null;
-  if (!input) return;
-  input.addEventListener('input', () => {
-    input.classList.remove('invoer-fout');
-    document.querySelector('#scherm-code .code-fout')?.classList.add('verborgen');
-  });
-  input.addEventListener('keydown', (e: KeyboardEvent) => {
-    if (e.key === 'Enter') valideer();
-  });
-}
-
-// ─────────────────────────────────────────────
-// Volledige lobbyflow
-// ─────────────────────────────────────────────
+import { gekozenRol, huidigeCode, wachtendeRol } from './lobby-opslag.ts';
+import {
+  activeerScherm,
+  bewaakRolScherm,
+  koppelCodeInvoer,
+  leesCodeVeld,
+  tekenRol,
+  toonCodeFout,
+  toonHervatBanner,
+  toonRolFout,
+  vulCodeVeld,
+  wisCodeFout,
+  wisHervatBanner,
+  wisRolFout,
+  zetCodeKnopBezig,
+  zetRolLadend,
+} from './lobby-schermen.ts';
 
 export interface RolConfig {
   /** Doelpagina van de rol, bv. 'speler-a.html'. */
@@ -85,109 +72,65 @@ export interface LobbyConfig {
   wacht?: (ctx: WachtContext) => void;
 }
 
-const ROL_OPSLAG_PREFIX = 'bureaux-rol-';
-// Per tabblad: wie even naar WhatsApp gaat en een herladen pagina terugkrijgt, komt zo
-// weer op het wachtscherm. Niet in localStorage, want twee tabbladen in één browser
-// kunnen elk een andere rol spelen.
-const WACHT_OPSLAG_PREFIX = 'bureaux-wacht-';
+/** Zet de code in het adres, zodat herladen en doorsturen in dezelfde sessie uitkomen. */
+function zetCodeInAdres(code: string): void {
+  history.replaceState(history.state, '', `?sessie=${encodeURIComponent(code)}`);
+}
+
+function codeUitAdres(): string | null {
+  const ruw = new URLSearchParams(window.location.search).get('sessie');
+  return ruw ? normaliseerSessieCode(ruw) : null;
+}
+
+/** Houdt de rolkaarten bij zolang het rolscherm open is. */
+function maakRolVolger(rollen: string[], bijKeuze: (rol: string) => void) {
+  let stopLuisteren: (() => void) | null = null;
+  let spelers: Record<string, string> = {};
+
+  function stop(): void {
+    stopLuisteren?.();
+    stopLuisteren = null;
+  }
+
+  function start(code: string): void {
+    stop();
+    // In demomodus is elke rol altijd vrij (zie demo.ts).
+    const isDemo = isDemoCode(code);
+    stopLuisteren = luisterNaarRollen(code, nieuw => {
+      spelers = nieuw;
+      for (const rol of rollen)
+        tekenRol(rol, !isDemo && nieuw[rol] === 'bezet', () => bijKeuze(rol));
+    });
+  }
+
+  return { start, stop, spelers: () => spelers };
+}
 
 export function initLobby(config: LobbyConfig): void {
-  const rolNamen = Object.keys(config.rollen);
-  let rollenUnsubscribe: (() => void) | null = null;
-  let laatsteSpelers: Record<string, string> = {};
-
-  // reCAPTCHA-melding enkel als App Check in deze build aanstaat.
-  toonRecaptchaMeldingen();
-
-  // ── Sessiecode uit URL ──
-  const urlRuw = new URLSearchParams(window.location.search).get('sessie');
-  const urlSessie = urlRuw ? normaliseerSessieCode(urlRuw) : null;
-  if (urlSessie) sessionStorage.setItem('sessieCode', urlSessie);
+  const volger = maakRolVolger(Object.keys(config.rollen), rol => void kiesRol(rol));
+  const urlSessie = codeUitAdres();
+  if (urlSessie) huidigeCode.bewaar(urlSessie);
 
   // ── Schermen ──
   function toonScherm(id: string): void {
     activeerScherm(id);
-    if (id === 'scherm-rol') {
-      history.pushState({ scherm: 'rol' }, '');
-      startRolListener();
-      toonHervatBanner();
-    } else {
-      stopRolListener();
-    }
+    volger.stop();
+    if (id === 'scherm-rol') toonRolkeuze();
   }
 
-  bewaakRolScherm();
-
-  // ── Live rolstatus ──
-  function startRolListener(): void {
-    const code = sessionStorage.getItem('sessieCode');
+  function toonRolkeuze(): void {
+    history.pushState({ scherm: 'rol' }, '');
+    const code = huidigeCode.lees();
     if (!code) return;
-    stopRolListener();
-    rollenUnsubscribe = luisterNaarRollen(code, spelers => {
-      laatsteSpelers = spelers;
-      // In demomodus is elke rol altijd vrij (zie demo.ts).
-      rolNamen.forEach(rol => setRolStatus(rol, !isDemoCode(code) && spelers[rol] === 'bezet'));
-    });
+    volger.start(code);
+    // De rol blijft in Firebase op 'bezet' staan; wie zijn tab verloor kan zo toch verder
+    // zonder vast te lopen op "rol al bezet".
+    const eerder = gekozenRol.lees(code);
+    const rolConfig = eerder ? config.rollen[eerder] : undefined;
+    if (eerder && rolConfig) toonHervatBanner(rolConfig.naam, () => betreed(eerder, code));
   }
 
-  function stopRolListener(): void {
-    rollenUnsubscribe?.();
-    rollenUnsubscribe = null;
-  }
-
-  function setRolStatus(rol: string, bezet: boolean): void {
-    const kaart = document.getElementById(`rol-kaart-${rol}`);
-    if (!kaart) return;
-    const label = kaart.querySelector<HTMLElement>('.rol-bezet-label');
-    const kiesKnop = kaart.querySelector<HTMLElement>('.rol-knop');
-
-    kaart.classList.toggle('rol-bezet', bezet);
-    if (bezet) {
-      kaart.onclick = null;
-      label?.classList.remove('verborgen');
-      kiesKnop?.classList.add('verborgen');
-    } else {
-      kaart.onclick = () => kiesRol(rol);
-      label?.classList.add('verborgen');
-      kiesKnop?.classList.remove('verborgen');
-    }
-  }
-
-  // ── Terugkeer: eerder geclaimde rol hervatten ──
-  // De rol blijft in Firebase op 'bezet' staan; wie zijn tab verloor kan zo
-  // toch verder zonder vast te lopen op "rol al bezet".
-  function toonHervatBanner(): void {
-    const code = sessionStorage.getItem('sessieCode');
-    if (!code) return;
-    const eerderGekozen = localStorage.getItem(ROL_OPSLAG_PREFIX + code);
-    const rolConfig = eerderGekozen ? config.rollen[eerderGekozen] : undefined;
-    if (!eerderGekozen || !rolConfig) return;
-
-    let banner = document.getElementById('rol-hervat');
-    if (!banner) {
-      banner = document.createElement('div');
-      banner.id = 'rol-hervat';
-      banner.className = 'rol-hervat';
-
-      const tekst = document.createElement('span');
-      tekst.className = 'rol-hervat-tekst';
-      tekst.textContent = teksten().lobbyEerdereRol(rolConfig.naam);
-
-      const knop = document.createElement('button');
-      knop.type = 'button';
-      knop.className = 'rol-hervat-knop';
-      knop.textContent = teksten().lobbyVerder;
-      knop.addEventListener('click', () => {
-        betreed(eerderGekozen, code);
-      });
-
-      banner.appendChild(tekst);
-      banner.appendChild(knop);
-      const scherm = document.getElementById('scherm-rol');
-      scherm?.firstElementChild?.prepend(banner);
-    }
-  }
-
+  // ── Naar het spel, langs het wachtscherm als het spel er een heeft ──
   function naarSpelerPagina(rol: string, code: string): void {
     const rolConfig = config.rollen[rol];
     if (!rolConfig) return;
@@ -195,29 +138,28 @@ export function initLobby(config: LobbyConfig): void {
     window.location.href = `${rolConfig.pagina}?sessie=${encodeURIComponent(code)}${rolParam}`;
   }
 
-  // ── Naar het spel, langs het wachtscherm als het spel er een heeft ──
   function betreed(rol: string, code: string): void {
     if (!config.wacht) {
       naarSpelerPagina(rol, code);
       return;
     }
-    sessionStorage.setItem(WACHT_OPSLAG_PREFIX + code, rol);
-    history.replaceState(history.state, '', `?sessie=${encodeURIComponent(code)}`);
+    wachtendeRol.bewaar(code, rol);
+    zetCodeInAdres(code);
     toonScherm('scherm-wacht');
     config.wacht({
       code,
       rol,
       naarSpel: () => {
-        sessionStorage.removeItem(WACHT_OPSLAG_PREFIX + code);
+        wachtendeRol.wis(code);
         naarSpelerPagina(rol, code);
       },
       naarRolkeuze: over => {
-        sessionStorage.removeItem(WACHT_OPSLAG_PREFIX + code);
-        localStorage.removeItem(ROL_OPSLAG_PREFIX + code);
-        document.getElementById('rol-hervat')?.remove();
+        wachtendeRol.wis(code);
+        gekozenRol.wis(code);
+        wisHervatBanner();
         if (over) {
-          sessionStorage.setItem('sessieCode', over.code);
-          history.replaceState(history.state, '', `?sessie=${encodeURIComponent(over.code)}`);
+          huidigeCode.bewaar(over.code);
+          zetCodeInAdres(over.code);
           void markeerGeopend(over.code);
         }
         toonScherm('scherm-rol');
@@ -226,102 +168,77 @@ export function initLobby(config: LobbyConfig): void {
     });
   }
 
-  /** Stond dit tabblad op het wachtscherm toen het herlaadde? Dan meteen terug daarheen. */
-  function hervatWachten(): void {
-    if (!config.wacht || !urlSessie) return;
-    const rol = sessionStorage.getItem(WACHT_OPSLAG_PREFIX + urlSessie);
-    if (rol && config.rollen[rol]) betreed(rol, urlSessie);
+  // ── Sessiecode nakijken ──
+  /** Zoekt de sessie en opent de rolkeuze. False als de code niet bestaat. */
+  async function openSessie(invoer: string): Promise<boolean> {
+    const code = await zoekSessieCode(invoer);
+    if (!code) return false;
+    vulCodeVeld(code);
+    huidigeCode.bewaar(code);
+    void markeerGeopend(code);
+    await config.naValidatie?.(code);
+    wisCodeFout();
+    toonScherm('scherm-rol');
+    return true;
   }
 
-  // ── Sessiecode valideren ──
   async function valideerCode(): Promise<void> {
-    const input = document.getElementById('sessieCodeInput') as HTMLInputElement;
-    const fout = document.querySelector<HTMLElement>('#scherm-code .code-fout');
-    const knop = document.querySelector<HTMLButtonElement>('#scherm-code .btn-game');
-    const knopTekst = knop?.innerHTML ?? '';
-    const code = normaliseerSessieCode(input.value);
-
-    function toonFout(tekst: string): void {
-      input.classList.add('invoer-fout');
-      if (fout) {
-        fout.textContent = tekst;
-        fout.classList.remove('verborgen');
-      }
-    }
-
+    const code = normaliseerSessieCode(leesCodeVeld());
     if (code.length < 3) {
-      toonFout(teksten().lobbyGeenCode);
+      toonCodeFout(teksten().lobbyGeenCode);
       return;
     }
-
-    if (knop) {
-      knop.disabled = true;
-      knop.textContent = teksten().lobbyControleren;
-    }
-
+    const herstelKnop = zetCodeKnopBezig();
     try {
-      const gevonden = await zoekSessieCode(code);
-      if (!gevonden) {
-        toonFout(teksten().lobbyOngeldig);
-        return;
-      }
-      input.value = gevonden;
-      sessionStorage.setItem('sessieCode', gevonden);
-      void markeerGeopend(gevonden);
-      await config.naValidatie?.(gevonden);
-      input.classList.remove('invoer-fout');
-      fout?.classList.add('verborgen');
-      toonScherm('scherm-rol');
+      if (!(await openSessie(code))) toonCodeFout(teksten().lobbyOngeldig);
     } catch (err) {
       console.error('Firebase fout:', err);
-      toonFout(teksten().lobbyVerbinding);
+      toonCodeFout(teksten().lobbyVerbinding);
     } finally {
-      if (knop) {
-        knop.disabled = false;
-        // Veilig: dit is de oorspronkelijke markup van de knop zelf.
-        // eslint-disable-next-line no-unsanitized/property
-        knop.innerHTML = knopTekst;
-      }
+      herstelKnop();
     }
+  }
+
+  /**
+   * De beginknop slaat het codescherm over als de code al in het adres zat. Faalt de
+   * controle (bv. geen netwerk), dan belandt de speler op het codescherm met de code al
+   * ingevuld, in plaats van op een knop die niets lijkt te doen.
+   */
+  async function begin(): Promise<void> {
+    if (urlSessie) {
+      try {
+        if (await openSessie(urlSessie)) return;
+      } catch (err) {
+        console.error('Firebase fout:', err);
+      }
+      vulCodeVeld(urlSessie);
+    }
+    toonScherm('scherm-code');
   }
 
   // ── Rol claimen ──
   async function kiesRol(rol: string): Promise<void> {
-    const code = sessionStorage.getItem('sessieCode');
+    const code = huidigeCode.lees();
     if (!code) {
       toonScherm('scherm-code');
       return;
     }
-
-    const kaart = document.getElementById(`rol-kaart-${rol}`);
-    const rolFout = document.getElementById('rol-fout');
-
-    function toonRolFout(tekst: string): void {
-      if (rolFout) {
-        rolFout.textContent = tekst;
-        rolFout.classList.remove('verborgen');
-      }
-    }
-
     // Demo: geen rol claimen, zodat de sessie altijd opnieuw te tonen is.
     if (isDemoCode(code)) {
       naarSpelerPagina(rol, code);
       return;
     }
-
-    const blokkade = config.magClaimen?.(rol, laatsteSpelers) ?? null;
+    const blokkade = config.magClaimen?.(rol, volger.spelers());
     if (blokkade) {
       toonRolFout(blokkade);
       return;
     }
 
-    kaart?.classList.add('rol-laden');
-    rolFout?.classList.add('verborgen');
-
+    zetRolLadend(rol, true);
+    wisRolFout();
     try {
-      const succes = await claimRol(code, rol);
-      if (succes) {
-        localStorage.setItem(ROL_OPSLAG_PREFIX + code, rol);
+      if (await claimRol(code, rol)) {
+        gekozenRol.bewaar(code, rol);
         betreed(rol, code);
       } else {
         toonRolFout(teksten().lobbyRolBezet);
@@ -330,7 +247,7 @@ export function initLobby(config: LobbyConfig): void {
       console.error('Fout bij claimen van rol:', err);
       toonRolFout(teksten().lobbyRolVerbinding);
     } finally {
-      kaart?.classList.remove('rol-laden');
+      zetRolLadend(rol, false);
     }
   }
 
@@ -340,36 +257,15 @@ export function initLobby(config: LobbyConfig): void {
     scherm: el => toonScherm(el.dataset['doel'] ?? ''),
     'kies-rol': el => void kiesRol(el.dataset['rol'] ?? ''),
   });
-
   // Rolkaarten zijn divs met data-actie: ook bedienbaar met het toetsenbord.
   document.querySelectorAll<HTMLElement>('.rol-kaart').forEach(kaart => maakKlikbaar(kaart));
-
   koppelCodeInvoer(() => void valideerCode());
-
-  // ── Begin-knop: sla over naar rolkeuze als code al in URL zat ──
-  // Faalt de controle (bv. geen netwerk), dan belandt de speler op het
-  // codescherm met de code al ingevuld, in plaats van op een knop die
-  // niets lijkt te doen.
-  async function begin(): Promise<void> {
-    if (urlSessie) {
-      try {
-        const gevonden = await zoekSessieCode(urlSessie);
-        if (gevonden) {
-          sessionStorage.setItem('sessieCode', gevonden);
-          void markeerGeopend(gevonden);
-          await config.naValidatie?.(gevonden);
-          toonScherm('scherm-rol');
-          return;
-        }
-      } catch (err) {
-        console.error('Firebase fout:', err);
-      }
-      const input = document.getElementById('sessieCodeInput') as HTMLInputElement | null;
-      if (input) input.value = urlSessie;
-    }
-    toonScherm('scherm-code');
-  }
   document.getElementById('btn-begin')?.addEventListener('click', () => void begin());
+  bewaakRolScherm();
+  // reCAPTCHA-melding enkel als App Check in deze build aanstaat.
+  toonRecaptchaMeldingen();
 
-  hervatWachten();
+  // Stond dit tabblad op het wachtscherm toen het herlaadde? Dan meteen terug daarheen.
+  const wachtRol = urlSessie && config.wacht ? wachtendeRol.lees(urlSessie) : null;
+  if (urlSessie && wachtRol && config.rollen[wachtRol]) betreed(wachtRol, urlSessie);
 }

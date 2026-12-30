@@ -10,6 +10,7 @@
 import { db } from './firebase-config.ts';
 import { ref, get, set, serverTimestamp } from 'firebase/database';
 import { teksten } from './i18n.ts';
+import type { SessieData } from './sessiedata.ts';
 
 /** Pas vanaf zoveel afgeronde sessies tonen we een percentage. */
 export const MIN_SESSIES_VOOR_PERCENTIEL = 10;
@@ -18,20 +19,17 @@ export const MIN_SESSIES_VOOR_PERCENTIEL = 10;
  * Wanneer de speeltijd stopte. In D.U.A. is dat P5: daarna volgen enkel nog de
  * laatste brief en het rapport. Zonder die tijd (en in Kamer 14) telt het rapport.
  */
-export function spelAfOp(data: Record<string, unknown>): number | null {
-  const stats = data.stats as { p5?: { opgelost?: unknown } } | undefined;
-  const p5 = stats?.p5?.opgelost;
-  if (data.ervaringsId === 'dua' && typeof p5 === 'number') return p5;
-  const tijdstip = (data.rapport as { tijdstip?: unknown } | undefined)?.tijdstip;
-  return typeof tijdstip === 'number' ? tijdstip : null;
+export function spelAfOp(data: SessieData): number | null {
+  const p5 = data.stats?.p5?.opgelost;
+  if (data.ervaringsId === 'dua' && p5 !== undefined) return p5;
+  return data.rapport?.tijdstip ?? null;
 }
 
 /** Onderzoekstijd van een afgeronde sessie in ms, of null. */
-export function onderzoekstijd(data: Record<string, unknown>): number | null {
+export function onderzoekstijd(data: SessieData): number | null {
   const start = data.timerGestart;
-  const rapport = data.rapport as { ingediend?: boolean } | undefined;
   const einde = spelAfOp(data);
-  if (typeof start !== 'number' || !rapport?.ingediend || einde === null) return null;
+  if (start === undefined || !data.rapport?.ingediend || einde === null) return null;
   const duur = einde - start;
   // Onzinnige waarden (klokfouten, testsessies van dagen) weglaten.
   return duur > 0 && duur <= 2 * 60 * 60 * 1000 ? duur : null;
@@ -74,10 +72,7 @@ export async function haalDuren(ervaring: string): Promise<number[]> {
  * Host: zet de tijden van alle afgeronde sessies klaar voor de spelers.
  * Faalt stil (het host-paneel werkt ook zonder).
  */
-export async function werkVerdelingBij(
-  ervaring: string,
-  sessies: Record<string, unknown>[],
-): Promise<void> {
+export async function werkVerdelingBij(ervaring: string, sessies: SessieData[]): Promise<void> {
   const duren = sessies
     .map(onderzoekstijd)
     .filter((d): d is number => d !== null)

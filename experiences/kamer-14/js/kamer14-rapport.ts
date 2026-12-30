@@ -114,6 +114,6 @@ export function luisterNaarRapport(
 ): () => void {
   const rapportRef = ref(db, `sessions/${sessieCode}/rapport`);
   return onValue(rapportRef, snapshot => {
-    callback(snapshot.val() || {});
+    callback((snapshot.val() as RapportData | null) ?? {});
   });
 }

@@ -8,10 +8,11 @@ import { db } from './firebase-config.ts';
 import { ref, get, update } from 'firebase/database';
 import { escHtml } from './utils.ts';
 import { isDemoCode } from './demo.ts';
+import { leesSessieData, type SessieData } from './sessiedata.ts';
 
 export interface SessieRij {
   code: string;
-  data: Record<string, unknown>;
+  data: SessieData;
 }
 
 /**
@@ -34,26 +35,22 @@ export async function haalSessies(): Promise<SessieRij[]> {
   const rijen: SessieRij[] = [];
   if (snap.exists()) {
     snap.forEach(kind => {
-      const d = kind.val();
-      if (d && typeof d === 'object') {
-        rijen.push({ code: kind.key ?? '', data: d as Record<string, unknown> });
-      }
+      const data = leesSessieData(kind.val());
+      if (data) rijen.push({ code: kind.key ?? '', data });
     });
   }
-  rijen.sort((a, b) => ((b.data.aangemaakt as number) ?? 0) - ((a.data.aangemaakt as number) ?? 0));
+  rijen.sort((a, b) => (b.data.aangemaakt ?? 0) - (a.data.aangemaakt ?? 0));
   return rijen;
 }
 
 /** Aantal opgeloste puzzels binnen `ids`. */
-export function aantalOpgelost(data: Record<string, unknown>, ids: string[]): number {
-  const p = (data.puzzels as Record<string, unknown>) || {};
-  return ids.filter(id => p[id]).length;
+export function aantalOpgelost(data: SessieData, ids: string[]): number {
+  return ids.filter(id => data.puzzels?.[id]).length;
 }
 
 /** Voortgangsbolletjes als HTML (alleen vaste markup). */
-export function puzzelBollenHtml(data: Record<string, unknown>, ids: string[]): string {
-  const p = (data.puzzels as Record<string, unknown>) || {};
-  return ids.map(id => `<div class="bol ${p[id] ? 'klaar' : 'open'}"></div>`).join('');
+export function puzzelBollenHtml(data: SessieData, ids: string[]): string {
+  return ids.map(id => `<div class="bol ${data.puzzels?.[id] ? 'klaar' : 'open'}"></div>`).join('');
 }
 
 /** Na hoeveel tijd een sessie die nog op actief staat als verlopen telt. */
@@ -66,15 +63,13 @@ export const VERLOOPT_NA_MS = 24 * 60 * 60 * 1000;
  * die nooit geopend werd, verloopt dus niet.
  */
 export function isVerlopen(
-  data: Record<string, unknown>,
+  data: SessieData,
   nu: number = Date.now(),
   naMs: number = VERLOOPT_NA_MS,
 ): boolean {
   if (data.actief !== true) return false;
-  const rapport = data.rapport as { ingediend?: boolean } | undefined;
-  if (rapport?.ingediend) return false;
-  const geopend = data.geopendOp;
-  return typeof geopend === 'number' && nu - geopend > naMs;
+  if (data.rapport?.ingediend) return false;
+  return data.geopendOp !== undefined && nu - data.geopendOp > naMs;
 }
 
 /** Codes van verlopen sessies die het host-paneel mag sluiten (geen demo's). */
@@ -97,12 +92,9 @@ export async function sluitSessies(codes: string[]): Promise<number> {
  * lobby en er is geen voortgang. Zulke sessies stonden eerder als "Actief"
  * in de lijst, ook als ze maanden oud waren.
  */
-export function isNooitGeopend(data: Record<string, unknown>, aantalKlaar = 0): boolean {
+export function isNooitGeopend(data: SessieData, aantalKlaar = 0): boolean {
   return (
-    data.actief === true &&
-    typeof data.geopendOp !== 'number' &&
-    !data.timerGestart &&
-    aantalKlaar === 0
+    data.actief === true && data.geopendOp === undefined && !data.timerGestart && aantalKlaar === 0
   );
 }
 
@@ -111,7 +103,7 @@ export const ONGEOPEND_GRIJS_NA_DAGEN = 7;
 
 /** Nooit geopend en langer dan `dagen` geleden aangemaakt. */
 export function isLangOngeopend(
-  data: Record<string, unknown>,
+  data: SessieData,
   aantalKlaar = 0,
   nu: number = Date.now(),
   dagen: number = ONGEOPEND_GRIJS_NA_DAGEN,
@@ -119,7 +111,7 @@ export function isLangOngeopend(
   const aangemaakt = data.aangemaakt;
   return (
     isNooitGeopend(data, aantalKlaar) &&
-    typeof aangemaakt === 'number' &&
+    aangemaakt !== undefined &&
     nu - aangemaakt > dagen * 24 * 60 * 60 * 1000
   );
 }
@@ -133,7 +125,7 @@ export interface StatusOpties {
 
 /** Statusbadge als HTML (alleen vaste markup). */
 export function statusBadgeHtml(
-  data: Record<string, unknown>,
+  data: SessieData,
   aantalKlaar: number,
   totaal: number,
   opties: StatusOpties = {},
@@ -151,12 +143,12 @@ export function statusBadgeHtml(
 }
 
 /** Aanmaakdatum leesbaar (nl-BE), ge-escaped voor innerHTML. */
-export function datumHtml(data: Record<string, unknown>): string {
+export function datumHtml(data: SessieData): string {
   return tijdstipHtml(data.aangemaakt);
 }
 
 /** Moment waarop de code de lobby voor het eerst opende, of '-'. */
-export function geopendHtml(data: Record<string, unknown>): string {
+export function geopendHtml(data: SessieData): string {
   return tijdstipHtml(data.geopendOp);
 }
 

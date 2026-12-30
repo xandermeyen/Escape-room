@@ -15,6 +15,7 @@ import { escHtml } from './utils.ts';
 import { koppelActies } from './acties.ts';
 import { isDemoCode } from './demo.ts';
 import type { SessieRij } from './host-sessies.ts';
+import type { SessieData } from './sessiedata.ts';
 
 export interface LijstFilter {
   id: string;
@@ -31,7 +32,7 @@ const ONBEKEND = 'onbekend';
 const DAG_MS = 24 * 60 * 60 * 1000;
 
 /** Aanmaakdag als "2026-12-17" (lokale tijd), of 'onbekend'. */
-export function dagSleutel(data: Record<string, unknown>): string {
+export function dagSleutel(data: SessieData): string {
   const ms = data.aangemaakt;
   if (typeof ms !== 'number' || !ms) return ONBEKEND;
   const d = new Date(ms);

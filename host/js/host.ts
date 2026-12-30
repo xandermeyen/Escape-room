@@ -38,7 +38,6 @@ import {
 import { statsDetailHtml, sessieDuurHtml } from '../../shared/js/host-stats.ts';
 import { koppelSpeldata } from '../../shared/js/host-speldata.ts';
 import { filterOpVersie, huidigeVersie, versieVan } from '../../shared/js/versies.ts';
-import type { SessieStats } from '../../shared/js/speldata.ts';
 import { werkVerdelingBij } from '../../shared/js/verdeling.ts';
 import { isDemoCode } from '../../shared/js/demo.ts';
 import { requireEl } from '../../shared/js/utils.ts';
@@ -283,8 +282,8 @@ function rijHtml({ code, data }: SessieRij): string {
   const c = escHtml(code);
   const klaar = aantalOpgelost(data, s.voortgang);
   const totaal = s.voortgang.length;
-  const bezet = Object.keys((data['spelers'] as Record<string, unknown> | null) ?? {}).length;
-  const max = escHtml(String((data['aantalSpelers'] as number | undefined) ?? s.spelers.standaard));
+  const bezet = Object.keys(data.spelers ?? {}).length;
+  const max = escHtml(String(data.aantalSpelers ?? s.spelers.standaard));
   const versie = versieVan(data, s.versies)?.id;
 
   return `<tr${isLangOngeopend(data, klaar) ? ' class="rij-oud-ongeopend"' : ''}>
@@ -296,8 +295,8 @@ function rijHtml({ code, data }: SessieRij): string {
     </td>
     ${spel ? '' : `<td><span class="spel-label" data-spel="${escHtml(s.id)}">${escHtml(s.naam)}</span></td>`}
     <td>${statusBadgeHtml(data, klaar, totaal, { toonVerlopen: true })}</td>
-    <td class="tijd-cel">${tijdKortHtml(data['aangemaakt'])}</td>
-    ${spel ? `<td class="tijd-cel">${tijdKortHtml(data['geopendOp'], data['aangemaakt'])}</td>` : ''}
+    <td class="tijd-cel">${tijdKortHtml(data.aangemaakt)}</td>
+    ${spel ? `<td class="tijd-cel">${tijdKortHtml(data.geopendOp, data.aangemaakt)}</td>` : ''}
     <td class="tijd-cel">${bezet} / ${max}</td>
     <td>
       ${spel ? `<div class="puzzel-bollen">${puzzelBollenHtml(data, s.voortgang)}</div>` : ''}
@@ -307,12 +306,12 @@ function rijHtml({ code, data }: SessieRij): string {
     <td>${lobbyLinkHtml(s.lobbyPad, code)}</td>
     <td class="acties-cel">
       ${
-        data['actief'] && data['spelers']
+        data.actief && data.spelers
           ? `<button class="kopieer-knop" title="Rollen vrijgeven (speler zit vast op 'rol al bezet')" aria-label="Rollen van ${c} vrijgeven" data-actie="rollen-vrij" data-code="${c}"><i class="bi bi-people"></i></button>`
           : ''
       }
       ${
-        data['actief']
+        data.actief
           ? `<button class="kopieer-knop" title="Deactiveer sessie" aria-label="Deactiveer ${c}" data-actie="deactiveer" data-code="${c}"><i class="bi bi-x-circle"></i></button>`
           : ''
       }
@@ -323,7 +322,7 @@ function rijHtml({ code, data }: SessieRij): string {
     </td>
   </tr>
   <tr class="detail-rij" id="detail-${c}" hidden>
-    <td colspan="${koppen().length}">${sessieDuurHtml(data, versie)}${statsDetailHtml(data['stats'] as SessieStats | undefined, s.puzzels, s.rollen)}</td>
+    <td colspan="${koppen().length}">${sessieDuurHtml(data, versie)}${statsDetailHtml(data.stats, s.puzzels, s.rollen)}</td>
   </tr>`;
 }
 

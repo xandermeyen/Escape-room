@@ -51,11 +51,11 @@ describe('sessielijst: groeperen per dag', () => {
     const groep = {
       sleutel: 'x',
       rijen: [
-        { code: 'A', data: { klaar: true } },
+        { code: 'A', data: { actief: false } },
         { code: 'B', data: {} },
       ],
     };
-    expect(groepTelling(groep, r => r.data.klaar === true)).toBe('2 sessies · 1 uitgespeeld');
+    expect(groepTelling(groep, r => r.data.actief === false)).toBe('2 sessies · 1 uitgespeeld');
     expect(groepTelling({ sleutel: 'x', rijen: [{ code: 'A', data: {} }] }, () => false)).toBe(
       '1 sessie',
     );

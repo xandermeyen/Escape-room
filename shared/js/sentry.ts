@@ -1,6 +1,6 @@
 import * as Sentry from '@sentry/browser';
 
-const dsn = import.meta.env.VITE_SENTRY_DSN as string | undefined;
+const dsn = import.meta.env.VITE_SENTRY_DSN;
 
 /**
  * Initialiseert Sentry error monitoring.
