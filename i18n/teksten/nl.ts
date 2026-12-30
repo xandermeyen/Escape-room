@@ -16,6 +16,7 @@ export const nl = {
   boekBezig: 'Bezig…',
   boekStart: 'Start de sessie',
   linkGekopieerd: 'Gekopieerd',
+  whatsappUitnodiging: 'Speel je mee? Open deze link op je eigen toestel:',
 
   anoniemeSpeler: 'Anonieme speler',
   sterrenLabel: (n: number): string => `${n} van 5 sterren`,

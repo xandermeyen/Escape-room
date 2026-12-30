@@ -20,7 +20,9 @@ const FORM = `
     <button type="submit">Start de sessie</button>
   </form>
   <div id="boek-ok" style="display:none">
-    <strong data-boek="code"></strong>
+    <span data-boek="mail"></span>
+    <p data-boek="linktekst"></p>
+    <a data-boek="whatsapp" href="https://wa.me/">WhatsApp</a>
     <a data-boek="link" href="#">Open</a>
     <button type="button" data-boek="kopieer">Kopieer link</button>
   </div>
@@ -58,13 +60,17 @@ describe('boekingsformulier', () => {
     document.body.innerHTML = FORM;
   });
 
-  it('gelukt: formulier weg, code en link meteen zichtbaar', async () => {
+  it('gelukt: formulier weg, link meteen zichtbaar en klaar om door te sturen', async () => {
     const fetcher = antwoord(GOED);
     koppelBoekformulier(fetcher as unknown as typeof fetch);
     verstuur();
     await vi.waitFor(() => expect(document.getElementById('boek-ok')!.style.display).toBe('block'));
     expect(document.getElementById('boekForm')!.style.display).toBe('none');
-    expect(document.querySelector('[data-boek="code"]')!.textContent).toBe('AB12CD34');
+    expect(document.querySelector('[data-boek="linktekst"]')!.textContent).toBe(GOED.link);
+    expect(document.querySelector('[data-boek="mail"]')!.textContent).toBe('a@b.be');
+    const wa = new URL(document.querySelector<HTMLAnchorElement>('[data-boek="whatsapp"]')!.href);
+    expect(wa.origin).toBe('https://wa.me');
+    expect(wa.searchParams.get('text')).toContain(GOED.link);
     expect(document.querySelector<HTMLAnchorElement>('[data-boek="link"]')!.href).toBe(GOED.link);
   });
 

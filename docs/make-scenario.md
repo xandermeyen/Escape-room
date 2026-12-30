@@ -211,11 +211,14 @@ De response komt **vóór** de mail, zodat de speler niet op de SMTP-server wach
 - Kamer 14: onderwerp `Jouw spellink voor Kamer 14`, aan speler 1 en 2, link
   `https://bureau-x.be/experiences/kamer-14/?sessie={{2.sessieCode}}`.
 - D.U.A.: onderwerp `Jouw opdracht van Bureau X: D.U.A.`, aan
-  `{{remove(split(2.ontvangersTekst; ","); emptystring)}}`. De rolverdeling in de
-  tekst komt uit één `switch()` op het aantal spelers (2, 3 of 4), in plaats van
-  drie aparte routes zoals vroeger.
+  `{{remove(split(2.ontvangersTekst; ","); emptystring)}}`. De tekst
+  legt de rolverdeling uit voor 2, 3 en 4 spelers samen.
 - De Luisterpost: onderwerp `Jullie post staat klaar: De Luisterpost`, één mail naar
   `{{1.email_speler_1}}`.
+- Elke mail zet het doorsturen van de link voorop, met een knop die WhatsApp opent met de
+  link al ingevuld: het formulier vraagt één adres, en wie apart boekt, zit in een andere
+  sessie. De beelden (`mail-*.jpg` en `mail-logo.png`) laden van `bureau-x.be` en staan in
+  `public/assets/img/`. Verwijder of hernoem ze niet zolang Make ze gebruikt.
 - De mails van Kamer 14 en D.U.A. eindigen met een regel die na afloop naar de pagina van de game op
   escapetalk.nl verwijst. Op het eindscherm staat dezelfde uitnodiging (zie
   `ESCAPETALK` in `shared/js/review-form.ts`).

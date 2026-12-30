@@ -14,6 +14,7 @@ export const en: Teksten = {
   boekBezig: 'Sending…',
   boekStart: 'Start the session',
   linkGekopieerd: 'Copied',
+  whatsappUitnodiging: 'Want to play with me? Open this link on your own device:',
 
   anoniemeSpeler: 'Anonymous player',
   sterrenLabel: n => `${n} out of 5 stars`,

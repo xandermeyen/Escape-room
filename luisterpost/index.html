@@ -341,32 +341,53 @@
           </p>
         </form>
         <div class="boek-ok" id="boek-ok" role="status">
-          <p class="boek-ok-titel" data-i18n="luisterpost.boek-ok.boek-ok-titel">
-            &#10003; Jullie sessie staat klaar
+          <h3 class="boek-ok-titel" data-i18n="luisterpost.boek-ok.boek-ok-titel">
+            Jullie sessie staat klaar
+          </h3>
+          <p class="boek-ok-zacht" data-i18n="luisterpost.boek-ok.mail">
+            We mailden de link ook naar <span data-boek="mail"></span>.
           </p>
-          <p class="boek-ok-code" data-i18n="luisterpost.boek-ok.boek-ok-code">
-            Sessiecode: <strong data-boek="code"></strong>
-          </p>
-          <div class="boek-ok-acties">
-            <a
-              class="boek-btn boek-ok-open"
-              data-boek="link"
-              href="#"
-              data-i18n="luisterpost.boek-ok.boek-btn"
-              >Open de lijn</a
-            >
-            <button
-              type="button"
-              class="boek-ok-kopieer"
-              data-boek="kopieer"
-              data-i18n="luisterpost.boek-ok.boek-ok-kopieer"
-            >
-              Kopieer link
-            </button>
+          <div class="boek-ok-deel">
+            <h4 class="boek-ok-stap" data-i18n="luisterpost.boek-ok.stap-1">
+              1. Stuur deze link naar je groep
+            </h4>
+            <p data-i18n="luisterpost.boek-ok.stap-1-tekst">
+              Jullie spelen in dezelfde sessie. De anderen hoeven dus niet zelf te boeken.
+            </p>
+            <p class="boek-ok-link" data-boek="linktekst"></p>
+            <div class="boek-ok-acties">
+              <button
+                type="button"
+                class="boek-btn"
+                data-boek="kopieer"
+                data-i18n="luisterpost.boek-ok.boek-ok-kopieer"
+              >
+                Kopieer de link
+              </button>
+              <a
+                class="boek-ok-knop"
+                data-boek="whatsapp"
+                href="https://wa.me/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="luisterpost.boek-ok.whatsapp"
+                >Stuur via WhatsApp</a
+              >
+            </div>
           </div>
-          <p class="form-note" data-i18n="luisterpost.boek-ok.form-note">
-            Stuur de link nu door naar je medespelers. Hij staat ook in je mailbox.
+          <h4 class="boek-ok-stap" data-i18n="luisterpost.boek-ok.stap-2">
+            2. Bel elkaar en open het spel
+          </h4>
+          <p class="boek-ok-zacht" data-i18n="luisterpost.boek-ok.stap-2-tekst">
+            Iedereen gebruikt dezelfde link, op een eigen toestel.
           </p>
+          <a
+            class="boek-ok-knop boek-ok-open"
+            data-boek="link"
+            href="#"
+            data-i18n="luisterpost.boek-ok.boek-btn"
+            >Open De Luisterpost</a
+          >
         </div>
         <p class="boek-fout" id="boek-fout" role="alert" hidden></p>
       </div>

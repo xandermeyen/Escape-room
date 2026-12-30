@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { leesBoekAntwoord, vulBoekingAan } from '../js/landing.ts';
@@ -228,6 +228,32 @@ describe('Make-blueprint: taal van de mail en het spel', () => {
     expect(en.filter?.conditions).toEqual([[{ a: '{{2.taal}}', o: 'text:equal', b: 'en' }]]);
     expect(String(en.mapper?.['html'])).toMatch(/lang="en"|Session code/);
     expect(en.mapper?.['to']).toEqual(nl.mapper?.['to']);
+  });
+
+  it.each([
+    [7, 'kamer-14', 'dezelfde sessie'],
+    [14, 'kamer-14', 'same session'],
+    [10, 'dua', 'dezelfde sessie'],
+    [16, 'dua', 'same session'],
+    [20, 'luisterpost', 'dezelfde sessie'],
+    [21, 'luisterpost', 'same session'],
+  ])('mail %i laat de link doorsturen naar de rest van de groep (%s)', (id, ervaring, zin) => {
+    const html = invullen(String(module(id).mapper?.['html']));
+    const link = `https://bureau-x.be/experiences/${ervaring}/?sessie=${voorbeeldCode}`;
+    expect(html).toContain(zin);
+    expect(html).toContain(`href="${link}"`);
+    expect(html).toMatch(/href="https:\/\/wa\.me\/\?text=/);
+    expect(html).toContain(encodeURIComponent(link));
+  });
+
+  it('de beelden in de mails staan in public/ (ze laden van bureau-x.be)', () => {
+    for (const id of [7, 14, 10, 16, 20, 21]) {
+      const html = String(module(id).mapper?.['html']);
+      const beelden = [...html.matchAll(/src="https:\/\/bureau-x\.be\/([^"]+)"/g)].map(m => m[1]!);
+      expect(beelden).toHaveLength(2);
+      for (const pad of beelden)
+        expect(existsSync(resolve(__dirname, '../public', pad))).toBe(true);
+    }
   });
 
   it('de Engelse mails melden dat het spel (nog) Nederlands is', () => {

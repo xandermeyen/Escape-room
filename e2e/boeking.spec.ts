@@ -49,7 +49,7 @@ test.beforeEach(async ({ page }) => {
   await zonderCookiebanner(page);
 });
 
-test('Kamer 14: boeken toont meteen de code en de link', async ({ page }) => {
+test('Kamer 14: boeken toont meteen de link om door te sturen', async ({ page }) => {
   const fouten: string[] = [];
   page.on('pageerror', e => fouten.push(e.message));
   const link = 'https://bureau-x.be/experiences/kamer-14/?sessie=K14TEST1';
@@ -63,9 +63,15 @@ test('Kamer 14: boeken toont meteen de code en de link', async ({ page }) => {
 
   const ok = page.locator('#boek-ok');
   await expect(ok).toBeVisible();
-  await expect(ok.locator('[data-boek="code"]')).toHaveText('K14TEST1');
-  await expect(ok.getByRole('link', { name: 'Open het dossier' })).toHaveAttribute('href', link);
+  await expect(ok.locator('[data-boek="linktekst"]')).toHaveText(link);
+  await expect(ok).toContainText('jan@voorbeeld.be');
+  await expect(ok.getByRole('link', { name: 'Stuur via WhatsApp' })).toHaveAttribute(
+    'href',
+    new RegExp(encodeURIComponent(link).replace(/[.?]/g, '\\$&')),
+  );
+  await expect(ok.getByRole('link', { name: 'Open Kamer 14' })).toHaveAttribute('href', link);
   await expect(page.locator('#boekForm')).toBeHidden();
+  await expect(ok.getByRole('heading', { name: 'Jullie sessie staat klaar' })).toBeInViewport();
 
   const req = enig(requests);
   // Simple request: geen preflight richting Make.
@@ -98,7 +104,7 @@ test('D.U.A. met 3 spelers: één adres, en Make telt er drie', async ({ page })
 
   await page.fill('#boek-email_speler_1', 'een@voorbeeld.be');
   await page.getByRole('button', { name: 'Start de sessie' }).click();
-  await expect(page.locator('#boek-ok [data-boek="code"]')).toHaveText('DUATEST3');
+  await expect(page.locator('#boek-ok [data-boek="linktekst"]')).toContainText('DUATEST3');
 
   const v = velden(enig(requests));
   expect(v.get('experience')).toBe('dua');
