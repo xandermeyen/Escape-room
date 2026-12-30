@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Review } from '../shared/js/reviews.ts';
-import { marqueeItem, reviewKaart, sterAantal } from '../js/review-kaart.ts';
+import { reviewKaart, sterAantal } from '../js/review-kaart.ts';
 import { escHtml } from '../shared/js/utils.ts';
 
 /**
@@ -49,24 +49,10 @@ describe('reviews op de homepage: geen HTML van spelers', () => {
     }
   });
 
-  it.each(AANVALLEN)('marqueeItem: tekst en naam blijven tekst (%s)', aanval => {
-    for (const r of [review({ tekst: aanval }), review({ naam: aanval })]) {
-      const dom = render(marqueeItem(r));
-      expect(dom.querySelector('img, script, svg, iframe')).toBeNull();
-      expect(dom.textContent).toContain(aanval);
-    }
-  });
-
   it('een onbekende ervaring wordt ook geëscaped', () => {
     const dom = render(reviewKaart(review({ ervaring: '<b>x</b>' })));
     expect(dom.querySelector('b')).toBeNull();
     expect(dom.querySelector('.review-exp')?.textContent).toContain('<b>x</b>');
-  });
-
-  it('de marquee knipt lange tekst af zonder escaping te breken', () => {
-    const lang = '&'.repeat(120);
-    const dom = render(marqueeItem(review({ tekst: lang })));
-    expect(dom.textContent).toContain('&'.repeat(88) + '…');
   });
 });
 

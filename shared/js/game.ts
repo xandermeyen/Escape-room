@@ -1,34 +1,7 @@
 /**
- * game.ts - Gedeelde spel-logica voor de spelerpagina's (speler-a / speler-b)
- * Bevat de stukken die identiek waren in beide bestanden.
+ * game.ts: beschermt de spelerpagina's van Kamer 14 tegen per ongeluk weggaan.
  */
 
-// ── Voortgangsbalk bijwerken ──────────────────────────────
-export function updateVoortgang(p: Record<string, boolean>): void {
-  // Zoveel stappen als er vp-elementen op de pagina staan (vp1, vp2, ...).
-  const stappen: HTMLElement[] = [];
-  for (let n = 1; document.getElementById(`vp${n}`); n++) {
-    stappen.push(document.getElementById(`vp${n}`) as HTMLElement);
-  }
-  const voltooid = stappen.map((_, i) => !!p[`p${i + 1}`]);
-  const aantalKlaar = voltooid.filter(Boolean).length;
-
-  stappen.forEach((el, i) => {
-    el.className = 'vp-stap';
-    if (voltooid[i]) el.classList.add('vp-klaar');
-    else if (i === aantalKlaar) el.classList.add('vp-bezig');
-    else el.classList.add('vp-open');
-  });
-}
-
-// ── Voltooide puzzel verbergen ────────────────────────────
-export function markeerVoltooid(id: string): void {
-  const blok = document.getElementById(id);
-  if (!blok) return;
-  blok.classList.add('verborgen');
-}
-
-// ── Browsernavigatie blokkeren ────────────────────────────
 // Voorkomt dat spelers per ongeluk de game verlaten via
 // terugknop, muisknop of meerdere stappen terug.
 // Geeft een functie terug die de bescherming uitschakelt

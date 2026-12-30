@@ -13,7 +13,7 @@ import {
   nieuweFlitsen,
   type Sein,
 } from './luisterpost-regels.ts';
-import type { Lamp } from './luisterpost-sessie.ts';
+import type { Lamp } from './luisterpost-stand.ts';
 
 // ── Zenden ────────────────────────────────────────────────
 interface ZenderOpties {

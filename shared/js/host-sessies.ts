@@ -147,11 +147,6 @@ export function datumHtml(data: SessieData): string {
   return tijdstipHtml(data.aangemaakt);
 }
 
-/** Moment waarop de code de lobby voor het eerst opende, of '-'. */
-export function geopendHtml(data: SessieData): string {
-  return tijdstipHtml(data.geopendOp);
-}
-
 const uurMinuut = (ms: number): string =>
   new Date(ms).toLocaleTimeString('nl-BE', { hour: '2-digit', minute: '2-digit' });
 

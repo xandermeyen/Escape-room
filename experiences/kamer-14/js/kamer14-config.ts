@@ -122,20 +122,6 @@ const GETALWOORDEN: Record<string, number> = {
   twintig: 20,
 };
 
-/** P3: "5", "5 weken", "vijf", "vijf weken", "5w" → alleen het cijfer. */
-export function normaliseerAantal(basis: string): string {
-  const woorden = basis.split(' ');
-  for (const woord of woorden) {
-    const cijfers = /^(\d+)/.exec(woord);
-    if (cijfers) return String(parseInt(cijfers[1] ?? '', 10));
-  }
-  // Geen cijfers: getalwoorden. "een" telt pas als er geen ander getal staat
-  // ("een week of vijf" → 5).
-  const getallen = woorden.filter(w => w in GETALWOORDEN);
-  const keuze = getallen.find(w => w !== 'een') ?? getallen[0];
-  return keuze !== undefined ? String(GETALWOORDEN[keuze]) : basis;
-}
-
 /** Codes op een cijferslot: enkel de cijfers tellen. */
 export function normaliseerCijfers(basis: string): string {
   const cijfers = basis.replace(/\D/g, '');
