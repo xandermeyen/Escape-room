@@ -140,6 +140,12 @@ export async function bewaarMeting(code: string, post: Post, meting: Meting): Pr
   await set(pad(code, `/meting/${post}`), meting).catch(() => undefined);
 }
 
+/** Geeft een post vrij die dit toestel had. De rules laten dat enkel toe in de lobby. */
+export async function geefPostVrij(code: string, post: Post): Promise<void> {
+  // Mislukt dit (het spel begon net), dan blijft de post bezet en is er niets kapot.
+  await set(ref(db, `sessions/${code}/spelers/${post}`), null).catch(() => undefined);
+}
+
 /** Het spel is uit: het gekozen einde telt als rapport, zoals bij de andere spellen. */
 export async function rondAf(code: string, einde: string): Promise<void> {
   await update(ref(db, `sessions/${code}/rapport`), {

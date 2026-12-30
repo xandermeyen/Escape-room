@@ -18,6 +18,7 @@ import {
   reeksInWoorden,
   rondeStand,
   schakelVan,
+  speeltMee,
   soldatenBij,
   stilteStand,
   telStemmen,
@@ -208,5 +209,12 @@ describe('de stemming', () => {
     };
     expect(KEUZES).toContain(telStemmen(twee, 'pastorie'));
     expect(telStemmen(twee, 'pastorie')).not.toBe('dubbelspel');
+  });
+});
+
+describe('speeltMee', () => {
+  it('de molen enkel met vijf, het seinhuis altijd', () => {
+    expect([3, 4, 5].map(n => speeltMee(ketenVoor(n), 'molen'))).toEqual([false, false, true]);
+    expect([3, 4, 5].map(n => speeltMee(ketenVoor(n), 'seinhuis'))).toEqual([true, true, true]);
   });
 });
