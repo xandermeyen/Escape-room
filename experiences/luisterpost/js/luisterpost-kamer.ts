@@ -17,6 +17,9 @@ export function zietPlaats(plaats: string): boolean {
   return spel.ik === 'molen' && (plaats === 'watertoren' || plaats === 'brug');
 }
 
+/** De soldaten blijven voor het raam staan tot de groep het lek koos. */
+const isValTeZien = (fase: number): boolean => fase === FASE.KLOKKEN || fase === FASE.VERTREK;
+
 export interface KamerDeel extends Deel {
   /** Het blad met de tekst van het gekozen voorwerp. */
   detail: HTMLElement;
@@ -66,7 +69,7 @@ export function bouwKamer(): KamerDeel {
     getekend = staat;
     const sleutel = `${fase}/${trein}/${post}`;
     const dingen = dingenVoor(post, fase, spel.aantal, trein);
-    if (soldaten && fase === FASE.KLOKKEN && zietPlaats(soldaten)) {
+    if (soldaten && isValTeZien(fase) && zietPlaats(soldaten)) {
       const raam = dingen.find(d => d.id === 'raam');
       if (raam) {
         raam.tekst = `Soldaten bij ${PLAATSEN[soldaten as Plaats]}. Ze zoeken iets.`;
@@ -104,7 +107,7 @@ export function bouwKamer(): KamerDeel {
             ),
           );
         }),
-      ...(soldaten && fase === FASE.KLOKKEN && zietPlaats(soldaten) ? soldatenBijRaam() : []),
+      ...(soldaten && isValTeZien(fase) && zietPlaats(soldaten) ? soldatenBijRaam() : []),
       svg('ellipse', {
         cx: ring[0],
         cy: ring[1],

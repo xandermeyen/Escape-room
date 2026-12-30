@@ -204,6 +204,7 @@ function wachtScherm(ik: Post): Deel {
   );
   const status = maak('p', { id: 'gevaar', role: 'status' });
   const teller = maak('p', { class: 'stapteller' });
+  const lampStand = maak('p', { id: 'lampstand', role: 'status' });
   const lamp = maak(
     'button',
     {
@@ -212,7 +213,7 @@ function wachtScherm(ik: Post): Deel {
       id: 'waaklamp',
       onclick: () => zet(`waak-${ik}`, brandt(ik) ? '0' : '1'),
     },
-    'Lamp',
+    'Doe aan',
   );
   const uit = () => zet(`waak-${ik}`, '0');
   const bijWegval = () => document.visibilityState === 'hidden' && uit();
@@ -227,10 +228,10 @@ function wachtScherm(ik: Post): Deel {
       maak(
         'p',
         {},
-        `${postNaam(kruiper() as Post)} kruipt en ziet enkel jullie lampen. Jij ziet ${naam}. Lamp aan is veilig, lamp uit is gevaar.`,
+        `${postNaam(kruiper() as Post)} kruipt en ziet enkel jullie lampen. Jij ziet ${naam}. Brandt je lamp, dan is het veilig. Is ze uit, dan is er gevaar.`,
       ),
       baan as unknown as HTMLElement,
-      maak('div', { class: 'zenden' }, status, lamp, teller),
+      maak('div', { class: 'zenden' }, status, lampStand, lamp, teller),
       el as unknown as HTMLElement,
     ),
     ververs: () => {
@@ -251,8 +252,9 @@ function wachtScherm(ik: Post): Deel {
       );
       const aan = brandt(ik);
       lamp.classList.toggle('uit', !aan);
-      lamp.setAttribute('aria-pressed', String(aan));
-      zetTekst(lamp, aan ? 'Lamp aan' : 'Lamp uit');
+      // De stand staat boven de knop, en de knop zegt wat een klik doet.
+      zetTekst(lampStand, aan ? 'Je lamp brandt: veilig.' : 'Je lamp is uit: gevaar.');
+      zetTekst(lamp, aan ? 'Doe uit' : 'Doe aan');
       zetStap(stap());
       zetTekst(teller, `Stap ${stap()} van ${STAPPEN}`);
     },

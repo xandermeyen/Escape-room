@@ -108,6 +108,10 @@ export interface Val {
   bewijst: boolean;
 }
 
+/**
+ * Wat de val opleverde. Vanaf het vertrek blijft dat zo staan: wie P9 snel oploste, moet
+ * het bewijs nog kunnen zien voor de groep het lek kiest.
+ */
 export function valStand(): Val {
   if (spel.fase.nr < FASE.KLOKKEN) return { plaats: null, bewijst: false };
   const alle = Object.values(lokaas()).every(Boolean);

@@ -284,7 +284,14 @@ for (const aantal of [3, 4, 5]) {
     await kaart.click('#controle-p9');
 
     // Het vertrek: wie is het lek, en wie kruipt?
-    for (const page of spelers) await titel(page, 'Voor jullie vertrekken');
+    // Het bewijs van de val blijft staan tot ze gekozen hebben.
+    for (const page of spelers) {
+      await titel(page, 'Voor jullie vertrekken');
+      await expect(page.locator('.val')).toContainText('De val is dichtgeklapt');
+    }
+    await expect((await bij('zolder')).locator('.blad p')).toHaveText(
+      'Soldaten bij de hoeve. Ze zoeken iets.',
+    );
     await eerste.click('[data-kies="lek:godelieve"]');
     await eerste.click('[data-kies="kruiper:wolwinkel"]');
     await eerste.click('#btn-vertrek');
@@ -295,7 +302,7 @@ for (const aantal of [3, 4, 5]) {
     const wachters = keten.filter(p => p !== 'wolwinkel').map(p => paginas.get(p)!);
     for (const page of wachters) {
       await page.click('#waaklamp');
-      await expect(page.locator('#waaklamp')).toHaveText('Lamp aan');
+      await expect(page.locator('#lampstand')).toHaveText('Je lamp brandt: veilig.');
     }
     await expect(wol.locator('.buur .raam.aan')).toHaveCount(wachters.length);
     for (let stap = 1; stap <= 6; stap++) {
