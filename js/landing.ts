@@ -118,10 +118,20 @@ export function vulBoekingAan(velden: URLSearchParams, paginaTaal: Taal = huidig
   for (const nr of [2, 3, 4]) velden.set(`email_speler_${nr}`, nr <= aantal ? adres : '');
 }
 
-/** Vult het bevestigingsblok met de code, de link en een kopieerknop. */
-function toonBevestiging(ok: HTMLElement, antwoord: BoekAntwoord): void {
-  const code = ok.querySelector<HTMLElement>('[data-boek="code"]');
-  if (code) code.textContent = antwoord.sessieCode;
+/**
+ * Vult het bevestigingsblok: eerst de link om door te sturen (kopiëren of
+ * WhatsApp), dan pas de knop naar het spel. Zo boekt niet elke speler apart.
+ */
+function toonBevestiging(ok: HTMLElement, antwoord: BoekAntwoord, adres: string): void {
+  const mail = ok.querySelector<HTMLElement>('[data-boek="mail"]');
+  if (mail) mail.textContent = adres;
+  const linktekst = ok.querySelector<HTMLElement>('[data-boek="linktekst"]');
+  if (linktekst) linktekst.textContent = antwoord.link;
+  const whatsapp = ok.querySelector<HTMLAnchorElement>('[data-boek="whatsapp"]');
+  if (whatsapp) {
+    const bericht = `${teksten().whatsappUitnodiging} ${antwoord.link}`;
+    whatsapp.href = `https://wa.me/?text=${encodeURIComponent(bericht)}`;
+  }
   const link = ok.querySelector<HTMLAnchorElement>('[data-boek="link"]');
   if (link) link.href = antwoord.link;
   const kopieer = ok.querySelector<HTMLButtonElement>('[data-boek="kopieer"]');
@@ -132,10 +142,13 @@ function toonBevestiging(ok: HTMLElement, antwoord: BoekAntwoord): void {
         kopieer.textContent = teksten().linkGekopieerd;
       })
       .catch(() => {
-        kopieer.textContent = antwoord.link;
+        // Klembord geweigerd: selecteer de link, dan kan de speler zelf kopiëren.
+        if (linktekst) getSelection()?.selectAllChildren(linktekst);
       });
   });
   ok.style.display = 'block';
+  // Het formulier valt weg, dus de pagina verspringt: begin bovenaan bij stap 1.
+  ok.scrollIntoView?.({ block: 'start' });
 }
 
 /**
@@ -176,7 +189,7 @@ export function koppelBoekformulier(fetcher: typeof fetch = (...a) => fetch(...a
       const antwoord = leesBoekAntwoord(await res.json());
 
       form.style.display = 'none';
-      if (ok) toonBevestiging(ok, antwoord);
+      if (ok) toonBevestiging(ok, antwoord, velden.get('email_speler_1') ?? '');
       meetEvent('reservation_submit', { experience: experienceUitPad() });
     } catch (err) {
       console.error('Boeking versturen mislukt:', err);
