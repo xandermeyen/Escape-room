@@ -97,13 +97,18 @@ const LAMPSCENES: Partial<Record<number, LampScene>> = {
     }),
   },
   [FASE.KLIK]: {
-    opdracht: () =>
-      'Er luistert iemand mee. Zeg niets. Laat zien dat je er nog bent en geef het teken door.',
+    opdracht: ({ isEerste, isLaatste }) => {
+      const stil = 'Er luistert iemand mee. Zeg niets en laat zien dat je er nog bent.';
+      if (isEerste) return `${stil} Jij begint: sein lang kort lang.`;
+      return `${stil} Wacht op lang kort lang van links${isLaatste ? ', en sein het dan zelf' : ' en geef het door'}.`;
+    },
     melding: plek => {
       if (isRond(plek)) return 'Iedereen is er nog.';
       if (!plek.volgorde.slice(spel.fase.keten).includes(plek.ik))
         return 'Doorgegeven. Blijf stil.';
-      return plek.isEerste ? 'Begin jij maar.' : 'Kijk naar je buren.';
+      const aanZet = plek.volgorde[spel.fase.keten];
+      if (aanZet === plek.ik) return 'Jij bent aan zet: lang kort lang.';
+      return `${aanZet ? postNaam(aanZet) : ''} is aan zet.`;
     },
     kop: () => ({
       titel: 'Klik.',

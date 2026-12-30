@@ -645,6 +645,8 @@ function kaart(): Deel {
   };
 }
 
+const VAL_RAAK = 'De val is dichtgeklapt. Wie ziet er soldaten, en waar?';
+
 export function oversteek(): Deel {
   const uren: Opties = Array.from({ length: 16 }, (_, i) => {
     const m = 30 + i * 10;
@@ -725,7 +727,7 @@ export function oversteek(): Deel {
                 : 'De drie gesprekken gebeuren opnieuw. Spreek deze keer eerst af.',
             ),
           ],
-          raak: [maak('p', {}, 'De val is dichtgeklapt. Wie ziet er soldaten, en waar?')],
+          raak: [maak('p', {}, VAL_RAAK)],
           niets: [
             maak(
               'p',
@@ -751,6 +753,7 @@ export function vertrek(): Deel {
   rustig.addEventListener('change', () => zet('rustig', rustig.checked ? '1' : null));
   return samen(
     'werk',
+    maak('div', { class: 'val' }, maak('p', {}, VAL_RAAK)),
     maak('h2', {}, 'Wie is het lek?'),
     kiesrij(
       'lek',

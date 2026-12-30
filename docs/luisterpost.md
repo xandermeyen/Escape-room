@@ -59,6 +59,7 @@ waarom het lek het deed.
 | Meer dan 1 op 5 reeksen onleesbaar | `LANG_VANAF_MS` en `SLUIT_NA_MS`                        |
 | Een stilte is te zwaar             | `ZWIJG_MS` korter of `PRAAT_MS` langer                  |
 | De draad is te moeilijk            | `RONDE_MS` langer                                       |
+| Niemand ziet het bewijs van de val | `isValTeZien` in `luisterpost-kamer.ts`                 |
 | Groepen halen de klok niet         | `SPEELTIJD_MS`                                          |
 
 Pas je iets aan dat de speeltijd verandert, voeg dan een regel toe aan
