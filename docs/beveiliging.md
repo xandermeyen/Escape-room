@@ -58,13 +58,13 @@ Een speler kan elke sessie aanpassen waarvan hij de code kent, binnen de regels
 hierboven: rollen claimen, puzzels op opgelost zetten of de sessie sluiten.
 Codes zijn daarom willekeurig, nooit oplopend:
 
-- Boekingen (Kamer 14 en D.U.A.) krijgen hun code van Make.com: 8 hex-tekens uit
+- Boekingen (alle drie de spellen) krijgen hun code van Make.com: 8 hex-tekens uit
   een `uuid`, ongeveer 4,3 miljard mogelijkheden. De PUT gebruikt
   `if-match: null_etag`, zodat een (onwaarschijnlijke) botsing nooit een bestaande
   sessie overschrijft (zie
   [make-scenario.md](make-scenario.md#module-2-set-variables-met-filter-geldige-boeking)).
-- Het host-paneel maakt codes zoals `KQM-473` (Kamer 14) of `DUA-KQM-473`
-  (D.U.A.), ongeveer 7 miljoen mogelijkheden (`nieuweSessieCode()` in
+- Het host-paneel maakt codes zoals `KQM-473` (Kamer 14), `DUA-KQM-473` (D.U.A.)
+  of `LUI-KQM-473` (De Luisterpost), ongeveer 7 miljoen mogelijkheden (`nieuweSessieCode()` in
   `shared/js/host-sessies.ts`). Tot november 2026 liepen D.U.A.-codes uit het
   host-paneel op (`DUA-2026-001`, ...); oude sessies kunnen die vorm nog hebben.
 
@@ -87,7 +87,7 @@ e-mailadressen, enkel de sessiecode.
 | `hintTijd/<rol>/<nr>` | één keer per rol en stap (1 tot 10), alleen servertijd                                                                  |
 | `invoer/<pushId>`     | nieuw item `{ w, o, t }`: tekst max. 40 tekens, `o` is `fout` of `bijna`, `t` servertijd; nooit wijzigen of verwijderen |
 
-- Alleen voor `p0` tot `p6`, en nooit in demo-sessies (`demo: true`).
+- Alleen voor `p0` tot `p10`, en nooit in demo-sessies (`demo: true`).
 - `invoer` is vrije tekst van spelers. Het host-paneel toont die altijd via
   `escHtml`. Iedereen met de sessiecode kan de sessie lezen, dus ook deze invoer.
 - `verdeling/<ervaring>/duren` bevat enkel de duur van afgeronde sessies (geen
@@ -202,7 +202,7 @@ emulator slaat de gewone `pnpm test` dit bestand over.
 
 Na het deployen van de rules, met de live site:
 
-- [ ] Een boeking via het formulier (Kamer 14 én D.U.A.) toont meteen de link en de spelers krijgen hun mail.
+- [ ] Een boeking via het formulier (Kamer 14, D.U.A. én De Luisterpost) toont meteen de link en de spelers krijgen hun mail.
 - [ ] Host-paneel: inloggen lukt, sessielijst laadt, sessie aanmaken lukt.
 - [ ] Host-paneel met een account dat niet in `beheerders` staat: melding
       "geen beheerdersrechten", geen data.
@@ -210,6 +210,8 @@ Na het deployen van de rules, met de live site:
       briefkaart, review. Geen rode balk "Verbinding mislukt".
 - [ ] D.U.A. van begin tot einde met 1934 en 2034, inclusief een fout gekozen
       verstopplek (wordt gewist en opnieuw gekozen).
+- [ ] De Luisterpost van begin tot einde met minstens 3 toestellen: posten kiezen, een
+      stilte met de lamp, een post overnemen via Hulp, het einde en een review.
 - [ ] Host-paneel, sessiedetails: na een foute poging en een geopende hint staan
       de foute invoer onder "Fout" en de hinttijden onder "Hints".
 - [ ] Rol vrijgeven en sessie deactiveren vanuit het host-paneel.

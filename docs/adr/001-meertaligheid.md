@@ -18,7 +18,7 @@ Wat de keuze bepaalt:
 - **Puzzels en antwoorden in D.U.A.**
   - Cijferantwoorden (P2 kluis, P3 route) zijn taalneutraal.
   - P5 (stadsplan) vergelijkt vaste plek-ID's (`sintbaafs`, `belfort`, ...). Taalneutraal, alleen de labels moeten vertaald worden.
-  - **P1 is diep taalgebonden.** Het spel steunt op een Nederlandse zin (`BRIEFTEKST` in `dua-session.ts`). De gekozen letters worden als indexen in die zin bewaard, de hamerletters zijn vast (`HAMERS_GOED = 'TKSUNR'`) en de databaseregel aanvaardt alleen `^[KNRSTU]{6}$`. Ook de hints en het raadsel van P2 zijn Nederlandse tekst.
+  - **P1 is diep taalgebonden.** Het spel steunt op een Nederlandse zin (`BRIEFTEKST` in `dua-session.ts`). De gekozen letters worden als indexen in die zin bewaard, de hamerletters zijn vast (`HAMERS_GOED`) en de databaseregel aanvaardt alleen `^[KNRSTU]{6}$`. Ook de hints en het raadsel van P2 zijn Nederlandse tekst.
 - **Geen stemopnames in D.U.A.** Geluid wordt gemaakt met de Web Audio API (`dua-audio.ts`, geen audiobestanden). Er hoeft niets opnieuw ingesproken te worden. Kamer 14 heeft wel stemopnames.
 - **Boekingsketen.** Formulier, Make-webhook, sessie in Firebase en een mail met de spellink. Make bouwt de link `https://bureau-x.be/experiences/<experience>/?sessie=...`. De databaseregels weigeren onbekende velden in een sessie (`$other` is `false`). Alleen Make schrijft de root van een sessie.
 - **Bestaande teksten die onwaar worden.** `llms.txt` en de FAQ zeggen dat alles Nederlandstalig is.
