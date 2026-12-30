@@ -79,7 +79,8 @@ Draai voor je klaar bent minstens: `lint`, `typecheck`, `test`, `format:check`,
 ## Git-werkwijze
 
 GitHub Flow: `main` is altijd live. Werk op een korte branch vanaf `main` en open een PR.
-Deploy gebeurt pas als de volledige CI slaagt.
+CI draait op PR's en op `main`, niet op een branch zonder PR.
+Deploy gebeurt pas als de volledige CI slaagt: eerst de database-rules, dan de site.
 
 Branchnamen: `feature/...`, `fix/...`, `docs/...`, `chore/...`.
 
