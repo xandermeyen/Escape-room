@@ -12,17 +12,17 @@ import {
   FASE,
   FOUT_WACHT_MS,
   KLIK_MS,
-  allePosten,
+  POST_NAMEN,
   burenVan,
   leesReeks,
-  schakelVan,
+  verzamelpost,
   vrijeDeur,
   zendVolgorde,
   type Post,
   type Sein,
 } from './luisterpost-regels.ts';
 import { ketenVerder, zendLamp } from './luisterpost-sessie.ts';
-import { postNaam, spel, veld, type Deel } from './luisterpost-spel.ts';
+import { spel, veld, type Deel } from './luisterpost-spel.ts';
 import { p7Vak, praatStand, seinkaart, uitgangen } from './luisterpost-stilte.ts';
 
 /** Vertragingen op dit toestel, voor de meting aan het einde. */
@@ -89,7 +89,7 @@ const LAMPSCENES: Partial<Record<number, LampScene>> = {
       if (isRond(plek)) return 'Het teken ging heen en terug.';
       const aanZet = plek.volgorde[spel.fase.keten];
       if (aanZet === plek.ik) return 'Jij bent aan zet: lang kort lang.';
-      return `${aanZet ? postNaam(aanZet) : ''} is aan zet.`;
+      return `${aanZet ? POST_NAMEN[aanZet] : ''} is aan zet.`;
     },
     kop: ({ volgorde }) => ({
       titel: 'De lamp',
@@ -108,7 +108,7 @@ const LAMPSCENES: Partial<Record<number, LampScene>> = {
         return 'Doorgegeven. Blijf stil.';
       const aanZet = plek.volgorde[spel.fase.keten];
       if (aanZet === plek.ik) return 'Jij bent aan zet: lang kort lang.';
-      return `${aanZet ? postNaam(aanZet) : ''} is aan zet.`;
+      return `${aanZet ? POST_NAMEN[aanZet] : ''} is aan zet.`;
     },
     kop: () => ({
       titel: 'Klik.',
@@ -135,13 +135,16 @@ const LAMPSCENES: Partial<Record<number, LampScene>> = {
   },
   [FASE.STEMPELS]: {
     opdracht: () =>
-      spel.mijn.includes('seinhuis')
+      spel.ik === verzamelpost(spel.aantal)
         ? 'Bij jou moeten alle tekens samenkomen. Zeg per post welk teken ze zag.'
-        : 'Zorg dat het seinhuis weet welk teken jij zag, met de code die jullie afspraken.',
+        : `Zorg dat ${POST_NAMEN[verzamelpost(spel.aantal)].toLowerCase()} weet welk teken jij zag, met de code die jullie afspraken.`,
     melding: () => {
       if (veld('ok-p7')) return 'Alles staat juist.';
       const juist = veld('p7-juist');
-      return juist && `Het seinhuis heeft ${juist} van de ${allePosten(spel.keten).length} juist.`;
+      return (
+        juist &&
+        `${POST_NAMEN[verzamelpost(spel.aantal)]} heeft ${juist} van de ${spel.keten.length} juist.`
+      );
     },
     kop: kopMetPraten,
     bijlage: p7Vak,
@@ -169,7 +172,7 @@ function bouwRaam(
     'div',
     { class: 'buur', id: `buur-${kant}` },
     raam,
-    maak('strong', { class: 'naam' }, buur ? postNaam(buur) : ''),
+    maak('strong', { class: 'naam' }, buur ? POST_NAMEN[buur] : ''),
     balk,
     uitleg,
   );
@@ -199,7 +202,7 @@ function verderopTekst(dichtbij: (Post | null)[]): string {
     p => !dichtbij.includes(p) && serverNu() - (spel.lampen[p]?.t ?? 0) < SEINT_NOG_MS,
   );
   if (!seinen.length) return '';
-  return `Verderop: ${seinen.map(p => postNaam(p).toLowerCase()).join(', ')} seint.`;
+  return `Verderop: ${seinen.map(p => POST_NAMEN[p].toLowerCase()).join(', ')} seint.`;
 }
 
 // ── De eigen lamp ─────────────────────────────────────────
@@ -219,8 +222,7 @@ function verwerkEigenSein(sein: Sein, { ik, volgorde }: Plek): string {
 export function bouwLamp(): Deel {
   const { nr } = spel.fase;
   const scene = lampSceneVan(nr);
-  const { keten } = spel;
-  const ik = schakelVan(keten, spel.ik);
+  const { keten, ik } = spel;
   const plek: Plek = {
     ik,
     isEerste: keten[0] === ik,

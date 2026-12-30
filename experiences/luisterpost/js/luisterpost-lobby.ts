@@ -2,8 +2,8 @@
 import { knop, kopieer, maak, zetTekst } from './luisterpost-dom.ts';
 import { koppelZender } from './luisterpost-lamp.ts';
 import { isBezet, neemPosten, stemPostenAf } from './luisterpost-posten.ts';
-import type { Post } from './luisterpost-regels.ts';
-import { postNaam, spel, verder, zet, type Deel } from './luisterpost-spel.ts';
+import { POST_NAMEN, type Post } from './luisterpost-regels.ts';
+import { spel, verder, zet, type Deel } from './luisterpost-spel.ts';
 import { seinkaart } from './luisterpost-stilte.ts';
 
 const ROL: Record<Post, [rol: string, uitleg: string]> = {
@@ -85,7 +85,7 @@ export function bouwLobby(teken: () => void): Deel {
             'li',
             { class: vol ? 'bezet' : '' },
             maak('span', { class: 'huis', 'aria-hidden': 'true' }),
-            maak('strong', {}, postNaam(p)),
+            maak('strong', {}, POST_NAMEN[p]),
             maak('span', { class: 'zacht' }, ROL[p][0]),
             maak('span', {}, ROL[p][1]),
             k,

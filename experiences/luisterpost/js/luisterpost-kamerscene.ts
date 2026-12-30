@@ -3,9 +3,9 @@
  * je kamer met een werkvak ernaast, en afspreken voor een stilte.
  */
 import { knop, maak, zetTekst } from './luisterpost-dom.ts';
-import { KOPPEN } from './luisterpost-inhoud.ts';
+import { kopVan } from './luisterpost-inhoud.ts';
 import { bouwKamer } from './luisterpost-kamer.ts';
-import { schakelVan, type Post } from './luisterpost-regels.ts';
+import type { Post } from './luisterpost-regels.ts';
 import { spel, veld, verder, zet, type Deel } from './luisterpost-spel.ts';
 import { seinkaart } from './luisterpost-stilte.ts';
 
@@ -27,7 +27,7 @@ export interface KamerOnderdelen {
 
 /** Je kamer om te verkennen, met de opdracht en het werk van deze scène ernaast. */
 export function bouwKamerScene(hints: Deel, onderdelen: KamerOnderdelen = {}): Deel {
-  const kop = KOPPEN[spel.fase.nr];
+  const kop = kopVan(spel.fase.nr, spel.aantal);
   const kamer = bouwKamer();
   const werk = onderdelen.werk?.();
   const bord = onderdelen.bord?.();
@@ -86,10 +86,10 @@ export function bouwKamerScene(hints: Deel, onderdelen: KamerOnderdelen = {}): D
 /** Afspreken voor een stilte, met `blad` erbij. Pas verder als iedereen klaar is. */
 export function bouwAfspraak(hints: Deel, blad: HTMLElement): Deel {
   const { nr } = spel.fase;
-  const kop = KOPPEN[nr];
+  const kop = kopVan(nr, spel.aantal);
   const klaarVeld = (p: Post) => `klaar-${nr}-${p}`;
   const isKlaarMet = (p: Post) => veld(klaarVeld(p)) === '1';
-  const ik = schakelVan(spel.keten, spel.ik);
+  const { ik } = spel;
   const status = maak('p', { role: 'status', class: 'zacht' });
   let klaarSinds = 0;
   const klaarKnop = knop(

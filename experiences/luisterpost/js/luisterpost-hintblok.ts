@@ -1,7 +1,7 @@
 /** luisterpost-hintblok.ts: de hintknoppen onder een scène. De teksten staan in luisterpost-hints.ts. */
 import { registreerHint } from '../../../shared/js/speldata.ts';
 import { knop, maak, zetTekst } from './luisterpost-dom.ts';
-import { HINTS } from './luisterpost-hints.ts';
+import { hintsVan } from './luisterpost-hints.ts';
 import { spel, veld, zet, type Deel } from './luisterpost-spel.ts';
 
 export interface HintKnop {
@@ -28,7 +28,7 @@ export function bouwHints(knoppen: readonly HintKnop[]): Deel {
       for (const { puzzel, naam, lijst, k } of blokken) {
         const stap = Number(veld(`hint-${puzzel}`) || 0);
         while (lijst.children.length < stap)
-          lijst.append(maak('li', {}, HINTS[puzzel][lijst.children.length]));
+          lijst.append(maak('li', {}, hintsVan(puzzel, spel.aantal)[lijst.children.length]));
         k.hidden = stap >= 3;
         zetTekst(
           k,

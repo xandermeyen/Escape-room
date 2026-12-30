@@ -15,11 +15,11 @@ import {
   isGevaar,
   nabijheid,
   rondeStand,
-  schakelVan,
   type Post,
+  POST_NAMEN,
 } from './luisterpost-regels.ts';
 import { zetTijd } from './luisterpost-sessie.ts';
-import { kruiper, losOp, postNaam, spel, veld, zet, type Deel } from './luisterpost-spel.ts';
+import { kruiper, losOp, spel, veld, zet, type Deel } from './luisterpost-spel.ts';
 
 /** Speling voor wie net op de grens drukt, in seconden van de ronde. */
 const SPELING = 0.4;
@@ -98,7 +98,7 @@ function kruipScherm(): Deel {
         'div',
         { class: 'buur', 'data-wacht': p },
         raam,
-        maak('strong', {}, postNaam(p)),
+        maak('strong', {}, POST_NAMEN[p]),
         status,
       ),
     };
@@ -228,7 +228,7 @@ function wachtScherm(ik: Post): Deel {
       maak(
         'p',
         {},
-        `${postNaam(kruiper() as Post)} kruipt en ziet enkel jullie lampen. Jij ziet ${naam}. Brandt je lamp, dan is het veilig. Is ze uit, dan is er gevaar.`,
+        `${POST_NAMEN[kruiper() as Post]} kruipt en ziet enkel jullie lampen. Jij ziet ${naam}. Brandt je lamp, dan is het veilig. Is ze uit, dan is er gevaar.`,
       ),
       baan as unknown as HTMLElement,
       maak('div', { class: 'zenden' }, status, lampStand, lamp, teller),
@@ -266,6 +266,6 @@ function wachtScherm(ik: Post): Deel {
 }
 
 export function bouwDraad(): Deel {
-  const ik = schakelVan(spel.keten, spel.ik);
+  const { ik } = spel;
   return ik === kruiper() ? kruipScherm() : wachtScherm(ik);
 }

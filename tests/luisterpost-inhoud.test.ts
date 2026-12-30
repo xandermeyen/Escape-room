@@ -11,7 +11,11 @@ import {
   LUISTERPOST_PUZZELS,
   LUISTERPOST_VRIJGAVE,
 } from '../experiences/luisterpost/js/luisterpost-config.ts';
-import { HINTS } from '../experiences/luisterpost/js/luisterpost-hints.ts';
+import {
+  HINTS,
+  HINTS_MET_DRIE,
+  hintsVan,
+} from '../experiences/luisterpost/js/luisterpost-hints.ts';
 import {
   BLADEN,
   GEZIEN,
@@ -21,6 +25,9 @@ import {
   TREINEN,
   VERSTOPPEN,
   dingenVoor,
+  gesprekken,
+  kloppen,
+  kopVan,
   regelsVan,
   uurVan,
   winkelUur,
@@ -28,7 +35,6 @@ import {
 import { STEMMEN } from '../experiences/luisterpost/js/luisterpost-geluid.ts';
 import {
   FASE,
-  allePosten,
   ketenVoor,
   type Aantal,
   type Post,
@@ -36,7 +42,7 @@ import {
 import { vatStiltesSamen } from '../experiences/luisterpost/js/luisterpost-host.ts';
 
 const AANTALLEN: Aantal[] = [3, 4, 5];
-const posten = (n: Aantal) => allePosten(ketenVoor(n));
+const posten = (n: Aantal) => ketenVoor(n);
 const tekstVan = (post: Post, fase: number, n: Aantal, trein = 1) =>
   dingenVoor(post, fase, n, trein)
     .map(d => d.tekst)
@@ -112,9 +118,9 @@ describe('elke post heeft iets nodigs, met 3, 4 en 5 spelers', () => {
     const regels: [string, Post][] = [
       ['Duiven', 'zolder'],
       ['klok wijst de Duitse tijd', 'wolwinkel'],
-      ['Landkaarten', 'seinhuis'],
       ['Kranten', 'pastorie'],
     ];
+    if (n > 3) regels.push(['Landkaarten', 'seinhuis']);
     if (n === 5) regels.push(['Verrekijkers', 'molen']);
     for (const [stuk, post] of regels) {
       const bij = posten(n).filter(p => tekstVan(p, FASE.CONTROLE, n).includes(stuk));
@@ -133,6 +139,40 @@ describe('elke post heeft iets nodigs, met 3, 4 en 5 spelers', () => {
       expect(alles(FASE.RAPPORTEN, n)).toContain(stuk);
     for (const stuk of ['Weelde: draad', 'Essen: draad', 'Ravels: draad', 'Amsterdam', 'Frieda'])
       expect(alles(FASE.KLOKKEN, n)).toContain(stuk);
+  });
+
+  it.each(AANTALLEN)(
+    'P1 met %i: de drie deuren zijn op te lossen, en geen kaartje past thuis',
+    n => {
+      const wie: Record<string, string> = { LKL: 'Godelieve', KKK: 'Soldaten', KKL: 'Fons' };
+      const deuren = Object.entries(kloppen(n)) as [Post, string][];
+      expect(deuren).toHaveLength(3);
+      for (const [post, ritme] of deuren) {
+        expect(ketenVoor(n)).toContain(post);
+        expect(deelKlopt('p1', post, ritme === 'KKK' ? 'dicht' : 'open')).toBe(true);
+        expect(deelKlopt('p1', post, ritme === 'KKK' ? 'open' : 'dicht')).toBe(false);
+        expect(tekstVan(post, FASE.KLOPPEN, n)).not.toContain(`${wie[ritme]} klop`);
+      }
+    },
+  );
+
+  it.each(AANTALLEN)('P8 met %i: elk van de drie verdachten zit bij een post die meespeelt', n => {
+    const wie = gesprekken(n);
+    expect(Object.values(wie).sort()).toEqual(['fons', 'godelieve', 'juul']);
+    for (const post of Object.keys(wie)) expect(ketenVoor(n)).toContain(post);
+  });
+
+  it('met drie komt er nergens een seinhuis voor', () => {
+    const teksten = [
+      ...Object.values(FASE).flatMap(f => [alles(f, 3), kopVan(f, 3)?.uitleg ?? '']),
+      ...Object.keys(HINTS).flatMap(p => hintsVan(p, 3)),
+    ];
+    for (const t of teksten) {
+      expect(t).not.toContain('seinhuis');
+      expect(t).not.toContain('{');
+    }
+    expect(kopVan(FASE.TEKENS, 4)?.uitleg).toContain('het seinhuis moet weten');
+    expect(Object.keys(HINTS)).toEqual(expect.arrayContaining(Object.keys(HINTS_MET_DRIE)));
   });
 
   it('de bladen van P7 hebben dezelfde zes tekens, maar nooit dezelfde volgorde', () => {

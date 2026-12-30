@@ -36,6 +36,7 @@ export const LUISTERPOST_VRIJGAVE: Vrijgave = {
 
 export const LUISTERPOST_VERSIES: Versie[] = [
   { id: 'v1', vanaf: Date.UTC(2026, 11, 1), wat: 'Eerste versie' },
+  { id: 'v2', vanaf: Date.UTC(2026, 11, 30, 20), wat: 'Met drie spelers elk één huis' },
 ];
 
 export const HASHES: ReadonlySet<string> = new Set([
@@ -52,6 +53,7 @@ export const HASHES: ReadonlySet<string> = new Set([
   '4b780d7eb480fe0604aab8e9',
   '508317aeb391557b9f060498',
   '611ae4eb50cbc72549595fda',
+  '6b2fad57bf8783884ba5dccb',
   '6cb7969ff87ae94abd7332c7',
   '6e4d3559fc9dd07e42049d35',
   '70d797b2d1b566cc73cdc9a3',

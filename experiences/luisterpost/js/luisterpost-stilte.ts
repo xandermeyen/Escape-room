@@ -15,10 +15,9 @@ import {
   FASE,
   POST_NAMEN,
   STEMPEL_POGINGEN,
-  allePosten,
-  schakelVan,
   soldatenBij,
   stilteStand,
+  verzamelpost,
   vrijeDeur,
   type Post,
 } from './luisterpost-regels.ts';
@@ -53,7 +52,7 @@ export function praatStand(): { praten: boolean; nogMs: number } {
 /** De vier uitgangen van de pastorie. */
 export function uitgangen(stilte: boolean): HTMLElement {
   const eerste = spel.keten[0] === spel.ik;
-  const laatste = spel.keten.at(-1) === schakelVan(spel.keten, spel.ik);
+  const laatste = spel.keten.at(-1) === spel.ik;
   const bewaakt = stilte && eerste ? soldatenBij(vrijeDeur(spel.code)) : [];
   return maak(
     'ol',
@@ -100,7 +99,7 @@ export function tekenblad(post: Post): HTMLElement {
 }
 
 function stempelbord(): Deel {
-  const posten = allePosten(spel.keten);
+  const posten = spel.keten;
   const rijen = posten.map(p => {
     const el = maak(
       'select',
@@ -151,29 +150,22 @@ function stempelbord(): Deel {
   };
 }
 
-/** P7: het teken dat jij zag, en in het seinhuis het bord om alles te stempelen. */
+/** P7: het teken dat jij zag, en in de verzamelpost het bord om alles te stempelen. */
 export function p7Vak(): Deel {
-  const mijn = spel.mijn.filter(p => schakelVan(spel.keten, p) === schakelVan(spel.keten, spel.ik));
-  const bordDeel = mijn.includes('seinhuis') ? stempelbord() : null;
+  const { ik } = spel;
+  const bordDeel = ik === verzamelpost(spel.aantal) ? stempelbord() : null;
   return {
     el: maak(
       'div',
       { class: 'gezien' },
-      ...mijn.map(p =>
-        maak(
-          'div',
-          { class: 'gezien-teken' },
-          teken(GEZIEN[p]),
-          maak(
-            'span',
-            {},
-            `${mijn.length > 1 ? POST_NAMEN[p] : 'Jij'} ${mijn.length > 1 ? 'ziet' : 'zag'}: `,
-            maak('strong', {}, GEZIEN[p]),
-          ),
-        ),
+      maak(
+        'div',
+        { class: 'gezien-teken' },
+        teken(GEZIEN[ik]),
+        maak('span', {}, 'Jij zag: ', maak('strong', {}, GEZIEN[ik])),
       ),
       ...(bordDeel ? [bordDeel.el] : []),
-      ...mijn.map(p => tekenblad(p)),
+      tekenblad(ik),
     ),
     ververs: () => bordDeel?.ververs?.(),
   };

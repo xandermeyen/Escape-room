@@ -2,7 +2,7 @@
 import { maak, svg, zetTekst } from './luisterpost-dom.ts';
 import { bezoeker, figuur, soldaat, wijzers } from './luisterpost-figuren.ts';
 import { klop } from './luisterpost-geluid.ts';
-import { KAMERS, KLOPPEN, dingenVoor, uurVan, winkelUur, type Ding } from './luisterpost-inhoud.ts';
+import { KAMERS, dingenVoor, kloppen, uurVan, winkelUur, type Ding } from './luisterpost-inhoud.ts';
 import { FASE, PLAATSEN, type Plaats } from './luisterpost-regels.ts';
 import { spel, treinNu, valStand, type Deel } from './luisterpost-spel.ts';
 
@@ -86,7 +86,7 @@ export function bouwKamer(): KamerDeel {
       const terug = had?.dataset?.ding;
       teken();
       if (terug) lijst.querySelector<HTMLElement>(`[data-ding="${terug}"]`)?.focus();
-      if (ding.id === 'deur' && fase === FASE.KLOPPEN) klop(KLOPPEN[post] ?? '');
+      if (ding.id === 'deur' && fase === FASE.KLOPPEN) klop(kloppen(spel.aantal)[post] ?? '');
     };
 
     const ring = plekVan(nu, dingen);
