@@ -4,7 +4,7 @@ import { test, expect, type BrowserContext, type Page } from '@playwright/test';
 
 /**
  * Maakt de screenshots voor de README (docs/screenshots) en de promotiebeelden
- * voor overzichtssites (docs/promo). Draait tegen de nep-Firebase, met een
+ * voor overzichtssites (docs/promo) en het deelbeeld van de homepage (og:image). Draait tegen de nep-Firebase, met een
  * verse sessie, dus zonder echte spelers of data.
  *
  *   pnpm screenshots
@@ -17,6 +17,7 @@ import { test, expect, type BrowserContext, type Page } from '@playwright/test';
 const ROOT = resolve(import.meta.dirname, '..');
 const README = resolve(ROOT, 'docs/screenshots');
 const PROMO = resolve(ROOT, 'docs/promo');
+const SITE_IMG = resolve(ROOT, 'public/assets/img');
 mkdirSync(README, { recursive: true });
 mkdirSync(PROMO, { recursive: true });
 
@@ -345,4 +346,95 @@ test('Promo: Kamer 14 en D.U.A.', async ({ context }) => {
     bijschriftVoor: 'Team 1934',
     bijschriftAchter: 'Team 2034',
   });
+});
+
+// ── Deelbeeld van de homepage (og:image, ook de social preview op GitHub) ──
+
+interface Deelbeeld {
+  bestand: string;
+  lang: 'nl' | 'en';
+  gratis: string;
+  boven: string;
+  titel: [string, string];
+  slogan: string;
+  feiten: string[];
+}
+
+function deelbeeldHtml(d: Deelbeeld, k14: Buffer, dua1934: Buffer): string {
+  const kaart = (klasse: string, src: string, bijschrift: string) =>
+    `<figure class="${klasse}"><div class="scherm"><img src="${src}" alt=""></div><figcaption>${bijschrift}</figcaption></figure>`;
+  return `<!doctype html><html lang="${d.lang}"><head><meta charset="utf-8">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1200px;height:627px;overflow:hidden;position:relative;color:#e8dcc8;
+  background:radial-gradient(circle at 75% 45%,#2a2219 0%,#0c0b09 62%);font-family:'Atkinson Hyperlegible',system-ui,sans-serif}
+.gratis{position:absolute;left:64px;top:52px;transform:rotate(-6deg);border:3px solid #e0574a;color:#e0574a;
+  font-family:'Special Elite',serif;font-size:28px;letter-spacing:.14em;padding:5px 16px 2px;text-transform:uppercase}
+.tekst{position:absolute;left:64px;top:132px;width:480px}
+.boven{font-family:'Special Elite',serif;font-size:17px;letter-spacing:.2em;text-transform:uppercase;color:#c8a96e;margin-bottom:16px}
+h1{font-family:'Special Elite',serif;font-weight:normal;font-size:54px;line-height:1.1;color:#f1e6d2;margin-bottom:20px}
+h1 span{display:block;color:#c8a96e;white-space:nowrap}
+.slogan{font-size:22px;line-height:1.35;margin-bottom:22px}
+.feiten{display:flex;flex-wrap:wrap;gap:10px}
+.feit{border:1px solid #a5854c;font-size:18px;padding:7px 14px;background:rgba(12,11,9,.6)}
+.merk{position:absolute;left:58px;bottom:36px;display:flex;align-items:center;gap:30px}
+.merk img{height:52px}
+.merk span{font-family:'Special Elite',serif;font-size:25px;color:#c8a96e;padding-top:6px}
+figure{position:absolute;width:410px}
+.scherm{height:246px;border-radius:10px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.7),0 0 0 1px rgba(200,169,110,.45)}
+.scherm img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+figcaption{position:absolute;left:14px;bottom:-14px;font-family:'Special Elite',serif;font-size:17px;letter-spacing:.06em;
+  color:#f1e6d2;background:#0c0b09;border:1px solid #a5854c;padding:7px 12px 3px;white-space:nowrap}
+.dua{right:36px;top:30px;transform:rotate(2.5deg)}
+.dua figcaption{left:auto;right:14px}
+.k14{right:214px;top:184px;transform:rotate(-2.5deg)}
+.lui{right:36px;top:342px;transform:rotate(1.5deg)}
+</style></head><body>
+<div class="gratis">${d.gratis}</div>
+<div class="tekst"><p class="boven">${d.boven}</p><h1>${d.titel[0]}<span>${d.titel[1]}</span></h1>
+<p class="slogan">${d.slogan}</p><div class="feiten">${d.feiten.map(f => `<span class="feit">${f}</span>`).join('')}</div></div>
+${kaart('dua', dataUrl(dua1934), 'D.U.A. · 1934')}
+${kaart('k14', dataUrl(k14), 'Kamer 14 · Geel')}
+${kaart('lui', '/assets/img/luisterpost-wolwinkel-1200.webp', 'De Luisterpost · 1917')}
+<div class="merk"><img src="/assets/img/bureau_x_logo_dark.svg" alt=""><span>bureau-x.be</span></div>
+</body></html>`;
+}
+
+test('Deelbeeld: homepage in het Nederlands en het Engels', async ({ context }) => {
+  test.setTimeout(120_000);
+  await voorbereid(context);
+  const { a } = await kamer14(context);
+  const { s1934 } = await dua(context);
+  const k14 = await a.screenshot({ type: 'jpeg', quality: 92 });
+  const dua1934 = await s1934.screenshot({ type: 'jpeg', quality: 92 });
+
+  const beelden: Deelbeeld[] = [
+    {
+      bestand: 'bureau-x-preview.jpg',
+      lang: 'nl',
+      gratis: 'Gratis',
+      boven: 'Online escape rooms · België',
+      titel: ['Echte mysteries.', 'Jij lost ze op.'],
+      slogan: 'Echte Belgische plaatsen en verhalen. Ieder speelt op zijn eigen scherm.',
+      feiten: ['2 tot 5 spelers', 'In je browser', 'Drie verhalen'],
+    },
+    {
+      bestand: 'bureau-x-preview-en.jpg',
+      lang: 'en',
+      gratis: 'Free',
+      boven: 'Online escape rooms · Belgium',
+      titel: ['Real mysteries.', 'You solve them.'],
+      slogan: 'Real Belgian places and stories. Everyone plays on their own screen.',
+      feiten: ['2 to 5 players', 'In your browser', 'D.U.A. in English'],
+    },
+  ];
+  const page = await context.newPage();
+  await page.setViewportSize({ width: 1200, height: 627 });
+  for (const d of beelden) {
+    await page.goto('/404.html'); // zelfde origin, zodat lettertypes en afbeeldingen laden
+    await page.setContent(deelbeeldHtml(d, k14, dua1934), { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: resolve(SITE_IMG, d.bestand), type: 'jpeg', quality: 85 });
+  }
 });

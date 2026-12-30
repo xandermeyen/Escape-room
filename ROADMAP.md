@@ -7,7 +7,6 @@ Laatst bijgewerkt: december 2026
 
 ## Nu bezig
 
-- [ ] De Luisterpost lanceren (stappen in docs/luisterpost.md)
 - [ ] De Luisterpost bijsturen met de speldata en reviews van de eerste groepen
 
 ## Volgende
@@ -20,22 +19,19 @@ Laatst bijgewerkt: december 2026
 - [ ] Engelse D.U.A. met echte spelers testen en feedback verwerken
 - [ ] Fase 4: Franse publieke site, nagelezen door een Franstalige moedertaalspreker
 - [ ] e2e-test per taal (lang, canonical, hreflang, boekingsvelden)
-
 - [ ] Engelse versie van De Luisterpost, als het Nederlandse spel goed zit
 
 ### Bereik
 
 - [ ] Kamer 14 en D.U.A. op KlasCement zetten zodra het organisatieprofiel geverifieerd is
-- [ ] _(vul aan)_
 
 ### Onderhoud
 
 - [ ] Dependabot-PR's verwerken
-- [ ] Gemergde branches opruimen, automatisch verwijderen van branches aanzetten
 
 ## Ideeën (nog niet gepland)
 
-- _(bijvoorbeeld een Franse versie van de games)_
+- Een Franse versie van de games
 
 ## Klaar
 
@@ -46,3 +42,7 @@ Laatst bijgewerkt: december 2026
 - D.U.A.-stemmen en sfeergeluiden (NL en EN)
 - D.U.A. volledig in het Engels: sessietaal, Engelse mails, vertaalde game (november 2026)
 - D.U.A.-pagina vernieuwd, met de foto van het gestolen paneel (publiek domein, december 2026)
+- De Luisterpost live in het Nederlands (december 2026)
+- Eén host-paneel voor alle spellen (december 2026)
+- Repo opgefrist: README, release v2.0.0, Dependabot-meldingen en automatisch opruimen van branches
+  (december 2026)
