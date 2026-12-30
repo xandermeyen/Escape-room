@@ -31,6 +31,8 @@ Wat een speler mag (zie `firebase/database.rules.json`):
 
 - `puzzels/pX` (p0 tot p10): alleen van `false` naar `true`, of aanmaken.
 - `spelers/<rol>`: één keer claimen met `"bezet"`. Vrijgeven kan alleen een beheerder.
+  Uitzondering: in de lobby van De Luisterpost mag een post weer vrij, zodat je van post
+  kan wisselen. Zodra het spel begint, niet meer.
 - `timerGestart`, `geopendOp`: één keer, en de waarde moet de servertijd zijn.
 - `rapport`: één keer indienen, daarna ligt het vast. Alleen gekende velden.
 - `rapport/fouten` (Kamer 14): aantal foute rapporten van de sessie, alleen +1 en

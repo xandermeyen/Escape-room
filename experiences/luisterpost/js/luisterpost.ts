@@ -63,12 +63,14 @@ import {
   postenVan,
   praatDuur,
   schakelVan,
+  speeltMee,
   vrijeDeur,
   zendVolgorde,
   type Aantal,
   type Post,
 } from './luisterpost-regels.ts';
 import {
+  geefPostVrij,
   haalStand,
   luisterNaarFase,
   luisterNaarLamp,
@@ -139,7 +141,10 @@ async function start(): Promise<void> {
   spel.lampen = stand.lamp ?? {};
   zetAantal();
 
-  const gevraagd = (params.get('post') ?? '').split(',').filter(isPost);
+  const gevraagd = (params.get('post') ?? '')
+    .split(',')
+    .filter(isPost)
+    .filter(p => speeltMee(spel.keten, p));
   if (gevraagd.length) neem(gevraagd);
 
   houdSchermWakker();
@@ -152,7 +157,7 @@ function zetAantal(): void {
   const gekozen = Number(veld('aantal'));
   spel.aantal = isAantal(gekozen) ? gekozen : geboekt;
   spel.keten = ketenVoor(spel.aantal);
-  spel.mijn = spel.mijn.filter(p => spel.keten.includes(schakelVan(spel.keten, p)));
+  spel.mijn = spel.mijn.filter(p => speeltMee(spel.keten, p));
   // Van vier naar drie: wie de pastorie heeft, krijgt er het seinhuis bij.
   spel.mijn = [
     ...new Set(spel.mijn.flatMap(p => postenVan(spel.keten, schakelVan(spel.keten, p)))),
@@ -160,9 +165,32 @@ function zetAantal(): void {
   if (!spel.mijn.includes(spel.ik)) spel.ik = spel.mijn[0] ?? spel.ik;
 }
 
+/** De posten die dit toestel in de database op bezet zette of overnam. */
+const vastgehouden = new Set<Post>();
+
+/**
+ * Zolang het spel niet begonnen is, houdt een toestel enkel de posten bezet die het
+ * echt heeft: wissel je, dan komt je vorige post vrij. Gaf een ander toestel een post
+ * vrij die jij intussen had overgenomen, dan zet dit hem opnieuw op bezet.
+ */
+function stemPostenAf(): void {
+  if (spel.fase.nr !== FASE.LOBBY) return;
+  const nodig = new Set(spel.mijn.map(p => schakelVan(spel.keten, p)));
+  for (const p of vastgehouden) {
+    if (nodig.has(p)) continue;
+    vastgehouden.delete(p);
+    void geefPostVrij(spel.code, p);
+  }
+  for (const p of nodig) {
+    vastgehouden.add(p);
+    if (rollen[p] !== 'bezet') void claimRol(spel.code, p).catch(() => false);
+  }
+}
+
 /** Neemt een of meer posten. Een bezette post kan je overnemen. */
 function neem(posten: Post[]): void {
   for (const p of posten) {
+    vastgehouden.add(schakelVan(spel.keten, p));
     void claimRol(spel.code, schakelVan(spel.keten, p)).catch(() => false);
     for (const q of postenVan(spel.keten, schakelVan(spel.keten, p)))
       if (!spel.mijn.includes(q)) spel.mijn.push(q);
@@ -200,6 +228,7 @@ function luister(): void {
   luisterNaarVelden(code, v => {
     spel.velden = v ?? {};
     zetAantal();
+    stemPostenAf();
     tik();
   });
   luisterNaarTijden(code, t => {
@@ -214,6 +243,7 @@ function luister(): void {
   }
   luisterNaarRollen(code, r => {
     rollen = r;
+    stemPostenAf();
     tik();
   });
   luisterNaarStatus(code, status => {
@@ -275,7 +305,7 @@ function bouwLobby(): Deel {
         status,
         alle
           ? 'Alle posten zijn bezet.'
-          : `${bezet} van de ${spel.keten.length} posten zijn bezet. Zijn jullie met minder? Kies hierboven een ander aantal.`,
+          : `${bezet} van de ${spel.keten.length} posten ${bezet === 1 ? 'is' : 'zijn'} bezet.${spel.keten.length > 3 ? ' Zijn jullie met minder? Kies hierboven een ander aantal.' : ''}`,
       );
       const nu = `${spel.aantal}/${spel.mijn.join()}/${spel.keten.map(p => rollen[p] ?? '').join()}`;
       if (nu === getekend) return;
@@ -287,6 +317,7 @@ function bouwLobby(): Deel {
           const k = knop(mijn ? 'Jouw post' : vol ? 'Bezet, overnemen' : 'Neem deze post', () => {
             spel.mijn = [];
             neem([p]);
+            stemPostenAf();
             tik();
           });
           k.dataset.post = p;

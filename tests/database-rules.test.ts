@@ -225,6 +225,7 @@ describe.skipIf(!EMULATOR)('database.rules.json', () => {
 
     it('alleen een beheerder kan rollen vrijgeven', async () => {
       await seed(`sessions/${CODE}/spelers/a`, 'bezet');
+      await assertFails(speler().ref(`sessions/${CODE}/spelers/a`).remove());
       await assertFails(speler().ref(`sessions/${CODE}/spelers`).remove());
       await assertSucceeds(host().ref(`sessions/${CODE}/spelers`).remove());
     });
@@ -547,6 +548,21 @@ describe.skipIf(!EMULATOR)('database.rules.json', () => {
       await seed(`sessions/${CODE}/ervaringsId`, 'luisterpost');
       await assertFails(anoniemLoos().ref(`${pad}/fase`).set(begin));
       await assertSucceeds(speler().ref(`${pad}/fase`).set(begin));
+    });
+
+    it('een post komt weer vrij in de lobby, niet meer als het spel begonnen is', async () => {
+      const post = `sessions/${CODE}/spelers/zolder`;
+      await seed(post, 'bezet');
+      await seed(`${pad}/fase/nr`, 1);
+      await assertFails(speler().ref(post).remove());
+      await seed(`${pad}/fase/nr`, 0);
+      await assertFails(anoniemLoos().ref(post).remove());
+      await assertFails(speler().ref(post).set('vrij'));
+      await assertFails(speler().ref(`sessions/${CODE}/spelers`).remove());
+      await assertSucceeds(speler().ref(post).remove());
+      await assertSucceeds(speler('b').ref(post).set('bezet'));
+      await seed(`sessions/${CODE}/ervaringsId`, 'dua');
+      await assertFails(speler().ref(post).remove());
     });
 
     it('een fase gaat één stap vooruit, met de servertijd', async () => {

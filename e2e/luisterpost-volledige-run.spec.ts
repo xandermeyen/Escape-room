@@ -368,6 +368,36 @@ test('valt er iemand weg, dan neem je zijn post over', async ({ context }) => {
   await expect(page).toHaveURL(/post=zolder(%2C|,)seinhuis/);
 });
 
+test('wissel je van post in de lobby, dan komt de vorige vrij', async ({ context }) => {
+  await zaai(context, 'LUI-WIS', 4);
+  const spelers = (page: Page) => lees(page, 'LUI-WIS', 'spelers');
+  const a = await context.newPage();
+  await a.goto(`${SPEL}?sessie=LUI-WIS`);
+  for (const post of ['zolder', 'wolwinkel', 'seinhuis', 'pastorie', 'zolder']) {
+    await a.click(`[data-post="${post}"]`);
+    await expect(a.locator(`[data-post="${post}"]`)).toHaveText('Jouw post');
+    await expect(a.locator('#lobby-stand')).toContainText('1 van de 4 posten is bezet.');
+    await expect(a.locator('#btn-start')).toBeDisabled();
+  }
+  expect(await spelers(a)).toEqual({ zolder: 'bezet' });
+
+  // B neemt de zolder over. Wisselt A daarna, dan blijft de zolder van B.
+  const b = await context.newPage();
+  await b.goto(`${SPEL}?sessie=LUI-WIS`);
+  await expect(b.locator('[data-post="zolder"]')).toHaveText('Bezet, overnemen');
+  await b.click('[data-post="zolder"]');
+  await a.click('[data-post="wolwinkel"]');
+  await expect(a.locator('#lobby-stand')).toContainText('2 van de 4 posten zijn bezet.');
+  await expect(b.locator('[data-post="zolder"]')).toHaveText('Jouw post');
+  await expect.poll(() => spelers(b)).toEqual({ zolder: 'bezet', wolwinkel: 'bezet' });
+
+  // Met vijf komt de molen erbij. Terug naar vier: de molen blijft niet bezet achter.
+  await a.click('[data-aantal="5"]');
+  await a.click('[data-post="molen"]');
+  await a.click('[data-aantal="4"]');
+  await expect.poll(() => spelers(a)).toEqual({ zolder: 'bezet' });
+});
+
 test('zonder geldige code krijg je uitleg', async ({ page }) => {
   await page.goto(`${SPEL}?sessie=BESTAAT-NIET`);
   await expect(page.locator('#scherm-fout')).toBeVisible();

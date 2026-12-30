@@ -41,6 +41,11 @@ export function schakelVan(keten: Post[], post: Post): Post {
   return keten.includes(post) ? post : 'pastorie';
 }
 
+/** Speelt deze post mee? De molen enkel met vijf, het seinhuis altijd (met drie via de pastorie). */
+export function speeltMee(keten: Post[], post: Post): boolean {
+  return keten.includes(post) || post === 'seinhuis';
+}
+
 /** Alle posten die meespelen, ook het seinhuis als dat bij de pastorie zit. */
 export function allePosten(keten: Post[]): Post[] {
   return keten.flatMap(p => postenVan(keten, p));
