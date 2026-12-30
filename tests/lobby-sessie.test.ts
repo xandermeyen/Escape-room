@@ -26,7 +26,6 @@ import {
 import {
   isVerlopen,
   statusBadgeHtml,
-  geopendHtml,
   VERLOOPT_NA_MS,
   verlopenCodes,
   sluitSessies,
@@ -185,10 +184,5 @@ describe('isVerlopen / statusBadgeHtml', () => {
     expect(updateMock).toHaveBeenCalledWith({ path: 'sessions/ABC-234' }, { actief: false });
     expect(updateMock).toHaveBeenCalledWith({ path: 'sessions/KLM-345' }, { actief: false });
     expect(updateMock).toHaveBeenCalledTimes(2);
-  });
-
-  it('toont geopendOp, of een streepje als de code nooit geopend werd', () => {
-    expect(geopendHtml({})).toBe('-');
-    expect(geopendHtml({ geopendOp: nu })).not.toBe('-');
   });
 });

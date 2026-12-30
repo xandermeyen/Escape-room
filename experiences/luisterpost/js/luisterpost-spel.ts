@@ -19,13 +19,8 @@ import {
   type Fase,
   type Post,
 } from './luisterpost-regels.ts';
-import {
-  naarVolgendeFase,
-  zetVeld,
-  type Lamp,
-  type Tijden,
-  type Velden,
-} from './luisterpost-sessie.ts';
+import { naarVolgendeFase, zetVeld } from './luisterpost-sessie.ts';
+import type { Lamp, Tijden, Velden } from './luisterpost-stand.ts';
 
 export interface Spel {
   code: string;

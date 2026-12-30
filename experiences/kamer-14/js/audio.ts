@@ -140,8 +140,6 @@ const PRESETS: Record<string, AchtergrondPreset> = {
 };
 
 let _achtergrondActief: boolean = false;
-let _achtergrondMasterGain: GainNode | null = null;
-let _achtergrondSources: AudioScheduledSourceNode[] = [];
 
 /**
  * Start de achtergrondsfeer voor het opgegeven type ('a' of 'b').
@@ -157,7 +155,6 @@ export function startAchtergrond(type: 'a' | 'b' = 'a'): void {
   // Master gain — vervaagt in over fadeIn seconden
   // Local const so TypeScript knows it's non-null inside closures below.
   const masterGain = c.createGain();
-  _achtergrondMasterGain = masterGain;
   masterGain.gain.setValueAtTime(0, c.currentTime);
   masterGain.gain.linearRampToValueAtTime(preset.master, c.currentTime + preset.fadeIn);
   masterGain.connect(c.destination);
@@ -172,7 +169,6 @@ export function startAchtergrond(type: 'a' | 'b' = 'a'): void {
     lfo.connect(lfoGain);
     lfoGain.connect(masterGain.gain);
     lfo.start();
-    _achtergrondSources.push(lfo);
   }
 
   // Ruislagen — gefilterde witte ruis geeft de ruimte zijn kleur
@@ -198,7 +194,6 @@ export function startAchtergrond(type: 'a' | 'b' = 'a'): void {
     filter.connect(layerGain);
     layerGain.connect(masterGain);
     source.start();
-    _achtergrondSources.push(source);
   });
 
   // Optionele sinusdrone (alleen OPZ — geeft het gebouw een zware aanwezigheid)
@@ -211,27 +206,7 @@ export function startAchtergrond(type: 'a' | 'b' = 'a'): void {
     osc.connect(droneGain);
     droneGain.connect(masterGain);
     osc.start();
-    _achtergrondSources.push(osc);
   }
-}
-
-/** Stop de achtergrondsfeer — vervaagt geleidelijk uit (± 3 s). */
-export function stopAchtergrond(): void {
-  if (!_achtergrondMasterGain) return;
-  const c = getCtx();
-  _achtergrondMasterGain.gain.linearRampToValueAtTime(0, c.currentTime + 3);
-  setTimeout(() => {
-    _achtergrondSources.forEach(s => {
-      try {
-        s.stop();
-      } catch {
-        /* bron was al gestopt */
-      }
-    });
-    _achtergrondSources = [];
-    _achtergrondMasterGain = null;
-    _achtergrondActief = false;
-  }, 3500);
 }
 
 // ── Voice lines ───────────────────────────────────────────

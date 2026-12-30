@@ -5,6 +5,7 @@ import { isGeldigeSessieCode } from './sessiecode.ts';
 import { isGeweigerd, meldSchrijffout, schrijf } from './verbinding.ts';
 import { kiesSpeltaal, taalHintUitUrl, type Speltaal } from './speltaal.ts';
 import { leesSessieData } from './sessiedata.ts';
+import { leesVorm } from './vorm.ts';
 
 type PuzzelStatus = Record<string, boolean>;
 type SpelersStatus = Record<string, string>;
@@ -166,7 +167,7 @@ export function luisterNaarStatus(
 ): () => void {
   const puzzelsRef = ref(db, `sessions/${sessieCode}/puzzels`);
   return onValue(puzzelsRef, snapshot => {
-    callback((snapshot.val() as PuzzelStatus | null) ?? {});
+    callback(leesVorm<PuzzelStatus>(snapshot.val(), { elk: 'boolean' }) ?? {});
   });
 }
 
@@ -247,6 +248,9 @@ export async function claimRol(sessieCode: string, rol: string): Promise<boolean
   }
 }
 
+const leesRollen = (waarde: unknown): SpelersStatus =>
+  leesVorm<SpelersStatus>(waarde, { elk: 'string' }) ?? {};
+
 // Live luisteren naar welke rollen bezet zijn
 // Geeft de unsubscribe-functie terug
 export function luisterNaarRollen(
@@ -255,7 +259,7 @@ export function luisterNaarRollen(
 ): () => void {
   const spelersRef = ref(db, `sessions/${sessieCode}/spelers`);
   return onValue(spelersRef, snapshot => {
-    callback((snapshot.val() as SpelersStatus | null) ?? {});
+    callback(leesRollen(snapshot.val()));
   });
 }
 
@@ -290,7 +294,7 @@ export async function haalLobbyStand(
     get(ref(db, `sessions/${sessieCode}/spelers`)),
   ]);
   return {
-    ervaringsId: ervaring.val() as string | null,
-    rollen: (spelers.val() as SpelersStatus | null) ?? {},
+    ervaringsId: leesVorm<string>(ervaring.val(), 'string'),
+    rollen: leesRollen(spelers.val()),
   };
 }

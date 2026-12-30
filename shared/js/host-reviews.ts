@@ -8,7 +8,7 @@
 import { db } from './firebase-config.ts';
 import { ref, get, update } from 'firebase/database';
 import { escHtml } from './utils.ts';
-import type { Review } from './reviews.ts';
+import { leesReview, type Review } from './reviews.ts';
 
 export interface ReviewRij {
   id: string;
@@ -21,13 +21,11 @@ export async function haalReviews(): Promise<ReviewRij[]> {
   const rijen: ReviewRij[] = [];
   if (snap.exists()) {
     snap.forEach(kind => {
-      const d = kind.val() as Review | null;
-      if (d) {
-        rijen.push({ id: kind.key ?? '', data: d });
-      }
+      const data = leesReview(kind.val());
+      if (data) rijen.push({ id: kind.key ?? '', data });
     });
   }
-  rijen.sort((a, b) => (b.data.tijdstip ?? 0) - (a.data.tijdstip ?? 0));
+  rijen.sort((a, b) => b.data.tijdstip - a.data.tijdstip);
   return rijen;
 }
 

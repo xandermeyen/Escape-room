@@ -7,6 +7,8 @@
  *   velden  gedeelde keuzes, korte tekst per naam (bv. "p2-1-uur": "...")
  *   tijd    servertijden: wanneer iets fout ging, wanneer een stap gezet werd
  *   meting  hoe snel het licht aankwam, per post
+ *
+ * De types en de controle bij het lezen staan in luisterpost-stand.ts.
  */
 import { db } from '../../../shared/js/firebase-config.ts';
 import {
@@ -22,37 +24,17 @@ import {
 import { authReady } from '../../../shared/js/auth.ts';
 import { isGeweigerd, meldSchrijffout } from '../../../shared/js/verbinding.ts';
 import type { Fase, Meting, Post } from './luisterpost-regels.ts';
-import type { SessieData } from '../../../shared/js/sessiedata.ts';
-
-export interface Lamp {
-  /** De flitsen van de huidige reeks, bv. "LKL". */
-  r: string;
-  /** Volgnummer van de reeks. */
-  n: number;
-  dicht: boolean;
-  /** Servertijd van de laatste flits, volgens de zender. Voor de vertraging. */
-  t: number;
-  /** Laatste cijfer dat deze post zond (0 = nog geen). Voor de terugblik. */
-  cijfer: number;
-  onleesbaar: number;
-}
-
-/** Gedeelde keuzes. Welke namen er zijn, staat bij de puzzel die ze gebruikt. */
-export type Velden = Record<string, string>;
-export type Tijden = Record<string, number>;
-
-export interface Stand {
-  fase: Fase;
-  lamp?: Partial<Record<Post, Lamp>>;
-  velden?: Velden;
-  tijd?: Tijden;
-  meting?: Partial<Record<Post, Meting>>;
-}
-
-/** Een sessie van De Luisterpost. Zolang niemand de link opende, is er nog geen stand. */
-export interface LuisterpostSessie extends SessieData {
-  luisterpost?: Partial<Stand>;
-}
+import {
+  leesFase,
+  leesLamp,
+  leesStand,
+  leesTijden,
+  leesVelden,
+  type Lamp,
+  type Stand,
+  type Tijden,
+  type Velden,
+} from './luisterpost-stand.ts';
 
 const pad = (code: string, rest = '') => ref(db, `sessions/${code}/luisterpost${rest}`);
 
@@ -71,22 +53,27 @@ export async function haalStand(code: string): Promise<Stand | null> {
       },
     );
   }
-  const stand = (await get(pad(code))).val() as Stand | null;
-  return stand?.fase ? stand : null;
+  const stand = leesStand((await get(pad(code))).val());
+  return stand?.fase ? { ...stand, fase: stand.fase } : null;
 }
 
-function luister<T>(code: string, rest: string, cb: (waarde: T | null) => void): () => void {
-  return onValue(pad(code, rest), (s: DataSnapshot) => cb((s.val() as T | null) ?? null));
+function luister<T>(
+  code: string,
+  rest: string,
+  lees: (waarde: unknown) => T | null,
+  cb: (waarde: T | null) => void,
+): () => void {
+  return onValue(pad(code, rest), (s: DataSnapshot) => cb(lees(s.val())));
 }
 
 export const luisterNaarFase = (code: string, cb: (f: Fase | null) => void) =>
-  luister(code, '/fase', cb);
+  luister(code, '/fase', leesFase, cb);
 export const luisterNaarLamp = (code: string, post: Post, cb: (l: Lamp | null) => void) =>
-  luister(code, `/lamp/${post}`, cb);
+  luister(code, `/lamp/${post}`, leesLamp, cb);
 export const luisterNaarVelden = (code: string, cb: (v: Velden | null) => void) =>
-  luister(code, '/velden', cb);
+  luister(code, '/velden', leesVelden, cb);
 export const luisterNaarTijden = (code: string, cb: (t: Tijden | null) => void) =>
-  luister(code, '/tijd', cb);
+  luister(code, '/tijd', leesTijden, cb);
 
 /**
  * Past de fase aan. Alle toestellen proberen dit tegelijk (niemand is de baas),
@@ -122,10 +109,6 @@ export async function zetVeld(code: string, naam: string, waarde: string | null)
   await set(pad(code, `/velden/${naam}`), waarde).catch((err: unknown) =>
     meldSchrijffout('luisterpost-veld', err),
   );
-}
-
-export async function zetVelden(code: string, velden: Velden): Promise<void> {
-  await Promise.all(Object.entries(velden).map(([naam, w]) => zetVeld(code, naam, w)));
 }
 
 /** Een moment vastleggen volgens de server, zodat elk toestel dezelfde klok volgt. */

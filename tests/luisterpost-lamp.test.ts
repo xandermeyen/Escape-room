@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { koppelZender, maakOntvanger } from '../experiences/luisterpost/js/luisterpost-lamp.ts';
-import type { Lamp } from '../experiences/luisterpost/js/luisterpost-sessie.ts';
+import type { Lamp } from '../experiences/luisterpost/js/luisterpost-stand.ts';
 
-vi.mock('../experiences/luisterpost/js/luisterpost-sessie.ts', () => ({}));
+vi.mock('../experiences/luisterpost/js/luisterpost-stand.ts', () => ({}));
 
 const lamp = (extra: Partial<Lamp>): Lamp => ({
   r: 'K',

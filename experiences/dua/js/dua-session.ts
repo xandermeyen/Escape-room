@@ -26,6 +26,7 @@ import { TIJDSLIMIET_MS } from '../../../shared/js/timer.ts';
 import { spelAfOp } from '../../../shared/js/verdeling.ts';
 import { DUA_P1 } from './dua-config.ts';
 import { leesSessieData, type SessieData } from '../../../shared/js/sessiedata.ts';
+import { leesVorm, type Vorm } from '../../../shared/js/vorm.ts';
 
 // De Nederlandse brief die de Schrijver typt. Per taal: DUA_P1 in dua-config.ts.
 export const BRIEFTEKST = DUA_P1.nl.brief;
@@ -66,6 +67,30 @@ export interface DuaSessie extends SessieData {
 /** De meters als er nog niets gebeurde. */
 export const LEGE_META: Readonly<DuaMeta> = { verdenking: 0, strafMs: 0, hints: 0 };
 
+const META: Vorm = {
+  alles: true,
+  velden: { verdenking: 'number', strafMs: 'number', hints: 'number' },
+};
+const STATE: Vorm = {
+  velden: {
+    p0zegel: 'boolean',
+    brief: { velden: { letters: 'string', verstuurd: 'boolean' } },
+    hamers: 'string',
+    letterKeuze: 'string',
+    kamerEinde: 'number',
+    kluisNummer: 'string',
+    verstopPlek: 'string',
+    pin1934: 'string',
+    brief14: { velden: { tekst: 'string', klaar: 'boolean' } },
+    meta: META,
+    badges: { elk: 'boolean' },
+  },
+};
+
+export const leesDuaState = (waarde: unknown): DuaState => leesVorm<DuaState>(waarde, STATE) ?? {};
+export const leesDuaMeta = (waarde: unknown): DuaMeta =>
+  leesVorm<DuaMeta>(waarde, META) ?? { ...LEGE_META };
+
 const duaRef = (code: string) => ref(db, `sessions/${code}/dua`);
 const metaRef = (code: string) => ref(db, `sessions/${code}/dua/meta`);
 
@@ -98,7 +123,7 @@ export async function initDua(code: string): Promise<void> {
 // ── Live luisteren naar de volledige dua-state ──
 export function luisterDua(code: string, callback: (dua: DuaState) => void): () => void {
   return onValue(duaRef(code), snapshot => {
-    callback((snapshot.val() as DuaState | null) ?? {});
+    callback(leesDuaState(snapshot.val()));
   });
 }
 
@@ -286,13 +311,14 @@ export interface DuaEinde {
 export async function haalEinde(code: string): Promise<DuaEinde> {
   const snap = await get(ref(db, `sessions/${code}`));
   const data = leesSessieData<DuaSessie>(snap.val()) ?? {};
+  const dua = leesDuaState(data.dua);
   return {
     timerGestart: data.timerGestart ?? null,
     spelAfOp: spelAfOp(data),
-    meta: data.dua?.meta ?? { verdenking: 0, strafMs: 0, hints: 0 },
-    badges: Object.keys(data.dua?.badges ?? {}).length,
-    brief14Tekst: data.dua?.brief14?.tekst ?? '',
-    brief14Klaar: !!data.dua?.brief14?.klaar,
+    meta: dua.meta ?? { ...LEGE_META },
+    badges: Object.keys(dua.badges ?? {}).length,
+    brief14Tekst: dua.brief14?.tekst ?? '',
+    brief14Klaar: !!dua.brief14?.klaar,
     rapportTekst: data.rapport?.inhoud?.conclusie ?? '',
     rapportIngediend: !!data.rapport?.ingediend,
   };

@@ -3,7 +3,7 @@
  * Puur rekenwerk op de sessies, zodat het los te testen is.
  */
 import { FASE } from './luisterpost-regels.ts';
-import type { LuisterpostSessie } from './luisterpost-sessie.ts';
+import { leesStand, type LuisterpostSessie } from './luisterpost-stand.ts';
 
 const EINDES: Record<string, string> = {
   aangeven: 'De deur dicht',
@@ -34,8 +34,9 @@ const mediaan = (getallen: number[]): number | null => {
   return op.length ? op[Math.floor(op.length / 2)] : null;
 };
 
-export function vatStiltesSamen(sessies: LuisterpostSessie[]): [naam: string, waarde: string][] {
-  const fase = (s: LuisterpostSessie) => s.luisterpost?.fase?.nr ?? 0;
+export function vatStiltesSamen(ruw: LuisterpostSessie[]): [naam: string, waarde: string][] {
+  const sessies = ruw.map(s => ({ ...s, luisterpost: leesStand(s.luisterpost) }));
+  const fase = (s: (typeof sessies)[number]) => s.luisterpost?.fase?.nr ?? 0;
   const gestart = sessies.filter(s => fase(s) >= FASE.LAMP);
   const lobby = sessies.filter(s => s.geopendOp && fase(s) === FASE.LOBBY).length;
   const lampen = gestart.flatMap(s => Object.values(s.luisterpost?.lamp ?? {}));

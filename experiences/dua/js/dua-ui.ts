@@ -14,7 +14,14 @@ import {
 import { volgendHint, sessieUitUrl } from '../../../shared/js/utils.ts';
 import { luisterNaarRollen, valideerSessie } from '../../../shared/js/session.ts';
 import { isDemoCode } from '../../../shared/js/demo.ts';
-import { LEGE_META, haalEinde, resttijd, telHint, zetBadge, type DuaMeta } from './dua-session.ts';
+import {
+  haalEinde,
+  leesDuaMeta,
+  resttijd,
+  telHint,
+  zetBadge,
+  type DuaMeta,
+} from './dua-session.ts';
 import { fx, isGedempt, wisselGeluid } from './dua-audio.ts';
 import { DUA_VRIJGAVE } from './dua-config.ts';
 import { tekst, vul } from './dua-tekst.ts';
@@ -133,7 +140,7 @@ async function startDuaTimer(code: string): Promise<boolean> {
 // Callback zodat pagina's kunnen reageren (bv. snellere wachter).
 export function koppelMeta(code: string, callback?: (meta: DuaMeta) => void): void {
   onValue(ref(db, `sessions/${code}/dua/meta`), snap => {
-    const meta = (snap.val() as DuaMeta | null) ?? LEGE_META;
+    const meta = leesDuaMeta(snap.val());
     const vorigeStraf = strafMs;
     strafMs = meta.strafMs || 0;
 

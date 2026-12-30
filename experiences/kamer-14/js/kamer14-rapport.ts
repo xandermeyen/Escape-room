@@ -6,6 +6,7 @@ import { get, increment, onValue, ref, serverTimestamp, set, update } from 'fire
 import { authReady } from '../../../shared/js/auth.ts';
 import { db } from '../../../shared/js/firebase-config.ts';
 import { isGeweigerd, schrijf } from '../../../shared/js/verbinding.ts';
+import { leesVorm, type Vorm } from '../../../shared/js/vorm.ts';
 
 export interface RapportInhoud {
   bestemming: string;
@@ -27,6 +28,17 @@ interface RapportData {
   /** Het gezamenlijke rapport terwijl de spelers het invullen. */
   concept?: Partial<Record<keyof RapportInhoud, string>>;
 }
+
+const RAPPORT: Vorm = {
+  velden: {
+    ingediend: 'boolean',
+    inhoud: { elk: 'string' },
+    tijdstip: 'number',
+    fouten: 'number',
+    foutVelden: { elk: 'string' },
+    concept: { elk: 'string' },
+  },
+};
 
 // Rapport indienen
 export async function diendRapportIn(sessieCode: string, inhoud: RapportInhoud): Promise<void> {
@@ -114,6 +126,6 @@ export function luisterNaarRapport(
 ): () => void {
   const rapportRef = ref(db, `sessions/${sessieCode}/rapport`);
   return onValue(rapportRef, snapshot => {
-    callback((snapshot.val() as RapportData | null) ?? {});
+    callback(leesVorm<RapportData>(snapshot.val(), RAPPORT) ?? {});
   });
 }

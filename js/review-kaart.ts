@@ -1,5 +1,5 @@
 /**
- * review-kaart.ts: HTML voor de reviews op de homepage (kaarten, marquee en
+ * review-kaart.ts: HTML voor de reviews op de homepage (kaarten en
  * samenvatting). Reviews zijn tekst van spelers, dus alles wat van hen komt
  * gaat door escHtml voor het via innerHTML op de pagina komt.
  * Zuivere functies, los getest in tests/review-kaart.test.ts.
@@ -69,16 +69,5 @@ export function samenvattingHtml(reviews: Review[]): string {
     `<span class="reviews-gem">${gemTekst}</span>` +
     `<span class="reviews-gem-van">/ 5</span>` +
     `<span class="reviews-aantal">${escHtml(teksten().reviewsGemiddelde(reviews.length))}</span>`
-  );
-}
-
-export function marqueeItem(r: Review): string {
-  const naam = r.naam ? escHtml(r.naam) : escHtml(teksten().anoniemeSpeler);
-  const kort = r.tekst.length > 90 ? r.tekst.slice(0, 88).trim() + '…' : r.tekst;
-  const n = sterAantal(r.rating);
-  return (
-    `<div class="marquee-item"><span class="stars" role="img" aria-label="${escHtml(teksten().sterrenLabel(n))}">` +
-    `${sterrenHtml(r.rating)}</span>` +
-    `"${escHtml(kort)}" &middot; ${naam}</div>`
   );
 }

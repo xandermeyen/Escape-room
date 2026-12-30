@@ -1,4 +1,5 @@
 import { db } from './firebase-config.ts';
+import { leesVorm, type Vorm } from './vorm.ts';
 import { ref, push, query, orderByChild, equalTo, get, serverTimestamp } from 'firebase/database';
 
 // Een review zoals een speler ze achterlaat op het eindscherm.
@@ -50,6 +51,33 @@ export async function schrijfReview(inzending: ReviewInzending): Promise<void> {
   await push(ref(db, 'reviews'), data);
 }
 
+const REVIEW: Vorm = {
+  velden: {
+    rating: 'number',
+    tekst: 'string',
+    naam: 'string',
+    verbeter: 'string',
+    ervaring: 'string',
+    tijdstip: 'number',
+    goedgekeurd: 'boolean',
+  },
+};
+
+/** Een review uit de database, of null als er geen score in staat. */
+export function leesReview(waarde: unknown): Review | null {
+  const r = leesVorm<Partial<Review>>(waarde, REVIEW);
+  if (r?.rating === undefined) return null;
+  return {
+    ...r,
+    rating: r.rating,
+    // Reviews met enkel sterren hebben geen tekst.
+    tekst: r.tekst ?? '',
+    ervaring: r.ervaring ?? '',
+    tijdstip: r.tijdstip ?? 0,
+    goedgekeurd: r.goedgekeurd ?? false,
+  };
+}
+
 // Haalt de goedgekeurde reviews op, nieuwste eerst.
 export async function leesGoedgekeurdeReviews(max = 12): Promise<Review[]> {
   const goedgekeurd = query(ref(db, 'reviews'), orderByChild('goedgekeurd'), equalTo(true));
@@ -58,11 +86,8 @@ export async function leesGoedgekeurdeReviews(max = 12): Promise<Review[]> {
 
   const reviews: Review[] = [];
   snapshot.forEach(kind => {
-    const v = kind.val() as Partial<Review> | null;
-    if (v && typeof v.rating === 'number') {
-      // Reviews met enkel sterren hebben geen tekst: maak er '' van.
-      reviews.push({ ...v, tekst: typeof v.tekst === 'string' ? v.tekst : '' } as Review);
-    }
+    const review = leesReview(kind.val());
+    if (review) reviews.push(review);
   });
 
   reviews.sort((a, b) => b.tijdstip - a.tijdstip);

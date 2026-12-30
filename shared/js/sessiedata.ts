@@ -3,7 +3,7 @@
  *
  * Alles is optioneel, want een sessie groeit tijdens het spel en oude sessies missen
  * velden. Wat maar één spel gebruikt, staat bij dat spel: `DuaSessie` in dua-session.ts en
- * `LuisterpostSessie` in luisterpost-sessie.ts breiden dit type uit. De echte grenzen
+ * `LuisterpostSessie` in luisterpost-stand.ts breiden dit type uit. De echte grenzen
  * bewaakt database.rules.json; verandert daar een veld, pas het dan ook hier aan.
  */
 import type { SessieStats } from './speldata.ts';
@@ -55,7 +55,8 @@ const SOORT: Record<keyof SessieData, 'number' | 'boolean' | 'string' | 'object'
 /**
  * Maakt van een ruwe waarde uit Firebase een sessie, of null als er geen is. Velden met een
  * verkeerde soort waarde vallen weg, zodat de rest van de code het type kan vertrouwen.
- * De eigen knoop van een spel (`dua`, `luisterpost`) gaat ongewijzigd mee.
+ * De eigen knoop van een spel (`dua`, `luisterpost`) gaat ongewijzigd mee: het spel leest die
+ * zelf na met `leesDuaState` of `leesStand`.
  */
 export function leesSessieData<T extends SessieData = SessieData>(waarde: unknown): T | null {
   if (typeof waarde !== 'object' || waarde === null) return null;
