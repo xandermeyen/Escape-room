@@ -292,6 +292,8 @@ const en: PaginaWoordenboek = {
     'Enter your email address and you immediately get a game link to pass on to your fellow player. No account, no download and no fixed time slot: you play whenever it suits you. The game itself is in Dutch; your confirmation email is in English.',
   'kamer14.boekForm.form-label-3': 'Your email address <span class="form-req">*</span>',
   'kamer14.boekForm.form-input@placeholder-2': 'you@email.com',
+  'kamer14.boekForm.al-geboekt':
+    'Has your fellow player already booked? Don’t book again, just ask for their link.',
   'kamer14.boekForm.boek-btn': 'Start the session',
   'kamer14.boekForm.form-note': 'The link appears here right away and also lands in your inbox.',
   'kamer14.boek-ok.boek-ok-titel': 'Your session is ready',
@@ -469,6 +471,8 @@ const en: PaginaWoordenboek = {
   'dua.boekForm.form-label-3': 'Number of players <span class="form-req">*</span>',
   'dua.emailVelden.form-label': 'Your email address <span class="form-req">*</span>',
   'dua.emailVelden.form-input@placeholder': 'you@email.com',
+  'dua.boekForm.al-geboekt':
+    'Has someone on your team already booked? Don’t book again, just ask for their link.',
   'dua.boekForm.boek-btn': 'Start the session',
   'dua.boekForm.form-note': 'The link appears here right away and also lands in your inbox.',
   'dua.boek-ok.boek-ok-titel': 'Your session is ready',
@@ -585,6 +589,8 @@ const en: PaginaWoordenboek = {
   'luisterpost.boekForm.form-note': 'Not sure yet? You can still change this in the lobby.',
   'luisterpost.emailVelden.form-label': 'Your email address <span class="form-req">*</span>',
   'luisterpost.emailVelden.form-input@placeholder': 'you@email.com',
+  'luisterpost.boekForm.al-geboekt':
+    'Has someone on your team already booked? Don’t book again, just ask for their link.',
   'luisterpost.boekForm.boek-btn': 'Start the session',
   'luisterpost.boekForm.form-note-2':
     'The link appears here right away and also lands in your inbox.',

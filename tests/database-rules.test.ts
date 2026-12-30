@@ -223,7 +223,26 @@ describe.skipIf(!EMULATOR)('database.rules.json', () => {
       await assertFails(speler('b').ref(`sessions/${CODE}/spelers/a`).set('bezet'));
     });
 
-    it('alleen een beheerder kan rollen vrijgeven', async () => {
+    it('Kamer 14: een rol mag weer vrij zolang de klok niet loopt', async () => {
+      const rol = `sessions/${CODE}/spelers/a`;
+      await seed(rol, 'bezet');
+      await assertFails(anoniemLoos().ref(rol).remove());
+      await assertFails(speler().ref(rol).set('vrij'));
+      await assertFails(speler().ref(`sessions/${CODE}/spelers`).remove());
+      await assertSucceeds(speler().ref(rol).remove());
+      await assertSucceeds(speler('b').ref(rol).set('bezet'));
+      await seed(`sessions/${CODE}/timerGestart`, 1_700_000_100_000);
+      await assertFails(speler('b').ref(rol).remove());
+    });
+
+    it('D.U.A.: een rol vrijgeven kan niet, ook niet voor de start', async () => {
+      await seed(`sessions/${CODE}/ervaringsId`, 'dua');
+      await seed(`sessions/${CODE}/spelers/loper`, 'bezet');
+      await assertFails(speler().ref(`sessions/${CODE}/spelers/loper`).remove());
+    });
+
+    it('tijdens het spel kan alleen een beheerder rollen vrijgeven', async () => {
+      await seed(`sessions/${CODE}/timerGestart`, 1_700_000_100_000);
       await seed(`sessions/${CODE}/spelers/a`, 'bezet');
       await assertFails(speler().ref(`sessions/${CODE}/spelers/a`).remove());
       await assertFails(speler().ref(`sessions/${CODE}/spelers`).remove());

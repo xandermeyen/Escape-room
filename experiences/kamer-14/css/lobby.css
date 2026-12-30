@@ -56,3 +56,71 @@
     padding: 16px;
   }
 }
+
+/* ── Wachtscherm: wachten op de andere speler ── */
+.wacht-link {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  background: rgba(0, 0, 0, 0.3);
+  font-family: var(--font-archief);
+  overflow-wrap: anywhere;
+}
+.wacht-knoppen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.wacht-knoppen > * {
+  flex: 1 1 200px;
+  min-height: 48px;
+}
+.wacht-apart {
+  margin-top: 32px;
+  padding: 20px;
+  border: 1px solid rgba(200, 185, 154, 0.25);
+  border-radius: 2px;
+}
+.wacht-apart h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.wacht-apart label {
+  display: block;
+  margin-bottom: 6px;
+}
+.wacht-invoer {
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--kleur-grijs);
+  border-radius: 2px;
+  background: var(--kleur-perkament);
+  color: var(--kleur-donker);
+  font-family: var(--font-archief);
+  font-size: 1.1rem;
+  text-transform: uppercase;
+}
+.wacht-fout {
+  margin: 16px 0 0;
+  color: #ffab9e;
+}
+.wacht-los {
+  margin: 20px 0 0;
+}
+.wacht-los .btn-terug {
+  min-height: 44px;
+  font-size: 0.95rem;
+  text-align: left;
+  text-decoration: underline;
+}
+#wacht-kopieer,
+#btn-start {
+  background-color: var(--kleur-accent-licht);
+  border-color: var(--kleur-accent-licht);
+  color: var(--kleur-donker);
+}
+#wacht-kopieer:hover,
+#btn-start:hover {
+  background-color: var(--kleur-perkament);
+  border-color: var(--kleur-perkament);
+}

@@ -113,13 +113,14 @@ async function kamer14(context: BrowserContext): Promise<{ a: Page; b: Page }> {
   await a.fill('#sessieCodeInput', K14_CODE);
   await a.getByRole('button', { name: /verder/i }).click();
   await a.click('#rol-kaart-a');
-  await a.waitForURL(/speler-a\.html/);
 
   const b = await context.newPage();
   await b.goto(`${K14}/?sessie=${K14_CODE}`);
   await b.click('#btn-naar-briefing');
   await b.click('#btn-begin');
   await b.click('#rol-kaart-b');
+  await b.click('#btn-start');
+  await a.waitForURL(/speler-a\.html/);
   await b.waitForURL(/speler-b\.html/);
   for (const p of [a, b]) {
     await p.waitForTimeout(800);

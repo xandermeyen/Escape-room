@@ -83,7 +83,11 @@ test('Kamer 14 van lobby tot einde, met twee spelers', async ({ context }) => {
   await a.fill('#sessieCodeInput', 'abc 234');
   await a.getByRole('button', { name: /verder/i }).click();
   await a.click('#rol-kaart-a');
-  await a.waitForURL(/speler-a\.html\?sessie=ABC-234/);
+
+  // Alleen in de sessie: wachten, met de link om door te sturen. De klok loopt niet.
+  await expect(a.getByRole('heading', { name: 'Wachten op Speler B' })).toBeVisible();
+  await expect(a.locator('#wacht-link')).toContainText(`${K14}/?sessie=${CODE}`);
+  await expect(a.locator('#btn-start')).toBeHidden();
 
   await b.goto(`${K14}/?sessie=${CODE}`);
   await b.click('#btn-naar-briefing');
@@ -91,6 +95,11 @@ test('Kamer 14 van lobby tot einde, met twee spelers', async ({ context }) => {
   await expect(b.locator('#scherm-rol')).toBeVisible();
   await expect(b.locator('#rol-kaart-a')).toHaveClass(/rol-bezet/);
   await b.click('#rol-kaart-b');
+
+  // Eén klik op start opent het spel bij allebei.
+  await expect(a.locator('#btn-start')).toBeVisible();
+  await b.click('#btn-start');
+  await a.waitForURL(/speler-a\.html\?sessie=ABC-234/);
   await b.waitForURL(/speler-b\.html\?sessie=ABC-234/);
   await geluidUit(a);
   await geluidUit(b);

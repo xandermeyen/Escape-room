@@ -23,6 +23,10 @@ export const nl = {
     straf: 'De politie greep bijna in. Jullie doken onder: 5 MINUTEN verloren.',
     andereAfwezig:
       'In {era} zit nog niemand. Geef je teamgenoot de sessiecode {sessie} door en bel elkaar. De klok start pas na de handdruk.',
+    andereApart:
+      "Ziet je teamgenoot ook zo'n melding? Dan zitten jullie elk in een andere sessie. Spreek af wie de link van de ander opent. De ander blijft gewoon wachten.",
+    kopieerLink: 'Kopieer de link',
+    stuurWhatsapp: 'Stuur via WhatsApp',
     stukOpen: 'Bekijk opnieuw',
     stukDicht: 'Klap dicht',
     geluidAan: '♪ aan',

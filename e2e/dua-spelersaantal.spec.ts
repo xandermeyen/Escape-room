@@ -122,6 +122,11 @@ test('D.U.A. met 2 spelers: de tweede moet het andere tijdperk nemen', async ({ 
   await claim(een, 'schrijver', '1934');
   // Alleen in 1934: de pagina zegt dat 2034 nog leeg is, met de code om door te sturen.
   await expect(een.locator('#wacht-andere')).toContainText(CODE);
+  await expect(een.locator('#wacht-andere')).toContainText('elk in een andere sessie');
+  await expect(een.getByRole('link', { name: 'Stuur via WhatsApp' })).toHaveAttribute(
+    'href',
+    new RegExp(`sessie%3D${CODE}`),
+  );
 
   const twee = await naarRolscherm(context, CODE);
   await zietBezet(twee, 'schrijver');

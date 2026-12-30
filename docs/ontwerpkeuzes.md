@@ -47,6 +47,13 @@ aan, antwoordt meteen met de code en de link, en mailt pas daarna. De speler kan
 beginnen. De site rekent een boeking enkel als gelukt bij een geldige code en een link naar
 bureau-x.be zelf.
 
+**Kamer 14 start pas met twee.** Elke speler heeft sloten die alleen de ander kan openen. Twee
+spelers die elk apart boekten, bleven daardoor allebei steken op 2 van de 7 puzzels, terwijl
+ze dachten samen te spelen. Na de rolkeuze komt daarom een wachtscherm: de link om door te
+sturen, en een veld om over te stappen naar de sessie van de ander. De klok start pas als
+beide rollen gekozen zijn en iemand op start klikt. We tonen niet of iemand nog online is,
+want een gsm die even naar WhatsApp wisselt, lijkt dan weg.
+
 **FAQ-schema uit de zichtbare FAQ.** Een kleine Vite-plugin (`scripts/vite-faq-schema.ts`)
 maakt het FAQPage-schema bij de build uit de zichtbare vragen. Schema en tekst kunnen zo
 nooit uit elkaar lopen, en een handgeschreven schema laat de build falen.

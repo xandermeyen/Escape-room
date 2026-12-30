@@ -18,6 +18,7 @@ import { haalEinde, resttijd, telHint, zetBadge, type DuaMeta } from './dua-sess
 import { fx, isGedempt, wisselGeluid } from './dua-audio.ts';
 import { DUA_VRIJGAVE } from './dua-config.ts';
 import { tekst, vul } from './dua-tekst.ts';
+import { teksten } from '../../../shared/js/i18n.ts';
 
 // ── Melding (toast) ─────────────────────────────────────────
 let meldingTimer: ReturnType<typeof setTimeout> | null = null;
@@ -177,13 +178,55 @@ const ROLLEN_PER_ERA = {
 
 /**
  * Zonder de andere kant kan niemand de handdruk (P0) afmaken. Zolang daar geen rol
- * gekozen is, zegt de pagina dat, met de code om door te sturen. Het blok met de
- * handdruk klapt dicht na P0, dus daarna is de zin vanzelf weg.
+ * gekozen is, zegt de pagina dat, met de link om door te sturen en wat te doen als
+ * jullie elk apart boekten. Het blok met de handdruk klapt dicht na P0, dus daarna is
+ * het vanzelf weg.
  */
 export function koppelAanwezigheid(code: string, andereEra: '1934' | '2034'): void {
   const el = document.getElementById('wacht-andere');
   if (!el || isDemoCode(code)) return; // in de demo speelt één persoon beide kanten
-  el.textContent = vul(tekst().ui.andereAfwezig, { era: andereEra, sessie: code });
+  const t = tekst().ui;
+  const link = new URL(`./?sessie=${encodeURIComponent(code)}`, location.href).href;
+
+  const zin = document.createElement('p');
+  zin.setAttribute('role', 'status');
+  zin.textContent = vul(t.andereAfwezig, { era: andereEra, sessie: code });
+
+  const linktekst = document.createElement('p');
+  linktekst.className = 'wacht-link';
+  linktekst.textContent = link;
+
+  const kopieer = document.createElement('button');
+  kopieer.type = 'button';
+  kopieer.className = 'd-knop klein';
+  kopieer.textContent = t.kopieerLink;
+  kopieer.addEventListener('click', () => {
+    void navigator.clipboard
+      ?.writeText(link)
+      .then(() => {
+        kopieer.textContent = teksten().linkGekopieerd;
+      })
+      .catch(() => {
+        getSelection()?.selectAllChildren(linktekst);
+      });
+  });
+
+  const whatsapp = document.createElement('a');
+  whatsapp.className = 'd-knop klein';
+  whatsapp.target = '_blank';
+  whatsapp.rel = 'noopener noreferrer';
+  whatsapp.textContent = t.stuurWhatsapp;
+  const bericht = `${teksten().whatsappUitnodiging} ${link}`;
+  whatsapp.href = `https://wa.me/?text=${encodeURIComponent(bericht)}`;
+
+  const knoppen = document.createElement('div');
+  knoppen.className = 'wacht-knoppen';
+  knoppen.append(kopieer, whatsapp);
+
+  const apart = document.createElement('p');
+  apart.textContent = t.andereApart;
+
+  el.replaceChildren(zin, linktekst, knoppen, apart);
   luisterNaarRollen(code, spelers => {
     const aanwezig = ROLLEN_PER_ERA[andereEra].some(rol => spelers[rol] === 'bezet');
     el.classList.toggle('verborgen', aanwezig);
