@@ -6,16 +6,12 @@ lijn, dan praat niemand meer en gaat elke boodschap met een lamp van buur naar b
 De oplossingen staan bewust niet in dit bestand. Ze staan in het conceptdocument, en als
 laatste hintstap in `luisterpost-hints.ts`.
 
-## Live zetten, in deze volgorde
+## Status
 
-1. **CI groen** op de branch, ook "Database rules".
-2. **Rules.** Actions > "Firebase rules deployen" > Run workflow op deze branch. Een push
-   naar `main` doet dat daarna vanzelf.
-3. **Make.** Zet de derde tak in het scenario (zie [make-scenario.md](make-scenario.md)).
-   Zonder die tak krijgt elke boeking een foutmelding.
-4. **Zelf spelen.** Maak in `/host/?spel=luisterpost` een sessie en speel
-   ze eens met een echte groep. Lokaal kan dat met `pnpm dev --host`, iedereen op dezelfde wifi.
-5. **Mergen naar `main`.** De pagina staat dan op de homepage en in de sitemap.
+Live in het Nederlands sinds 29 december 2026. Boekingen lopen via de derde tak in het
+Make-scenario (zie [make-scenario.md](make-scenario.md)); zonder die tak krijgt elke boeking een
+foutmelding. Zelf testen kan met een sessie uit `/host/?spel=luisterpost`, of lokaal met
+`pnpm dev --host` en iedereen op dezelfde wifi.
 
 ## Hoe het werkt
 

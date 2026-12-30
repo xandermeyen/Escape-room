@@ -83,8 +83,9 @@ Elke experience heeft een vaste demo-sessie, zodat je het spel alleen kan tonen:
 - De Luisterpost: [`DEMO-LUI`](https://bureau-x.be/experiences/luisterpost/?sessie=DEMO-LUI)
 
 Bij Kamer 14 en D.U.A. staat in demomodus bovenaan een balk om met één klik van rol te
-wisselen (Speler A en B, of 1934 en 2034). Demo-sessies tellen niet mee in de statistieken en bewaren geen reviews. De
-host zet een demo vanuit het host-paneel met één knop terug naar het begin.
+wisselen (Speler A en B, of 1934 en 2034). Bij De Luisterpost open je elke post in een eigen
+tabblad. Demo-sessies tellen niet mee in de statistieken en bewaren geen reviews. De host zet een
+demo vanuit het host-paneel met één knop terug naar het begin.
 
 ## Technisch interessant
 
@@ -125,8 +126,9 @@ Make.com  ◄── boekingsformulier (webhook, directe link) ── speler
 | Kwaliteit   | Vitest, ESLint, Prettier, html-validate, rules-tests met de emulator    |
 | Bewaking    | Rookproef elk uur op productie (anonieme login), Sentry-alerts          |
 
-Elke experience heeft dezelfde opbouw: een lobby (code en rol kiezen), een spelerpagina per
-rol, een eindscherm met rapport en review en een tijd-voorbij-scherm. Het host-paneel staat op
+Kamer 14 en D.U.A. hebben dezelfde opbouw: een lobby (code en rol kiezen), een spelerpagina per
+rol, een eindscherm met rapport en review en een tijd-voorbij-scherm. De Luisterpost speelt zich
+af op één pagina die de groep samen doorloopt. Het host-paneel staat op
 `/host/` en toont alle spellen samen of per spel (`host/js/host-spellen.ts`). De gedeelde logica
 staat in `shared/js/` (sessies, timer, antwoordcontrole, speldata, hulp, demomodus,
 host-onderdelen), de verhaalspecifieke teksten en configuratie in `experiences/<naam>/js/`.
@@ -172,8 +174,8 @@ pnpm dev                           # http://localhost:5173
 | `pnpm build`         | Productiebuild naar `dist/`                             |
 | `pnpm rookproef`     | Anonieme login en demo-sessie op productie controleren  |
 
-De screenshots in deze README en de promotiebeelden in `docs/promo/` maak je opnieuw met
-`pnpm screenshots`. Dat speelt een verse sessie tegen de nep-Firebase, zonder echte data en
+De screenshots in deze README, de promotiebeelden in `docs/promo/` en het deelbeeld van de
+homepage maak je opnieuw met `pnpm screenshots`. Dat speelt een verse sessie tegen de nep-Firebase, zonder echte data en
 zonder oplossingen in beeld.
 
 CI draait de controles en tests bij elke push. Op `main` deployt de site pas naar GitHub Pages

@@ -1,27 +1,31 @@
 # Bureau X
 
-> Bureau X (bureau-x.be) maakt gratis online escape rooms gebaseerd op echte Belgische plaatsen en verhalen. Je speelt vanuit huis in de browser, elk op je eigen scherm, terwijl je met je medespelers belt of videobelt. Geen download, geen account, geen kosten. De site is er in het Nederlands en het Engels; de spellen zelf zijn voorlopig Nederlandstalig.
+> Bureau X (bureau-x.be) maakt gratis online escape rooms gebaseerd op echte Belgische plaatsen en verhalen. Je speelt vanuit huis in de browser, elk op je eigen scherm, terwijl je met je medespelers belt of videobelt. Geen download, geen account, geen kosten. De site is er in het Nederlands en het Engels. D.U.A. speel je in het Nederlands of het Engels, Kamer 14 en De Luisterpost in het Nederlands.
 
-Bureau X is een Belgisch project uit de Kempen. Alle experiences zijn volledig gratis. Je boekt een sessie via de website en krijgt per speler een spellink per mail.
+Bureau X is een Belgisch hobbyproject, geen bedrijf. Alle experiences zijn volledig gratis. Je vult op de website je e-mailadres in en krijgt meteen een spellink, op het scherm en per mail. Die link stuur je door naar je medespelers.
 
 ## Experiences
 
-- [Kamer 14](https://bureau-x.be/kamer-14/): online escape room voor precies 2 spelers, ongeveer 45 minuten (maximaal 60). Speelt zich af in Geel en gaat over de verdwijning van Lena Bogaert binnen de eeuwenoude Geelse traditie van gezinsverpleging (OPZ Geel). Gratis. Nederlandstalig, met ingesproken stemmen.
-- [D.U.A.](https://bureau-x.be/dua/): online escape room voor 2 tot 4 spelers, 60 minuten. Gebaseerd op de onopgeloste diefstal van het paneel De Rechtvaardige Rechters uit het Lam Gods (Sint-Baafskathedraal, Gent, 1934). De ene helft van het team speelt in 1934, de andere in 2034; samen lossen ze de zaak op. Gratis. Nederlandstalig, een Engelse versie is in de maak.
+- [Kamer 14](https://bureau-x.be/kamer-14/): online escape room voor precies 2 spelers, 25 à 45 minuten (maximaal 60). Speelt zich af in Geel en gaat over de verdwijning van Lena Bogaert binnen de eeuwenoude Geelse traditie van gezinsverpleging (OPZ Geel). Vanaf 14 jaar. Gratis. Nederlandstalig, met ingesproken stemmen.
+- [D.U.A.](https://bureau-x.be/dua/): online escape room voor 2 tot 4 spelers, het best met 2, 30 à 60 minuten. Gebaseerd op de onopgeloste diefstal van het paneel De Rechtvaardige Rechters uit het Lam Gods (Sint-Baafskathedraal, Gent, 1934). De ene helft van het team speelt in 1934, de andere in 2034; samen lossen ze de zaak op. Vanaf 12 jaar. Gratis. In het Nederlands en het Engels, met ingesproken stemmen.
+- [De Luisterpost](https://bureau-x.be/luisterpost/): online escape room voor 3 tot 5 spelers, ongeveer een uur (maximaal 75 minuten). Speelt zich af in Hombeek in 1917, rond het spionagenetwerk De Witte Dame. Elke speler zit in een ander huis langs het spoor. Wordt de lijn afgeluisterd, dan mag niemand praten en seint de groep met een lamp. De moeilijkste van de drie, vanaf 14 jaar. Gratis. Nederlandstalig, met ingesproken stemmen.
 
 ## Veelgestelde vragen
 
 - Kost het iets? Nee, alles is gratis. Geen abonnement, geen in-app aankopen.
 - Wat heb ik nodig? Een browser (telefoon, tablet of computer) en een manier om met je medespelers te bellen.
 - Moeten we op dezelfde plek zijn? Nee, iedereen speelt vanuit huis op een eigen scherm.
-- In welke taal? De spellen zijn Nederlandstalig. De website is ook in het Engels beschikbaar.
+- Met hoeveel spelers? Met 2: Kamer 14 of D.U.A. Met 3 of 4: D.U.A. of De Luisterpost. Met 5: De Luisterpost.
+- Welke is het makkelijkst? D.U.A. is een goede eerste escape room. Kamer 14 is iets moeilijker, De Luisterpost is het moeilijkst.
+- In welke taal? D.U.A. is er in het Nederlands en het Engels. Kamer 14 en De Luisterpost zijn Nederlandstalig. De website is er in beide talen.
 
 ## In English
 
-Bureau X makes free online escape rooms based on real Belgian places and stories. You play from home in your browser, each on your own screen, while you call or video call your fellow players. No download, no account, no cost. The games are currently in Dutch; an English version of D.U.A. is in development.
+Bureau X makes free online escape rooms based on real Belgian places and stories. You play from home in your browser, each on your own screen, while you call or video call your fellow players. No download, no account, no cost. D.U.A. can be played in English. Kamer 14 and De Luisterpost are in Dutch.
 
-- [Kamer 14](https://bureau-x.be/en/kamer-14/): for exactly 2 players, about 45 minutes. Set in Geel, Belgium, around the disappearance of Lena Bogaert within the centuries-old Geel tradition of family foster care. Free. In Dutch.
-- [D.U.A.](https://bureau-x.be/en/dua/): for 2 to 4 players, 60 minutes. Based on the unsolved 1934 theft of The Just Judges panel of the Ghent Altarpiece (St Bavo's Cathedral, Ghent). Half of the team plays in 1934, the other half in 2034. Free. In Dutch, English version coming.
+- [Kamer 14](https://bureau-x.be/en/kamer-14/): for exactly 2 players, 25 to 45 minutes. Set in Geel, Belgium, around the disappearance of Lena Bogaert within the centuries-old Geel tradition of family foster care. Free. In Dutch.
+- [D.U.A.](https://bureau-x.be/en/dua/): for 2 to 4 players, best with 2, 30 to 60 minutes. Based on the unsolved 1934 theft of The Just Judges panel of the Ghent Altarpiece (St Bavo's Cathedral, Ghent). Half of the team plays in 1934, the other half in 2034. Ages 12 and up. Free. In English or Dutch.
+- [De Luisterpost](https://bureau-x.be/en/luisterpost/): for 3 to 5 players, about an hour. Set in Hombeek, Belgium, in 1917, around the spy network La Dame Blanche. Everyone is in a different house along the railway, and when the line is tapped you signal with a lamp. Ages 14 and up. Free. In Dutch.
 
 ## Meer
 

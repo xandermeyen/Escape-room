@@ -3,8 +3,8 @@
 Waarom het spel technisch in elkaar zit zoals het zit. Beslissingen met grote gevolgen staan
 apart in [adr/](adr/001-meertaligheid.md).
 
-**Gehashte antwoorden.** De antwoordcontrole bevat geen antwoorden, alleen SHA-256-hashes. De oplossing voor het tijd-voorbij-scherm
-staat gecodeerd in de bundel en verschijnt enkel als de sessie gesloten is.
+**Gehashte antwoorden.** De antwoordcontrole bevat geen antwoorden, alleen SHA-256-hashes.
+De oplossing voor het tijd-voorbij-scherm staat gecodeerd in de bundel en verschijnt enkel als de sessie gesloten is.
 
 **Normalisatie vóór het hashen.** Spelers typen "maandag en woensdag", "Ma, Wo" of
 "woensdag maandag". Een normalisatiestap per puzzel maakt daar één vaste vorm van (dagen in

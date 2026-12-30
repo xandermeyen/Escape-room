@@ -2,8 +2,9 @@
 
 Eén scenario zet een boeking om in een speelbare sessie, voor alle experiences.
 
-> **De Luisterpost** staat in deze documentatie en in de blueprint. Controleer of de
-> derde tak ook echt in Make staat voor je de pagina `/luisterpost/` live zet.
+> **De Luisterpost** is live en heeft de derde tak nodig (modules 17 tot 21). Doe na elke
+> wijziging in Make een testboeking per spel: zonder tak krijgt de speler een foutmelding.
+>
 > Het scenario leeft in Make.com. Dit document is het referentiepunt als Make
 > wegvalt, je de toegang verliest of het opnieuw moet opbouwen.
 
@@ -77,7 +78,7 @@ formulieren, de vorm van het antwoord, de puzzels per experience en de ping.
 
 ## Wat de website stuurt
 
-Het formulier op `/kamer-14/` en `/dua/` post naar de webhook-URL (staat in het
+Het formulier op `/kamer-14/`, `/dua/` en `/luisterpost/` post naar de webhook-URL (staat in het
 `action`-attribuut van `#boekForm`). Zie `koppelBoekformulier` in `js/landing.ts`.
 
 - Type: `application/x-www-form-urlencoded`, zonder eigen headers. Zo is het een
@@ -191,7 +192,7 @@ Het antwoord bevat `idToken` (een uur geldig). make@bureau-x.be staat in
 ## Modules 6, 9 en 18: Webhook response
 
 - Status 200
-- Body: `{"sessieCode":"{{2.sessieCode}}","link":"https://bureau-x.be/experiences/<kamer-14|dua>/?sessie={{2.sessieCode}}"}`
+- Body: `{"sessieCode":"{{2.sessieCode}}","link":"https://bureau-x.be/experiences/<kamer-14|dua|luisterpost>/?sessie={{2.sessieCode}}"}`
 - D.U.A. zet achter de link `{{if(2.speltaal = "en"; "&taal=en"; emptystring)}}`:
   een hint voor het spel als de sessie niet te lezen is. De mail gebruikt dezelfde link.
 - Headers: `Content-Type: application/json`, `Access-Control-Allow-Origin: *`
@@ -201,8 +202,8 @@ De response komt **vóór** de mail, zodat de speler niet op de SMTP-server wach
 ## Modules 7, 10, 14, 16, 20 en 21: mail
 
 - Connectie: Others (SMTP), info@bureau-x.be (Combell)
-- Per experience kiest een router (13, 15) de mail op `{{2.taal}}`: 7 en 10 zijn
-  Nederlands (filter `taal ≠ en`), 14 en 16 Engels (filter `taal = en`). Precies
+- Per experience kiest een router (13, 15, 19) de mail op `{{2.taal}}`: 7, 10 en 20 zijn
+  Nederlands (filter `taal ≠ en`), 14, 16 en 21 Engels (filter `taal = en`). Precies
   één van de twee loopt.
 - Engels: `Your game link for Kamer 14` (met de melding dat Kamer 14 in het
   Nederlands gespeeld wordt) en `Your assignment from Bureau X: D.U.A.` (met
