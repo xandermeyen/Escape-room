@@ -1,40 +1,29 @@
 /**
- * luisterpost-stilte.ts: het scherm met de lamp. Voor P0, de eerste klik, de
- * vrije deur (P3) en de vijfde trein (P7).
+ * luisterpost-stilte.ts: wat er tijdens een stilte op tafel ligt: de seinkaart, de uitgangen
+ * (P3) en de tekens (P7). Het scherm met de lamp zelf staat in luisterpost-lampscherm.ts.
  */
 import { registreerPoging } from '../../../shared/js/speldata.ts';
 import { serverNu } from '../../../shared/js/timer.ts';
 import { fouteDelen } from './luisterpost-antwoord.ts';
-import { klokTekst, knop, maak, maakReeks, schrijfReeks, zetTekst } from './luisterpost-dom.ts';
+import { knop, maak, maakReeks, svg, zetTekst } from './luisterpost-dom.ts';
 import { soldaat, teken } from './luisterpost-figuren.ts';
 import { stempel } from './luisterpost-geluid.ts';
 import { BLADEN, GEZIEN, TEKENS } from './luisterpost-inhoud.ts';
-import { koppelZender, maakOntvanger } from './luisterpost-lamp.ts';
 import {
   DEUREN,
   EXTRA_PRAAT_MS,
   FASE,
-  FOUT_WACHT_MS,
-  KLIK_MS,
   POST_NAMEN,
   STEMPEL_POGINGEN,
   allePosten,
-  burenVan,
-  leesReeks,
   schakelVan,
   soldatenBij,
   stilteStand,
   vrijeDeur,
-  zendVolgorde,
   type Post,
-  type Sein,
 } from './luisterpost-regels.ts';
-import { ketenVerder, zendLamp, zetTijd } from './luisterpost-sessie.ts';
-import { losOp, postNaam, spel, veld, zet, type Deel } from './luisterpost-spel.ts';
-import { svg } from './luisterpost-dom.ts';
-
-/** Vertragingen op dit toestel, voor de meting aan het einde. */
-export const vertragingen: number[] = [];
+import { zetTijd } from './luisterpost-sessie.ts';
+import { losOp, spel, veld, zet, type Deel } from './luisterpost-spel.ts';
 
 const SEINEN: [string, string][] = [
   ['LKL', 'Ben je daar? Ja, zend maar.'],
@@ -162,7 +151,8 @@ function stempelbord(): Deel {
   };
 }
 
-function p7Vak(): Deel {
+/** P7: het teken dat jij zag, en in het seinhuis het bord om alles te stempelen. */
+export function p7Vak(): Deel {
   const mijn = spel.mijn.filter(p => schakelVan(spel.keten, p) === schakelVan(spel.keten, spel.ik));
   const bordDeel = mijn.includes('seinhuis') ? stempelbord() : null;
   return {
@@ -186,221 +176,5 @@ function p7Vak(): Deel {
       ...mijn.map(p => tekenblad(p)),
     ),
     ververs: () => bordDeel?.ververs?.(),
-  };
-}
-
-export function bouwLamp(): Deel {
-  const ik = schakelVan(spel.keten, spel.ik);
-  const { nr, start } = spel.fase;
-  const keten = spel.keten;
-  const buren = burenVan(keten, ik);
-  const eerste = keten[0] === ik;
-  const laatste = keten.at(-1) === ik;
-  const volgorde = zendVolgorde(keten, nr);
-  const zonderFlits = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let melding = '';
-  let vorigeKeten = spel.fase.keten;
-
-  const titel = maak('h1', { id: 'lamp-titel' });
-  const klok = maak('p', { id: 'lamp-klok', class: 'zacht' });
-  const opdrachtEl = maak('p', { id: 'opdracht', class: 'opdracht' }, opdracht());
-  const meldEl = maak('p', { id: 'melding', role: 'status' });
-  const verderop = maak('p', { class: 'zacht verderop' });
-  const eigen = maak('span', {
-    id: 'eigen-reeks',
-    class: 'reeks',
-    role: 'img',
-    'aria-label': 'Nog niets gezonden',
-  });
-  const lampKnop = maak('button', { type: 'button', id: 'lamp', class: 'lamp' }, 'Lamp');
-
-  // ── Buren ──
-  const ontvangers = new Map<Post, ReturnType<typeof maakOntvanger>>();
-  const ramen = (['links', 'rechts'] as const).map(kant => {
-    const buur = buren[kant];
-    const raam = maak('div', { class: 'raam', 'aria-hidden': 'true' });
-    const balk = maak('span', { class: 'reeks', role: 'img' });
-    const leeg = maak('span', { class: 'leeg zacht' });
-    const el = maak(
-      'div',
-      { class: 'buur', id: `buur-${kant}` },
-      raam,
-      maak('strong', { class: 'naam' }, buur ? postNaam(buur) : ''),
-      balk,
-      leeg,
-    );
-    if (!buur) {
-      el.style.visibility = 'hidden';
-      return el;
-    }
-    const o = maakOntvanger({
-      nu: serverNu,
-      zonderFlits,
-      licht: aan => raam.classList.toggle('aan', aan),
-      reeks: (r, dicht) => {
-        schrijfReeks(balk, r);
-        zetTekst(leeg, r && dicht && leesReeks(r) === 'onleesbaar' ? 'onleesbaar' : '');
-      },
-      vertraging: ms => vertragingen.push(ms),
-    });
-    o.nieuweFase(start);
-    o.ontvang(spel.lampen[buur] ?? null);
-    ontvangers.set(buur, o);
-    return el;
-  });
-
-  // ── Eigen lamp ──
-  const zender = koppelZender({
-    knop: lampKnop,
-    begin: spel.lampen[ik] ?? null,
-    nu: serverNu,
-    zend: lamp => void zendLamp(spel.code, ik, lamp),
-    toon: r => {
-      schrijfReeks(eigen, r);
-      if (r) melding = '';
-    },
-    gesloten: sein => {
-      verwerkEigen(sein);
-      ververs();
-    },
-  });
-  zender.wis();
-
-  function verwerkEigen(sein: Sein): void {
-    if (sein === 'onleesbaar') {
-      melding = 'Dat staat niet op de kaart. Wacht even en begin opnieuw.';
-      return;
-    }
-    if (volgorde.length === 0) return;
-    const { keten: stap } = spel.fase;
-    if (sein !== 'roep') melding = 'Nu is er maar één teken nodig: lang kort lang.';
-    else if (volgorde[stap] === ik) void ketenVerder(spel.code, nr, stap);
-    else if (volgorde.slice(stap).includes(ik))
-      melding = 'Nog niet. Wacht tot het teken bij jou is.';
-  }
-
-  function opdracht(): string {
-    if (nr === FASE.LAMP)
-      return 'Geef lang kort lang door tot aan het einde, en weer terug. Je lamp is langs beide kanten te zien. Praten mag nog.';
-    if (nr === FASE.KLIK)
-      return 'Er luistert iemand mee. Zeg niets. Laat zien dat je er nog bent en geef het teken door.';
-    if (nr === FASE.STEMPELS)
-      return spel.mijn.includes('seinhuis')
-        ? 'Bij jou moeten alle tekens samenkomen. Zeg per post welk teken ze zag.'
-        : 'Zorg dat het seinhuis weet welk teken jij zag, met de code die jullie afspraken.';
-    if (eerste) return 'Jij ziet de soldaten staan. Zend het nummer van de uitgang die vrij is.';
-    if (laatste) return 'Fons staat bij jou. Kies zijn uitgang als je zeker bent.';
-    return 'Wat links binnenkomt, moet rechts verder.';
-  }
-
-  function standaardMelding(): string {
-    const stap = spel.fase.keten;
-    const rond = volgorde.length > 0 && stap >= volgorde.length;
-    const aanZet = volgorde[stap];
-    if (nr === FASE.LAMP) {
-      if (rond) return 'Het teken ging heen en terug.';
-      return aanZet === ik
-        ? 'Jij bent aan zet: lang kort lang.'
-        : `${aanZet ? postNaam(aanZet) : ''} is aan zet.`;
-    }
-    if (nr === FASE.KLIK) {
-      if (rond) return 'Iedereen is er nog.';
-      if (!volgorde.slice(stap).includes(ik)) return 'Doorgegeven. Blijf stil.';
-      return eerste ? 'Begin jij maar.' : 'Kijk naar je buren.';
-    }
-    if (nr === FASE.STEMPELS) {
-      if (veld('ok-p7')) return 'Alles staat juist.';
-      return veld('p7-juist')
-        ? `Het seinhuis heeft ${veld('p7-juist')} van de ${allePosten(keten).length} juist.`
-        : '';
-    }
-    const deur = Number(veld('deur'));
-    if (!deur) return '';
-    if (deur === vrijeDeur(spel.code)) return 'Fons is buiten.';
-    return deurWacht() > 0
-      ? `Soldaten bij uitgang ${deur}. Fons kan net terug naar binnen.`
-      : 'Fons wacht. Probeer het opnieuw.';
-  }
-
-  const deurWacht = () => FOUT_WACHT_MS - (serverNu() - (spel.tijd['deur'] ?? 0));
-  const deurLijst = nr === FASE.DEUR ? uitgangen(true) : null;
-  const p7 = nr === FASE.STEMPELS ? p7Vak() : null;
-
-  function ververs(): void {
-    // Iemand gaf het teken door: een oude opmerking klopt dan niet meer.
-    if (spel.fase.keten !== vorigeKeten) melding = '';
-    vorigeKeten = spel.fase.keten;
-    if (nr === FASE.LAMP) {
-      zetTekst(titel, 'De lamp');
-      zetTekst(
-        klok,
-        `Stap ${Math.min(spel.fase.keten + 1, volgorde.length)} van ${volgorde.length}`,
-      );
-    } else if (nr === FASE.KLIK) {
-      zetTekst(titel, 'Klik.');
-      zetTekst(
-        klok,
-        `De lijn is weer vrij over ${klokTekst(KLIK_MS - (serverNu() - spel.fase.start))}`,
-      );
-    } else {
-      const { praten, nogMs } = praatStand();
-      zetTekst(titel, praten ? 'Praten mag even.' : 'Niet praten.');
-      zetTekst(
-        klok,
-        praten ? `Nog ${klokTekst(nogMs)}` : `Even praten mag weer over ${klokTekst(nogMs)}`,
-      );
-      document.body.classList.toggle('praten', praten);
-    }
-    if (deurLijst) {
-      const goed = Number(veld('deur')) === vrijeDeur(spel.code);
-      const dicht = goed || (!!veld('deur') && deurWacht() > 0);
-      deurLijst.querySelectorAll('button').forEach(k => (k.disabled = dicht));
-    }
-    zetTekst(meldEl, melding || standaardMelding());
-    // Posten die ver weg zitten, zien zo dat er iets gebeurt.
-    const bezig = keten.filter(
-      p =>
-        p !== ik &&
-        p !== buren.links &&
-        p !== buren.rechts &&
-        serverNu() - (spel.lampen[p]?.t ?? 0) < 4000,
-    );
-    zetTekst(
-      verderop,
-      bezig.length
-        ? `Verderop: ${bezig.map(p => postNaam(p).toLowerCase()).join(', ')} seint.`
-        : '',
-    );
-    p7?.ververs?.();
-  }
-  ververs();
-
-  return {
-    el: maak(
-      'section',
-      { class: `lampscherm${p7 ? ' met-tekens' : ''}`, id: 'scherm-lamp' },
-      maak('div', { class: 'lamp-kop' }, titel, klok),
-      maak('div', { class: 'buren' }, ...ramen),
-      opdrachtEl,
-      ...(deurLijst ? [deurLijst] : []),
-      ...(p7 ? [p7.el] : []),
-      seinkaart(),
-      maak(
-        'div',
-        { class: 'zenden' },
-        meldEl,
-        eigen,
-        lampKnop,
-        maak('span', { class: 'zacht' }, 'Tik is kort, inhouden is lang'),
-        verderop,
-      ),
-    ),
-    ververs,
-    ontvangLamp: (post, lamp) => ontvangers.get(post)?.ontvang(lamp),
-    ruimOp: () => {
-      zender.wis();
-      ontvangers.forEach(o => o.nieuweFase(Infinity));
-      document.body.classList.remove('praten');
-    },
   };
 }

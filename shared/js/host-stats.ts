@@ -13,6 +13,7 @@ import {
   type PuzzelStat,
 } from './speldata.ts';
 import { onderzoekstijd } from './verdeling.ts';
+import type { SessieData } from './sessiedata.ts';
 
 /** 754000 → "12:34", null → "-". */
 export function formateerDuur(ms: number | null): string {
@@ -61,29 +62,27 @@ function foutTekst(stat: PuzzelStat | undefined): string {
  * Totale duur van één sessie: speeltijd (timer tot rapport, in D.U.A. tot P5) en, als de
  * lobby-tijd gekend is, de duur vanaf het openen van de lobby.
  */
-export function sessieDuurHtml(data: Record<string, unknown>, versie?: string): string {
+export function sessieDuurHtml(data: SessieData, versie?: string): string {
   const v = versie ? ` <span class="stats-versie">${escHtml(versie)}</span>` : '';
   const speeltijd = onderzoekstijd(data);
   if (speeltijd === null) {
-    const label = typeof data.timerGestart === 'number' ? 'niet afgerond' : 'niet gestart';
+    const label = data.timerGestart !== undefined ? 'niet afgerond' : 'niet gestart';
     return `<p class="stats-duur">Speeltijd: <strong>-</strong> <span class="stats-sub">(${label})</span>${v}</p>`;
   }
-  const rapport = data.rapport as { tijdstip?: unknown } | undefined;
   const geopend = data.geopendOp;
+  const ingediend = data.rapport?.tijdstip;
   const metLobby =
-    typeof geopend === 'number' &&
-    typeof rapport?.tijdstip === 'number' &&
-    rapport.tijdstip > geopend
-      ? ` · lobby tot einde: <strong>${formateerDuur(rapport.tijdstip - geopend)}</strong>`
+    geopend !== undefined && ingediend !== undefined && ingediend > geopend
+      ? ` · lobby tot einde: <strong>${formateerDuur(ingediend - geopend)}</strong>`
       : '';
   return `<p class="stats-duur">Speeltijd: <strong>${formateerDuur(speeltijd)}</strong>${metLobby}${v}</p>`;
 }
 
 /** Aantal spelers in een sessie: wie een rol claimde, anders het geboekte aantal. */
-export function aantalSpelers(data: Record<string, unknown>): number | null {
-  const bezet = Object.keys((data.spelers as Record<string, unknown>) ?? {}).length;
+export function aantalSpelers(data: SessieData): number | null {
+  const bezet = Object.keys(data.spelers ?? {}).length;
   if (bezet > 0) return bezet;
-  return typeof data.aantalSpelers === 'number' ? data.aantalSpelers : null;
+  return data.aantalSpelers ?? null;
 }
 
 /** Onder dit aantal sessies tonen we cijfers gedimd, met "weinig data". */
@@ -113,8 +112,8 @@ function tegel(label: string, waarde: string, sub: string): string {
  * Mediaan in plaats van gemiddelde: één uitschieter (iemand die de
  * oplossingen kende) trekt het gemiddelde bij zo weinig sessies scheef.
  */
-export function speeltijdOverzichtHtml(sessies: Record<string, unknown>[]): string {
-  const gestart = sessies.filter(d => typeof d.timerGestart === 'number').length;
+export function speeltijdOverzichtHtml(sessies: SessieData[]): string {
+  const gestart = sessies.filter(d => d.timerGestart !== undefined).length;
   const metDuur = sessies
     .map(d => ({ duur: onderzoekstijd(d), spelers: aantalSpelers(d) }))
     .filter((x): x is { duur: number; spelers: number | null } => x.duur !== null);

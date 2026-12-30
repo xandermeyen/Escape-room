@@ -30,8 +30,7 @@ if (recaptchaSleutel && typeof window !== 'undefined') {
   if (import.meta.env.DEV) {
     (
       self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN?: string | boolean }
-    ).FIREBASE_APPCHECK_DEBUG_TOKEN =
-      (import.meta.env.VITE_APPCHECK_DEBUG_TOKEN as string | undefined) || true;
+    ).FIREBASE_APPCHECK_DEBUG_TOKEN = import.meta.env.VITE_APPCHECK_DEBUG_TOKEN || true;
   }
   // De reCAPTCHA-badge zou over de timerknop rechtsonder vallen. Google laat
   // toe ze te verbergen zolang de reCAPTCHA-melding zichtbaar is in de flow:

@@ -12,7 +12,7 @@
  * kan gebruiken zonder de hele SDK te laden.
  */
 export const APP_CHECK_SLEUTEL: string | undefined =
-  (import.meta.env.VITE_RECAPTCHA_SITE_KEY as string | undefined) || undefined;
+  import.meta.env.VITE_RECAPTCHA_SITE_KEY || undefined;
 
 export const APP_CHECK_ACTIEF = Boolean(APP_CHECK_SLEUTEL);
 

@@ -25,6 +25,7 @@ import { schrijf } from '../../../shared/js/verbinding.ts';
 import { TIJDSLIMIET_MS } from '../../../shared/js/timer.ts';
 import { spelAfOp } from '../../../shared/js/verdeling.ts';
 import { DUA_P1 } from './dua-config.ts';
+import { leesSessieData, type SessieData } from '../../../shared/js/sessiedata.ts';
 
 // De Nederlandse brief die de Schrijver typt. Per taal: DUA_P1 in dua-config.ts.
 export const BRIEFTEKST = DUA_P1.nl.brief;
@@ -58,6 +59,13 @@ export interface DuaState {
   badges?: Record<string, boolean>;
 }
 
+export interface DuaSessie extends SessieData {
+  dua?: DuaState;
+}
+
+/** De meters als er nog niets gebeurde. */
+export const LEGE_META: Readonly<DuaMeta> = { verdenking: 0, strafMs: 0, hints: 0 };
+
 const duaRef = (code: string) => ref(db, `sessions/${code}/dua`);
 const metaRef = (code: string) => ref(db, `sessions/${code}/dua/meta`);
 
@@ -77,7 +85,7 @@ export async function initDua(code: string): Promise<void> {
         brief14: { tekst: '', klaar: false },
         hamers: HAMERS_START,
         letterKeuze: '',
-        meta: { verdenking: 0, strafMs: 0, hints: 0 },
+        meta: LEGE_META,
       }),
     );
   }
@@ -90,7 +98,7 @@ export async function initDua(code: string): Promise<void> {
 // ── Live luisteren naar de volledige dua-state ──
 export function luisterDua(code: string, callback: (dua: DuaState) => void): () => void {
   return onValue(duaRef(code), snapshot => {
-    callback(snapshot.val() || {});
+    callback((snapshot.val() as DuaState | null) ?? {});
   });
 }
 
@@ -204,7 +212,7 @@ export async function verhoogVerdenking(code: string, plus: number): Promise<voi
   await schrijf(
     'verhoogVerdenking',
     runTransaction(metaRef(code), (meta: DuaMeta | null) => {
-      const m: DuaMeta = meta ?? { verdenking: 0, strafMs: 0, hints: 0 };
+      const m: DuaMeta = meta ?? { ...LEGE_META };
       m.verdenking = Math.min(100, (m.verdenking || 0) + plus);
       if (m.verdenking >= 100) {
         m.verdenking = 60;
@@ -221,7 +229,7 @@ export async function telHint(code: string): Promise<void> {
   await schrijf(
     'telHint',
     runTransaction(metaRef(code), (meta: DuaMeta | null) => {
-      const m: DuaMeta = meta ?? { verdenking: 0, strafMs: 0, hints: 0 };
+      const m: DuaMeta = meta ?? { ...LEGE_META };
       m.hints = (m.hints || 0) + 1;
       return m;
     }),
@@ -250,14 +258,6 @@ export async function dienDuaRapportIn(code: string, conclusie: string): Promise
   );
 }
 
-// ── Stats voor het eindscherm ──
-export interface DuaStats {
-  timerGestart: number | null;
-  rapportTijdstip: number | null;
-  meta: DuaMeta;
-  badges: number;
-}
-
 // ── Is het rapport al ingediend? (stuurt de tweede 2034-speler door) ──
 export function luisterRapportIngediend(code: string, callback: () => void): () => void {
   return onValue(ref(db, `sessions/${code}/rapport/ingediend`), snapshot => {
@@ -271,7 +271,10 @@ export function resttijd(start: number, einde: number, straf = 0): number {
 }
 
 // ── Alles voor het eindscherm in één keer ──
-export interface DuaEinde extends DuaStats {
+export interface DuaEinde {
+  timerGestart: number | null;
+  meta: DuaMeta;
+  badges: number;
   /** Wanneer P5 opgelost werd (oudere sessies en de demo: het rapport). */
   spelAfOp: number | null;
   brief14Tekst: string;
@@ -282,10 +285,9 @@ export interface DuaEinde extends DuaStats {
 
 export async function haalEinde(code: string): Promise<DuaEinde> {
   const snap = await get(ref(db, `sessions/${code}`));
-  const data = snap.val() || {};
+  const data = leesSessieData<DuaSessie>(snap.val()) ?? {};
   return {
     timerGestart: data.timerGestart ?? null,
-    rapportTijdstip: data.rapport?.tijdstip ?? null,
     spelAfOp: spelAfOp(data),
     meta: data.dua?.meta ?? { verdenking: 0, strafMs: 0, hints: 0 },
     badges: Object.keys(data.dua?.badges ?? {}).length,

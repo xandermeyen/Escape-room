@@ -23,17 +23,13 @@ import {
   LUISTERPOST_PUZZELS,
   LUISTERPOST_VERSIES,
 } from '../../experiences/luisterpost/js/luisterpost-config.ts';
-import {
-  vatStiltesSamen,
-  type SessieData,
-} from '../../experiences/luisterpost/js/luisterpost-host.ts';
-
-type Data = Record<string, unknown>;
+import { vatStiltesSamen } from '../../experiences/luisterpost/js/luisterpost-host.ts';
+import type { SessieData } from '../../shared/js/sessiedata.ts';
 
 /** Extra kolom in de sessielijst. `html` moet veilige markup teruggeven. */
 export interface ExtraKolom {
   kop: string;
-  html: (data: Data) => string;
+  html: (data: SessieData) => string;
 }
 
 export interface HostSpel {
@@ -54,29 +50,25 @@ export interface HostSpel {
   spelers: { keuzes: number[]; standaard: number };
   demo: { code: string; aantalSpelers?: number; uitleg: string; links: [string, string][] };
   /** Blok onder de speldata-tegels (veilige markup). */
-  extraSamenvatting?: (sessies: Data[]) => string;
+  extraSamenvatting?: (sessies: SessieData[]) => string;
   extraKolom?: ExtraKolom;
   extraFilter?: LijstFilter;
   /** Eigen kaart met naam en waarde per regel. */
-  extraKaart?: { titel: string; uitleg: string; regels: (sessies: Data[]) => [string, string][] };
+  extraKaart?: {
+    titel: string;
+    uitleg: string;
+    regels: (sessies: SessieData[]) => [string, string][];
+  };
 }
 
-interface Rapport {
-  ingediend?: boolean;
-  fouten?: unknown;
-}
-
-function heeftRapport(data: Data): boolean {
-  const rapport = data['rapport'] as Rapport | undefined;
-  return (
-    rapport?.ingediend === true || (typeof rapport?.fouten === 'number' && rapport.fouten >= 1)
-  );
+function heeftRapport(data: SessieData): boolean {
+  return data.rapport?.ingediend === true || (data.rapport?.fouten ?? 0) >= 1;
 }
 
 // Veilig: vaste markup, en foutVeldenDetailsHtml escapet zelf.
-function rapportHtml(data: Data): string {
-  const rapport = data['rapport'] as Rapport | undefined;
-  const fout = typeof rapport?.fouten === 'number' ? rapport.fouten : 0;
+function rapportHtml(data: SessieData): string {
+  const { rapport } = data;
+  const fout = rapport?.fouten ?? 0;
   const badge = rapport?.ingediend
     ? '<span class="badge-klaar"><i class="bi bi-check2 me-1"></i>Ingediend</span>'
     : fout >= 2
@@ -161,7 +153,7 @@ export const SPELLEN: readonly HostSpel[] = [
     extraKaart: {
       titel: 'De stiltes en het einde',
       uitleg: 'Over alle echte sessies die gestart zijn.',
-      regels: sessies => vatStiltesSamen(sessies as SessieData[]),
+      regels: sessies => vatStiltesSamen(sessies),
     },
   },
 ];
@@ -170,8 +162,8 @@ export const zoekSpel = (id: string | null | undefined): HostSpel | undefined =>
   SPELLEN.find(s => s.id === id);
 
 /** Bij welk spel hoort een sessie? Zonder ervaringsId is het een oude Kamer 14. */
-export const spelVan = (data: Data): HostSpel | undefined =>
-  zoekSpel((data['ervaringsId'] as string | undefined) ?? 'kamer-14');
+export const spelVan = (data: SessieData): HostSpel | undefined =>
+  zoekSpel(data.ervaringsId ?? 'kamer-14');
 
 /** ?spel=dua in het adres. Onbekend of leeg betekent "Alles". */
 export const spelUitAdres = (zoek: string): HostSpel | undefined =>
@@ -188,10 +180,10 @@ export function isUitgespeeld({ data }: SessieRij): boolean {
 /** Speelt deze groep nu? Gestart in de laatste twee uur en nog niet klaar. */
 export function isNuBezig(rij: SessieRij, nu: number = Date.now()): boolean {
   const { data } = rij;
-  const start = data['timerGestart'];
+  const start = data.timerGestart;
   return (
-    data['actief'] === true &&
-    typeof start === 'number' &&
+    data.actief === true &&
+    start !== undefined &&
     nu - start < BEZIG_MS &&
     !isDemoCode(rij.code) &&
     !isVerlopen(data, nu) &&

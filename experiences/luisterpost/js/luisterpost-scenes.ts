@@ -42,7 +42,8 @@ import {
   veld,
   type Deel,
 } from './luisterpost-spel.ts';
-import { bouwLamp, tekenblad, uitgangen } from './luisterpost-stilte.ts';
+import { bouwLamp } from './luisterpost-lampscherm.ts';
+import { tekenblad, uitgangen } from './luisterpost-stilte.ts';
 
 export interface Scene {
   /** Bouwt het scherm. `hints` zijn de knoppen uit het veld hieronder, al klaar om te plaatsen. */

@@ -4,6 +4,7 @@ import { authReady, authGelukt } from './auth.ts';
 import { isGeldigeSessieCode } from './sessiecode.ts';
 import { isGeweigerd, meldSchrijffout, schrijf } from './verbinding.ts';
 import { kiesSpeltaal, taalHintUitUrl, type Speltaal } from './speltaal.ts';
+import { leesSessieData } from './sessiedata.ts';
 
 type PuzzelStatus = Record<string, boolean>;
 type SpelersStatus = Record<string, string>;
@@ -83,8 +84,7 @@ export async function valideerSessie(sessieCode: string): Promise<boolean> {
   const sessieRef = ref(db, `sessions/${sessieCode}`);
   const snapshot = await get(sessieRef);
 
-  if (!snapshot.exists()) return false;
-  return snapshot.val().actief === true;
+  return leesSessieData(snapshot.val())?.actief === true;
 }
 
 /**
@@ -166,7 +166,7 @@ export function luisterNaarStatus(
 ): () => void {
   const puzzelsRef = ref(db, `sessions/${sessieCode}/puzzels`);
   return onValue(puzzelsRef, snapshot => {
-    callback(snapshot.val() || {});
+    callback((snapshot.val() as PuzzelStatus | null) ?? {});
   });
 }
 
@@ -205,7 +205,7 @@ export async function bepaalSpeltaal(
 // Aantal spelers van een sessie (D.U.A.: 2–4). Null als het niet gezet is.
 export async function haalAantalSpelers(sessieCode: string): Promise<number | null> {
   const snap = await get(ref(db, `sessions/${sessieCode}/aantalSpelers`));
-  const waarde = snap.val();
+  const waarde: unknown = snap.val();
   return typeof waarde === 'number' ? waarde : null;
 }
 
@@ -217,10 +217,10 @@ export interface SessieTijden {
 
 export async function haalTijden(sessieCode: string): Promise<SessieTijden> {
   const snapshot = await get(ref(db, `sessions/${sessieCode}`));
-  const data = snapshot.val() || {};
+  const data = leesSessieData(snapshot.val());
   return {
-    timerGestart: data.timerGestart ?? null,
-    rapportTijdstip: data.rapport?.tijdstip ?? null,
+    timerGestart: data?.timerGestart ?? null,
+    rapportTijdstip: data?.rapport?.tijdstip ?? null,
   };
 }
 
@@ -255,7 +255,7 @@ export function luisterNaarRollen(
 ): () => void {
   const spelersRef = ref(db, `sessions/${sessieCode}/spelers`);
   return onValue(spelersRef, snapshot => {
-    callback(snapshot.val() || {});
+    callback((snapshot.val() as SpelersStatus | null) ?? {});
   });
 }
 
@@ -289,5 +289,8 @@ export async function haalLobbyStand(
     get(ref(db, `sessions/${sessieCode}/ervaringsId`)),
     get(ref(db, `sessions/${sessieCode}/spelers`)),
   ]);
-  return { ervaringsId: ervaring.val() ?? null, rollen: spelers.val() || {} };
+  return {
+    ervaringsId: ervaring.val() as string | null,
+    rollen: (spelers.val() as SpelersStatus | null) ?? {},
+  };
 }

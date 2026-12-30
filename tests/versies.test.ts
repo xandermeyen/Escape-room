@@ -20,7 +20,7 @@ const VERSIES: Versie[] = [
 describe('versies', () => {
   it('gebruikt de timerstart, anders het aanmaakmoment', () => {
     expect(sessieMoment({ timerGestart: 250, aangemaakt: 150 })).toBe(250);
-    expect(sessieMoment({ timerGestart: null, aangemaakt: 150 })).toBe(150);
+    expect(sessieMoment({ aangemaakt: 150 })).toBe(150);
     expect(sessieMoment({})).toBeNull();
   });
 

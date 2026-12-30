@@ -22,6 +22,7 @@ import {
 import { authReady } from '../../../shared/js/auth.ts';
 import { isGeweigerd, meldSchrijffout } from '../../../shared/js/verbinding.ts';
 import type { Fase, Meting, Post } from './luisterpost-regels.ts';
+import type { SessieData } from '../../../shared/js/sessiedata.ts';
 
 export interface Lamp {
   /** De flitsen van de huidige reeks, bv. "LKL". */
@@ -46,6 +47,11 @@ export interface Stand {
   velden?: Velden;
   tijd?: Tijden;
   meting?: Partial<Record<Post, Meting>>;
+}
+
+/** Een sessie van De Luisterpost. Zolang niemand de link opende, is er nog geen stand. */
+export interface LuisterpostSessie extends SessieData {
+  luisterpost?: Partial<Stand>;
 }
 
 const pad = (code: string, rest = '') => ref(db, `sessions/${code}/luisterpost${rest}`);

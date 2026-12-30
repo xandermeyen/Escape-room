@@ -17,8 +17,9 @@ import {
   type Versie,
   type VersieKeuze,
 } from './versies.ts';
+import type { SessieData } from './sessiedata.ts';
 
-type Rij = { code: string; data: Record<string, unknown> };
+type Rij = { code: string; data: SessieData };
 
 function datumKort(ms: number): string {
   return new Date(ms).toLocaleDateString('nl-BE', { day: '2-digit', month: '2-digit' });
@@ -36,7 +37,7 @@ export interface SpeldataOpties {
    * Extra blok onder de tegels, eigen aan één experience (Kamer 14: eindes
    * en fouten in het rapport). Moet veilige markup teruggeven.
    */
-  extraSamenvatting?: (sessies: Record<string, unknown>[]) => string;
+  extraSamenvatting?: (sessies: SessieData[]) => string;
   /** Na een andere versiekeuze, zodat de sessielijst dezelfde keuze volgt. */
   bijVersieWissel?: () => void;
 }
@@ -90,7 +91,7 @@ export function koppelSpeldata(versies: Versie[], puzzels: string[], opties: Spe
       toon();
     },
     /** Versielabel voor één sessie, voor in de details. */
-    label(data: Record<string, unknown>): string | undefined {
+    label(data: SessieData): string | undefined {
       return versieVan(data, versies)?.id;
     },
     /** Sessies van de versie die nu gekozen is (demo's blijven altijd staan). */

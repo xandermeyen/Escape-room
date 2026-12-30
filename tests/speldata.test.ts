@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import type { SessieData } from '../shared/js/sessiedata.ts';
 
 vi.mock('firebase/database', () => ({
   ref: vi.fn((_db: unknown, path: string) => ({ path })),
@@ -273,10 +274,10 @@ describe('host-stats', () => {
 });
 
 describe('speeltijd in het host-paneel', () => {
-  const klaar = (duurMs: number, spelers: number, extra: Record<string, unknown> = {}) => ({
+  const klaar = (duurMs: number, spelers: number, extra: SessieData = {}): SessieData => ({
     timerGestart: 1_000_000,
     rapport: { ingediend: true, tijdstip: 1_000_000 + duurMs },
-    spelers: Object.fromEntries(Array.from({ length: spelers }, (_, i) => [`r${i}`, true])),
+    spelers: Object.fromEntries(Array.from({ length: spelers }, (_, i) => [`r${i}`, 'bezet'])),
     ...extra,
   });
 
@@ -292,7 +293,7 @@ describe('speeltijd in het host-paneel', () => {
   });
 
   it('telt spelers via geclaimde rollen, anders het geboekte aantal', () => {
-    expect(aantalSpelers({ spelers: { a: 1, b: 1, c: 1 } })).toBe(3);
+    expect(aantalSpelers({ spelers: { a: 'bezet', b: 'bezet', c: 'bezet' } })).toBe(3);
     expect(aantalSpelers({ aantalSpelers: 4 })).toBe(4);
     expect(aantalSpelers({})).toBeNull();
   });

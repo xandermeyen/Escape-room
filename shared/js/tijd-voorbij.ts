@@ -13,11 +13,17 @@ import { authReady } from './auth.ts';
 import { sluitSessie } from './session.ts';
 import { meetSpel } from './meet.ts';
 import { TIJDSLIMIET_MS, koppelServerTijd, serverNu } from './timer.ts';
+import { leesSessieData, type SessieData } from './sessiedata.ts';
 
 export type SessieEinde = 'verlopen' | 'gesloten' | 'bezig' | 'onbekend';
 
 /** Speling voor klokverschillen tussen het moment van redirecten en nu. */
 const TOLERANTIE_MS = 5000;
+
+/** D.U.A. kort de speeltijd in met een tijdstraf. */
+interface SessieMetStraf extends SessieData {
+  dua?: { meta?: { strafMs?: number } };
+}
 
 /**
  * Bepaalt of een sessie echt afgelopen is:
@@ -30,14 +36,10 @@ export async function beoordeelSessieEinde(sessie: string): Promise<SessieEinde>
   await authReady;
   await koppelServerTijd();
   const snap = await get(ref(db, `sessions/${sessie}`));
-  const data = snap.val() as {
-    actief?: boolean;
-    timerGestart?: number;
-    dua?: { meta?: { strafMs?: number } };
-  } | null;
+  const data = leesSessieData<SessieMetStraf>(snap.val());
   if (!data) return 'onbekend';
   if (data.actief === false) return 'gesloten';
-  if (typeof data.timerGestart !== 'number') return 'bezig';
+  if (data.timerGestart === undefined) return 'bezig';
   const straf = data.dua?.meta?.strafMs ?? 0;
   // Een tijdstraf maakt de speeltijd korter, net als op de klok (dua-ui.ts) en het eindscherm.
   const einde = data.timerGestart + TIJDSLIMIET_MS - straf;

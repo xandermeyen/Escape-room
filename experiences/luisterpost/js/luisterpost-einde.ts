@@ -17,7 +17,7 @@ import {
   zet,
   type Deel,
 } from './luisterpost-spel.ts';
-import { vertragingen } from './luisterpost-stilte.ts';
+import { vertragingen } from './luisterpost-lampscherm.ts';
 import type { EindeId } from './luisterpost-slot.ts';
 
 // Verklapt het verhaal, dus pas laden als de groep er (bijna) is.

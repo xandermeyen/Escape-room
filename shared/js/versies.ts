@@ -8,6 +8,7 @@
  * aan de lijst van die experience (alleen bij wijzigingen die de speeltijd
  * of de puzzels echt veranderen, niet bij tekst- of stijlfixes).
  */
+import type { SessieData } from './sessiedata.ts';
 
 export interface Versie {
   /** Korte naam, bv. 'v3'. */
@@ -23,10 +24,8 @@ export type VersieKeuze = string;
 export const ALLE_VERSIES = 'alle';
 
 /** Moment waarop een sessie gespeeld werd: timerstart, anders aanmaak. */
-export function sessieMoment(data: Record<string, unknown>): number | null {
-  if (typeof data.timerGestart === 'number') return data.timerGestart;
-  if (typeof data.aangemaakt === 'number') return data.aangemaakt;
-  return null;
+export function sessieMoment(data: SessieData): number | null {
+  return data.timerGestart ?? data.aangemaakt ?? null;
 }
 
 /** Versies van oud naar nieuw (kopie, de bron blijft ongemoeid). */
@@ -43,7 +42,7 @@ export function huidigeVersie(versies: Versie[]): Versie | null {
  * Versie van een sessie. Een sessie zonder tijdstip of van vóór de eerste
  * versie krijgt de oudste versie.
  */
-export function versieVan(data: Record<string, unknown>, versies: Versie[]): Versie | null {
+export function versieVan(data: SessieData, versies: Versie[]): Versie | null {
   const lijst = gesorteerd(versies);
   const moment = sessieMoment(data);
   if (moment === null) return lijst[0] ?? null;
@@ -53,7 +52,7 @@ export function versieVan(data: Record<string, unknown>, versies: Versie[]): Ver
 }
 
 /** Alleen de sessies van de gekozen versie (of alles bij 'alle'). */
-export function filterOpVersie<T extends { data: Record<string, unknown> }>(
+export function filterOpVersie<T extends { data: SessieData }>(
   rijen: T[],
   versies: Versie[],
   keuze: VersieKeuze,

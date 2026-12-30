@@ -64,6 +64,18 @@ export default tseslint.config(
     },
   },
   {
+    // Alles uit Firebase komt binnen als `any` en glipt dan ongecontroleerd door de code.
+    // Geef het bij het lezen meteen een type (zie shared/js/sessiedata.ts).
+    files: ['shared/**/*.ts', 'experiences/**/*.ts', 'host/**/*.ts', 'js/**/*.ts'],
+    rules: {
+      '@typescript-eslint/no-unsafe-argument': 'error',
+      '@typescript-eslint/no-unsafe-assignment': 'error',
+      '@typescript-eslint/no-unsafe-call': 'error',
+      '@typescript-eslint/no-unsafe-member-access': 'error',
+      '@typescript-eslint/no-unsafe-return': 'error',
+    },
+  },
+  {
     // Tests bouwen DOM-fixtures op via innerHTML; geen externe invoer, dus de
     // XSS-regel is hier niet relevant. Non-null assertions zijn in tests
     // idiomatisch: een ontbrekend element laat de test toch falen.
