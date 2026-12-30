@@ -49,7 +49,7 @@ export function initVoicemail(zorgVoorAudio: () => void): void {
   };
 
   let bezig = false;
-  knop.addEventListener('click', async () => {
+  async function speelAf(knop: HTMLButtonElement, tekst: HTMLElement): Promise<void> {
     if (bezig) return;
     bezig = true;
     zorgVoorAudio();
@@ -74,5 +74,6 @@ export function initVoicemail(zorgVoorAudio: () => void): void {
     knop.disabled = false;
     knop.textContent = 'Opnieuw afspelen';
     bezig = false;
-  });
+  }
+  knop.addEventListener('click', () => void speelAf(knop, tekst));
 }

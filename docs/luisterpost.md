@@ -25,18 +25,26 @@ foutmelding. Zelf testen kan met een sessie uit `/host/?spel=luisterpost`, of lo
 - De vrije uitgang van P3 volgt uit de sessiecode en is dus telkens anders.
 - Een fout antwoord zegt waar het misgaat en kost 15 seconden.
 
-| Bestand                   | Wat                                                     |
-| ------------------------- | ------------------------------------------------------- |
-| `luisterpost.ts`          | Lobby, scènes en de lus die de groep vooruit brengt     |
-| `luisterpost-regels.ts`   | Spelregels, zonder scherm of database                   |
-| `luisterpost-inhoud.ts`   | Alles wat er in de kamers ligt, per scène en post       |
-| `luisterpost-puzzels.ts`  | Wat je invult of kiest                                  |
-| `luisterpost-stilte.ts`   | Het scherm met de lamp                                  |
-| `luisterpost-draad.ts`    | De laatste stilte                                       |
-| `luisterpost-antwoord.ts` | Antwoordcontrole met hashes uit `luisterpost-config.ts` |
-| `luisterpost-hints.ts`    | Drie hints per puzzel                                   |
-| `luisterpost-slot.ts`     | De ontknoping en de vijf eindes                         |
-| `luisterpost-geluid.ts`   | Effecten, sfeer, stemmen en ondertitels                 |
+| Bestand                     | Wat                                                        |
+| --------------------------- | ---------------------------------------------------------- |
+| `luisterpost.ts`            | Opstarten, laden en de lus die de groep vooruit brengt     |
+| `luisterpost-scenes.ts`     | Per scène: scherm, begin, hints en wanneer ze af is        |
+| `luisterpost-kamerscene.ts` | De kamer met werkvak, en afspreken voor een stilte         |
+| `luisterpost-lobby.ts`      | Een post kiezen en oefenen met de lamp                     |
+| `luisterpost-posten.ts`     | Welke posten dit toestel heeft, en welke bezet zijn        |
+| `luisterpost-regels.ts`     | Spelregels, zonder scherm of database                      |
+| `luisterpost-inhoud.ts`     | Alles wat er in de kamers ligt, per scène en post          |
+| `luisterpost-puzzels.ts`    | Wat je invult of kiest                                     |
+| `luisterpost-stilte.ts`     | Het scherm met de lamp                                     |
+| `luisterpost-draad.ts`      | De laatste stilte                                          |
+| `luisterpost-antwoord.ts`   | Antwoordcontrole met hashes uit `luisterpost-config.ts`    |
+| `luisterpost-hints.ts`      | Drie hints per puzzel (knoppen: `luisterpost-hintblok.ts`) |
+| `luisterpost-slot.ts`       | De ontknoping en de vijf eindes                            |
+| `luisterpost-geluid.ts`     | Effecten, sfeer, stemmen en ondertitels                    |
+
+Een scène aanpassen of toevoegen begint in `SCENES` in `luisterpost-scenes.ts`. Daar staat per
+fase wat er op het scherm komt (`bouw`), wat er bij het begin klinkt (`opening`), welke hints
+erbij horen en wanneer de groep vanzelf verder gaat (`isAf`).
 
 ## Bijsturen na de eerste groepen
 

@@ -29,7 +29,7 @@ import {
   type Post,
   type Sein,
 } from './luisterpost-regels.ts';
-import { ketenVerder, zendLamp, zetTijd, type Lamp } from './luisterpost-sessie.ts';
+import { ketenVerder, zendLamp, zetTijd } from './luisterpost-sessie.ts';
 import { losOp, postNaam, spel, veld, zet, type Deel } from './luisterpost-spel.ts';
 import { svg } from './luisterpost-dom.ts';
 
@@ -154,7 +154,7 @@ function stempelbord(): Deel {
       uitslag,
       k,
     ),
-    bij: () => {
+    ververs: () => {
       for (const { p, el } of rijen) if (el.value !== veld(`p7-${p}`)) el.value = veld(`p7-${p}`);
       if (veld('p7-juist'))
         zetTekst(uitslag, `${veld('p7-juist')} van de ${posten.length} stempels staan juist.`);
@@ -185,11 +185,11 @@ function p7Vak(): Deel {
       ...(bordDeel ? [bordDeel.el] : []),
       ...mijn.map(p => tekenblad(p)),
     ),
-    bij: () => bordDeel?.bij?.(),
+    ververs: () => bordDeel?.ververs?.(),
   };
 }
 
-export function bouwLamp(): Deel & { ontvang: (post: Post, lamp: Lamp | null) => void } {
+export function bouwLamp(): Deel {
   const ik = schakelVan(spel.keten, spel.ik);
   const { nr, start } = spel.fase;
   const keten = spel.keten;
@@ -261,7 +261,7 @@ export function bouwLamp(): Deel & { ontvang: (post: Post, lamp: Lamp | null) =>
     },
     gesloten: sein => {
       verwerkEigen(sein);
-      bij();
+      ververs();
     },
   });
   zender.wis();
@@ -326,7 +326,7 @@ export function bouwLamp(): Deel & { ontvang: (post: Post, lamp: Lamp | null) =>
   const deurLijst = nr === FASE.DEUR ? uitgangen(true) : null;
   const p7 = nr === FASE.STEMPELS ? p7Vak() : null;
 
-  function bij(): void {
+  function ververs(): void {
     // Iemand gaf het teken door: een oude opmerking klopt dan niet meer.
     if (spel.fase.keten !== vorigeKeten) melding = '';
     vorigeKeten = spel.fase.keten;
@@ -371,9 +371,9 @@ export function bouwLamp(): Deel & { ontvang: (post: Post, lamp: Lamp | null) =>
         ? `Verderop: ${bezig.map(p => postNaam(p).toLowerCase()).join(', ')} seint.`
         : '',
     );
-    p7?.bij?.();
+    p7?.ververs?.();
   }
-  bij();
+  ververs();
 
   return {
     el: maak(
@@ -395,9 +395,9 @@ export function bouwLamp(): Deel & { ontvang: (post: Post, lamp: Lamp | null) =>
         verderop,
       ),
     ),
-    bij,
-    ontvang: (post, lamp) => ontvangers.get(post)?.ontvang(lamp),
-    weg: () => {
+    ververs,
+    ontvangLamp: (post, lamp) => ontvangers.get(post)?.ontvang(lamp),
+    ruimOp: () => {
       zender.wis();
       ontvangers.forEach(o => o.nieuweFase(Infinity));
       document.body.classList.remove('praten');

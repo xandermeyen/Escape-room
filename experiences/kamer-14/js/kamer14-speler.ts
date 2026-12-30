@@ -14,7 +14,6 @@ import {
   luisterNaarStatus,
   puzzelVoltooid,
   bewaakSessieGesloten,
-  haalFoutRapporten,
 } from '../../../shared/js/session.ts';
 import { MAX_FOUTE_POGINGEN } from './einde-verloop.ts';
 import { controleerAntwoordHash, koppelHints, sessieUitUrl } from '../../../shared/js/utils.ts';
@@ -66,6 +65,7 @@ import {
 } from './berichten.ts';
 import { hintBlokId, initHints, updateHints } from './hints.ts';
 import { initSloten } from './sloten.ts';
+import { haalFoutRapporten } from './kamer14-rapport.ts';
 
 type Status = Record<string, boolean>;
 
@@ -166,7 +166,7 @@ export function startSpelerPagina(config: SpelerConfig): void {
     [{ label: ander.naam, href: `${ander.pagina}?sessie=${encodeURIComponent(sessie)}` }],
     schakelGuardUit,
   );
-  initialiseerTimer(sessie, {
+  void initialiseerTimer(sessie, {
     waarschuwingen: KAMER14_TIMER_WAARSCHUWINGEN,
     voorRedirect: schakelGuardUit,
   });
@@ -225,37 +225,49 @@ export function startSpelerPagina(config: SpelerConfig): void {
     });
   });
 
+  /** Bewaart een opgeloste puzzel. Lukt dat niet, dan mag de speler het opnieuw proberen. */
+  async function bewaarOplossing(
+    puzzel: string,
+    knop: HTMLButtonElement,
+    feedback: HTMLElement | null,
+  ): Promise<void> {
+    if (await puzzelVoltooid(sessie, Number(puzzel.slice(1)))) {
+      void registreerOpgelost(sessie, puzzel);
+      return;
+    }
+    knop.disabled = false;
+    if (!feedback) return;
+    feedback.className = 'puzzel-feedback fout';
+    feedback.textContent = 'Juist, maar opslaan mislukte. Probeer het opnieuw.';
+  }
+
   // ── Sloten ──
   initSloten(speelKlik);
   KAMER14_SLOT_PUZZELS.forEach(nr => {
-    const knop = document.getElementById(`btn-${nr}`);
+    const knop = document.getElementById(`btn-${nr}`) as HTMLButtonElement | null;
     if (!knop) return; // dit slot staat bij de andere speler
-    const puzzelNr = parseInt(nr.slice(1), 10);
-    knop.addEventListener('click', () =>
-      controleerAntwoordHash(
-        nr,
-        `input-${nr}`,
-        `feedback-${nr}`,
-        `btn-${nr}`,
-        KAMER14_ANTWOORD_HASHES,
-        () => {
-          void puzzelVoltooid(sessie, puzzelNr);
-          void registreerOpgelost(sessie, nr);
-        },
-        `Dat klopt niet. Overleg met ${ander.naam}.`,
-        KAMER14_ANTWOORD_REGELS,
-        oordeel => {
+    knop.addEventListener('click', () => {
+      void controleerAntwoordHash({
+        puzzelNr: nr,
+        inputId: `input-${nr}`,
+        feedbackId: `feedback-${nr}`,
+        btnId: `btn-${nr}`,
+        hashes: KAMER14_ANTWOORD_HASHES,
+        regels: KAMER14_ANTWOORD_REGELS,
+        foutTekst: `Dat klopt niet. Overleg met ${ander.naam}.`,
+        onJuist: () => void bewaarOplossing(nr, knop, document.getElementById(`feedback-${nr}`)),
+        opOordeel: oordeel => {
           hulp.poging(nr, oordeel);
-          if (oordeel !== 'juist') {
-            speelFout();
-            const invoer = document.getElementById(`input-${nr}`) as HTMLInputElement | null;
-            void registreerPoging(sessie, nr, oordeel, invoer?.value);
-            knop.closest('.slot-paneel')?.classList.add('schud');
-            setTimeout(() => knop.closest('.slot-paneel')?.classList.remove('schud'), 500);
-          }
+          if (oordeel === 'juist') return;
+          speelFout();
+          const invoer = document.getElementById(`input-${nr}`) as HTMLInputElement | null;
+          void registreerPoging(sessie, nr, oordeel, invoer?.value);
+          const paneel = knop.closest('.slot-paneel');
+          paneel?.classList.add('schud');
+          setTimeout(() => paneel?.classList.remove('schud'), 500);
         },
-      ),
-    );
+      });
+    });
     document.getElementById(`input-${nr}`)?.addEventListener('keydown', (e: KeyboardEvent) => {
       if (e.key === 'Enter') knop.click();
     });
@@ -272,8 +284,7 @@ export function startSpelerPagina(config: SpelerConfig): void {
       knop: btnP6,
       feedback: feedbackP6,
       bijJuist: () => {
-        void puzzelVoltooid(sessie, 6);
-        void registreerOpgelost(sessie, 'p6');
+        void bewaarOplossing('p6', btnP6, feedbackP6);
       },
       bijFout: () => {
         speelFout();

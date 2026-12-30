@@ -4,7 +4,7 @@ import { bezoeker, figuur, soldaat, wijzers } from './luisterpost-figuren.ts';
 import { klop } from './luisterpost-geluid.ts';
 import { KAMERS, KLOPPEN, dingenVoor, uurVan, winkelUur, type Ding } from './luisterpost-inhoud.ts';
 import { FASE, PLAATSEN, type Plaats } from './luisterpost-regels.ts';
-import { spel, treinNu, val, type Deel } from './luisterpost-spel.ts';
+import { spel, treinNu, valStand, type Deel } from './luisterpost-spel.ts';
 
 /** Wat je het laatst bekeek, per scène en post. */
 const gekozen = new Map<string, string>();
@@ -60,7 +60,7 @@ export function bouwKamer(): KamerDeel {
 
   function teken(): void {
     const trein = treinNu();
-    const soldaten = val().plaats;
+    const soldaten = valStand().plaats;
     const staat = `${trein}/${soldaten ?? ''}`;
     if (staat === getekend) return;
     getekend = staat;
@@ -151,5 +151,5 @@ export function bouwKamer(): KamerDeel {
   }
 
   teken();
-  return { el: maak('div', { class: 'kamer' }, beeld, lijst), detail, bij: teken };
+  return { el: maak('div', { class: 'kamer' }, beeld, lijst), detail, ververs: teken };
 }

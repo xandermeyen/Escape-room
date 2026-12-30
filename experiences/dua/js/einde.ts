@@ -18,6 +18,7 @@ import { meetSpel } from '../../../shared/js/meet.ts';
 import { startDua } from './dua-start.ts';
 import { duaTaal, tekst, vul } from './dua-tekst.ts';
 import { lokaalPad } from '../../../shared/js/i18n.ts';
+import { metVangnet } from '../../../shared/js/verbinding.ts';
 
 // Eerst de taal van de sessie en de vertaalde pagina, dan pas de rest (ADR-001, G1).
 await startDua();
@@ -27,7 +28,7 @@ const MAX_WACHT_MS = 3 * 60 * 1000;
 let wachtVerlopen = false;
 setTimeout(() => {
   wachtVerlopen = true;
-  void vernieuw();
+  vernieuwVeilig();
 }, MAX_WACHT_MS);
 
 const AANTAL_EGGS = 6;
@@ -143,9 +144,6 @@ async function vernieuw(): Promise<void> {
 }
 
 // Live: vernieuw zodra brief14 of rapport binnenkomt
-onValue(ref(db, `sessions/${sessie}/dua/brief14`), () => {
-  vernieuw();
-});
-onValue(ref(db, `sessions/${sessie}/rapport/ingediend`), () => {
-  vernieuw();
-});
+const vernieuwVeilig = metVangnet('dua-einde', vernieuw);
+onValue(ref(db, `sessions/${sessie}/dua/brief14`), () => vernieuwVeilig());
+onValue(ref(db, `sessions/${sessie}/rapport/ingediend`), () => vernieuwVeilig());

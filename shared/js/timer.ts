@@ -91,11 +91,21 @@ export function serverNu(): number {
  * Zorgt dat sessions/{code}/timerGestart bestaat (idempotent) en geeft de
  * starttijd terug. Wacht op de anonieme login en maakt een geweigerde
  * schrijfactie zichtbaar via verbinding.ts, behalve als een andere speler
- * net eerder de starttijd zette.
+ * net eerder de starttijd zette. Gooit nooit: lukt het lezen niet, dan ziet de
+ * speler de balk en komt er null terug.
  */
 export async function zorgStartTijd(sessieCode: string): Promise<number | null> {
+  try {
+    return await leesOfZetStartTijd(sessieCode);
+  } catch (err) {
+    meldSchrijffout('timerGestart lezen', err);
+    return null;
+  }
+}
+
+async function leesOfZetStartTijd(sessieCode: string): Promise<number | null> {
   await authReady;
-  koppelServerTijd();
+  void koppelServerTijd();
 
   const timerRef = ref(db, `sessions/${sessieCode}/timerGestart`);
   const snapshot = await get(timerRef);
@@ -132,7 +142,7 @@ export async function initialiseerTimer(
   waarschuwingGetoond.clear();
 
   const startTijd = await zorgStartTijd(sessieCode);
-  if (!startTijd) return; // schrijven mislukt; de verbindingsbalk is al zichtbaar
+  if (!startTijd) return; // lezen of schrijven mislukt; de verbindingsbalk is al zichtbaar
 
   // Bouw de klokknop + popup in de pagina
   bouwTimerUI();

@@ -60,7 +60,7 @@ export function koppelHostAuth(onIngelogd?: () => void): void {
     adminInhoud.style.display = 'none';
   }
 
-  onAuthStateChanged(auth, async user => {
+  async function toonVoor(user: User | null): Promise<void> {
     const toegelaten = await magHostPaneelZien(user);
     if (!toegelaten) {
       toonLogin();
@@ -76,7 +76,8 @@ export function koppelHostAuth(onIngelogd?: () => void): void {
     loginScherm.style.display = 'none';
     adminInhoud.style.display = 'block';
     onIngelogd?.();
-  });
+  }
+  onAuthStateChanged(auth, user => void toonVoor(user));
 
   async function login(): Promise<void> {
     const email = requireEl<HTMLInputElement>('email-invoer').value.trim();

@@ -8,7 +8,7 @@ import { serverNu } from '../../../shared/js/timer.ts';
 import { registreerPoging } from '../../../shared/js/speldata.ts';
 import { fouteDelen } from './luisterpost-antwoord.ts';
 import { klokTekst, knop, maak, maakReeks, svg, zetTekst } from './luisterpost-dom.ts';
-import { goed, klop, mis } from './luisterpost-geluid.ts';
+import { effect, goed, klop, mis } from './luisterpost-geluid.ts';
 import {
   GESPREKKEN,
   KAMERS,
@@ -22,14 +22,7 @@ import {
   type Rij,
   type Verdachte,
 } from './luisterpost-inhoud.ts';
-import {
-  FASE,
-  PLAATSEN,
-  POST_NAMEN,
-  WACHT_MS,
-  allePosten,
-  type Post,
-} from './luisterpost-regels.ts';
+import { PLAATSEN, POST_NAMEN, WACHT_MS, allePosten, type Post } from './luisterpost-regels.ts';
 import { zetTijd } from './luisterpost-sessie.ts';
 import {
   isKlaar,
@@ -39,7 +32,7 @@ import {
   postNaam,
   spel,
   treinNu,
-  val,
+  valStand,
   veld,
   verder,
   zet,
@@ -60,7 +53,7 @@ function keuze(naam: string, label: string, opties: Opties): Deel {
   el.addEventListener('change', () => zet(naam, el.value || null));
   return {
     el: maak('div', { class: 'veld' }, maak('label', { for: id }, label), el),
-    bij: () => {
+    ververs: () => {
       if (el.value !== veld(naam)) el.value = veld(naam);
     },
   };
@@ -83,7 +76,7 @@ function getal(naam: string, label: string): Deel {
   });
   return {
     el: maak('div', { class: 'veld' }, maak('label', { for: id }, label), el),
-    bij: () => {
+    ververs: () => {
       if (document.activeElement !== el && el.value !== veld(naam)) el.value = veld(naam);
     },
   };
@@ -102,7 +95,7 @@ function kiesrij(naam: string, label: string, opties: Opties): Deel {
       { class: 'kiesrij', role: 'group', 'aria-label': label },
       ...knoppen.map(k => k[1]),
     ),
-    bij: () => {
+    ververs: () => {
       for (const [w, k] of knoppen) k.setAttribute('aria-pressed', String(veld(naam) === w));
     },
   };
@@ -149,7 +142,7 @@ function controle(o: ControleOpties): Deel {
   k.id = `controle-${o.id}`;
   return {
     el: maak('div', { class: 'controle' }, melding, k),
-    bij: () => {
+    ververs: () => {
       const fout = veld(`uit-${o.id}`);
       const wacht = WACHT_MS - (serverNu() - (spel.tijd[`fout-${o.id}`] ?? 0));
       k.disabled = fout !== '' && wacht > 0;
@@ -166,7 +159,7 @@ function samen(klasse: string, ...delen: (Deel | HTMLElement)[]): Deel {
   const isDeel = (d: Deel | HTMLElement): d is Deel => 'el' in d;
   return {
     el: maak('div', { class: klasse }, ...delen.map(d => (isDeel(d) ? d.el : d))),
-    bij: () => delen.forEach(d => isDeel(d) && d.bij?.()),
+    ververs: () => delen.forEach(d => isDeel(d) && d.ververs?.()),
   };
 }
 
@@ -174,7 +167,7 @@ const opsomming = (lijst: string[]): string =>
   lijst.length < 2 ? (lijst[0] ?? '') : `${lijst.slice(0, -1).join(', ')} en ${lijst.at(-1)}`;
 
 // ── P1: kloppen ───────────────────────────────────────────
-function deuren(): Deel {
+export function deuren(): Deel {
   const ritme = KLOPPEN[spel.ik];
   const posten = Object.keys(KLOPPEN) as Post[];
   const stand = maak('ul', { class: 'stand' });
@@ -198,7 +191,7 @@ function deuren(): Deel {
       : maak('p', {}, 'Bij jou klopt er niemand. Wat ligt er wel?'),
     {
       el: stand,
-      bij: () =>
+      ververs: () =>
         stand.replaceChildren(
           ...posten.map(p =>
             maak(
@@ -274,8 +267,27 @@ function telboek(trein: number): Deel {
   );
 }
 
+/** Het telboek van de trein die nu voorbijkomt. Is die geteld, dan volgt de volgende. */
+export function telboeken(): Deel {
+  let trein = treinNu();
+  let boek = telboek(trein);
+  const el = maak('div', {}, boek.el);
+  return {
+    el,
+    ververs: () => {
+      if (treinNu() !== trein) {
+        trein = treinNu();
+        boek = telboek(trein);
+        el.replaceChildren(boek.el);
+        effect('trein');
+      }
+      boek.ververs?.();
+    },
+  };
+}
+
 // ── P4: de controle ───────────────────────────────────────
-function verstoppen(): Deel {
+export function verstoppen(): Deel {
   const posten = allePosten(spel.keten);
   const naam = (p: Post, id: string) => KAMERS[p].dingen.find(d => d.id === id)?.naam ?? id;
   const klokUren = ['20u10', '21u10', '22u10', '23u10'];
@@ -300,7 +312,7 @@ function verstoppen(): Deel {
     ...(klokKeuze ? [maak('p', { class: 'zacht' }, 'Of zet de klok op'), klokKeuze] : []),
     {
       el: stand,
-      bij: () =>
+      ververs: () =>
         stand.replaceChildren(
           ...posten.map(p => {
             const w = veld(`p4-${p}`);
@@ -350,7 +362,7 @@ export function bord(): Deel {
           // Van jou? Dan heb je hem meteen weer vast.
           inHand = mijnRegels().some(r => r.id === hangt.id) ? hangt.id : null;
         }
-        bij();
+        ververs();
       });
       return { rij: id, trein, naam, k };
     }),
@@ -358,7 +370,7 @@ export function bord(): Deel {
   const bak = maak('div', { class: 'bak' });
   const mijnRegels = () => spel.mijn.flatMap(p => regelsVan(p, spel.aantal));
 
-  function bij(): void {
+  function ververs(): void {
     const hand = inHand ? regel(inHand) : null;
     const opgehangen = new Set(cellen.map(x => veld(x.naam)));
     for (const { rij, trein, naam, k } of cellen) {
@@ -391,7 +403,7 @@ export function bord(): Deel {
             'aria-pressed': String(inHand === r.id),
             onclick: () => {
               inHand = inHand === r.id ? null : r.id;
-              bij();
+              ververs();
             },
           },
           `${RIJEN.find(x => x.id === r.rij)?.naam}\n${regelTekst(r)}`,
@@ -432,9 +444,9 @@ export function bord(): Deel {
       bak,
       check.el,
     ),
-    bij: () => {
-      bij();
-      check.bij?.();
+    ververs: () => {
+      ververs();
+      check.ververs?.();
     },
   };
 }
@@ -464,13 +476,13 @@ function sjaalWerk(): Deel {
   );
 }
 
-function rapporten(): Deel {
+export function rapporten(): Deel {
   const status = maak('p', { class: 'zacht' });
   const sjaalDeel = sjaalWerk();
   const klaar = maak('p', { class: 'uitslag' }, 'De sjaal is gelezen. Irma kende de waarheid.');
   return {
     el: maak('div', {}, status, sjaalDeel.el, klaar),
-    bij: () => {
+    ververs: () => {
       zetTekst(
         status,
         isKlaar('p5')
@@ -479,7 +491,7 @@ function rapporten(): Deel {
       );
       sjaalDeel.el.hidden = isKlaar('p6');
       klaar.hidden = !isKlaar('p6');
-      sjaalDeel.bij?.();
+      sjaalDeel.ververs?.();
     },
   };
 }
@@ -487,7 +499,7 @@ function rapporten(): Deel {
 // ── P8: het lokaas ────────────────────────────────────────
 const PLAATS_OPTIES: Opties = Object.entries(PLAATSEN).map(([id, naam]) => [id, `Bij ${naam}`]);
 
-function gesprek(): Deel {
+export function gesprek(): Deel {
   const wie = GESPREKKEN[spel.ik];
   const status = maak('p', { class: 'uitslag', role: 'status' });
   if (!wie) {
@@ -503,7 +515,7 @@ function gesprek(): Deel {
         ),
         status,
       ),
-      bij: () => zetTekst(status, stand()),
+      ververs: () => zetTekst(status, stand()),
     };
   }
   const v = VERDACHTEN[wie];
@@ -512,7 +524,7 @@ function gesprek(): Deel {
   const knoppen = PLAATS_OPTIES.map(([id, tekst]) => {
     const k = knop(tekst, () => {
       plaats = id;
-      bij();
+      ververs();
     });
     k.dataset.plaats = id;
     return [id, k] as const;
@@ -522,7 +534,7 @@ function gesprek(): Deel {
   const gezegd = maak('p');
   const kiezen = maak('div', { class: 'kiesrij' }, ...knoppen.map(k => k[1]), zeg);
 
-  function bij(): void {
+  function ververs(): void {
     const al = lokaas()[wie as Verdachte];
     for (const [id, k] of knoppen) k.setAttribute('aria-pressed', String(id === plaats));
     zeg.disabled = !plaats;
@@ -543,7 +555,7 @@ function gesprek(): Deel {
       gezegd,
       status,
     ),
-    bij,
+    ververs,
   };
 
   function stand(): string {
@@ -626,14 +638,14 @@ function kaart(): Deel {
   });
   return {
     el: maak('div', { class: 'landkaart' }, tekening, ...knoppen.map(k => k[1])),
-    bij: () => {
+    ververs: () => {
       for (const [id, k] of knoppen)
         k.setAttribute('aria-pressed', String(veld('p9-plaats') === id));
     },
   };
 }
 
-function oversteek(): Deel {
+export function oversteek(): Deel {
   const uren: Opties = Array.from({ length: 16 }, (_, i) => {
     const m = 30 + i * 10;
     const u = `${Math.floor(m / 60)}u${String(m % 60).padStart(2, '0')}`;
@@ -667,8 +679,8 @@ function oversteek(): Deel {
 
   return {
     el: maak('div', {}, nieuws, invul.el, ...(opnieuw ? [opnieuw.el] : [])),
-    bij: () => {
-      invul.bij?.();
+    ververs: () => {
+      invul.ververs?.();
       const p = veld('p9-plaats');
       zetTekst(
         status,
@@ -676,12 +688,12 @@ function oversteek(): Deel {
           ? 'Plaats en uur staan vast.'
           : `Op de kaart in het seinhuis: ${p ? p[0].toUpperCase() + p.slice(1) : 'nog geen plaats'}, ${veld('p9-uur') || 'nog geen uur'}.`,
       );
-      const v = val();
+      const v = valStand();
       // Een nieuw gesprek is pas nodig als de val niets bewees.
       const wissen = !Object.values(lokaas()).every(Boolean);
       if (opnieuw) {
         opnieuw.el.hidden = !wissen;
-        opnieuw.bij?.();
+        opnieuw.ververs?.();
       }
       const nu = wissen
         ? 'wissen'
@@ -732,7 +744,7 @@ function oversteek(): Deel {
 }
 
 // ── Het vertrek ───────────────────────────────────────────
-function vertrek(): Deel {
+export function vertrek(): Deel {
   const start = knop('Naar de draad', verder, 'hoofd');
   start.id = 'btn-vertrek';
   const rustig = maak('input', { type: 'checkbox', id: 'rustig' });
@@ -759,33 +771,11 @@ function vertrek(): Deel {
         rustig,
         maak('span', {}, 'Rustige stand: alles gaat half zo snel'),
       ),
-      bij: () => (rustig.checked = veld('rustig') === '1'),
+      ververs: () => (rustig.checked = veld('rustig') === '1'),
     },
     {
       el: maak('div', { class: 'controle' }, start),
-      bij: () => (start.disabled = !veld('lek') || !kruiper()),
+      ververs: () => (start.disabled = !veld('lek') || !kruiper()),
     },
   );
-}
-
-/** Het werkvak naast de kamer, voor de scène waar de groep nu is. */
-export function bouwWerk(): Deel | null {
-  switch (spel.fase.nr) {
-    case FASE.KLOPPEN:
-      return deuren();
-    case FASE.TREINEN:
-      return telboek(treinNu());
-    case FASE.CONTROLE:
-      return verstoppen();
-    case FASE.RAPPORTEN:
-      return rapporten();
-    case FASE.LOKAAS:
-      return gesprek();
-    case FASE.KLOKKEN:
-      return oversteek();
-    case FASE.VERTREK:
-      return vertrek();
-    default:
-      return null;
-  }
 }

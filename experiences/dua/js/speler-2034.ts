@@ -11,6 +11,7 @@ import {
   sluitSessie,
   bewaakSessieGesloten,
 } from '../../../shared/js/session.ts';
+import { metVangnet } from '../../../shared/js/verbinding.ts';
 import {
   antwoordKlopt,
   requireEl,
@@ -130,10 +131,14 @@ function poging(puzzel: string, oordeel: Beoordeling, invoer?: string): void {
   if (oordeel !== 'juist') void registreerPoging(sessie, puzzel, oordeel, invoer);
 }
 
-/** Puzzel opgelost: status voor beide tijdperken en speldata. */
-async function voltooi(nr: number): Promise<void> {
-  await puzzelVoltooid(sessie, nr);
+/**
+ * Puzzel opgelost: status voor beide tijdperken en speldata. False als het bewaren
+ * mislukte; de speler ziet dan de verbindingsbalk en hoort geen "opgelost" te lezen.
+ */
+async function voltooi(nr: number): Promise<boolean> {
+  if (!(await puzzelVoltooid(sessie, nr))) return false;
   void registreerOpgelost(sessie, `p${nr}`);
+  return true;
 }
 
 luisterNaarHints(sessie, blokId => {
@@ -161,13 +166,16 @@ function tekenZegel(): void {
   requireEl('zegel-actie').style.display = 'block';
 }
 
-document.getElementById('btn-zegel-bevestig')?.addEventListener('click', async () => {
-  if (!dua.p0zegel || puzzels['p0']) return;
-  fx.kerkklok(1, true);
-  await voltooi(0);
-  requireEl('zegel-actie').style.display = 'none';
-  melding(T.handdruk);
-});
+document.getElementById('btn-zegel-bevestig')?.addEventListener(
+  'click',
+  metVangnet('speler-2034 btn-zegel-bevestig', async () => {
+    if (!dua.p0zegel || puzzels['p0']) return;
+    fx.kerkklok(1, true);
+    if (!(await voltooi(0))) return;
+    requireEl('zegel-actie').style.display = 'none';
+    melding(T.handdruk);
+  }),
+);
 
 // ═══════════════════ P1: DE DOORSLAG ═══════════════════
 function briefWoord(): string {
@@ -210,35 +218,38 @@ function tekenDoorslag(): void {
   document.getElementById('s-doorslag')?.classList.toggle('klaar', !!puzzels['p1']);
 }
 
-document.getElementById('btn-woord')?.addEventListener('click', async () => {
-  if (!dua.brief?.verstuurd) {
-    fx.fout();
-    melding(T.geenDoorslag);
-    return;
-  }
-  const input = requireEl<HTMLInputElement>('ant-woord');
-  const woord = briefWoord().toLowerCase();
-  const oordeel = beoordeelDoorslag(input.value, woord);
+document.getElementById('btn-woord')?.addEventListener(
+  'click',
+  metVangnet('speler-2034 btn-woord', async () => {
+    if (!dua.brief?.verstuurd) {
+      fx.fout();
+      melding(T.geenDoorslag);
+      return;
+    }
+    const input = requireEl<HTMLInputElement>('ant-woord');
+    const woord = briefWoord().toLowerCase();
+    const oordeel = beoordeelDoorslag(input.value, woord);
 
-  if (oordeel !== 'juist') {
-    fx.fout();
-    poging('p1', oordeel, input.value);
-    input.classList.add('fout');
-    setTimeout(() => input.classList.remove('fout'), 1500);
-    melding(oordeel === 'bijna' ? T.woordBijna : T.woordFout);
-    return;
-  }
-  if (await antwoordKlopt(woord, HASH_WOORD)) {
-    fx.kerkklok(1, true);
-    await voltooi(1);
-    melding(T.p1Opgelost);
-  } else {
-    // Geen nieuwe poging tellen: 1934 kreeg deze foute doorslag al te zien bij het versturen.
-    fx.fout();
-    hulp.poging('p1', 'fout');
-    melding(vul(T.doorslagFout, { woord: woord.toUpperCase() }));
-  }
-});
+    if (oordeel !== 'juist') {
+      fx.fout();
+      poging('p1', oordeel, input.value);
+      input.classList.add('fout');
+      setTimeout(() => input.classList.remove('fout'), 1500);
+      melding(oordeel === 'bijna' ? T.woordBijna : T.woordFout);
+      return;
+    }
+    if (await antwoordKlopt(woord, HASH_WOORD)) {
+      fx.kerkklok(1, true);
+      if (!(await voltooi(1))) return;
+      melding(T.p1Opgelost);
+    } else {
+      // Geen nieuwe poging tellen: 1934 kreeg deze foute doorslag al te zien bij het versturen.
+      fx.fout();
+      hulp.poging('p1', 'fout');
+      melding(vul(T.doorslagFout, { woord: woord.toUpperCase() }));
+    }
+  }),
+);
 
 // ═══════════════════ P2: DE KLUIS ═══════════════════
 let draaiHoek = 0;
@@ -284,115 +295,130 @@ document.getElementById('draaiknop')?.addEventListener('click', () => draai(1));
 document.getElementById('btn-draai')?.addEventListener('click', () => draai(1));
 document.getElementById('btn-draai-terug')?.addEventListener('click', () => draai(-1));
 
-document.getElementById('btn-cijfer-ok')?.addEventListener('click', async () => {
-  if (puzzels['p2'] || !dua.kluisNummer) return;
-  kluisInvoer += draaiCijfer;
-  fx.lade();
-  requireEl('kluis-display').textContent = kluisInvoer.padEnd(2, '_');
-  if (kluisInvoer.length >= 2) {
-    if (kluisInvoer === dua.kluisNummer) {
-      fx.kerkklok(2, true);
-      await voltooi(2);
-      melding(T.p2Opgelost);
-    } else {
-      fx.fout();
-      poging('p2', 'fout', kluisInvoer);
-      kluisInvoer = '';
-      requireEl('kluis-display').textContent = '__';
-      melding(T.slotWeigert);
+document.getElementById('btn-cijfer-ok')?.addEventListener(
+  'click',
+  metVangnet('speler-2034 btn-cijfer-ok', async () => {
+    if (puzzels['p2'] || !dua.kluisNummer) return;
+    kluisInvoer += draaiCijfer;
+    fx.lade();
+    requireEl('kluis-display').textContent = kluisInvoer.padEnd(2, '_');
+    if (kluisInvoer.length >= 2) {
+      if (kluisInvoer === dua.kluisNummer) {
+        fx.kerkklok(2, true);
+        if (!(await voltooi(2))) {
+          kluisInvoer = '';
+          return;
+        }
+        melding(T.p2Opgelost);
+      } else {
+        fx.fout();
+        poging('p2', 'fout', kluisInvoer);
+        kluisInvoer = '';
+        requireEl('kluis-display').textContent = '__';
+        melding(T.slotWeigert);
+      }
     }
-  }
-});
+  }),
+);
 
 // ═══════════════════ P3: DE GETUIGEN ═══════════════════
-document.getElementById('btn-route')?.addEventListener('click', async () => {
-  if (!puzzels['p1']) {
-    fx.fout();
-    melding(T.eerstP1);
-    return;
-  }
-  const input = requireEl<HTMLInputElement>('ant-route');
-  const oordeel = await beoordeelAntwoord(input.value, HASH_ROUTE, DUA_REGELS.route);
-  if (oordeel === 'juist') {
-    fx.kerkklok(3, true);
-    await voltooi(3);
-    melding(T.p3Opgelost);
-  } else {
-    fx.fout();
-    poging('p3', oordeel, input.value);
-    input.classList.add('fout');
-    setTimeout(() => input.classList.remove('fout'), 1500);
-    melding(oordeel === 'bijna' ? tekst().bijna.route : T.routeFout);
-  }
-});
+document.getElementById('btn-route')?.addEventListener(
+  'click',
+  metVangnet('speler-2034 btn-route', async () => {
+    if (!puzzels['p1']) {
+      fx.fout();
+      melding(T.eerstP1);
+      return;
+    }
+    const input = requireEl<HTMLInputElement>('ant-route');
+    const oordeel = await beoordeelAntwoord(input.value, HASH_ROUTE, DUA_REGELS.route);
+    if (oordeel === 'juist') {
+      fx.kerkklok(3, true);
+      if (!(await voltooi(3))) return;
+      melding(T.p3Opgelost);
+    } else {
+      fx.fout();
+      poging('p3', oordeel, input.value);
+      input.classList.add('fout');
+      setTimeout(() => input.classList.remove('fout'), 1500);
+      melding(oordeel === 'bijna' ? tekst().bijna.route : T.routeFout);
+    }
+  }),
+);
 
 // ═══════════════════ P4: HET MUSEUM ═══════════════════
 document.querySelectorAll<SVGElement>('#museum-spel [data-plek]').forEach(el => {
-  el.addEventListener('click', async () => {
-    if (puzzels['p4'] || !ontgrendeld(puzzels, 4)) return;
-    if (!dua.verstopPlek) {
-      fx.fout();
-      melding(T.nietsVerstopt);
-      return;
-    }
-    const plek = el.getAttribute('data-plek');
-    if (!plek) return;
-    if (plek !== dua.verstopPlek) {
-      fx.fout();
-      poging('p4', 'fout', plek);
-      melding(T.nietsOnderStof);
-      return;
-    }
-    if (DOORZOCHT.includes(plek)) {
-      fx.fout();
-      fx.fluitje();
-      poging('p4', 'fout', plek);
-      melding(T.inBeslag);
-      await verhoogVerdenking(sessie, 15);
-      // Alleen wissen als 1934 ondertussen niet al een nieuwe plek koos.
-      await wisVerstopPlekAls(sessie, plek);
-      return;
-    }
-    el.classList.add('gevonden');
-    fx.kerkklok(4, true);
-    await voltooi(4);
-    melding(T.p4Opgelost);
-  });
+  el.addEventListener(
+    'click',
+    metVangnet('speler-2034 museum', async () => {
+      if (puzzels['p4'] || !ontgrendeld(puzzels, 4)) return;
+      if (!dua.verstopPlek) {
+        fx.fout();
+        melding(T.nietsVerstopt);
+        return;
+      }
+      const plek = el.getAttribute('data-plek');
+      if (!plek) return;
+      if (plek !== dua.verstopPlek) {
+        fx.fout();
+        poging('p4', 'fout', plek);
+        melding(T.nietsOnderStof);
+        return;
+      }
+      if (DOORZOCHT.includes(plek)) {
+        fx.fout();
+        fx.fluitje();
+        poging('p4', 'fout', plek);
+        melding(T.inBeslag);
+        await verhoogVerdenking(sessie, 15);
+        // Alleen wissen als 1934 ondertussen niet al een nieuwe plek koos.
+        await wisVerstopPlekAls(sessie, plek);
+        return;
+      }
+      el.classList.add('gevonden');
+      fx.kerkklok(4, true);
+      if (!(await voltooi(4))) return;
+      melding(T.p4Opgelost);
+    }),
+  );
 });
 
 // ═══════════════════ P5: HET STADSPLAN ═══════════════════
-document.getElementById('kaart-2034')?.addEventListener('click', async (e: Event) => {
-  if (puzzels['p5'] || !ontgrendeld(puzzels, 5)) return;
-  const doel = (e.target as Element).closest('[data-plek]')?.getAttribute('data-plek');
-  if (!doel) {
-    fx.fout();
-    return;
-  }
-  if (!dua.pin1934) {
-    fx.fout();
-    melding(T.nogNietVerstopt);
-    return;
-  }
-  if (doel !== dua.pin1934) {
-    fx.fout();
-    poging('p5', 'fout', doel);
-    melding(T.nietHier);
-    return;
-  }
-  if (!(await antwoordKlopt(doel, HASH_PLEK))) {
-    fx.fout();
-    fx.fluitje();
-    poging('p5', 'fout', doel);
-    melding(T.verloren);
-    await verhoogVerdenking(sessie, 15);
-    // Alleen wissen als 1934 ondertussen niet al een nieuwe plek koos.
-    await wisPin1934Als(sessie, doel);
-    return;
-  }
-  fx.kerkklok(5, true);
-  await voltooi(5);
-  melding(T.gevonden);
-});
+document.getElementById('kaart-2034')?.addEventListener(
+  'click',
+  metVangnet('speler-2034 kaart-2034', async (e: Event) => {
+    if (puzzels['p5'] || !ontgrendeld(puzzels, 5)) return;
+    const doel = (e.target as Element).closest('[data-plek]')?.getAttribute('data-plek');
+    if (!doel) {
+      fx.fout();
+      return;
+    }
+    if (!dua.pin1934) {
+      fx.fout();
+      melding(T.nogNietVerstopt);
+      return;
+    }
+    if (doel !== dua.pin1934) {
+      fx.fout();
+      poging('p5', 'fout', doel);
+      melding(T.nietHier);
+      return;
+    }
+    if (!(await antwoordKlopt(doel, HASH_PLEK))) {
+      fx.fout();
+      fx.fluitje();
+      poging('p5', 'fout', doel);
+      melding(T.verloren);
+      await verhoogVerdenking(sessie, 15);
+      // Alleen wissen als 1934 ondertussen niet al een nieuwe plek koos.
+      await wisPin1934Als(sessie, doel);
+      return;
+    }
+    fx.kerkklok(5, true);
+    if (!(await voltooi(5))) return;
+    melding(T.gevonden);
+  }),
+);
 
 // ═══════════════════ FINALE: DE BRIEF VAN 1934 ═══════════════════
 /** Schrijft 1934 langer dan dit, dan kan 2034 alvast aan het rapport beginnen. */
@@ -432,25 +458,28 @@ function tekenBrief14(): void {
 }
 
 // ═══════════════════ FINALE: HET RAPPORT ═══════════════════
-document.getElementById('btn-rapport')?.addEventListener('click', async () => {
-  const tekst = requireEl<HTMLTextAreaElement>('rapport').value.trim();
-  if (tekst.length < 20) {
-    fx.fout();
-    melding(T.meerZinnen);
-    return;
-  }
-  const knop = requireEl<HTMLButtonElement>('btn-rapport');
-  knop.disabled = true;
-  try {
-    await dienDuaRapportIn(sessie, tekst);
-    await sluitSessie(sessie);
-    gaNaarEinde();
-  } catch (err) {
-    console.error('Rapport indienen mislukt:', err);
-    knop.disabled = false;
-    melding(T.verbinding);
-  }
-});
+document.getElementById('btn-rapport')?.addEventListener(
+  'click',
+  metVangnet('speler-2034 btn-rapport', async () => {
+    const tekst = requireEl<HTMLTextAreaElement>('rapport').value.trim();
+    if (tekst.length < 20) {
+      fx.fout();
+      melding(T.meerZinnen);
+      return;
+    }
+    const knop = requireEl<HTMLButtonElement>('btn-rapport');
+    knop.disabled = true;
+    try {
+      await dienDuaRapportIn(sessie, tekst);
+      await sluitSessie(sessie);
+      gaNaarEinde();
+    } catch (err) {
+      console.error('Rapport indienen mislukt:', err);
+      knop.disabled = false;
+      melding(T.verbinding);
+    }
+  }),
+);
 
 // Heeft een teamgenoot het rapport al ingediend (of gebeurde dat vóór een herlaad),
 // dan is het spel af: iedereen gaat mee naar het eindscherm.
@@ -478,7 +507,7 @@ document.getElementById('btn-archief')?.addEventListener('click', () => {
   if (nummer === 13) {
     document.getElementById('brief13')?.classList.remove('verborgen');
     fx.lade();
-    zetBadge(sessie, 'de-dertiende-brief');
+    void zetBadge(sessie, 'de-dertiende-brief');
     meldInsigne('de-dertiende-brief', puzzels['p1'] ? '' : `. ${T.geenCodekaart}`);
   } else {
     fx.fout();
@@ -491,7 +520,7 @@ document.getElementById('lam')?.addEventListener('click', () => {
   lamTeller++;
   if (lamTeller >= 3) {
     fx.blaat();
-    zetBadge(sessie, 'het-lam-waakt');
+    void zetBadge(sessie, 'het-lam-waakt');
     meldInsigne('het-lam-waakt');
     lamTeller = 0;
   }
@@ -499,7 +528,7 @@ document.getElementById('lam')?.addEventListener('click', () => {
 
 document.getElementById('briefkaart')?.addEventListener('click', () => {
   fx.fluister();
-  zetBadge(sessie, 'groeten-uit-geel');
+  void zetBadge(sessie, 'groeten-uit-geel');
   meldInsigne('groeten-uit-geel');
 });
 

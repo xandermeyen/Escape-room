@@ -327,7 +327,7 @@ export function koppelEasterEggs(code: string): void {
           s.style.display = 'none';
         }, 900);
       }
-      zetBadge(code, 'door-u-aangesteld');
+      void zetBadge(code, 'door-u-aangesteld');
       meldInsigne('door-u-aangesteld');
     }
 
@@ -337,7 +337,7 @@ export function koppelEasterEggs(code: string): void {
         document.body.classList.toggle('era-1934');
         document.body.classList.toggle('era-2034');
         fx.lade();
-        zetBadge(code, 'anno-verwisseld');
+        void zetBadge(code, 'anno-verwisseld');
         meldInsigne('anno-verwisseld');
         kPos = 0;
       }
@@ -349,7 +349,7 @@ export function koppelEasterEggs(code: string): void {
     if (telBuffer === '1180') {
       fx.telefoon();
       setTimeout(() => melding(tekst().ui.telefoon), 1300);
-      zetBadge(code, 'gent-1180');
+      void zetBadge(code, 'gent-1180');
     }
   });
 }

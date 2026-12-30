@@ -10,7 +10,7 @@ export function koppelDeelKnop(knopId: string, maakTekst: () => string): void {
 
   const origineleTekst = knop.textContent ?? '';
 
-  knop.addEventListener('click', async () => {
+  async function deel(knop: HTMLButtonElement): Promise<void> {
     const tekst = maakTekst();
 
     if (navigator.share) {
@@ -31,5 +31,6 @@ export function koppelDeelKnop(knopId: string, maakTekst: () => string): void {
     setTimeout(() => {
       knop.textContent = origineleTekst;
     }, 4000);
-  });
+  }
+  knop.addEventListener('click', () => void deel(knop));
 }

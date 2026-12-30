@@ -350,7 +350,7 @@ export function initLobby(config: LobbyConfig): void {
   // Faalt de controle (bv. geen netwerk), dan belandt de speler op het
   // codescherm met de code al ingevuld, in plaats van op een knop die
   // niets lijkt te doen.
-  document.getElementById('btn-begin')?.addEventListener('click', async () => {
+  async function begin(): Promise<void> {
     if (urlSessie) {
       try {
         const gevonden = await zoekSessieCode(urlSessie);
@@ -368,7 +368,8 @@ export function initLobby(config: LobbyConfig): void {
       if (input) input.value = urlSessie;
     }
     toonScherm('scherm-code');
-  });
+  }
+  document.getElementById('btn-begin')?.addEventListener('click', () => void begin());
 
   hervatWachten();
 }

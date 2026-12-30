@@ -51,6 +51,19 @@ export default tseslint.config(
     },
   },
   {
+    // Een belofte zonder afhandeling faalt stil: de speler ziet niets en het spel blijft
+    // hangen. Wacht erop, vang de fout op, of zet er bewust `void` voor. Deze regels
+    // hebben de types nodig, dus elk bestand moet in tsconfig.json staan.
+    files: ['**/*.ts'],
+    languageOptions: {
+      parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
+    },
+    rules: {
+      '@typescript-eslint/no-floating-promises': 'error',
+      '@typescript-eslint/no-misused-promises': 'error',
+    },
+  },
+  {
     // Tests bouwen DOM-fixtures op via innerHTML; geen externe invoer, dus de
     // XSS-regel is hier niet relevant. Non-null assertions zijn in tests
     // idiomatisch: een ontbrekend element laat de test toch falen.
@@ -59,6 +72,8 @@ export default tseslint.config(
       'no-unsanitized/property': 'off',
       'no-unsanitized/method': 'off',
       '@typescript-eslint/no-non-null-assertion': 'off',
+      // Een mock die een belofte teruggeeft waar void verwacht wordt, is hier onschuldig.
+      '@typescript-eslint/no-misused-promises': ['error', { checksVoidReturn: false }],
     },
   },
   {

@@ -39,7 +39,8 @@ export interface DuaMeta {
 }
 
 // Letterhamers: begin- en eindvolgorde. 1934 ziet alleen vaknummers; de juiste
-// volgorde staat in het restauratieverslag van 2034 (speler-2034.html).
+// volgorde staat in het restauratieverslag van 2034 (speler-2034.html). Bewust in platte
+// tekst: het team leest ze daar gewoon af (uitzondering in AGENTS.md, harde regel 1).
 export const HAMERS_START = 'RUKTSN';
 export const HAMERS_GOED = 'TKSUNR';
 
@@ -136,11 +137,6 @@ export async function zetKluisNummer(code: string, nummer: string): Promise<void
   await schrijf('zetKluisNummer', update(duaRef(code), { kluisNummer: nummer }));
 }
 
-export async function zetVerstopPlek(code: string, plek: string | null): Promise<void> {
-  await authReady;
-  await schrijf('zetVerstopPlek', update(duaRef(code), { verstopPlek: plek }));
-}
-
 export async function zetPin1934(code: string, plek: string | null): Promise<void> {
   await authReady;
   await schrijf('zetPin1934', update(duaRef(code), { pin1934: plek }));
@@ -233,9 +229,12 @@ export async function telHint(code: string): Promise<void> {
 }
 
 // ── Insignes (easter eggs, teambreed) ──
+/** Gooit nooit: een insigne is een extraatje. Mislukt het, dan toont schrijf() de balk. */
 export async function zetBadge(code: string, naam: string): Promise<void> {
   await authReady;
-  await schrijf('zetBadge', set(ref(db, `sessions/${code}/dua/badges/${naam}`), true));
+  await schrijf('zetBadge', set(ref(db, `sessions/${code}/dua/badges/${naam}`), true)).catch(
+    () => undefined,
+  );
 }
 
 // ── Rapport 2034 (vrije conclusie, los van het kamer-14 formaat) ──
@@ -257,17 +256,6 @@ export interface DuaStats {
   rapportTijdstip: number | null;
   meta: DuaMeta;
   badges: number;
-}
-
-export async function haalDuaStats(code: string): Promise<DuaStats> {
-  const snap = await get(ref(db, `sessions/${code}`));
-  const data = snap.val() || {};
-  return {
-    timerGestart: data.timerGestart ?? null,
-    rapportTijdstip: data.rapport?.tijdstip ?? null,
-    meta: data.dua?.meta ?? { verdenking: 0, strafMs: 0, hints: 0 },
-    badges: Object.keys(data.dua?.badges ?? {}).length,
-  };
 }
 
 // ── Is het rapport al ingediend? (stuurt de tweede 2034-speler door) ──

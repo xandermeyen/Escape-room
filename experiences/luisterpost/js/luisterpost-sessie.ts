@@ -20,7 +20,7 @@ import {
   type DataSnapshot,
 } from 'firebase/database';
 import { authReady } from '../../../shared/js/auth.ts';
-import { meldSchrijffout } from '../../../shared/js/verbinding.ts';
+import { isGeweigerd, meldSchrijffout } from '../../../shared/js/verbinding.ts';
 import type { Fase, Meting, Post } from './luisterpost-regels.ts';
 
 export interface Lamp {
@@ -49,10 +49,6 @@ export interface Stand {
 }
 
 const pad = (code: string, rest = '') => ref(db, `sessions/${code}/luisterpost${rest}`);
-
-function isGeweigerd(err: unknown): boolean {
-  return /permission[_ ]denied/i.test(String((err as Error | null)?.message ?? err));
-}
 
 /**
  * Zorgt dat de beginstand bestaat. Het eerste toestel dat de link opent zet ze,
@@ -85,8 +81,6 @@ export const luisterNaarVelden = (code: string, cb: (v: Velden | null) => void) 
   luister(code, '/velden', cb);
 export const luisterNaarTijden = (code: string, cb: (t: Tijden | null) => void) =>
   luister(code, '/tijd', cb);
-export const luisterNaarStand = (code: string, cb: (s: Stand | null) => void) =>
-  luister(code, '', cb);
 
 /**
  * Past de fase aan. Alle toestellen proberen dit tegelijk (niemand is de baas),

@@ -5,14 +5,17 @@
  * probeert de volgende scène te starten zodra ze klaar is, en een transactie
  * laat er één door. Herladen, een ander toestel nemen of een post overnemen kan
  * dus op elk moment.
+ *
+ * Hier staan het opstarten en de lus. Wat er in een scène gebeurt, staat in
+ * luisterpost-scenes.ts.
  */
 import '../../../shared/js/sentry.ts';
+import * as Sentry from '@sentry/browser';
 import { requireEl } from '../../../shared/js/utils.ts';
 import { authReady } from '../../../shared/js/auth.ts';
 import { koppelServerTijd, serverNu, zorgStartTijd } from '../../../shared/js/timer.ts';
 import {
   bewaakSessieGesloten,
-  claimRol,
   haalAantalSpelers,
   luisterNaarRollen,
   luisterNaarStatus,
@@ -21,56 +24,42 @@ import {
   puzzelVoltooid,
   valideerSessie,
 } from '../../../shared/js/session.ts';
-import { registreerHint, registreerVrijgaves } from '../../../shared/js/speldata.ts';
+import { registreerVrijgaves } from '../../../shared/js/speldata.ts';
 import { meetSpel } from '../../../shared/js/meet.ts';
 import { LUISTERPOST_PUZZELS, LUISTERPOST_VRIJGAVE } from './luisterpost-config.ts';
 import {
   houdSchermWakker,
   klokTekst,
   knop,
-  kopieer,
   maak,
+  sluitMelding,
   toonMelding,
   zetTekst,
 } from './luisterpost-dom.ts';
-import { bouwDraad } from './luisterpost-draad.ts';
-import { bouwStemming, bouwWaarom, toonEinde } from './luisterpost-einde.ts';
+import { toonEinde } from './luisterpost-einde.ts';
+import { isGedempt, spreekEens, stopStem, wisselGeluid, zetSfeer } from './luisterpost-geluid.ts';
+import { bouwHints } from './luisterpost-hintblok.ts';
+import { dagVan, uurVan } from './luisterpost-inhoud.ts';
+import { bouwLobby } from './luisterpost-lobby.ts';
 import {
-  effect,
-  isGedempt,
-  klik,
-  klop,
-  spreekEens,
-  stopStem,
-  wisselGeluid,
-  zetSfeer,
-} from './luisterpost-geluid.ts';
-import { HINTS } from './luisterpost-hints.ts';
-import { KLOPPEN, KOPPEN, dagVan, uurVan } from './luisterpost-inhoud.ts';
-import { bouwKamer } from './luisterpost-kamer.ts';
-import { koppelZender } from './luisterpost-lamp.ts';
-import { bord, bouwWerk } from './luisterpost-puzzels.ts';
+  neemPosten,
+  stemPostenAf,
+  werkAantalBij,
+  zetGeboektAantal,
+  zetRollen,
+} from './luisterpost-posten.ts';
 import {
-  DEUREN,
   FASE,
-  KLIK_MS,
   POST_NAMEN,
   SPEELTIJD_MS,
-  isAantal,
   isPost,
   isStil,
-  ketenVoor,
-  postenVan,
-  praatDuur,
   schakelVan,
   speeltMee,
-  vrijeDeur,
-  zendVolgorde,
-  type Aantal,
   type Post,
 } from './luisterpost-regels.ts';
+import { SCENES, type Scene, type SceneNr } from './luisterpost-scenes.ts';
 import {
-  geefPostVrij,
   haalStand,
   luisterNaarFase,
   luisterNaarLamp,
@@ -78,31 +67,24 @@ import {
   luisterNaarVelden,
   naarVolgendeFase,
 } from './luisterpost-sessie.ts';
-import {
-  isKlaar,
-  losOp,
-  naamKlopt,
-  postNaam,
-  spel,
-  treinNu,
-  val,
-  veld,
-  verder,
-  zet,
-  type Deel,
-} from './luisterpost-spel.ts';
-import { bouwLamp, seinkaart, tekenblad, uitgangen } from './luisterpost-stilte.ts';
+import { isKlaar, postNaam, spel, treinNu, zet, type Deel } from './luisterpost-spel.ts';
+import { seinkaart } from './luisterpost-stilte.ts';
 
-const params = new URLSearchParams(location.search);
+const TIK_MS = 250;
+/** Zo lang tussen twee pogingen om naar de volgende scène te gaan. */
+const TUSSEN_STARTS_MS = 1500;
+/** Laadt een stuk spel niet, dan wachten we even voor we het opnieuw proberen. */
+const NA_LAADFOUT_MS = 3000;
+/** Kom je later dan dit in een scène binnen, dan was het een herlaad en geen begin. */
+const NET_BEGONNEN_MS = 8000;
+/** Lukt het starten van de klok niet, dan proberen we het na deze tijd opnieuw. */
+const KLOK_OPNIEUW_MS = 15_000;
+/** Startte de klok net, dan telt dit als een nieuw spel in de statistieken. */
+const NET_GESTART_MS = 5000;
+/** Zo lang krijgt het toestel dat een puzzel oploste om dat zelf te bewaren. */
+const HERSTEL_NA_MS = 2000;
+
 const scherm = requireEl('scherm');
-
-const ROL: Record<Post, [rol: string, uitleg: string]> = {
-  molen: ['Molenaar', 'Jij ziet het verst.'],
-  zolder: ['Waarnemer', 'Jij telt de treinen.'],
-  wolwinkel: ['Winkelier', 'Bij jou komt volk over de vloer.'],
-  seinhuis: ['Seinwachter', 'Jij kent het uur.'],
-  pastorie: ['Huishoudster', 'Jij verbergt mensen en papieren.'],
-};
 
 function toonFout(tekst: string): void {
   scherm.replaceChildren(
@@ -117,10 +99,8 @@ function toonFout(tekst: string): void {
 }
 
 // ── Starten ───────────────────────────────────────────────
-let rollen: Record<string, string> = {};
-let geboekt: Aantal = 4;
-
 async function start(): Promise<void> {
+  const params = new URLSearchParams(location.search);
   spel.code = normaliseerSessieCode(params.get('sessie') ?? '');
   if (!spel.code)
     return toonFout(
@@ -133,71 +113,23 @@ async function start(): Promise<void> {
   if (!stand) return toonFout('Deze code hoort bij een ander spel van Bureau X.');
   void markeerGeopend(spel.code);
   await koppelServerTijd();
-  const n = await haalAantalSpelers(spel.code);
-  if (isAantal(n)) geboekt = n;
+  zetGeboektAantal(await haalAantalSpelers(spel.code));
   spel.velden = stand.velden ?? {};
   spel.tijd = stand.tijd ?? {};
   spel.fase = stand.fase;
   spel.lampen = stand.lamp ?? {};
-  zetAantal();
+  werkAantalBij();
 
   const gevraagd = (params.get('post') ?? '')
     .split(',')
     .filter(isPost)
     .filter(p => speeltMee(spel.keten, p));
-  if (gevraagd.length) neem(gevraagd);
+  if (gevraagd.length) neemPosten(gevraagd);
 
   houdSchermWakker();
   luister();
-  setInterval(tik, 250);
+  setInterval(tik, TIK_MS);
   tik();
-}
-
-function zetAantal(): void {
-  const gekozen = Number(veld('aantal'));
-  spel.aantal = isAantal(gekozen) ? gekozen : geboekt;
-  spel.keten = ketenVoor(spel.aantal);
-  spel.mijn = spel.mijn.filter(p => speeltMee(spel.keten, p));
-  // Van vier naar drie: wie de pastorie heeft, krijgt er het seinhuis bij.
-  spel.mijn = [
-    ...new Set(spel.mijn.flatMap(p => postenVan(spel.keten, schakelVan(spel.keten, p)))),
-  ];
-  if (!spel.mijn.includes(spel.ik)) spel.ik = spel.mijn[0] ?? spel.ik;
-}
-
-/** De posten die dit toestel in de database op bezet zette of overnam. */
-const vastgehouden = new Set<Post>();
-
-/**
- * Zolang het spel niet begonnen is, houdt een toestel enkel de posten bezet die het
- * echt heeft: wissel je, dan komt je vorige post vrij. Gaf een ander toestel een post
- * vrij die jij intussen had overgenomen, dan zet dit hem opnieuw op bezet.
- */
-function stemPostenAf(): void {
-  if (spel.fase.nr !== FASE.LOBBY) return;
-  const nodig = new Set(spel.mijn.map(p => schakelVan(spel.keten, p)));
-  for (const p of vastgehouden) {
-    if (nodig.has(p)) continue;
-    vastgehouden.delete(p);
-    void geefPostVrij(spel.code, p);
-  }
-  for (const p of nodig) {
-    vastgehouden.add(p);
-    if (rollen[p] !== 'bezet') void claimRol(spel.code, p).catch(() => false);
-  }
-}
-
-/** Neemt een of meer posten. Een bezette post kan je overnemen. */
-function neem(posten: Post[]): void {
-  for (const p of posten) {
-    vastgehouden.add(schakelVan(spel.keten, p));
-    void claimRol(spel.code, schakelVan(spel.keten, p)).catch(() => false);
-    for (const q of postenVan(spel.keten, schakelVan(spel.keten, p)))
-      if (!spel.mijn.includes(q)) spel.mijn.push(q);
-  }
-  if (!spel.mijn.includes(spel.ik)) spel.ik = spel.mijn[0];
-  params.set('post', spel.mijn.join(','));
-  history.replaceState(null, '', `?${params.toString()}`);
 }
 
 let puzzelStatus: Record<string, boolean> | null = null;
@@ -206,43 +138,41 @@ const hersteld = new Set<string>();
 /** Viel de verbinding net weg toen een puzzel opgelost werd? Dan meldt een ander toestel hem. */
 function herstelPuzzels(): void {
   if (!puzzelStatus) return;
-  for (const p of LUISTERPOST_PUZZELS) {
-    if (!isKlaar(p) || puzzelStatus[p] || hersteld.has(p)) continue;
-    hersteld.add(p);
+  for (const puzzel of LUISTERPOST_PUZZELS) {
+    if (!isKlaar(puzzel) || puzzelStatus[puzzel] || hersteld.has(puzzel)) continue;
+    hersteld.add(puzzel);
     setTimeout(() => {
-      if (!puzzelStatus?.[p]) void puzzelVoltooid(spel.code, Number(p.slice(1)));
-      hersteld.delete(p);
-    }, 2000);
+      if (!puzzelStatus?.[puzzel]) void puzzelVoltooid(spel.code, Number(puzzel.slice(1)));
+      hersteld.delete(puzzel);
+    }, HERSTEL_NA_MS);
   }
 }
 
-let lampDeel: ReturnType<typeof bouwLamp> | null = null;
-
 function luister(): void {
   const { code } = spel;
-  luisterNaarFase(code, f => {
-    if (!f) return;
-    spel.fase = f;
+  luisterNaarFase(code, fase => {
+    if (!fase) return;
+    spel.fase = fase;
     tik();
   });
-  luisterNaarVelden(code, v => {
-    spel.velden = v ?? {};
-    zetAantal();
+  luisterNaarVelden(code, velden => {
+    spel.velden = velden ?? {};
+    werkAantalBij();
     stemPostenAf();
     tik();
   });
-  luisterNaarTijden(code, t => {
-    spel.tijd = t ?? {};
+  luisterNaarTijden(code, tijden => {
+    spel.tijd = tijden ?? {};
     tik();
   });
-  for (const p of Object.keys(POST_NAMEN) as Post[]) {
-    luisterNaarLamp(code, p, lamp => {
-      if (lamp) spel.lampen[p] = lamp;
-      lampDeel?.ontvang(p, lamp);
+  for (const post of Object.keys(POST_NAMEN) as Post[]) {
+    luisterNaarLamp(code, post, lamp => {
+      if (lamp) spel.lampen[post] = lamp;
+      schermDeel?.ontvangLamp?.(post, lamp);
     });
   }
-  luisterNaarRollen(code, r => {
-    rollen = r;
+  luisterNaarRollen(code, rollen => {
+    zetRollen(rollen);
     stemPostenAf();
     tik();
   });
@@ -255,477 +185,131 @@ function luister(): void {
   });
 }
 
-// ── Lobby ─────────────────────────────────────────────────
-function bouwLobby(): Deel {
-  const posten = maak('ul', { class: 'posten', id: 'posten' });
-  const status = maak('p', { id: 'lobby-stand', role: 'status' });
-  const start = knop('Iedereen is er, start', verder, 'hoofd');
-  start.id = 'btn-start';
-  const aantallen = [3, 4, 5].map(n => {
-    const k = knop(`${n} spelers`, () => zet('aantal', String(n)));
-    k.dataset.aantal = String(n);
-    return k;
-  });
-  const oefen = bouwOefenlamp();
-  let getekend = '';
-  return {
-    el: maak(
-      'section',
-      { class: 'lobby', id: 'scherm-lobby' },
-      maak('h1', {}, 'Kies je post'),
-      maak(
-        'p',
-        {},
-        'Bel elkaar nu al op. Iedereen neemt een andere post op een eigen toestel, en niemand deelt zijn scherm. Straks zie je enkel wat er in jouw huis ligt.',
-      ),
-      maak(
-        'div',
-        { class: 'kiesrij', role: 'group', 'aria-label': 'Aantal spelers' },
-        ...aantallen,
-      ),
-      posten,
-      status,
-      maak(
-        'div',
-        { class: 'knoppen' },
-        knop('Kopieer de link', () => void deelLink()),
-        start,
-      ),
-      oefen.el,
-    ),
-    weg: oefen.weg,
-    bij: () => {
-      aantallen.forEach(k =>
-        k.setAttribute('aria-pressed', String(Number(k.dataset.aantal) === spel.aantal)),
-      );
-      const bezet = spel.keten.filter(p => rollen[p] === 'bezet').length;
-      const alle = bezet >= spel.keten.length;
-      start.disabled = !alle || !spel.mijn.length;
-      zetTekst(
-        status,
-        alle
-          ? 'Alle posten zijn bezet.'
-          : `${bezet} van de ${spel.keten.length} posten ${bezet === 1 ? 'is' : 'zijn'} bezet.${spel.keten.length > 3 ? ' Zijn jullie met minder? Kies hierboven een ander aantal.' : ''}`,
-      );
-      const nu = `${spel.aantal}/${spel.mijn.join()}/${spel.keten.map(p => rollen[p] ?? '').join()}`;
-      if (nu === getekend) return;
-      getekend = nu;
-      posten.replaceChildren(
-        ...spel.keten.map(p => {
-          const mijn = spel.mijn.includes(p);
-          const vol = rollen[p] === 'bezet';
-          const k = knop(mijn ? 'Jouw post' : vol ? 'Bezet, overnemen' : 'Neem deze post', () => {
-            spel.mijn = [];
-            neem([p]);
-            stemPostenAf();
-            tik();
-          });
-          k.dataset.post = p;
-          k.setAttribute('aria-pressed', String(mijn));
-          return maak(
-            'li',
-            { class: vol ? 'bezet' : '' },
-            maak('span', { class: 'huis', 'aria-hidden': 'true' }),
-            maak('strong', {}, postNaam(p)),
-            maak('span', { class: 'zacht' }, ROL[p][0]),
-            maak('span', {}, ROL[p][1]),
-            k,
-          );
-        }),
-      );
-    },
-  };
+// ── Laden, met een nieuwe poging als het misgaat ──────────
+let isBezigMetLaden = false;
+let volgendePoging = 0;
+let isLaadfoutGemeld = false;
+
+/**
+ * Voert `taak` uit als er niets anders laadt. Mislukt ze (het netwerk viel weg), dan
+ * weten de spelers dat en mag de lus het na een pauze opnieuw proberen.
+ */
+async function laad(taak: () => Promise<void>): Promise<void> {
+  if (isBezigMetLaden || Date.now() < volgendePoging) return;
+  isBezigMetLaden = true;
+  try {
+    await taak();
+    if (isLaadfoutGemeld) sluitMelding();
+    isLaadfoutGemeld = false;
+  } catch (err) {
+    volgendePoging = Date.now() + NA_LAADFOUT_MS;
+    meldLaadfout(err);
+  } finally {
+    isBezigMetLaden = false;
+  }
 }
 
-/** Oefenen met de lamp terwijl je wacht. Blijft op dit toestel. */
-function bouwOefenlamp(): Deel {
-  const reeks = maak('span', { class: 'reeks', role: 'img', 'aria-label': 'Nog niets' });
-  const uitleg = maak('p', { role: 'status' }, 'Tik voor kort, hou in voor lang.');
-  const lamp = maak('button', { type: 'button', class: 'lamp klein' }, 'Lamp');
-  const zender = koppelZender({
-    knop: lamp,
-    begin: null,
-    nu: () => Date.now(),
-    zend: () => undefined,
-    toon: r =>
-      reeks.replaceChildren(...[...r].map(c => maak('i', { class: c === 'L' ? 'lang' : 'kort' }))),
-    gesloten: sein => {
-      zetTekst(
-        uitleg,
-        typeof sein === 'number'
-          ? `Dat is een ${sein}.`
-          : {
-              roep: 'Dat betekent: ben je daar? Of als antwoord: ja, zend maar.',
-              begrepen: 'Dat betekent: begrepen.',
-              opnieuw: 'Dat betekent: opnieuw, ik ben niet mee.',
-              onleesbaar: 'Dat staat niet op de kaart. Probeer nog eens.',
-            }[sein],
-      );
-    },
-  });
-  return {
-    el: maak(
-      'div',
-      { class: 'oefenen' },
-      maak('div', {}, maak('h2', {}, 'Oefen alvast met de lamp'), seinkaart()),
-      maak('div', { class: 'zenden' }, uitleg, reeks, lamp),
-    ),
-    weg: zender.wis,
-  };
+function meldLaadfout(err: unknown): void {
+  if (isLaadfoutGemeld) return;
+  isLaadfoutGemeld = true;
+  console.error('Luisterpost, scène laden mislukt:', err);
+  Sentry.captureException(err, { tags: { context: 'luisterpost-scene' } });
+  toonMelding(
+    'Het vervolg laadt niet.',
+    'Kijk je internet na. We proberen het opnieuw. Blijft dit staan, herlaad dan de pagina: je verliest niets.',
+  );
 }
 
-function deelLink(): Promise<void> {
-  const link = `${location.origin}${location.pathname}?sessie=${encodeURIComponent(spel.code)}`;
-  return kopieer(link, document.activeElement as HTMLElement);
+// ── De scène op het scherm ────────────────────────────────
+let schermDeel: Deel | null = null;
+let schermSleutel = '';
+let vorigeFase: number | null = null;
+
+const sceneVan = (nr: number): Scene => SCENES[nr as SceneNr];
+
+function wisScherm(): void {
+  schermDeel?.ruimOp?.();
+  schermDeel = null;
 }
 
-// ── Hints ─────────────────────────────────────────────────
-const HINTS_BIJ: Partial<Record<number, [puzzel: string, naam: string][]>> = {
-  [FASE.LAMP]: [['p0', '']],
-  [FASE.KLOPPEN]: [['p1', '']],
-  [FASE.TREINEN]: [['p2', '']],
-  [FASE.AFSPREKEN]: [['p3', '']],
-  [FASE.DEUR]: [['p3', '']],
-  [FASE.CONTROLE]: [['p4', '']],
-  [FASE.RAPPORTEN]: [
-    ['p5', 'voor het bord'],
-    ['p6', 'voor de sjaal'],
-  ],
-  [FASE.TEKENS]: [['p7', '']],
-  [FASE.STEMPELS]: [['p7', '']],
-  [FASE.LOKAAS]: [['p8', '']],
-  [FASE.KLOKKEN]: [
-    ['p9', ''],
-    ['p8', 'over de val'],
-  ],
-  [FASE.DRAAD]: [['p10', '']],
-};
-
-function bouwHints(): Deel {
-  const blokken = (HINTS_BIJ[spel.fase.nr] ?? []).map(([puzzel, naam]) => {
-    const lijst = maak('ol', { class: 'hintlijst' });
-    const k = knop('', () => {
-      const stap = Math.min(3, Number(veld(`hint-${puzzel}`) || 0) + 1);
-      zet(`hint-${puzzel}`, String(stap));
-      void registreerHint(spel.code, puzzel, 'groep', stap);
-    });
-    k.dataset.hint = puzzel;
-    return { puzzel, naam, lijst, k, el: maak('div', { class: 'hint' }, lijst, k) };
-  });
-  return {
-    el: maak('div', { class: 'hints' }, ...blokken.map(b => b.el)),
-    bij: () => {
-      for (const { puzzel, naam, lijst, k } of blokken) {
-        const stap = Number(veld(`hint-${puzzel}`) || 0);
-        while (lijst.children.length < stap)
-          lijst.append(maak('li', {}, HINTS[puzzel][lijst.children.length]));
-        k.hidden = stap >= 3;
-        zetTekst(
-          k,
-          `${stap === 2 ? 'Toon de oplossing' : 'Toon een hint'}${naam ? ` ${naam}` : ''} (${stap + 1} van 3)`,
-        );
-      }
-    },
-  };
+function toonLobby(): void {
+  if (schermSleutel !== 'lobby') {
+    wisScherm();
+    schermSleutel = 'lobby';
+    schermDeel = bouwLobby(tik);
+    scherm.replaceChildren(schermDeel.el);
+  }
+  schermDeel?.ververs?.();
 }
 
-// ── Scènes ────────────────────────────────────────────────
-let toonBord = false;
+async function toonScene(sleutel: string): Promise<void> {
+  const { nr } = spel.fase;
+  const scene = sceneVan(nr);
+  const deel = await scene.bouw(bouwHints(scene.hints ?? []));
+  wisScherm();
+  schermDeel = deel;
+  schermSleutel = sleutel;
+  document.body.classList.toggle('stil', isStil(nr));
+  scherm.replaceChildren(deel.el);
+  if (vorigeFase === nr) return;
+  openScene(nr);
+  vorigeFase = nr;
+  scrollTo(0, 0);
+  const titel = deel.el.querySelector<HTMLElement>('h1');
+  titel?.setAttribute('tabindex', '-1');
+  titel?.focus({ preventScroll: true });
+}
 
-function bouwKamerScene(): Deel {
-  const kop = KOPPEN[spel.fase.nr];
-  const kamer = bouwKamer();
-  const metBord = spel.fase.nr === FASE.RAPPORTEN;
-  const bordDeel = metBord ? bord() : null;
-  const hints = bouwHints();
-  const vak = maak('div', { class: 'werkvak' });
-  let werk = bouwWerk();
-  let trein = treinNu();
-  if (werk) vak.append(werk.el);
-  const tabs = (['Kamer', 'Bord'] as const).map(naam =>
-    knop(naam, () => {
-      toonBord = naam === 'Bord';
-      bij();
+function sfeerVan(nr: number): 'draad' | 'nacht' | null {
+  if (nr === FASE.DRAAD) return 'draad';
+  return isStil(nr) ? null : 'nacht';
+}
+
+function openScene(nr: number): void {
+  const isHerladen = vorigeFase === null && serverNu() - spel.fase.start > NET_BEGONNEN_MS;
+  if (vorigeFase !== null) stopStem();
+  zetSfeer(sfeerVan(nr));
+  // Na herladen val je midden in een scène: dan geen meldingen meer.
+  if (!isHerladen) sceneVan(nr).opening?.();
+}
+
+// ── De kop ────────────────────────────────────────────────
+/** Heb je meer dan een post, dan wissel je daar met tabbladen tussen. */
+function tekenTabs(): void {
+  const { nr } = spel.fase;
+  // Met de lamp telt de schakel in de keten: met drie zijn seinhuis en pastorie er één.
+  const inKeten = isStil(nr) || nr === FASE.LAMP || nr === FASE.STEMMING;
+  const naarTab = (post: Post): Post => (inKeten ? schakelVan(spel.keten, post) : post);
+  const tabs = [...new Set(spel.mijn.map(naarTab))];
+  const el = requireEl('kop-tabs');
+  const stand = `${tabs.join()}/${spel.ik}`;
+  if (el.dataset.stand === stand) return;
+  el.dataset.stand = stand;
+  if (tabs.length < 2) return el.replaceChildren();
+  el.replaceChildren(
+    ...tabs.map(post => {
+      const tab = knop(inKeten ? postNaam(post) : POST_NAMEN[post], () => {
+        spel.ik = post;
+        tik();
+      });
+      tab.dataset.tab = post;
+      tab.setAttribute('aria-pressed', String(naarTab(spel.ik) === post));
+      return tab;
     }),
   );
-
-  function bij(): void {
-    if (spel.fase.nr === FASE.TREINEN && treinNu() !== trein) {
-      trein = treinNu();
-      werk = bouwWerk();
-      vak.replaceChildren(...(werk ? [werk.el] : []));
-      effect('trein');
-    }
-    kamer.bij?.();
-    werk?.bij?.();
-    bordDeel?.bij?.();
-    hints.bij?.();
-    if (bordDeel) {
-      kamer.el.hidden = toonBord;
-      bordDeel.el.hidden = !toonBord;
-      tabs[0].setAttribute('aria-pressed', String(!toonBord));
-      tabs[1].setAttribute('aria-pressed', String(toonBord));
-    }
-  }
-  return {
-    el: maak(
-      'section',
-      { class: 'speelveld' },
-      maak(
-        'div',
-        { class: 'hoofd' },
-        bordDeel && maak('div', { class: 'tabs', role: 'group', 'aria-label': 'Wissel' }, ...tabs),
-        kamer.el,
-        bordDeel?.el,
-        kop?.wies && maak('p', { class: 'wies' }, maak('strong', {}, 'Tante Wies'), kop.wies),
-      ),
-      maak(
-        'aside',
-        {},
-        maak('h1', {}, kop?.titel ?? ''),
-        maak('p', { class: 'uitleg' }, kop?.uitleg ?? ''),
-        kamer.detail,
-        vak,
-        hints.el,
-      ),
-    ),
-    bij,
-  };
 }
 
-/** Afspreken voor een stilte. Pas verder als iedereen klaar is. */
-function bouwAfspraak(): Deel {
-  const kop = KOPPEN[spel.fase.nr];
-  const nr = spel.fase.nr;
-  const naam = (p: Post) => `klaar-${nr}-${p}`;
-  const ik = schakelVan(spel.keten, spel.ik);
-  const status = maak('p', { role: 'status', class: 'zacht' });
-  const hints = bouwHints();
-  let sinds = 0;
-  const k = knop(
-    'Wij zijn klaar',
-    () => {
-      if (veld(naam(ik)) === '1') return verder();
-      sinds = Date.now();
-      zet(naam(ik), '1');
-    },
-    'hoofd',
-  );
-  k.id = 'btn-klaar';
-  return {
-    el: maak(
-      'section',
-      { class: 'midden' },
-      maak('h1', {}, kop?.titel ?? ''),
-      maak('p', {}, kop?.uitleg ?? ''),
-      nr === FASE.AFSPREKEN ? uitgangen(false) : tekenblad(spel.ik),
-      kop?.wies && maak('p', { class: 'wies' }, maak('strong', {}, 'Tante Wies'), kop.wies),
-      seinkaart(),
-      maak('div', { class: 'knoppen' }, k),
-      status,
-      hints.el,
-    ),
-    bij: () => {
-      hints.bij?.();
-      const n = spel.keten.filter(p => veld(naam(p)) === '1').length;
-      const zelf = veld(naam(ik)) === '1';
-      const lang = zelf && Date.now() - sinds > 20_000;
-      k.disabled = zelf && !lang;
-      zetTekst(k, lang ? 'Start zonder de rest' : zelf ? 'Wachten op de rest' : 'Ik ben klaar');
-      zetTekst(
-        status,
-        `${n} van de ${spel.keten.length} zijn klaar. Daarna mag niemand nog praten.`,
-      );
-      if (n >= spel.keten.length) verder();
-    },
-  };
-}
-
-function metHints(deel: Deel): Deel {
-  const hints = bouwHints();
-  return {
-    el: maak('div', {}, deel.el, hints.el),
-    bij: () => {
-      deel.bij?.();
-      hints.bij?.();
-    },
-    weg: deel.weg,
-  };
-}
-
-async function bouwScene(): Promise<Deel> {
-  lampDeel = null;
-  switch (spel.fase.nr) {
-    case FASE.LAMP:
-    case FASE.KLIK:
-    case FASE.DEUR:
-    case FASE.STEMPELS:
-      lampDeel = bouwLamp();
-      return spel.fase.nr === FASE.KLIK ? lampDeel : metHints(lampDeel);
-    case FASE.AFSPREKEN:
-    case FASE.TEKENS:
-      return bouwAfspraak();
-    case FASE.DRAAD:
-      return metHints(bouwDraad());
-    case FASE.WAAROM:
-      return bouwWaarom();
-    case FASE.STEMMING:
-      return bouwStemming();
-    default:
-      return bouwKamerScene();
-  }
-}
-
-/** Wat er bij het begin van een scène te horen en te melden is. */
-function opening(vorige: number | null): void {
-  const nr = spel.fase.nr;
-  const { code } = spel;
-  if (vorige !== null) stopStem();
-  zetSfeer(nr === FASE.DRAAD ? 'draad' : isStil(nr) ? null : 'nacht');
-  // Na herladen val je midden in een scène: dan geen meldingen meer.
-  if (vorige === null && serverNu() - spel.fase.start > 8000) return;
-  if (nr === FASE.LAMP) spreekEens('begin', code);
-  if (nr === FASE.KLOPPEN) {
-    const ritme = KLOPPEN[spel.ik];
-    if (ritme) setTimeout(() => klop(ritme), 800);
-  }
-  if (nr === FASE.BEZOEK) {
-    effect('deur');
-    if (spel.mijn.includes('wolwinkel')) spreekEens('bezoek', code);
-  }
-  if (nr === FASE.KLIK) {
-    klik();
-    effect('laarzen');
-  }
-  if (nr === FASE.DEUR || nr === FASE.STEMPELS) klik();
-  if (nr === FASE.TREINEN || nr === FASE.STEMPELS) effect('trein');
-  if (nr === FASE.AFSPREKEN) {
-    spreekEens('fons', code);
-    toonMelding('Het telboek klopt.', 'Vier treinen, en jullie hebben ze alle vier.');
-  }
-  if (nr === FASE.CONTROLE) {
-    spreekEens('controle', code);
-    const zond = spel.keten
-      .slice(0, -1)
-      .map(p => `${postNaam(p).toLowerCase()} ${spel.lampen[p]?.cijfer || 'niets'}`);
-    toonMelding(
-      `Fons is buiten, langs ${DEUREN[vrijeDeur(code) - 1]}.`,
-      `Wat er langs de lampen ging: ${zond.join(', ')}. Pogingen: ${veld('deur-poging') || 1}.`,
-    );
-  }
-  if (nr === FASE.RAPPORTEN)
-    toonMelding('Ze zijn weg.', 'De patrouille vond niets. Om vijf uur komen de rapporten binnen.');
-  if (nr === FASE.TEKENS)
-    toonMelding('Londerzeel is vervalst.', 'Iemand met een sleutel heeft het papier veranderd.');
-  if (nr === FASE.LOKAAS) {
-    spreekEens('lokaas', code);
-    toonMelding(
-      'Alle tekens zijn gestempeld.',
-      'Het seinhuis heeft ze allemaal. Dat gaat mee in het bericht.',
-    );
-  }
-}
-
-// ── De lus ────────────────────────────────────────────────
-let scene: Deel | null = null;
-let sceneSleutel = '';
-let vorigeFase: number | null = null;
-let bezigMetBouwen = false;
-let laatsteDuw = 0;
-let eersteRond = 0;
-let nietsGezegd = 0;
-
-/** Vanzelf naar de volgende scène. Elk toestel probeert het, een transactie kiest. */
-function duw(): void {
-  if (Date.now() - laatsteDuw < 1500) return;
-  laatsteDuw = Date.now();
-  void naarVolgendeFase(spel.code, spel.fase.nr);
-}
-
-function automaat(): void {
-  const { nr, start, keten } = spel.fase;
-  const verstreken = serverNu() - start;
-  const rond = keten >= zendVolgorde(spel.keten, nr).length;
-  switch (nr) {
-    case FASE.LAMP:
-      if (!rond) return void (eersteRond = 0);
-      losOp('p0');
-      eersteRond ||= Date.now();
-      if (Date.now() - eersteRond > 2000) duw();
-      return;
-    case FASE.KLOPPEN:
-      return void (isKlaar('p1') && duw());
-    case FASE.BEZOEK:
-      return void (verstreken >= praatDuur(start) && duw());
-    case FASE.KLIK:
-      return void (verstreken >= KLIK_MS && duw());
-    case FASE.TREINEN:
-      return void (isKlaar('p2') && duw());
-    case FASE.DEUR:
-      if (Number(veld('deur')) !== vrijeDeur(spel.code)) return;
-      losOp('p3');
-      if (serverNu() - (spel.tijd['deur'] ?? 0) > 2500) duw();
-      return;
-    case FASE.CONTROLE:
-      return void (isKlaar('p4') && duw());
-    case FASE.RAPPORTEN:
-      return void (isKlaar('p5') && isKlaar('p6') && duw());
-    case FASE.STEMPELS:
-      return void (isKlaar('p7') && duw());
-    case FASE.LOKAAS:
-      if (['godelieve', 'juul', 'fons'].every(v => veld(`lokaas-${v}`))) {
-        losOp('p8');
-        duw();
-      }
-      return;
-    case FASE.KLOKKEN: {
-      const v = val();
-      if (v.plaats && !v.bewijst && nietsGezegd !== (spel.tijd['val'] ?? 1)) {
-        nietsGezegd = spel.tijd['val'] ?? 1;
-        spreekEens('niets', `${spel.code}-${nietsGezegd}`);
-      }
-      return void (isKlaar('p9') && v.bewijst && serverNu() - start > 1000 && duw());
-    }
-    case FASE.DRAAD:
-      return void (isKlaar('p10') && serverNu() - (spel.tijd['stap'] ?? 0) > 3000 && duw());
-    case FASE.STEMMING:
-      return void (!naamKlopt() && duw());
-  }
+function uurTekst(nr: number): string {
+  if (nr === FASE.LOBBY) return `Sessie ${spel.code}`;
+  const metUur = nr >= FASE.KLOPPEN && nr < FASE.DRAAD && !isStil(nr);
+  return metUur ? `${dagVan(nr)}, ${uurVan(nr, treinNu())}` : '';
 }
 
 function tekenKop(): void {
   const { nr } = spel.fase;
   zetTekst(requireEl('kop-post'), spel.mijn.length === 1 ? postNaam(spel.ik) : '');
-  const inKeten = isStil(nr) || nr === FASE.LAMP || nr === FASE.STEMMING;
-  const tabs = inKeten ? [...new Set(spel.mijn.map(p => schakelVan(spel.keten, p)))] : spel.mijn;
-  const el = requireEl('kop-tabs');
-  const nu = `${tabs.join()}/${spel.ik}`;
-  if (el.dataset.stand !== nu) {
-    el.dataset.stand = nu;
-    el.replaceChildren(
-      ...(tabs.length > 1
-        ? tabs.map(p => {
-            const k = knop(inKeten ? postNaam(p) : POST_NAMEN[p], () => {
-              spel.ik = p;
-              tik();
-            });
-            k.dataset.tab = p;
-            const actief = inKeten ? schakelVan(spel.keten, spel.ik) === p : spel.ik === p;
-            k.setAttribute('aria-pressed', String(actief));
-            return k;
-          })
-        : []),
-    );
-  }
-  const metUur = nr >= FASE.KLOPPEN && nr < FASE.DRAAD && !isStil(nr);
-  zetTekst(
-    requireEl('kop-uur'),
-    metUur
-      ? `${dagVan(nr)}, ${uurVan(nr, treinNu())}`
-      : nr === FASE.LOBBY
-        ? `Sessie ${spel.code}`
-        : '',
-  );
+  tekenTabs();
+  zetTekst(requireEl('kop-uur'), uurTekst(nr));
   zetTekst(
     requireEl('kop-tijd'),
     spel.klokStart && nr < FASE.WAAROM
@@ -734,78 +318,84 @@ function tekenKop(): void {
   );
 }
 
-let klokGevraagd = false;
+// ── De lus ────────────────────────────────────────────────
+let laatsteStart = 0;
 
+/** Vanzelf naar de volgende scène. Elk toestel probeert het, een transactie kiest. */
+function startVolgendeScene(): void {
+  if (Date.now() - laatsteStart < TUSSEN_STARTS_MS) return;
+  laatsteStart = Date.now();
+  void naarVolgendeFase(spel.code, spel.fase.nr);
+}
+
+let isKlokGevraagd = false;
+
+/** De klok loopt vanaf het einde van de oefenronde. */
+function zorgVoorKlok(): void {
+  if (spel.fase.nr < FASE.KLOPPEN || spel.klokStart || isKlokGevraagd) return;
+  isKlokGevraagd = true;
+  void zorgStartTijd(spel.code).then(gestart => {
+    spel.klokStart = gestart;
+    if (!gestart) {
+      setTimeout(() => (isKlokGevraagd = false), KLOK_OPNIEUW_MS);
+      return;
+    }
+    isKlokGevraagd = false;
+    if (serverNu() - gestart < NET_GESTART_MS) meetSpel('game_start', spel.code);
+  });
+}
+
+const isKlokOm = (): boolean =>
+  !!spel.klokStart && spel.fase.nr < FASE.WAAROM && serverNu() - spel.klokStart > SPEELTIJD_MS;
+
+function luidDeBel(): void {
+  if (!isKlaar('bel')) {
+    zet('ok-bel', '1');
+    spreekEens('bel', spel.code);
+  }
+  wisScherm();
+  void laad(() => toonEinde(true));
+}
+
+function rondSpelAf(): void {
+  wisScherm();
+  tekenKop();
+  // Eerst de klok, want het einde toont hoelang de groep erover deed.
+  if (spel.klokStart || !isKlokGevraagd) void laad(() => toonEinde());
+}
+
+function speelScene(): void {
+  const { nr } = spel.fase;
+  const sleutel = `${nr}/${spel.ik}/${spel.keten.join()}/${spel.mijn.join()}`;
+  if (sleutel !== schermSleutel) {
+    void laad(async () => {
+      await toonScene(sleutel);
+      schermDeel?.ververs?.();
+      tekenKop();
+    });
+    return;
+  }
+  if (isBezigMetLaden) return;
+  schermDeel?.ververs?.();
+  tekenKop();
+  const scene = sceneVan(nr);
+  scene.volgOp?.();
+  if (scene.isAf?.()) startVolgendeScene();
+}
+
+/** Loopt bij elke wijziging en vier keer per seconde. */
 function tik(): void {
   const { nr } = spel.fase;
   herstelPuzzels();
   if (nr === FASE.LOBBY || spel.mijn.length === 0) {
-    if (sceneSleutel !== 'lobby') {
-      scene?.weg?.();
-      sceneSleutel = 'lobby';
-      scene = bouwLobby();
-      scherm.replaceChildren(scene.el);
-    }
-    scene?.bij?.();
+    toonLobby();
     tekenKop();
     return;
   }
-  // De klok loopt vanaf het einde van de oefenronde.
-  if (nr >= FASE.KLOPPEN && !spel.klokStart && !klokGevraagd) {
-    klokGevraagd = true;
-    void zorgStartTijd(spel.code).then(t => {
-      spel.klokStart = t;
-      klokGevraagd = false;
-      if (t && serverNu() - t < 5000) meetSpel('game_start', spel.code);
-    });
-  }
-  if (nr === FASE.EINDE) {
-    scene?.weg?.();
-    scene = null;
-    tekenKop();
-    if (spel.klokStart || klokGevraagd === false) void toonEinde();
-    return;
-  }
-  if (spel.klokStart && nr < FASE.WAAROM && serverNu() - spel.klokStart > SPEELTIJD_MS) {
-    if (!isKlaar('bel')) {
-      zet('ok-bel', '1');
-      spreekEens('bel', spel.code);
-    }
-    scene?.weg?.();
-    scene = null;
-    void toonEinde(true);
-    return;
-  }
-
-  const sleutel = `${nr}/${spel.ik}/${spel.keten.join()}/${spel.mijn.join()}`;
-  if (sleutel !== sceneSleutel && !bezigMetBouwen) {
-    bezigMetBouwen = true;
-    const nieuweFase = vorigeFase !== nr;
-    void bouwScene()
-      .then(deel => {
-        scene?.weg?.();
-        scene = deel;
-        sceneSleutel = sleutel;
-        document.body.classList.toggle('stil', isStil(nr));
-        scherm.replaceChildren(deel.el);
-        if (nieuweFase) {
-          opening(vorigeFase);
-          vorigeFase = nr;
-          scrollTo(0, 0);
-          deel.el.querySelector<HTMLElement>('h1')?.setAttribute('tabindex', '-1');
-          deel.el.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
-        }
-      })
-      .finally(() => {
-        bezigMetBouwen = false;
-        tik();
-      });
-    return;
-  }
-  if (bezigMetBouwen) return;
-  scene?.bij?.();
-  tekenKop();
-  automaat();
+  zorgVoorKlok();
+  if (nr === FASE.EINDE) rondSpelAf();
+  else if (isKlokOm()) luidDeBel();
+  else speelScene();
 }
 
 // ── Kopknoppen en hulp ────────────────────────────────────
@@ -826,14 +416,14 @@ requireEl('btn-hulp').addEventListener('click', () => {
   requireEl('hulp-posten').replaceChildren(
     ...spel.keten
       .filter(p => spel.mijn.length > 0 && !spel.mijn.includes(p))
-      .map(p => {
-        const k = knop(postNaam(p), () => {
-          neem([p]);
+      .map(post => {
+        const neemOver = knop(postNaam(post), () => {
+          neemPosten([post]);
           hulp.close();
           tik();
         });
-        k.dataset.overnemen = p;
-        return k;
+        neemOver.dataset.overnemen = post;
+        return neemOver;
       }),
   );
   hulp.showModal();
