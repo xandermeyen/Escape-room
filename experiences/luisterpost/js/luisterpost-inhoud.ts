@@ -403,7 +403,7 @@ function bijTreinen(trein: number, aantal: Aantal): Bij {
       ),
     ],
     seinhuis: [
-      anders('klok', `Het is ${t.uur} op de stationsklok.`),
+      anders('klok', `Het is ${t.uur} op de stationsklok, Duitse tijd.`),
       anders(
         'hendels',
         aantal === 5
@@ -690,7 +690,8 @@ const KOPPEN: Partial<Record<number, Kop>> = {
   },
   [FASE.BEZOEK]: {
     titel: 'Bezoek',
-    uitleg: 'Fons en Godelieve zijn binnen. Vertel elkaar wie er bij jou staat, en wat je ziet.',
+    uitleg:
+      'Fons en Godelieve zijn binnen. Vertel elkaar wie er bij jou staat, en wat je ziet. Je hoeft hier niets in te vullen, het verhaal gaat vanzelf verder.',
     wies: 'Niet te luid. Je weet nooit wie er op de lijn zit.',
   },
   [FASE.TREINEN]: {

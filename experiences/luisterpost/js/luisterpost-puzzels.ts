@@ -238,7 +238,7 @@ function telboek(trein: number): Deel {
       'velden',
       keuze(
         n('uur'),
-        'Uur',
+        'Uur, in Duitse tijd',
         ['18u05', '19u05', '19u50', '20u40', '21u25', '22u05'].map(u => [u, u] as const),
       ),
       keuze(n('richting'), 'Richting', [

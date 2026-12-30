@@ -137,7 +137,11 @@ for (const aantal of [3, 4, 5]) {
     await spoel(eerste, code, 30_000);
 
     // P2: vier treinen.
-    for (const page of spelers) await titel(page, 'Wat rijdt daar voorbij?');
+    for (const page of spelers) {
+      await titel(page, 'Wat rijdt daar voorbij?');
+      // Het uur is hier het antwoord, dus dat staat niet bovenaan.
+      await expect(page.locator('#kop-uur')).toHaveText('Vrijdag');
+    }
     const treinen = [
       ['19u05', 'west', 'gesloten', '30'],
       ['19u50', 'west', 'kanonnen', '12'],
@@ -185,7 +189,10 @@ for (const aantal of [3, 4, 5]) {
     await laatste.click(`[data-deur="${vrij}"]`);
 
     // P4: de controle.
-    for (const page of spelers) await titel(page, 'Ze zijn in de straat');
+    for (const page of spelers) {
+      await titel(page, 'Ze zijn in de straat');
+      await expect(page.locator('#kop-uur')).toHaveText('Vrijdag');
+    }
     await expect(eerste.locator('#nieuws')).toContainText(DEUREN[vrij - 1]!);
     const weg: Record<string, string> = {
       molen: 'verrekijker',
@@ -369,7 +376,7 @@ test('valt er iemand weg, dan neem je zijn post over', async ({ context }) => {
   await page.click('#btn-hulp');
   await page.click('[data-overnemen="seinhuis"]');
   await page.click('[data-tab="seinhuis"]');
-  await expect(page.locator('.blad p')).toHaveText('Het is 19u05 op de stationsklok.');
+  await expect(page.locator('.blad p')).toHaveText('Het is 19u05 op de stationsklok, Duitse tijd.');
   await expect(page).toHaveURL(/post=zolder(%2C|,)seinhuis/);
 });
 

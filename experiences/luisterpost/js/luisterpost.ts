@@ -289,7 +289,10 @@ function tekenTabs(): void {
 function uurTekst(nr: number): string {
   if (nr === FASE.LOBBY) return `Sessie ${spel.code}`;
   const metUur = nr >= FASE.KLOPPEN && nr < FASE.DRAAD && !isStil(nr);
-  return metUur ? `${dagVan(nr)}, ${uurVan(nr, treinNu())}` : '';
+  if (!metUur) return '';
+  // Hier moet het uur van de speler met de klok komen.
+  if (nr === FASE.TREINEN || nr === FASE.CONTROLE) return dagVan(nr);
+  return `${dagVan(nr)}, ${uurVan(nr, treinNu())}`;
 }
 
 function tekenKop(): void {
