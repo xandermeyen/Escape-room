@@ -86,9 +86,16 @@ async function pasFaseAan(code: string, maak: (f: Fase) => object | undefined): 
       huidig === null ? huidig : maak(huidig as Fase),
     );
   } catch (err) {
-    if (!isGeweigerd(err)) meldSchrijffout('luisterpost-fase', err);
+    if (isGeweigerd(err)) return;
+    // Viel het internet weg, dan vervalt de transactie. `maak` kijkt zelf of ze nog nodig is,
+    // dus opnieuw proberen kan geen scène overslaan. Firebase wacht tot de verbinding terug is.
+    if (isWeggevallen(err)) return pasFaseAan(code, maak);
+    meldSchrijffout('luisterpost-fase', err);
   }
 }
+
+const isWeggevallen = (err: unknown): boolean =>
+  err instanceof Error && err.message === 'disconnect';
 
 export const naarVolgendeFase = (code: string, van: number) =>
   pasFaseAan(code, f =>
@@ -98,8 +105,12 @@ export const naarVolgendeFase = (code: string, van: number) =>
 export const ketenVerder = (code: string, fase: number, van: number) =>
   pasFaseAan(code, f => (f.nr === fase && f.keten === van ? { ...f, keten: van + 1 } : undefined));
 
+/**
+ * De server zet zelf de tijd. Een toestel dat even in de achtergrond stond, kan de servertijd
+ * verkeerd schatten, en dan weigeren de rules elke flits.
+ */
 export async function zendLamp(code: string, post: Post, lamp: Lamp): Promise<void> {
-  await set(pad(code, `/lamp/${post}`), lamp).catch((err: unknown) =>
+  await set(pad(code, `/lamp/${post}`), { ...lamp, t: serverTimestamp() }).catch((err: unknown) =>
     meldSchrijffout('luisterpost-lamp', err),
   );
 }

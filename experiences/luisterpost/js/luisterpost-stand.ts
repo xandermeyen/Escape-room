@@ -13,7 +13,7 @@ export interface Lamp {
   /** Volgnummer van de reeks. */
   n: number;
   dicht: boolean;
-  /** Servertijd van de laatste flits, volgens de zender. Voor de vertraging. */
+  /** Servertijd waarop de laatste flits aankwam. Voor de vertraging en de fasewissel. */
   t: number;
   /** Laatste cijfer dat deze post zond (0 = nog geen). Voor de terugblik. */
   cijfer: number;
