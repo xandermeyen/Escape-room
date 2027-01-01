@@ -107,7 +107,7 @@ export const SPELLEN: readonly HostSpel[] = [
   },
   {
     id: 'dua',
-    naam: 'D.U.A.',
+    naam: 'De Meesterroof',
     voorvoegsel: 'DUA-',
     lobbyPad: '/experiences/dua/',
     puzzels: DUA_PUZZELS,

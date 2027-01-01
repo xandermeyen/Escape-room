@@ -8,11 +8,16 @@ import { locale, teksten } from '../shared/js/i18n.ts';
 import type { Review } from '../shared/js/reviews.ts';
 import { escHtml } from '../shared/js/utils.ts';
 
-export const ERVARING_LABELS: Record<string, string> = {
+const ERVARING_LABELS: Record<string, string> = {
   'kamer-14': 'Kamer 14',
-  dua: 'D.U.A.',
   luisterpost: 'De Luisterpost',
 };
+
+/** Naam van een experience in de taal van de pagina. Enkel De Meesterroof heet anders in het Engels. */
+export function ervaringNaam(ervaring: string): string {
+  if (ervaring === 'dua') return teksten().naamDua;
+  return ERVARING_LABELS[ervaring] ?? ervaring;
+}
 
 export function sterAantal(rating: number): number {
   return Math.max(1, Math.min(5, Math.round(rating)));
@@ -40,7 +45,7 @@ export function datumHtml(tijdstip: number | undefined): string {
 
 export function reviewKaart(r: Review): string {
   const naam = r.naam ? escHtml(r.naam) : escHtml(teksten().anoniemeSpeler);
-  const exp = escHtml(ERVARING_LABELS[r.ervaring] ?? r.ervaring);
+  const exp = escHtml(ervaringNaam(r.ervaring));
   const n = sterAantal(r.rating);
   return (
     `<article class="review-card reveal visible">` +

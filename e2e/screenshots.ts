@@ -276,7 +276,7 @@ async function maakPromo(page: Page, p: Promo): Promise<void> {
   await page.screenshot({ path: resolve(PROMO, p.bestand), type: 'jpeg', quality: 88 });
 }
 
-test('Promo: Kamer 14 en D.U.A.', async ({ context }) => {
+test('Promo: Kamer 14 en De Meesterroof', async ({ context }) => {
   test.setTimeout(180_000);
   await voorbereid(context);
   const { a, b } = await kamer14(context);
@@ -310,8 +310,8 @@ test('Promo: Kamer 14 en D.U.A.', async ({ context }) => {
       lang: 'nl',
       achtergrond: '/assets/img/dua-preview.jpg',
       boven: 'Online escape room · Gent',
-      titel: 'D.U.A.',
-      slogan: 'Gent, 1934. Het paneel is weg. Los het op, door de tijd heen.',
+      titel: 'De Meesterroof',
+      slogan: 'Jij stal het schilderij. Je medespeler zoekt het, honderd jaar later.',
       feiten: ['Best met 2, kan tot 4', '30 à 60 min', '1934 én 2034', 'In je browser'],
       beeldVoor: d1934,
       beeldAchter: d2034,
@@ -339,8 +339,8 @@ test('Promo: Kamer 14 en D.U.A.', async ({ context }) => {
     lang: 'en',
     achtergrond: '/assets/img/dua-preview.jpg',
     boven: 'Online escape room · Belgium',
-    titel: 'D.U.A.',
-    slogan: 'Ghent, 1934. The panel is gone. Solve it across time.',
+    titel: 'The Master Heist',
+    slogan: 'You stole the painting. Your partner is looking for it, a hundred years later.',
     feiten: ['Best with 2, up to 4', '30 to 60 min', '1934 and 2034', 'Game in Dutch'],
     beeldVoor: d1934,
     beeldAchter: d2034,
@@ -395,7 +395,7 @@ figcaption{position:absolute;left:14px;bottom:-14px;font-family:'Special Elite',
 <div class="gratis">${d.gratis}</div>
 <div class="tekst"><p class="boven">${d.boven}</p><h1>${d.titel[0]}<span>${d.titel[1]}</span></h1>
 <p class="slogan">${d.slogan}</p><div class="feiten">${d.feiten.map(f => `<span class="feit">${f}</span>`).join('')}</div></div>
-${kaart('dua', dataUrl(dua1934), 'D.U.A. · 1934')}
+${kaart('dua', dataUrl(dua1934), 'De Meesterroof · 1934')}
 ${kaart('k14', dataUrl(k14), 'Kamer 14 · Geel')}
 ${kaart('lui', '/assets/img/luisterpost-wolwinkel-1200.webp', 'De Luisterpost · 1917')}
 <div class="merk"><img src="/assets/img/bureau_x_logo_dark.svg" alt=""><span>bureau-x.be</span></div>
@@ -427,7 +427,7 @@ test('Deelbeeld: homepage in het Nederlands en het Engels', async ({ context }) 
       boven: 'Online escape rooms · Belgium',
       titel: ['Real mysteries.', 'You solve them.'],
       slogan: 'Real Belgian places and stories. Everyone plays on their own screen.',
-      feiten: ['2 to 5 players', 'In your browser', 'D.U.A. in English'],
+      feiten: ['2 to 5 players', 'In your browser', 'One in English'],
     },
   ];
   const page = await context.newPage();

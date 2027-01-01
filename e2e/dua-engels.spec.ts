@@ -124,7 +124,7 @@ test('Engelse sessie: ook de gedeelde onderdelen zijn Engels', async ({ context 
   await page.goto('/experiences/dua/speler-2034.html?sessie=DUA-EN-1&rol=archivaris');
   await expect(page.getByRole('button', { name: 'Need help?' })).toBeVisible();
   await page.getByRole('button', { name: 'Need help?' }).click();
-  await expect(page.getByRole('heading', { name: 'How D.U.A. works' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'How The Master Heist works' })).toBeVisible();
 });
 
 test('een Engelse code in de Nederlandse lobby: de lobby wordt Engels', async ({ context }) => {

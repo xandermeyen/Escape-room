@@ -258,7 +258,7 @@ export const nl = {
       '1934 moet nu de typemachine herstellen en brief XII typen (①). Wat ze daarvoor nodig hebben, ligt bij jullie: het restauratieverslag en de codekaart in het archief. De klok loopt: jullie hebben 60 minuten.',
     html: `
   <h2 id="hulp-titel">Hulp nodig?</h2>
-  <h3>Zo werkt D.U.A.</h3>
+  <h3>Zo werkt De Meesterroof</h3>
   <ul>
     <li>Jullie spelen in twee tijdperken. 1934 doet dingen, 2034 vindt wat er honderd jaar later van overblijft.</li>
     <li>Bel of videobel en zeg hardop wat je doet en ziet. Wat 1934 verknoeit, merkt 2034 pas later.</li>
@@ -273,7 +273,7 @@ export const nl = {
   </ul>
   <h3>Technisch probleem?</h3>
   <p>Herlaad de pagina: jullie voortgang blijft bewaard. Lukt het niet, mail naar
-    <a href="mailto:info@bureau-x.be?subject=Hulp%20bij%20D.U.A.">info@bureau-x.be</a>
+    <a href="mailto:info@bureau-x.be?subject=Hulp%20bij%20De%20Meesterroof">info@bureau-x.be</a>
     met je sessiecode.</p>
 `,
   },
@@ -303,8 +303,8 @@ export const nl = {
     verdenking: 'Eindverdenking',
     insignes: 'Insignes',
     deelMetTijd:
-      'Wij kraakten D.U.A. met {tijd} resttijd en {badges}/{totaal} insignes 🕰️ Gratis online escape room over De Rechtvaardige Rechters: {url}',
-    deel: 'Wij kraakten D.U.A. 🕰️ Gratis online escape room over De Rechtvaardige Rechters: {url}',
+      'Wij kraakten De Meesterroof met {tijd} resttijd en {badges}/{totaal} insignes 🕰️ Gratis online escape room over De Rechtvaardige Rechters: {url}',
+    deel: 'Wij kraakten De Meesterroof 🕰️ Gratis online escape room over De Rechtvaardige Rechters: {url}',
     url: 'https://bureau-x.be/dua/',
   },
 } as const;

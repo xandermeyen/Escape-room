@@ -265,10 +265,18 @@ body::after {
 
 .dua-title {
   font-family: var(--ff);
-  font-size: clamp(4rem, 8vw, 6.25rem);
+  font-size: clamp(2.7rem, 5.2vw, 4.25rem);
   color: var(--text);
-  line-height: 0.88;
-  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.dua-codenaam {
+  display: block;
+  margin-top: 0.75rem;
+  font-family: var(--ff);
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
 }
 
 .dua-split-word.a {

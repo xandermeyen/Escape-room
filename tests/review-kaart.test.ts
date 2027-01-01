@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Review } from '../shared/js/reviews.ts';
-import { reviewKaart, sterAantal } from '../js/review-kaart.ts';
+import { ervaringNaam, reviewKaart, sterAantal } from '../js/review-kaart.ts';
 import { escHtml } from '../shared/js/utils.ts';
 
 /**
@@ -76,5 +76,13 @@ describe('reviews op de homepage: weergave', () => {
     expect(sterAantal(0)).toBe(1);
     expect(sterAantal(9)).toBe(5);
     expect(sterAantal(3.6)).toBe(4);
+  });
+});
+
+describe('ervaringNaam', () => {
+  it('geeft de naam van elke experience, en een onbekende ongewijzigd', () => {
+    expect(ervaringNaam('dua')).toBe('De Meesterroof');
+    expect(ervaringNaam('kamer-14')).toBe('Kamer 14');
+    expect(ervaringNaam('iets')).toBe('iets');
   });
 });

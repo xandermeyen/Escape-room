@@ -11,7 +11,7 @@ const en: PaginaWoordenboek = {
   // ── Home ────────────────────────────────────────────────
   'home.head.title': 'Free online escape rooms based on real Belgian mysteries | Bureau X',
   'home.head.description@content':
-    'Bureau X makes online escape rooms based on real places, traditions and stories. Play Kamer 14 (2 players), D.U.A. (2 to 4 players) or De Luisterpost (3 to 5 players) for free, from home in your browser.',
+    'Bureau X makes online escape rooms based on real places, traditions and stories. Play Kamer 14 (2 players), The Master Heist (2 to 4 players) or De Luisterpost (3 to 5 players) for free, from home in your browser.',
   'home.head.og-title@content': 'Bureau X - Online escape rooms',
   'home.head.og-image@content': 'https://bureau-x.be/assets/img/bureau-x-preview-en.jpg',
   'home.head.og-description@content':
@@ -47,11 +47,12 @@ const en: PaginaWoordenboek = {
   'home.hero.hero-eyebrow': 'Free online escape rooms',
   'home.hero.hero-title': 'Real mysteries.<br><em>You solve them.</em>',
   'home.hero.sub':
-    'Online escape rooms built around real Belgian places and stories. Everyone plays on their own screen, together on a call. Free, no account needed. D.U.A. is in English and Dutch, Kamer 14 in Dutch.',
+    'Online escape rooms built around real Belgian places and stories. Everyone plays on their own screen, together on a call. Free, no account needed. The Master Heist is in English and Dutch, Kamer 14 in Dutch.',
   'home.hero.speel': 'Play for free',
   'home.hero.wie': 'Who makes this?',
-  'home.hero.foto-dua@alt': 'D.U.A.: the screen of the 1934 team, with the sabotaged typewriter',
-  'home.hero.foto-dua': 'D.U.A. · Ghent, 1934',
+  'home.hero.foto-dua@alt':
+    'The Master Heist: the screen of the 1934 team, with the sabotaged typewriter',
+  'home.hero.foto-dua': 'The Master Heist · Ghent, 1934',
   'home.hero.foto-k14@alt': 'Kamer 14: the desk of care worker An at the OPZ in Geel',
   'home.hero.foto-k14': 'Kamer 14 · Geel',
   'home.hero.stempel': 'Free',
@@ -74,18 +75,19 @@ const en: PaginaWoordenboek = {
   'home.dossiers.k14-meer': 'More about Kamer 14',
   'home.dossiers.dua-tab': 'Case 1934/RR · Ghent',
   'home.dossiers.dua-1934@alt':
-    'D.U.A., team 1934: the tasks of The Writer, with the sabotaged typewriter',
+    'The Master Heist, team 1934: the tasks of The Writer, with the sabotaged typewriter',
   'home.dossiers.dua-2034@alt':
-    'D.U.A., team 2034: the Bureau X archive with the restoration report',
+    'The Master Heist, team 2034: the Bureau X archive with the restoration report',
+  'home.dossiers.dua-titel': 'The Master Heist <small>Codename D.U.A.</small>',
   'home.dossiers.dua-stempel': 'Unsolved since 1934',
   'home.dossiers.dua-desc':
-    'On the night of 10 to 11 April 1934, the panel <em>The Just Judges</em> by Jan van Eyck disappears from St Bavo’s Cathedral in Ghent. Part of your team plays in 1934, the rest a century later in the Bureau X archive. What one group knows, the other is missing. <strong>Play in English or Dutch.</strong>',
+    'In 1934 you stole Belgium’s most famous painting, and now you have to hide it. Your fellow player is looking for it a hundred years later. You each see something different, and you can only win together. Based on the real theft of <em>The Just Judges</em>. <strong>Play in English or Dutch.</strong>',
   'home.dossiers.dua-spelers': 'Best with 2, up to 4',
   'home.dossiers.dua-duur': '30 to 60 minutes',
   'home.dossiers.dua-niveau': 'Difficulty: beginner',
   'home.dossiers.dua-leeftijd': 'Ages 12 and up',
   'home.dossiers.start-2': 'Open this case',
-  'home.dossiers.dua-meer': 'More about D.U.A.',
+  'home.dossiers.dua-meer': 'More about The Master Heist',
   'home.hoe.label': 'How it works',
   'home.hoe.heading': 'Get started in three steps',
   'home.hoe.stap1-titel': 'Choose a case',
@@ -129,20 +131,20 @@ const en: PaginaWoordenboek = {
   'home.dossiers.start-3': 'Start this case',
   'home.dossiers.lp-meer': 'More about De Luisterpost',
   'home.faq.duur-a':
-    'Allow 25 to 45 minutes for Kamer 14 and 30 to 60 minutes for D.U.A. In both games you have one hour at most. De Luisterpost takes about an hour, and there you get 75 minutes.',
+    'Allow 25 to 45 minutes for Kamer 14 and 30 to 60 minutes for The Master Heist. In both games you have one hour at most. De Luisterpost takes about an hour, and there you get 75 minutes.',
   'home.faq.spelers-v': 'How many players do I need? <span class="faq-arrow">▾</span>',
   'home.faq.spelers-a':
-    'Kamer 14 is made for exactly 2 players. D.U.A. is also best with 2: one in 1934, one in 2034. Up to 4 can play, then you share an era. De Luisterpost needs 3 to 5 of you.',
+    'Kamer 14 is made for exactly 2 players. The Master Heist is also best with 2: one in 1934, one in 2034. Up to 4 can play, then you share an era. De Luisterpost needs 3 to 5 of you.',
   'home.faq.vast-v': 'What if we get stuck? <span class="faq-arrow">▾</span>',
   'home.faq.vast-a':
     'You can ask for hints at every puzzle. They go one step further each time, from a nudge in the right direction to almost the answer.',
   'home.faq.niveau-v': 'How hard is it, and from what age? <span class="faq-arrow">▾</span>',
   'home.faq.niveau-a':
-    'D.U.A. is a good first escape room: it starts with a practice round and suits ages 12 and up. Kamer 14 is a bit harder. You compare documents and work with times and amounts. Because of the theme, a missing woman in psychiatric family foster care, we recommend it from age 14. De Luisterpost is the hardest of the three, also from age 14.',
+    'The Master Heist is a good first escape room: it starts with a practice round and suits ages 12 and up. Kamer 14 is a bit harder. You compare documents and work with times and amounts. Because of the theme, a missing woman in psychiatric family foster care, we recommend it from age 14. De Luisterpost is the hardest of the three, also from age 14.',
   'home.faq.nodig-v':
     'What do I need, and does it work on a phone? <span class="faq-arrow">▾</span>',
   'home.faq.nodig-a':
-    'A browser on your phone, tablet or computer, and a way to call your fellow players. The documents are easier to read on a bigger screen. Turn your sound on: there are voices and sound effects. D.U.A. is available in English; Kamer 14 and De Luisterpost are in Dutch.',
+    'A browser on your phone, tablet or computer, and a way to call your fellow players. The documents are easier to read on a bigger screen. Turn your sound on: there are voices and sound effects. The Master Heist is available in English; Kamer 14 and De Luisterpost are in Dutch.',
   'home.faq.plek-v': 'Do we need to be in the same place? <span class="faq-arrow">▾</span>',
   'home.faq.plek-a':
     'No. Everyone plays on their own screen, wherever they are. So you can easily play together with friends or family who live further away.',
@@ -151,13 +153,14 @@ const en: PaginaWoordenboek = {
     'So we can also email you the game link and you do not lose it. One address is enough: you send the link to your fellow players yourself. You can read more in our <a href="/privacy.html">privacy policy</a>.',
   'home.faq.echt-v': 'Are the stories real? <span class="faq-arrow">▾</span>',
   'home.faq.echt-a':
-    'The settings are. Kamer 14 takes place within Geel’s real family foster care system, run by the psychiatric centre OPZ Geel, but Lena Bogaert and her disappearance are fictional. D.U.A. revolves around the real 1934 theft of The Just Judges from St Bavo’s Cathedral, still unsolved today. The 2034 side is made up. For De Luisterpost we looked at the Belgians who counted trains from their homes during the First World War. The post itself and its characters are invented.',
+    'The settings are. Kamer 14 takes place within Geel’s real family foster care system, run by the psychiatric centre OPZ Geel, but Lena Bogaert and her disappearance are fictional. The Master Heist revolves around the real 1934 theft of The Just Judges from St Bavo’s Cathedral, still unsolved today. The 2034 side is made up. For De Luisterpost we looked at the Belgians who counted trains from their homes during the First World War. The post itself and its characters are invented.',
   'home.cta.titel': 'Which case will you open first?',
   'home.cta.btn': 'Play for free',
   'home.cta-section.cta-footnote':
     'Completely free &nbsp;·&nbsp; No account needed &nbsp;·&nbsp; From home',
   'home.footer.footer-tag':
     'Online escape rooms based on real Belgian stories and unsolved mysteries.',
+  'home.footer.dua': 'The Master Heist',
   'home.footer.footer-head': 'Experiences',
   'home.footer.footer-head-2': 'Info',
   'home.footer.a': 'Contact',
@@ -276,7 +279,7 @@ const en: PaginaWoordenboek = {
     'You both open the same game link, each in your own browser and your own place, and each pick a role. Call or video call your fellow player while you play. No download or screen sharing needed.',
   'kamer14.faq.faq-q-3': 'Can I play with more than 2 players? <span class="faq-arrow">▾</span>',
   'kamer14.faq.p-3':
-    'Kamer 14 is designed for exactly 2 players, each in their own place. More players is possible, but then some watch along on the same screen. D.U.A. is also best with 2, but there 3 or 4 players can share an era. For groups of 3 to 5 there is De Luisterpost.',
+    'Kamer 14 is designed for exactly 2 players, each in their own place. More players is possible, but then some watch along on the same screen. The Master Heist is also best with 2, but there 3 or 4 players can share an era. For groups of 3 to 5 there is De Luisterpost.',
   'kamer14.faq.faq-q-4': 'Do I need sound? <span class="faq-arrow">▾</span>',
   'kamer14.faq.p-4':
     'Kamer 14 has recorded voices (in Dutch) and sound. It’s more intense with headphones, but not required: everything is also written out.',
@@ -308,6 +311,7 @@ const en: PaginaWoordenboek = {
   'kamer14.boek-ok.boek-btn': 'Open Kamer 14',
   'kamer14.footer.footer-tag':
     'Online escape rooms based on real Belgian stories and unsolved mysteries.',
+  'kamer14.footer.dua': 'The Master Heist',
   'kamer14.footer.footer-head': 'Experiences',
   'kamer14.footer.a': 'Back to Bureau X',
   'kamer14.footer.footer-head-2': 'Info',
@@ -316,18 +320,20 @@ const en: PaginaWoordenboek = {
   'kamer14.footer.a-4': 'Cookie settings',
   'kamer14.footer.span': '© 2026 Bureau X',
 
-  // ── D.U.A. ──────────────────────────────────────────────
-  'dua.head.title': 'D.U.A.: online escape room about the theft of The Just Judges',
+  // ── The Master Heist ──────────────────────────────────────────────
+  'dua.head.title': 'The Master Heist: online escape room about the theft of The Just Judges',
   'dua.head.description@content':
     'On the night of 10 to 11 April 1934, The Just Judges disappears from St Bavo’s Cathedral in Ghent. One team plays in 1934, another in 2034. Together you solve it, across time.',
-  'dua.head.og-title@content': 'D.U.A. - Online escape room, Ghent 1934/2034 | Bureau X',
+  'dua.head.og-title@content':
+    'The Master Heist (D.U.A.) - Online escape room, Ghent 1934/2034 | Bureau X',
   'dua.head.og-description@content':
     'A time-split escape room about the unsolved theft of The Just Judges (Ghent, 1934). Available now.',
   'dua.jsonld.product-game': {
     '@context': 'https://schema.org',
     '@type': ['Product', 'Game'],
     '@id': 'https://bureau-x.be/dua/#spel',
-    name: 'D.U.A.',
+    name: 'The Master Heist',
+    alternateName: 'D.U.A.',
     brand: { '@type': 'Brand', name: 'Bureau X' },
     description:
       'Online escape room about the unsolved theft of The Just Judges from St Bavo’s Cathedral (Ghent, 1934). Two teams play at the same time, one in 1934 and one in 2034. Together you solve the case, across time. 100% online, free. In English and Dutch.',
@@ -353,7 +359,12 @@ const en: PaginaWoordenboek = {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Bureau X', item: 'https://bureau-x.be/en/' },
-      { '@type': 'ListItem', position: 2, name: 'D.U.A.', item: 'https://bureau-x.be/en/dua/' },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'The Master Heist',
+        item: 'https://bureau-x.be/en/dua/',
+      },
     ],
   },
   'dua.navLinks.a': 'Experiences',
@@ -365,12 +376,15 @@ const en: PaginaWoordenboek = {
     'Old black and white photo of The Just Judges, the stolen panel of the Ghent Altarpiece',
   'dua.hero.case-stamp': 'Case 1934/RR<small>Ghent, Belgium · Unsolved</small>',
   'dua.hero.dua-over': 'Free online escape room, best with 2 players · in English',
+  'dua.hero.titel':
+    'The <span class="dua-split-word a">Master</span> <span class="dua-split-word b">Heist</span>',
+  'dua.hero.codenaam': 'Codename D.U.A.',
   'dua.hero.dua-kop':
-    'One of you hides a stolen masterpiece in 1934. The other has to find it in 2034.',
+    'In 1934 you stole Belgium’s most famous painting. Your fellow player is looking for it a hundred years later.',
   'dua.hero.btn': 'How it works',
   'dua.hero.btn-2': 'Play for free',
-  'dua.spelen.label': 'How D.U.A. works',
-  'dua.spelen.heading': 'Two eras. One case.',
+  'dua.spelen.label': 'How The Master Heist works',
+  'dua.spelen.heading': 'One hides, the other seeks',
   'dua.spelen.mech-city': 'Ghent · at the time of the theft',
   'dua.spelen.mech-head': 'You are the thieves',
   'dua.spelen.mech-txt':
@@ -450,10 +464,11 @@ const en: PaginaWoordenboek = {
   'dua.slot.btn': 'Play for free',
   'dua.faq.label': 'Questions',
   'dua.faq.heading': 'Frequently asked questions',
-  'dua.faq.faq-q': 'Is D.U.A. free? <span class="faq-arrow">▾</span>',
+  'dua.faq.faq-q': 'Is The Master Heist free? <span class="faq-arrow">▾</span>',
   'dua.faq.p':
     'Completely free. No account, no subscription, no in-app purchases. You book, you play.',
-  'dua.faq.faq-q-2': 'How many players do you need for D.U.A.? <span class="faq-arrow">▾</span>',
+  'dua.faq.faq-q-2':
+    'How many players do you need for The Master Heist? <span class="faq-arrow">▾</span>',
   'dua.faq.p-2':
     'It is best with 2: one player in 1934 and one in 2034. Up to 4 can play. With more than 2 you share an era, and you both see the same things there.',
   'dua.faq.faq-q-3': 'How do we play together online? <span class="faq-arrow">▾</span>',
@@ -483,9 +498,10 @@ const en: PaginaWoordenboek = {
   'dua.boek-ok.whatsapp': 'Send via WhatsApp',
   'dua.boek-ok.stap-2': '2. Call each other and open the game',
   'dua.boek-ok.stap-2-tekst': 'Everyone uses the same link, on their own device.',
-  'dua.boek-ok.boek-btn': 'Open D.U.A.',
+  'dua.boek-ok.boek-btn': 'Open The Master Heist',
   'dua.footer.footer-tag':
     'Online escape rooms based on real Belgian stories and unsolved mysteries.',
+  'dua.footer.dua': 'The Master Heist',
   'dua.footer.footer-head': 'Experiences',
   'dua.footer.a': 'Back to Bureau X',
   'dua.footer.footer-head-2': 'The case',
@@ -632,7 +648,7 @@ const en: PaginaWoordenboek = {
   'luisterpost.faq.p': 'Completely free. No account, no subscription and no download.',
   'luisterpost.faq.faq-q-2': 'Why at least 3 players? <span class="faq-arrow">▾</span>',
   'luisterpost.faq.p-2':
-    'A light signal travels from house to house, so you need a chain. With 4 it works as intended, with 5 the silence gets longer and more tense. Are there 2 of you? Then play Kamer 14 or D.U.A.',
+    'A light signal travels from house to house, so you need a chain. With 4 it works as intended, with 5 the silence gets longer and more tense. Are there 2 of you? Then play Kamer 14 or The Master Heist.',
   'luisterpost.faq.faq-q-3': 'Do I need to know Morse code? <span class="faq-arrow">▾</span>',
   'luisterpost.faq.p-3':
     'No. You get a signal card with four signs, and it stays on screen the whole time. You can practise in the lobby.',
@@ -651,6 +667,7 @@ const en: PaginaWoordenboek = {
   'luisterpost.section.btn': 'Play for free',
   'luisterpost.footer.footer-tag':
     'Online escape rooms based on real Belgian stories and unsolved mysteries.',
+  'luisterpost.footer.dua': 'The Master Heist',
   'luisterpost.footer.footer-head': 'Experiences',
   'luisterpost.footer.a': 'Back to Bureau X',
   'luisterpost.footer.footer-head-2': 'Practical',
@@ -827,6 +844,7 @@ const en: PaginaWoordenboek = {
     'Bureau X - REF-PRV-01 - Valid under Belgian and European law',
   'privacy.footer.footer-tag':
     'Online escape rooms based on real Belgian stories and unsolved mysteries.',
+  'privacy.footer.dua': 'The Master Heist',
   'privacy.footer.footer-head': 'Experiences',
   'privacy.footer.footer-head-2': 'Info',
   'privacy.footer.a': 'Contact',

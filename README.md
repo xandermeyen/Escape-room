@@ -27,12 +27,12 @@ spelen.
 
 > **In English:** Bureau X is a set of free, browser-based co-op escape rooms built around real
 > Belgian history. Every player sees different evidence on their own screen, synced in realtime.
-> Built solo with TypeScript, Vite and Firebase. The site and D.U.A. are available in
+> Built solo with TypeScript, Vite and Firebase. The site and The Master Heist (De Meesterroof) are available in
 > [English](https://bureau-x.be/en/); the code and docs are in Dutch.
 
 ## De drie experiences
 
-|               | Kamer 14   | D.U.A.               | De Luisterpost |
+|               | Kamer 14   | De Meesterroof       | De Luisterpost |
 | ------------- | ---------- | -------------------- | -------------- |
 | **Waar**      | Geel       | Gent, 1934 en 2034   | Hombeek, 1917  |
 | **Spelers**   | 2          | 2 tot 4              | 3 tot 5        |
@@ -52,16 +52,16 @@ rapport? Daaruit volgt een van de vier eindes, van "De volledige waarheid" tot "
 | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | ![Kamer 14, het bureau van Speler A](docs/screenshots/kamer14-speler-a.jpg) | <img src="docs/screenshots/kamer14-speler-b-gsm.jpg" alt="Kamer 14, de kamer van Lena op gsm" width="260" /> |
 
-### D.U.A.
+### De Meesterroof
 
-D.U.A. gaat over de diefstal van _De Rechtvaardige Rechters_ in 1934. Eén kant speelt in
+De Meesterroof (codenaam D.U.A., in de code `dua`) gaat over de diefstal van _De Rechtvaardige Rechters_ in 1934. Eén kant speelt in
 1934 en verstopt een spoor, de andere kant speelt in 2034 en vindt wat er een eeuw later van
 over is. Wat 1934 verknoeit, merkt 2034 pas later. Met drie spelers speelt één speler zijn
 tijdperk alleen. Per tijdperk zien alle spelers hetzelfde dossier.
 
-| Het team van 1934                                                 | Het team van 2034                                             |
-| ----------------------------------------------------------------- | ------------------------------------------------------------- |
-| ![D.U.A., de schrijftafel in 1934](docs/screenshots/dua-1934.jpg) | ![D.U.A., het archief in 2034](docs/screenshots/dua-2034.jpg) |
+| Het team van 1934                                                         | Het team van 2034                                                     |
+| ------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| ![De Meesterroof, de schrijftafel in 1934](docs/screenshots/dua-1934.jpg) | ![De Meesterroof, het archief in 2034](docs/screenshots/dua-2034.jpg) |
 
 ### De Luisterpost
 
@@ -79,10 +79,10 @@ vijf eindes. Meer in [docs/luisterpost.md](docs/luisterpost.md).
 Elke experience heeft een vaste demo-sessie, zodat je het spel alleen kan tonen:
 
 - Kamer 14: [`DEMO-K14`](https://bureau-x.be/experiences/kamer-14/?sessie=DEMO-K14)
-- D.U.A.: [`DEMO-DUA`](https://bureau-x.be/experiences/dua/?sessie=DEMO-DUA)
+- De Meesterroof: [`DEMO-DUA`](https://bureau-x.be/experiences/dua/?sessie=DEMO-DUA)
 - De Luisterpost: [`DEMO-LUI`](https://bureau-x.be/experiences/luisterpost/?sessie=DEMO-LUI)
 
-Bij Kamer 14 en D.U.A. staat in demomodus bovenaan een balk om met één klik van rol te
+Bij Kamer 14 en De Meesterroof staat in demomodus bovenaan een balk om met één klik van rol te
 wisselen (Speler A en B, of 1934 en 2034). Bij De Luisterpost open je elke post in een eigen
 tabblad. Demo-sessies tellen niet mee in de statistieken en bewaren geen reviews. De host zet een
 demo vanuit het host-paneel met één knop terug naar het begin.
@@ -96,7 +96,7 @@ demo vanuit het host-paneel met één knop terug naar het begin.
 - **Volledige spelruns in CI.** Playwright speelt elke experience van begin tot einde met
   meerdere spelers tegelijk, tegen een nep-Firebase. Pas daarna gaat de site live.
 - **Puzzels bijsturen met data.** Tijd, fouten en hints per puzzel worden anoniem bewaard. Zo is
-  puzzel 1 van D.U.A. herwerkt nadat elke groep er de laatste hint voor nodig had.
+  puzzel 1 van De Meesterroof herwerkt nadat elke groep er de laatste hint voor nodig had.
 - **Meertalig en statisch.** De Engelse pagina's worden bij de build gemaakt, en CI faalt als een
   vertaling ontbreekt of verouderd is.
 
@@ -126,7 +126,7 @@ Make.com  ◄── boekingsformulier (webhook, directe link) ── speler
 | Kwaliteit   | Vitest, ESLint, Prettier, html-validate, rules-tests met de emulator    |
 | Bewaking    | Rookproef elk uur op productie (anonieme login), Sentry-alerts          |
 
-Kamer 14 en D.U.A. hebben dezelfde opbouw: een lobby (code en rol kiezen), een spelerpagina per
+Kamer 14 en De Meesterroof hebben dezelfde opbouw: een lobby (code en rol kiezen), een spelerpagina per
 rol, een eindscherm met rapport en review en een tijd-voorbij-scherm. De Luisterpost speelt zich
 af op één pagina die de groep samen doorloopt. Het host-paneel staat op
 `/host/` en toont alle spellen samen of per spel (`host/js/host-spellen.ts`). De gedeelde logica
@@ -194,7 +194,7 @@ Gemeten op 29 december 2026 met Lighthouse 12 (gsm-profiel) op de productiebuild
 | --------------------- | ----------- | ---------------- | -------------- | --- |
 | Home                  | 96          | 100              | 96             | 100 |
 | Kamer 14 (info)       | 99          | 100              | 100            | 100 |
-| D.U.A. (info)         | 98          | 100              | 100            | 100 |
+| De Meesterroof (info) | 98          | 100              | 100            | 100 |
 | De Luisterpost (info) | 99          | 100              | 100            | 100 |
 
 ## Documentatie

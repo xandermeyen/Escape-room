@@ -48,6 +48,7 @@ export const nl = {
   nfTekst:
     'Of het is nooit aangemaakt, of iemand heeft het laten verdwijnen. Het adres dat je zocht, leidt nergens heen. De echte zaken liggen gelukkig nog klaar.',
   nfHome: 'Naar Bureau X',
+  naamDua: 'De Meesterroof',
   nfAndereTaal: 'Pagina niet gevonden.',
   nfAndereTaalLink: 'Naar de Nederlandse homepage',
 

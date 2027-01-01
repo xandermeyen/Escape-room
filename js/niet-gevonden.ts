@@ -35,6 +35,7 @@ export function toonNietGevonden(doc: Document, taal: Taal): void {
   zet('titel', t.nfTitel);
   zet('tekst', t.nfTekst);
   zet('home', t.nfHome);
+  zet('dua', t.naamDua);
   doc.querySelectorAll<HTMLAnchorElement>('[data-nf-link]').forEach(a => {
     const pad = LINKS[a.dataset['nfLink'] ?? ''];
     if (pad) a.href = padInTaal(pad, taal);

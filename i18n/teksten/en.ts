@@ -43,6 +43,7 @@ export const en: Teksten = {
   nfTekst:
     'Either it was never opened, or someone made it disappear. The address you were looking for leads nowhere. Luckily, the real cases are still waiting for you.',
   nfHome: 'Back to Bureau X',
+  naamDua: 'The Master Heist',
   nfAndereTaal: 'Page not found.',
   nfAndereTaalLink: 'Go to the English homepage',
 
