@@ -41,6 +41,9 @@ if (dsn && import.meta.env.PROD) {
       // wifi kwijt), dan mislukt die ene fetch en probeert Firebase later
       // opnieuw. Alleen deze exacte melding: andere fetch-fouten blijven zichtbaar.
       /^Failed to fetch \(securetoken\.googleapis\.com\)$/,
+      // Linkcontrole van mailprogramma's (o.a. Outlook): die bot opent de link uit
+      // de boekingsmail en gooit dan deze fout. Komt niet van een speler.
+      /Object Not Found Matching Id:\d+, MethodName:\w+, ParamCount:\d+/,
     ],
   });
 }

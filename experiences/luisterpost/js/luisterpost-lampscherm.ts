@@ -253,6 +253,7 @@ export function bouwLamp(): Deel {
     knop: lampKnop,
     begin: spel.lampen[ik] ?? null,
     nu: serverNu,
+    laatsteNummer: () => spel.lampen[ik]?.n ?? 0,
     zend: lamp => void zendLamp(spel.code, ik, lamp),
     toon: reeks => {
       schrijfReeks(eigenReeks, reeks);

@@ -20,6 +20,8 @@ interface ZenderOpties {
   knop: HTMLButtonElement;
   begin: Lamp | null;
   nu: () => number;
+  /** Hoogste volgnummer van deze post tot nu toe: een ander toestel kan hier ook seinen. */
+  laatsteNummer?: () => number;
   /** Bij elke flits en bij het sluiten: naar de anderen. */
   zend: (lamp: Lamp) => void;
   /** Voor het eigen scherm. */
@@ -59,7 +61,13 @@ export function koppelZender(o: ZenderOpties): { wis: () => void } {
     ingedrukt = null;
     o.knop.classList.remove('aan');
     lamp = lamp.dicht
-      ? { ...lamp, r: letter, n: lamp.n + 1, dicht: false, t: o.nu() }
+      ? {
+          ...lamp,
+          r: letter,
+          n: Math.max(lamp.n, o.laatsteNummer?.() ?? 0) + 1,
+          dicht: false,
+          t: o.nu(),
+        }
       : { ...lamp, r: lamp.r + letter, t: o.nu() };
     o.toon(lamp.r);
     o.zend(lamp);

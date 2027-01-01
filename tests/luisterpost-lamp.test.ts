@@ -18,12 +18,20 @@ beforeEach(() => vi.useFakeTimers());
 afterEach(() => vi.useRealTimers());
 
 describe('zenden', () => {
-  function opzet() {
+  function opzet(laatsteNummer?: () => number) {
     document.body.innerHTML = '<button id="lamp">Lamp</button>';
     const knop = document.getElementById('lamp') as HTMLButtonElement;
     const zend = vi.fn<(l: Lamp) => void>();
     const gesloten = vi.fn();
-    koppelZender({ knop, begin: null, nu: () => 1000, zend, toon: () => undefined, gesloten });
+    koppelZender({
+      knop,
+      begin: null,
+      nu: () => 1000,
+      laatsteNummer,
+      zend,
+      toon: () => undefined,
+      gesloten,
+    });
     const flits = (ms: number) => {
       knop.dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }));
       vi.advanceTimersByTime(ms);
@@ -51,6 +59,20 @@ describe('zenden', () => {
     expect(zend.mock.lastCall?.[0]).toMatchObject({ cijfer: 6, dicht: true });
     flits(100);
     expect(zend.mock.lastCall?.[0]).toMatchObject({ r: 'K', n: 2, dicht: false });
+  });
+
+  // De rules weigeren een lager volgnummer: zonder dit bleef de lamp van het tweede toestel dood.
+  it('gaat verder na het nummer van een ander toestel op dezelfde post', () => {
+    let nummer = 4;
+    const { zend, flits } = opzet(() => nummer);
+    flits(100);
+    expect(zend.mock.lastCall?.[0]).toMatchObject({ n: 5, r: 'K' });
+    flits(500);
+    expect(zend.mock.lastCall?.[0]).toMatchObject({ n: 5, r: 'KL' });
+    vi.advanceTimersByTime(1500);
+    nummer = 9;
+    flits(100);
+    expect(zend.mock.lastCall?.[0]).toMatchObject({ n: 10, r: 'K' });
   });
 
   it('telt onleesbare reeksen', () => {
