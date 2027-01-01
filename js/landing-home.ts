@@ -1,7 +1,7 @@
 import '../shared/js/sentry.ts';
 import type { Review } from '../shared/js/reviews.ts';
 import {
-  ERVARING_LABELS,
+  ervaringNaam,
   MIN_VOOR_SAMENVATTING,
   reviewKaart,
   samenvattingHtml,
@@ -72,7 +72,7 @@ function injecteerRatingSchema(reviews: Review[]): void {
     const schema = {
       '@context': 'https://schema.org',
       '@type': 'Product',
-      name: ERVARING_LABELS[ervaring] ?? ervaring,
+      name: ervaringNaam(ervaring),
       url,
       brand: { '@type': 'Brand', name: 'Bureau X' },
       aggregateRating: {

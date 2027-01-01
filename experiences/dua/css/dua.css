@@ -647,8 +647,8 @@ body.era-1934 .svg-kader {
   text-align: center;
 }
 .lobby-titel {
-  font-size: 46px;
-  letter-spacing: 10px;
+  font-size: clamp(32px, 8vw, 46px);
+  letter-spacing: 2px;
   color: var(--d-groen);
   margin: 8px 0 2px;
 }

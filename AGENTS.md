@@ -10,7 +10,7 @@ scherm. Statische site met Vite en TypeScript, realtime sync via Firebase Realti
 boekingen via een Make.com-webhook. Hosting op GitHub Pages. Dit is een hobbyproject, geen
 bedrijf: schrijf nergens "ons bedrijf" of verkooptaal.
 
-Drie experiences: **Kamer 14** (Geel, NL), **D.U.A.** (Gent, NL en EN) en **De Luisterpost**
+Drie experiences: **Kamer 14** (Geel, NL), **De Meesterroof** (codenaam D.U.A., in de code `dua`; Gent, NL en EN) en **De Luisterpost**
 (Hombeek, NL, 3 tot 5 spelers).
 
 ## Taal en stijl
@@ -19,7 +19,7 @@ Drie experiences: **Kamer 14** (Geel, NL), **D.U.A.** (Gent, NL en EN) en **De L
   (`speldata.ts`, `rookproef`, `i18n:bevestig`). Houd dat aan, ook voor nieuwe namen.
 - Geen em-dashes in teksten. Schrijf natuurlijk en concreet, geen marketingtaal.
 - Commitberichten: korte Nederlandse zin, eventueel met prefix van het onderdeel.
-  Bijvoorbeeld `D.U.A.: hints pas laden bij openen` of `Host-paneel: speeltijd per sessie`.
+  Bijvoorbeeld `De Meesterroof: hints pas laden bij openen` of `Host-paneel: speeltijd per sessie`.
 
 ## Commando's
 

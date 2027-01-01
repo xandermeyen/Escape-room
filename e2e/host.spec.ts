@@ -79,10 +79,10 @@ test('host-paneel: alles samen, en per spel dezelfde lijst met enkel dat spel', 
   // Speldata over alle spellen samen zegt niets, dus die staat hier niet
   await expect(page.locator('#titel-speldata')).toBeHidden();
   await expect(page.locator('.review-kaart')).toHaveCount(1);
-  await expect(page.locator('.review-kaart')).toContainText('D.U.A.');
+  await expect(page.locator('.review-kaart')).toContainText('De Meesterroof');
   await expect(page.locator('.review-kaart')).toContainText('<b>Top</b>');
 
-  await kies(page, 'D.U.A.');
+  await kies(page, 'De Meesterroof');
   await expect(page).toHaveURL(/\/host\/\?spel=dua$/);
   await expect(codes(page)).toHaveText(['DUA-AAA-222']);
   await expect(page.locator('#titel-speldata')).toBeVisible();
@@ -189,7 +189,7 @@ test('host-paneel: een kapotte sessie breekt de rest niet', async ({ context }) 
   await kies(page, 'De Luisterpost');
   await expect(codes(page).filter({ hasText: 'LUI-AAA-222' })).toBeVisible();
   await expect(page.locator('#demo-code')).toHaveText('DEMO-LUI');
-  await kies(page, 'D.U.A.');
+  await kies(page, 'De Meesterroof');
   await expect(codes(page)).toHaveText(['DUA-AAA-222']);
   await expect(page.locator('#stats-samenvatting')).not.toBeEmpty();
   expect(fouten).toEqual([]);

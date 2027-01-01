@@ -703,7 +703,7 @@ test('D.U.A. in English: easter eggs, help, end screen extras and time-up page',
 
   // Need help? dialog in English.
   await writer.getByRole('button', { name: 'Need help?' }).click();
-  await expect(writer.getByRole('heading', { name: 'How D.U.A. works' })).toBeVisible();
+  await expect(writer.getByRole('heading', { name: 'How The Master Heist works' })).toBeVisible();
   await lees(writer, 'help dialog');
   await writer.keyboard.press('Escape');
 

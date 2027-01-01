@@ -41,7 +41,7 @@ describe('host-paneel: spellen', () => {
   });
 
   it('leest het spel uit het adres, en toont bij onzin gewoon alles', () => {
-    expect(spelUitAdres('?spel=dua')?.naam).toBe('D.U.A.');
+    expect(spelUitAdres('?spel=dua')?.naam).toBe('De Meesterroof');
     expect(spelUitAdres('')).toBeUndefined();
     expect(spelUitAdres('?spel=bestaat-niet')).toBeUndefined();
   });

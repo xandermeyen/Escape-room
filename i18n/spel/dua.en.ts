@@ -16,15 +16,16 @@ const BEZET = '- taken -';
 
 const en: PaginaWoordenboek = {
   // ── Lobby ───────────────────────────────────────────────
-  'dua-lobby.head.title': 'D.U.A. - Bureau X',
+  'dua-lobby.head.title': 'The Master Heist - Bureau X',
   'dua-lobby.scherm-intro.d-stempel': 'Strictly confidential',
-  'dua-lobby.scherm-intro.lobby-sub': 'BUREAU X · FILE 1934/RR · TIME-SPLIT EXPERIENCE',
+  'dua-lobby.scherm-intro.lobby-titel': 'The Master Heist',
+  'dua-lobby.scherm-intro.lobby-sub': 'CODENAME D.U.A. · ONE HIDES, THE OTHER SEEKS',
   'dua-lobby.scherm-intro.lobby-verhaal':
-    'Ghent, April 2034. A hundred years after the theft of <em>The Just Judges</em>, Bureau X receives an anonymous box: the yellowed investigation file from 1934 and a fourteenth letter, signed <b>D.U.A.</b>',
+    'Ghent, April 2034. A hundred years after the theft of <em>The Just Judges</em>, Bureau X receives an anonymous box: the yellowed investigation file from 1934 and a fourteenth letter, signed <b>D.U.A.</b>, the codename of the thieves.',
   'dua-lobby.scherm-intro.lobby-verhaal-2':
-    'This story has two sides. Some of you play in <b>1934</b>, as the people behind D.U.A., with the police on your heels and a trail to leave behind. The rest play in <b>2034</b> and know how the century turned out. What 1934 hides, 2034 finds. What 1934 ruins is still ruined a hundred years later.',
+    '<b>Your goal:</b> whoever plays in <b>1934</b> hides the panel without getting caught. Whoever plays in <b>2034</b> finds out where it is. You each see something different, so tell each other everything you see.',
   'dua-lobby.scherm-intro.lobby-verhaal-3':
-    'Best with 2, up to 4 players · 60 minutes · call or video call your team and turn your sound on.',
+    'Best with 2, up to 4 players · 30 to 60 minutes · call or video call your team and turn your sound on.',
   'dua-lobby.scherm-intro.d-knop': 'Open the line',
   'dua-lobby.scherm-code.se': 'Session code',
   'dua-lobby.scherm-code.lobby-verhaal':
@@ -60,12 +61,12 @@ const en: PaginaWoordenboek = {
     'The role is a label for the story. Both roles of an era see the same file and solve everything together, even if you are alone in your era.',
 
   // ── 1934 ────────────────────────────────────────────────
-  'dua-1934.head.title': 'D.U.A. - Ghent, 1934',
+  'dua-1934.head.title': 'The Master Heist - Ghent, 1934',
   'dua-1934.body.sys-case': 'D.U.A. · loading…',
   'dua-1934.body.verdenking-label': 'SUSPICION',
   'dua-1934.body.era-kop': 'Ghent, April 1934. You are D.U.A.',
   'dua-1934.body.era-sub':
-    'The Writer types. The Runner moves. The police are watching. And 2034 knows things you cannot know: ask them before you do anything you cannot undo.',
+    '<b>Your goal:</b> hide the panel and stay out of the hands of the police. Stuck, or about to do something you cannot undo? Ask 2034 for advice, because they know how it all turns out.',
   'dua-1934.s-zegel.h3':
     '⓪ The handshake through time <span class="hintje">(practice round)</span>',
   'dua-1934.s-zegel.p':
@@ -139,12 +140,12 @@ const en: PaginaWoordenboek = {
   'dua-1934.s-brief14.d-knop': 'Seal the letter and open the final report',
 
   // ── 2034 ────────────────────────────────────────────────
-  'dua-2034.head.title': 'D.U.A. - Bureau X, 2034',
+  'dua-2034.head.title': 'The Master Heist - Bureau X, 2034',
   'dua-2034.body.sys-case': 'D.U.A. · loading…',
   'dua-2034.body.verdenking-label': 'SUSPICION',
   'dua-2034.body.era-kop': 'Bureau X, 2034. A trail gone cold.',
   'dua-2034.body.era-sub':
-    'The Archivist reads. The Restorer investigates. And do not forget: you know how the century turned out. That knowledge can save 1934, if you share it in time.',
+    '<b>Your goal:</b> find out where the panel is. Tell 1934 in time what you find in the archive, because they cannot know it yet.',
   'dua-2034.s-zegel.h3':
     '⓪ The handshake through time <span class="hintje">(practice round)</span>',
   'dua-2034.s-zegel.p':
@@ -302,7 +303,7 @@ const en: PaginaWoordenboek = {
   'dua-2034.s-rapport.d-knop': 'Submit the report and open the final screen',
 
   // ── Einde ───────────────────────────────────────────────
-  'dua-einde.head.title': 'D.U.A. - The circle is complete',
+  'dua-einde.head.title': 'The Master Heist - The circle is complete',
   'dua-einde.body.sys-case': 'D.U.A. · final report',
   'dua-einde.body.sys-badge': 'Case reopened',
   'dua-einde.body.d-stempel': 'Case reopened',
@@ -321,7 +322,8 @@ const en: PaginaWoordenboek = {
   'dua-einde.review-sterren.ster@aria-label-3': '3 stars',
   'dua-einde.review-sterren.ster@aria-label-4': '4 stars',
   'dua-einde.review-sterren.ster@aria-label-5': '5 stars',
-  'dua-einde.einde-review.d-input@placeholder': 'What did you think of D.U.A.? (optional)',
+  'dua-einde.einde-review.d-input@placeholder':
+    'What did you think of The Master Heist? (optional)',
   'dua-einde.einde-review.d-input@placeholder-2': 'Name (optional)',
   'dua-einde.einde-review.review-fout': 'Choose a number of stars first.',
   'dua-einde.einde-review.d-knop': 'Send review',
@@ -334,7 +336,7 @@ const en: PaginaWoordenboek = {
   'dua-einde.body.d-knop-2': '← Back to the website',
 
   // ── Tijd voorbij ────────────────────────────────────────
-  'dua-tijd.head.title': 'D.U.A. - The line goes dead',
+  'dua-tijd.head.title': 'The Master Heist - The line goes dead',
   'dua-tijd.body.d-stempel': 'Unsolved',
   'dua-tijd.body.se': 'The line goes dead.',
   'dua-tijd.body.lobby-verhaal':
@@ -350,7 +352,7 @@ const en: PaginaWoordenboek = {
   'dua-tijd.review-sterren.ster@aria-label-3': '3 stars',
   'dua-tijd.review-sterren.ster@aria-label-4': '4 stars',
   'dua-tijd.review-sterren.ster@aria-label-5': '5 stars',
-  'dua-tijd.einde-review.d-input@placeholder': 'What did you think of D.U.A.? (optional)',
+  'dua-tijd.einde-review.d-input@placeholder': 'What did you think of The Master Heist? (optional)',
   'dua-tijd.einde-review.d-input@aria-label': 'Your review',
   'dua-tijd.einde-review.d-input@placeholder-2': 'Name (optional)',
   'dua-tijd.einde-review.d-input@aria-label-2': 'Name (optional)',

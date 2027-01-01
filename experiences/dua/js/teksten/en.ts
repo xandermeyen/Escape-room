@@ -254,7 +254,7 @@ export const en: DuaTeksten = {
       '1934 now has to repair the typewriter and type letter XII (①). What they need for that is with you: the restoration report and the code card in the archive. The clock is running: you have 60 minutes.',
     html: `
   <h2 id="hulp-titel">Need help?</h2>
-  <h3>How D.U.A. works</h3>
+  <h3>How The Master Heist works</h3>
   <ul>
     <li>You play in two eras. 1934 does things, 2034 finds what is left of them a hundred years later.</li>
     <li>Call or video call and say out loud what you do and see. What 1934 ruins, 2034 only notices later.</li>
@@ -269,7 +269,7 @@ export const en: DuaTeksten = {
   </ul>
   <h3>Technical problem?</h3>
   <p>Reload the page: your progress is saved. If that does not help, email
-    <a href="mailto:info@bureau-x.be?subject=Help%20with%20D.U.A.">info@bureau-x.be</a>
+    <a href="mailto:info@bureau-x.be?subject=Help%20with%20The%20Master%20Heist">info@bureau-x.be</a>
     with your session code.</p>
 `,
   },
@@ -298,8 +298,8 @@ export const en: DuaTeksten = {
     verdenking: 'Final suspicion',
     insignes: 'Badges',
     deelMetTijd:
-      'We cracked D.U.A. with {tijd} to spare and {badges}/{totaal} badges 🕰️ Free online escape room about The Just Judges: {url}',
-    deel: 'We cracked D.U.A. 🕰️ Free online escape room about The Just Judges: {url}',
+      'We cracked The Master Heist with {tijd} to spare and {badges}/{totaal} badges 🕰️ Free online escape room about The Just Judges: {url}',
+    deel: 'We cracked The Master Heist 🕰️ Free online escape room about The Just Judges: {url}',
     url: 'https://bureau-x.be/en/dua/',
   },
 };

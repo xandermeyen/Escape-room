@@ -304,6 +304,7 @@
 
 .dossier-kop {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
   gap: 1rem;
@@ -315,6 +316,14 @@
   font-weight: normal;
   line-height: 1.1;
   color: var(--text);
+}
+
+.dossier-titel small {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
 }
 
 .dossier-desc {
